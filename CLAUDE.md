@@ -1,0 +1,151 @@
+# CLAUDE.md — CareSetu
+
+Hackathon: Zenith 2K26, Healthcare track, problem HC-02. Team: TEAM BHEEM.
+
+- Full spec: `docs/spec.pdf`
+- Build plan + progress: `ROADMAP.md` — always check which chunk is next before starting.
+- Hackathon files (evaluate.py, summaries, glossary, drug table, gold examples): `data/`
+  **If `data/` is empty, the data hasn't been released yet.** Do not invent its
+  format, field names or evaluate.py rules — follow "Before the hackathon data
+  arrives" in ROADMAP.md.
+
+---
+
+## Part 1 — How to behave (Karpathy guidelines, adapted to this project)
+
+These bias toward caution over speed. This is a medical-faithfulness project, so
+caution wins. For truly trivial tasks (a typo, a rename), use judgment.
+
+### 1. Think before coding
+**Don't assume. Don't hide confusion. Surface tradeoffs.**
+
+- State your assumptions explicitly before writing code. If uncertain, ask.
+- If a request has more than one reading, list them — don't pick silently.
+- If a simpler approach exists, say so. Push back when warranted.
+- If something is unclear, stop. Name what's confusing. Ask.
+- **Never guess about `evaluate.py` or the data format.** If a string rule
+  ("once daily" vs "OD"), field name or file format isn't confirmed in
+  `docs/phase0.md`, open the real file and check, or ask.
+- **Never guess clinical meaning.** If an abbreviation, dose or instruction is
+  ambiguous, the answer is `null` / "Not specified" / FLAG — never a plausible guess.
+
+### 2. Simplicity first
+**Minimum code that solves the problem. Nothing speculative.**
+
+- No features beyond the current chunk.
+- No abstractions for single-use code. No base classes, plugin systems,
+  strategy patterns or config layers "for later".
+- No flexibility or configurability nobody asked for (e.g. no "support any
+  language" — we need English + Hindi only).
+- No error handling for impossible scenarios.
+- If you wrote 200 lines and it could be 50, rewrite it.
+- Ask: "Would a senior engineer say this is overcomplicated?" If yes, simplify.
+- **Exception — clinical safety is never "speculative".** Checks for dropped
+  medicines, changed doses, invented instructions, flipped negation and EN↔HI
+  mismatch are core requirements, not extras. Keep them, keep them simple.
+
+### 3. Surgical changes
+**Touch only what you must. Clean up only your own mess.**
+
+- Don't "improve" adjacent code, comments or formatting.
+- Don't refactor things that aren't broken.
+- Match existing style, even if you'd do it differently.
+- Noticed unrelated dead code or a bug? Mention it — don't change it.
+- Remove imports/variables/functions that YOUR change made unused. Don't remove
+  pre-existing dead code unless asked.
+- Never edit `data/` (hackathon files are read-only), the Hindi phrase bank, or
+  existing migrations unless the task is explicitly about them.
+- The test: every changed line traces directly to the current chunk.
+
+### 4. Goal-driven execution
+**Define success criteria. Loop until verified.**
+
+Turn every task into a check you can run:
+- "Add the schema" → "Tests for valid/invalid care plans, then make them pass"
+- "Fix the bug" → "A test that reproduces it, then make it pass"
+- "Build the safety checker" → "6 mutation tests that fail first, then pass"
+- "Refactor X" → "Tests pass before and after"
+
+For every chunk, state a short plan first:
+```
+1. [Step] → verify: [check]
+2. [Step] → verify: [check]
+```
+
+Verification commands (run them; don't claim done without them):
+- Backend: `pytest` · `ruff check .` · `mypy backend/`
+- Frontend: `npm run lint` · `npm run typecheck` · `npm test`
+- Pipeline quality: run `data/evaluate.py` and compare to `docs/scores.md`
+
+If a check fails, fix it and re-run. Report what you ran and the result.
+
+---
+
+## Part 2 — Workflow (every chunk)
+
+1. Plan mode: read relevant files, list files to change, tests to write, risks,
+   steps. **Wait for approval.**
+2. One chunk only. Don't start the next one.
+3. Write tests with the code (chunk 8: tests FIRST, show them failing).
+4. Run all verification commands. Fix failures.
+5. Human reviews `git diff`.
+6. Branch `chunk-NN-name`, one small descriptive commit per working slice, PR.
+   Tick the chunk in ROADMAP.md.
+7. New session for the next chunk. If you learned something future sessions
+   need (e.g. an evaluate.py string rule), add it to "Learned facts" below.
+
+---
+
+## Part 3 — The project
+
+### What we are building
+Turn a hospital discharge summary into a plain-language care plan (English +
+Hindi) a low-literacy patient can follow — WITHOUT adding, dropping or changing
+any medical instruction. `evaluate.py` scores faithfulness above fluency: a
+dropped medicine, altered dose or invented instruction is a hard penalty, and
+the same check runs on the Hindi version.
+
+Required: care plan (medicines: what / how much / when / how long; warning signs;
+diet & activity; follow-ups), English + Hindi with equal faithfulness, a
+readability score (~Class 8), a 1-page A4 fridge sheet PDF.
+Stretch: audio, 7-day tick-box timetable, QR share link.
+
+### The 3 core features
+1. **Read & structure** — LLM fills a strict Pydantic schema. Unstated fields stay
+   `null`. Never guess timings, doses or durations.
+2. **Write in English + Hindi** — medicine/dose/frequency/date lines come from
+   Python templates + a Hindi phrase bank (no LLM). The LLM only simplifies
+   free-text advice (diet, activity, warning signs).
+3. **Safety check** — code checks for missing items, changed dose/frequency,
+   invented instructions, flipped negation, Hindi ≠ English. A failing line is
+   re-sent to the LLM alone (max 2 retries), then flagged for a human.
+
+### Stack
+- Backend: Python 3.11+, FastAPI, Pydantic v2. Pipeline logic in `backend/core/`
+  with no web imports, so the CLI and API share it.
+- CLI: `python -m caresetu.cli` runs 1–2,000 summaries into `evaluate.py`.
+- Frontend: Next.js + TypeScript. 3 pages: Upload & Review, Patient Sheet, Score/Demo.
+- Database: Supabase — Postgres (jobs, documents, care_plans, verification_runs,
+  review_audit_logs), Storage (uploads, PDFs, audio), Realtime (job progress).
+  Schema changes ONLY via migrations in `supabase/migrations/`.
+- PDF: HTML/CSS → WeasyPrint (Devanagari must render correctly).
+- LLM results cached on local disk, keyed by sha256(source + prompt version + model).
+
+### Non-negotiable rules
+- Never invent clinical content. Not in source → `null` / "Not specified".
+- Never put the Supabase `service_role` key or any LLM key in frontend code or git.
+  Frontend gets only `NEXT_PUBLIC_SUPABASE_URL` + anon key. Secrets in `.env`
+  (gitignored); keep `.env.example` updated.
+- Row Level Security on every table. Backend writes with service_role.
+- Escape every extracted string before HTML (Jinja2 `autoescape=True`) — source
+  text contains things like "RBS > 200".
+- QR link: random token, no patient data on a bare GET, PIN unlock rate-limited.
+- Out of scope: logins/roles, patient sign-up, WhatsApp.
+
+---
+
+## Learned facts (fill in as we go)
+- Input format of the summaries:
+- Exact output format / string matching evaluate.py expects:
+- Is readability scored inside evaluate.py?
+- Gold split: see `data/gold_split.json`
