@@ -159,3 +159,17 @@ def test_avoid_kept_only_in_polarity_is_sent_with_the_text() -> None:
     texts = free_texts(plan)
     assert texts[0] == "AVOID STOP INSULIN WITHOUT CONSULTING DOCTOR"
     assert texts[1] == "DO NOT SKIP MEALS"
+
+
+@pytest.mark.parametrize(
+    "rule",
+    [
+        "one item per input",  # 3 warning signs were merged into one sentence
+        "every limit and amount",  # "1.5 LITRES PER DAY" became "as instructed"
+        "never add a condition",  # "Avoid NSAIDs" gained "without doctor approval"
+        "never add an action",  # warning signs gained "call the doctor"
+        "as instructed",
+    ],
+)
+def test_prompt_names_what_the_live_run_got_wrong(rule: str) -> None:
+    assert rule in build_prompt(TEXTS)

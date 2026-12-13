@@ -23,6 +23,13 @@ Rules:
 - Keep every < and > sign exactly as written.
 - Keep "do not" / "avoid" meaning; never turn a prohibition into advice or back.
 - Medical terms you cannot simplify safely: keep them as written.
+- Give exactly one item per input, with the same id. Never merge or split items.
+- Keep every limit and amount (litres, kg, minutes, hours, days, times a day).
+  Never replace one with "as instructed" or "as advised".
+- A warning sign stays a sign: never add an action (e.g. "call the doctor",
+  "go to hospital") that the item does not say.
+- never add a condition (e.g. "without doctor approval", "unless told") that the
+  item does not say. A condition such as "IF PAIN" stays that condition.
 Reply with JSON only: {"items": [{"id": "T1", "en": "...", "hi": "..."}, ...]}
 
 ITEMS:
