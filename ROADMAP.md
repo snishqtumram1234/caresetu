@@ -208,7 +208,7 @@ bank must be checked by a native speaker on the team.
    read care_plans.
 **Done when:** migrations apply from scratch; RLS test passes.
 
-### [ ] Chunk 12 — FastAPI endpoints
+### [x] Chunk 12 — FastAPI endpoints
 **Goal:** the website can run the pipeline and read results.
 **Before coding:** list exact endpoints for approval — only what pages 1–2 need.
 **Not in this chunk:** share/QR, audio, mutation endpoints.
