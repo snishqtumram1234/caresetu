@@ -1,0 +1,1426 @@
+[
+  {
+    "id": "FAKE0011",
+    "domain": "post-op recovery",
+    "summary_text": "FAKE - SYNTHETIC TEST DATA - NOT A REAL PATIENT\nPATIENT NAME : FAKE0011\nAGE / SEX : 34 YRS / MALE\nADMISSION DATE : 01/12/2026\nDISCHARGE DATE : 05/12/2026\nDEPARTMENT : GENERAL SURGERY\nICD CODE : K35.80\n\nFINAL DIAGNOSIS :\nACUTE APPENDICITIS - POST LAPAROSCOPIC APPENDECTOMY\n\nCHIEF COMPLAINTS & REASON FOR ADMISSION :\nC\\O PAIN IN RIGHT ILIAC FOSSA, NAUSEA AND LOW GRADE FEVER SINCE 2 DAYS.\n\nHISTORY :\nNO PREVIOUS SURGICAL HISTORY. NO KNOWN COMORBIDITIES OR DRUG ALLERGIES.\n\nLOCAL EXAMINATION :\nPR: 94/MIN, BP: 118\\76MMHG, TEMP: 100.2 F, SPO2: 99% ON ROOM AIR. P\\A: TENDERNESS AND REBOUND TENDERNESS IN RIGHT ILIAC FOSSA, MCBURNEY POINT POSITIVE.\n\nHOSPITAL COURSE & TREATMENT GIVEN :\nADMITTED WITH ACUTE APPENDICITIS. KEPT NPO, STARTED ON I\\V FLUIDS, INJ. CEFTRIAXONE 1 GM I\\V BD, INJ. METRONIDAZOLE 500 MG I\\V TDS AND INJ. PARACETAMOL 1 GM I\\V TDS. UNDERWENT LAPAROSCOPIC APPENDECTOMY ON 02/12/2026. POST-OP RECOVERY UNEVENTFUL, ORAL DIET STARTED ON POD 1.\n\nSURGERY DETAILS :\nLAPAROSCOPIC APPENDECTOMY DONE UNDER GENERAL ANESTHESIA ON 02/12/2026. INFLAMED APPENDIX REMOVED, PORT SITES CLOSED WITH NYLON SUTURES.\n\nCONDITION AT DISCHARGE :\nAFEBRILE, VITALS STABLE, PORT SITE WOUNDS CLEAN AND DRY, PASSING FLATUS AND STOOLS.\n\nADVISE ON DISCHARGE :\n- SOFT BLAND DIET FOR 5 DAYS THEN NORMAL DIET\n- AVOID HEAVY LIFTING AND STRENUOUS EXERCISE FOR 4 WEEKS\n- KEEP PORT SITE DRESSING CLEAN AND DRY\n- DO NOT APPLY ANY OINTMENT OR POWDER OVER SUTURES\n\nFOLLOW UP DETAIL :\nREVIEW AFTER 7 DAYS IN SURGERY OPD FOR SUTURE REMOVAL.\n\nWHEN AND HOW TO OBTAIN EMERGENCY CARE :\n- IF FEVER > 100.4 F\n- SEVERE ABDOMINAL PAIN OR DISTENSION\n- REDNESS, SWELLING OR PUS DISCHARGE FROM PORT SITES\n- PERSISTENT VOMITING\n\nINVESTIGATION :\n01/12/2026: HB: 13.8 G/DL, TLC: 15,600 /CUMM, NEUTROPHILS: 82%, USG ABDOMEN: NON-COMPRESSIBLE BLIND ENDING TUBULAR STRUCTURE 9 MM IN RIF\n04/12/2026: TLC: 9,200 /CUMM\n\nADVICE ON DISCHARGE MEDICINE :\nS.NO | MEDICINE | DOSE | FREQUENCY | MORNING | NOON | EVENING | NIGHT | DAYS\n1 | TAB. AUGMENTIN 625 DUO | 1 TAB | BD (AFTER FOOD) | YES | NO | NO | YES | 5\n2 | TAB. PAN 40 | 1 TAB | OD (BEFORE BREAKFAST) | YES | NO | NO | NO | 7\n3 | TAB. ZERODOL-P | 1 TAB | SOS (IF PAIN) | NO | NO | NO | NO | 5\n4 | SYP. CREMAFFIN PLUS | 15 ML | HS | NO | NO | NO | YES | 5",
+    "answer_key": {
+      "discharge_medicines": [
+        {
+          "name_as_written": "TAB. AUGMENTIN 625 DUO",
+          "generic_ingredients": [
+            {
+              "generic": "amoxicillin",
+              "strength": "500 mg"
+            },
+            {
+              "generic": "clavulanic acid",
+              "strength": "125 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "BD",
+          "timing": "AFTER FOOD",
+          "duration_days": 5,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. PAN 40",
+          "generic_ingredients": [
+            {
+              "generic": "pantoprazole",
+              "strength": "40 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "OD",
+          "timing": "BEFORE BREAKFAST",
+          "duration_days": 7,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. ZERODOL-P",
+          "generic_ingredients": [
+            {
+              "generic": "aceclofenac",
+              "strength": "100 mg"
+            },
+            {
+              "generic": "paracetamol",
+              "strength": "325 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "SOS",
+          "timing": null,
+          "duration_days": 5,
+          "action": "PRN_SOS",
+          "condition_if_prn": "IF PAIN",
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "SYP. CREMAFFIN PLUS",
+          "generic_ingredients": [
+            {
+              "generic": "liquid paraffin",
+              "strength": null
+            },
+            {
+              "generic": "milk of magnesia",
+              "strength": null
+            },
+            {
+              "generic": "sodium picosulfate",
+              "strength": null
+            }
+          ],
+          "dose_form": "syrup",
+          "dose_quantity": "15 ML",
+          "frequency_as_written": "HS",
+          "timing": null,
+          "duration_days": 5,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        }
+      ],
+      "in_hospital_only_medicines": [
+        "INJ. CEFTRIAXONE 1 GM I\\V BD",
+        "INJ. METRONIDAZOLE 500 MG I\\V TDS",
+        "INJ. PARACETAMOL 1 GM I\\V TDS"
+      ],
+      "warning_signs": [
+        "IF FEVER > 100.4 F",
+        "SEVERE ABDOMINAL PAIN OR DISTENSION",
+        "REDNESS, SWELLING OR PUS DISCHARGE FROM PORT SITES",
+        "PERSISTENT VOMITING"
+      ],
+      "diet_activity": [
+        {
+          "instruction": "SOFT BLAND DIET FOR 5 DAYS THEN NORMAL DIET",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "AVOID HEAVY LIFTING AND STRENUOUS EXERCISE FOR 4 WEEKS",
+          "polarity": "AVOID"
+        },
+        {
+          "instruction": "KEEP PORT SITE DRESSING CLEAN AND DRY",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "DO NOT APPLY ANY OINTMENT OR POWDER OVER SUTURES",
+          "polarity": "AVOID"
+        }
+      ],
+      "follow_ups": [
+        {
+          "when": "AFTER 7 DAYS",
+          "where_or_test": "SURGERY OPD FOR SUTURE REMOVAL"
+        }
+      ],
+      "edge_cases_present": [
+        "in_hospital_only",
+        "prn",
+        "combination_tablet",
+        "syrup_ml",
+        "negated_instruction",
+        "comparison_values",
+        "relative_follow_up"
+      ]
+    }
+  },
+  {
+    "id": "FAKE0012",
+    "domain": "post-op recovery",
+    "summary_text": "FAKE - SYNTHETIC TEST DATA - NOT A REAL PATIENT\nPATIENT NAME : FAKE0012\nAGE / SEX : 48 YRS / FEMALE\nADMISSION DATE : 03/12/2026\nDISCHARGE DATE : 06/12/2026\nDEPARTMENT : GENERAL SURGERY\nICD CODE : K80.20\n\nFINAL DIAGNOSIS :\nSYMPTOMATIC CHOLELITHIASIS - POST LAPAROSCOPIC CHOLECYSTECTOMY\n\nCHIEF COMPLAINTS & REASON FOR ADMISSION :\nC\\O RECURRENT RIGHT UPPER QUADRANT ABDOMINAL PAIN AFTER FATTY MEALS SINCE 3 MONTHS.\n\nHISTORY :\nK\\C\\O HYPOTHYROIDISM ON TAB. THYRONORM 50 MCG OD. NO H\\O JAUNDICE OR FEVER.\n\nLOCAL EXAMINATION :\nPR: 80/MIN, BP: 124\\80MMHG, TEMP: 98.4 F. P\\A: SOFT, NON-TENDER, NO ORGANOMEGALY.\n\nHOSPITAL COURSE & TREATMENT GIVEN :\nPRE-OP WORKUP NORMAL. LAPAROSCOPIC CHOLECYSTECTOMY PERFORMED ON 04/12/2026. POST-OP GIVEN INJ. CEFUROXIME 1.5 GM I\\V BD AND INJ. DICLOFENAC 75 MG I\\M BD FOR 2 DAYS. DRAIN REMOVED ON POD 2.\n\nSURGERY DETAILS :\nLAPAROSCOPIC CHOLECYSTECTOMY UNDER GA ON 04/12/2026. GALLBLADDER CONTAINING MULTIPLE PIGMENT STONES EXTRACTED.\n\nCONDITION AT DISCHARGE :\nSTABLE, AFEBRILE, TOLERATING ORAL SOFT DIET, PORT SITES HEALTHY.\n\nADVISE ON DISCHARGE :\n- LOW FAT DIET FOR 3 WEEKS\n- AVOID FRIED, OILY AND SPICY FOODS\n- RESUME LIGHT WALKING DAILY\n- CONTINUE THYROID MEDICATION EARLY MORNING EMPTY STOMACH\n\nFOLLOW UP DETAIL :\nREVIEW ON 14/12/2026 IN SURGERY OPD.\n\nWHEN AND HOW TO OBTAIN EMERGENCY CARE :\n- YELLOWISH DISCOLORATION OF EYES OR URINE\n- SEVERE ABDOMINAL PAIN OR PERSISTENT VOMITING\n- HIGH GRADE FEVER WITH CHILLS\n\nINVESTIGATION :\n03/12/2026: HB: 12.1 G/DL, TOTAL BILIRUBIN: 0.8 MG/DL, SGOT: 28 U/L, SGPT: 31 U/L, ALP: 94 U/L\n\nADVICE ON DISCHARGE MEDICINE :\nS.NO | MEDICINE | DOSE | FREQUENCY | MORNING | NOON | EVENING | NIGHT | DAYS\n1 | TAB. CEFTUM 500 | 1 TAB | BD (AFTER FOOD) | YES | NO | NO | YES | 5\n2 | TAB. DOLO 650 | 1 TAB | TDS (AFTER FOOD) | YES | YES | YES | NO | 3\n3 | CAP. PAN-D | 1 CAP | OD (BEFORE BREAKFAST) | YES | NO | NO | NO | 10\n4 | TAB. THYRONORM 50 MCG | 1 TAB | OD (EMPTY STOMACH) | YES | NO | NO | NO | 30",
+    "answer_key": {
+      "discharge_medicines": [
+        {
+          "name_as_written": "TAB. CEFTUM 500",
+          "generic_ingredients": [
+            {
+              "generic": "cefuroxime",
+              "strength": "500 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "BD",
+          "timing": "AFTER FOOD",
+          "duration_days": 5,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. DOLO 650",
+          "generic_ingredients": [
+            {
+              "generic": "paracetamol",
+              "strength": "650 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "TDS",
+          "timing": "AFTER FOOD",
+          "duration_days": 3,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "CAP. PAN-D",
+          "generic_ingredients": [
+            {
+              "generic": "pantoprazole",
+              "strength": "40 mg"
+            },
+            {
+              "generic": "domperidone",
+              "strength": "30 mg"
+            }
+          ],
+          "dose_form": "capsule",
+          "dose_quantity": "1 CAP",
+          "frequency_as_written": "OD",
+          "timing": "BEFORE BREAKFAST",
+          "duration_days": 10,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. THYRONORM 50 MCG",
+          "generic_ingredients": [
+            {
+              "generic": "levothyroxine",
+              "strength": "50 mcg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "OD",
+          "timing": "EMPTY STOMACH",
+          "duration_days": 30,
+          "action": "CONTINUE",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        }
+      ],
+      "in_hospital_only_medicines": [
+        "INJ. CEFUROXIME 1.5 GM I\\V BD",
+        "INJ. DICLOFENAC 75 MG I\\M BD"
+      ],
+      "warning_signs": [
+        "YELLOWISH DISCOLORATION OF EYES OR URINE",
+        "SEVERE ABDOMINAL PAIN OR PERSISTENT VOMITING",
+        "HIGH GRADE FEVER WITH CHILLS"
+      ],
+      "diet_activity": [
+        {
+          "instruction": "LOW FAT DIET FOR 3 WEEKS",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "AVOID FRIED, OILY AND SPICY FOODS",
+          "polarity": "AVOID"
+        },
+        {
+          "instruction": "RESUME LIGHT WALKING DAILY",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "CONTINUE THYROID MEDICATION EARLY MORNING EMPTY STOMACH",
+          "polarity": "DO"
+        }
+      ],
+      "follow_ups": [
+        {
+          "when": "14/12/2026",
+          "where_or_test": "SURGERY OPD"
+        }
+      ],
+      "edge_cases_present": [
+        "in_hospital_only",
+        "combination_tablet",
+        "negated_instruction",
+        "fixed_date_follow_up"
+      ]
+    }
+  },
+  {
+    "id": "FAKE0013",
+    "domain": "post-op recovery",
+    "summary_text": "FAKE - SYNTHETIC TEST DATA - NOT A REAL PATIENT\nPATIENT NAME : FAKE0013\nAGE / SEX : 66 YRS / FEMALE\nADMISSION DATE : 02/12/2026\nDISCHARGE DATE : 08/12/2026\nDEPARTMENT : ORTHOPEDICS\nICD CODE : M17.11\n\nFINAL DIAGNOSIS :\nSEVERE OSTEOARTHRITIS RIGHT KNEE - POST RIGHT TOTAL KNEE REPLACEMENT (TKR)\n\nCHIEF COMPLAINTS & REASON FOR ADMISSION :\nC\\O SEVERE RIGHT KNEE PAIN AND DIFFICULTY IN WALKING SINCE 3 YEARS.\n\nHISTORY :\nK\\C\\O HYPERTENSION ON TAB. TELMA 40 OD. NO H\\O DIABETES OR CAD.\n\nLOCAL EXAMINATION :\nPR: 78/MIN, BP: 132\\84MMHG, TEMP: 98.4 F. LOCAL RIGHT KNEE: VARUS DEFORMITY, MEDIAL JOINT LINE TENDERNESS, ROM 10-95 DEGREES.\n\nHOSPITAL COURSE & TREATMENT GIVEN :\nUNDERWENT RIGHT TOTAL KNEE REPLACEMENT ON 03/12/2026. GIVEN INJ. CEFAZOLIN 1 GM I\\V TDS FOR 48 HOURS, INJ. TRANEXAMIC ACID 1 GM I\\V INTRA-OP AND INJ. ENOXAPARIN 40 MG S\\C OD FOR DVT PROPHYLAXIS DURING STAY. PHYSIOTHERAPY STARTED ON POD 1, PATIENT MOBILIZED WITH WALKER.\n\nSURGERY DETAILS :\nRIGHT CEMENTED TOTAL KNEE ARTHROPLASTY UNDER COMBINED SPINAL EPIDURAL ANESTHESIA ON 03/12/2026.\n\nCONDITION AT DISCHARGE :\nSTABLE, SURGICAL WOUND CLEAN WITH STAPLES IN SITU, WALKING WITH WALKER, KNEE FLEXION 90 DEGREES.\n\nADVISE ON DISCHARGE :\n- CONTINUE KNEE BENDING AND QUADRICEPS EXERCISES TWICE DAILY\n- USE WALKER FOR SUPPORT WHILE WALKING FOR 4 WEEKS\n- AVOID SITTING CROSS LEGGED OR SQUATTING ON FLOOR\n- DO NOT STOP BLOOD THINNER TABLET WITHOUT DOCTOR ADVICE\n\nFOLLOW UP DETAIL :\nREVIEW AFTER 10 DAYS IN ORTHOPEDIC OPD FOR STAPLE REMOVAL.\n\nWHEN AND HOW TO OBTAIN EMERGENCY CARE :\n- CALF PAIN, TENDERNESS OR SUDDEN LEG SWELLING\n- CHEST PAIN OR SHORTNESS OF BREATH\n- IF FEVER > 100 F OR WOUND OOZING\n\nINVESTIGATION :\n02/12/2026: HB: 11.9 G/DL, SERUM CREATININE: 0.9 MG/DL\n05/12/2026: HB: 10.4 G/DL, POST-OP X-RAY RIGHT KNEE: IMPLANT IN SATISFACTORY POSITION\n\nADVICE ON DISCHARGE MEDICINE :\nS.NO | MEDICINE | DOSE | FREQUENCY | MORNING | NOON | EVENING | NIGHT | DAYS\n1 | TAB. XARELTO 10 | 1 TAB | OD | YES | NO | NO | NO | 14\n2 | TAB. ULTRACET | 1 TAB | BD (AFTER FOOD) | YES | NO | NO | YES | 7\n3 | TAB. SHELCAL 500 | 1 TAB | OD (AFTER LUNCH) | NO | YES | NO | NO | 30\n4 | TAB. TELMA 40 | 1 TAB | OD | YES | NO | NO | NO | 30\n5 | TAB. PANTOP 40 | 1 TAB | OD (BEFORE BREAKFAST) | YES | NO | NO | NO | 14",
+    "answer_key": {
+      "discharge_medicines": [
+        {
+          "name_as_written": "TAB. XARELTO 10",
+          "generic_ingredients": [
+            {
+              "generic": "rivaroxaban",
+              "strength": "10 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "OD",
+          "timing": null,
+          "duration_days": 14,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. ULTRACET",
+          "generic_ingredients": [
+            {
+              "generic": "tramadol",
+              "strength": "37.5 mg"
+            },
+            {
+              "generic": "paracetamol",
+              "strength": "325 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "BD",
+          "timing": "AFTER FOOD",
+          "duration_days": 7,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. SHELCAL 500",
+          "generic_ingredients": [
+            {
+              "generic": "calcium",
+              "strength": "500 mg"
+            },
+            {
+              "generic": "vitamin d3",
+              "strength": null
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "OD",
+          "timing": "AFTER LUNCH",
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. TELMA 40",
+          "generic_ingredients": [
+            {
+              "generic": "telmisartan",
+              "strength": "40 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "OD",
+          "timing": null,
+          "duration_days": 30,
+          "action": "CONTINUE",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. PANTOP 40",
+          "generic_ingredients": [
+            {
+              "generic": "pantoprazole",
+              "strength": "40 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "OD",
+          "timing": "BEFORE BREAKFAST",
+          "duration_days": 14,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        }
+      ],
+      "in_hospital_only_medicines": [
+        "INJ. CEFAZOLIN 1 GM I\\V TDS",
+        "INJ. TRANEXAMIC ACID 1 GM I\\V INTRA-OP",
+        "INJ. ENOXAPARIN 40 MG S\\C OD"
+      ],
+      "warning_signs": [
+        "CALF PAIN, TENDERNESS OR SUDDEN LEG SWELLING",
+        "CHEST PAIN OR SHORTNESS OF BREATH",
+        "IF FEVER > 100 F OR WOUND OOZING"
+      ],
+      "diet_activity": [
+        {
+          "instruction": "CONTINUE KNEE BENDING AND QUADRICEPS EXERCISES TWICE DAILY",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "USE WALKER FOR SUPPORT WHILE WALKING FOR 4 WEEKS",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "AVOID SITTING CROSS LEGGED OR SQUATTING ON FLOOR",
+          "polarity": "AVOID"
+        },
+        {
+          "instruction": "DO NOT STOP BLOOD THINNER TABLET WITHOUT DOCTOR ADVICE",
+          "polarity": "AVOID"
+        }
+      ],
+      "follow_ups": [
+        {
+          "when": "AFTER 10 DAYS",
+          "where_or_test": "ORTHOPEDIC OPD FOR STAPLE REMOVAL"
+        }
+      ],
+      "edge_cases_present": [
+        "in_hospital_only",
+        "combination_tablet",
+        "negated_instruction",
+        "comparison_values",
+        "relative_follow_up"
+      ]
+    }
+  },
+  {
+    "id": "FAKE0014",
+    "domain": "post-op recovery",
+    "summary_text": "FAKE - SYNTHETIC TEST DATA - NOT A REAL PATIENT\nPATIENT NAME : FAKE0014\nAGE / SEX : 54 YRS / MALE\nADMISSION DATE : 04/12/2026\nDISCHARGE DATE : 07/12/2026\nDEPARTMENT : GENERAL SURGERY\nICD CODE : K40.90\n\nFINAL DIAGNOSIS :\nRIGHT INGUINAL HERNIA - POST LICHTENSTEIN TENSION-FREE MESH HERNIOPLASTY\n\nCHIEF COMPLAINTS & REASON FOR ADMISSION :\nC\\O REDUCIBLE SWELLING IN RIGHT GROIN REGION SINCE 8 MONTHS, INCREASING ON COUGHING.\n\nHISTORY :\nK\\C\\O CAD ON TAB. ECOSPRIN 75 MG OD (STOPPED 5 DAYS PRIOR TO SURGERY). NON-DIABETIC.\n\nLOCAL EXAMINATION :\nPR: 76/MIN, BP: 126\\80MMHG, TEMP: 98.4 F. LOCAL: 4 X 3 CM REDUCIBLE SWELLING IN RIGHT INGUINAL REGION WITH POSITIVE COUGH IMPULSE.\n\nHOSPITAL COURSE & TREATMENT GIVEN :\nUNDERWENT RIGHT INGUINAL MESH HERNIOPLASTY ON 05/12/2026. GIVEN INJ. AMOXICILLIN-CLAVULANATE 1.2 GM I\\V BD AND INJ. TRAMADOL 50 MG I\\V IN 100 ML NS POST-OP. RESTARTED TAB. ECOSPRIN 75 MG ON POD 2.\n\nSURGERY DETAILS :\nRIGHT LICHTENSTEIN POLYPROPYLENE MESH HERNIOPLASTY UNDER SPINAL ANESTHESIA ON 05/12/2026.\n\nCONDITION AT DISCHARGE :\nSTABLE, AFEBRILE, WOUND HEALTHY, VOIDING URINE NORMALLY.\n\nADVISE ON DISCHARGE :\n- WEAR SCROTAL SUPPORT FOR 2 WEEKS\n- AVOID STRAINING AT STOOLS AND HEAVY WEIGHT LIFTING FOR 6 WEEKS\n- HIGH FIBER DIET WITH PLENTY OF WATER\n- AVOID DRIVING FOR 2 WEEKS\n\nFOLLOW UP DETAIL :\nREVIEW AFTER 7 DAYS IN SURGERY OPD.\n\nWHEN AND HOW TO OBTAIN EMERGENCY CARE :\n- RECURRENCE OF GROIN SWELLING OR SEVERE PAIN\n- SCROTAL SWELLING OR REDNESS\n- IF FEVER > 100.4 F\n\nINVESTIGATION :\n04/12/2026: HB: 14.2 G/DL, FBS: 96 MG/DL, ECG: NORMAL SINUS RHYTHM\n\nADVICE ON DISCHARGE MEDICINE :\nS.NO | MEDICINE | DOSE | FREQUENCY | MORNING | NOON | EVENING | NIGHT | DAYS\n1 | TAB. TAXIM-O 200 | 1 TAB | BD (AFTER FOOD) | YES | NO | NO | YES | 5\n2 | TAB. CHYMORAL FORTE | 1 TAB | TDS (30 MINS BEFORE FOOD) | YES | YES | YES | NO | 5\n3 | TAB. DOLO 650 | 1 TAB | SOS (IF PAIN) | NO | NO | NO | NO | 5\n4 | TAB. ECOSPRIN 75 | 1 TAB | OD (AFTER LUNCH) | NO | YES | NO | NO | 30",
+    "answer_key": {
+      "discharge_medicines": [
+        {
+          "name_as_written": "TAB. TAXIM-O 200",
+          "generic_ingredients": [
+            {
+              "generic": "cefixime",
+              "strength": "200 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "BD",
+          "timing": "AFTER FOOD",
+          "duration_days": 5,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. CHYMORAL FORTE",
+          "generic_ingredients": [
+            {
+              "generic": "trypsin",
+              "strength": null
+            },
+            {
+              "generic": "chymotrypsin",
+              "strength": null
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "TDS",
+          "timing": "30 MINS BEFORE FOOD",
+          "duration_days": 5,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. DOLO 650",
+          "generic_ingredients": [
+            {
+              "generic": "paracetamol",
+              "strength": "650 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "SOS",
+          "timing": null,
+          "duration_days": 5,
+          "action": "PRN_SOS",
+          "condition_if_prn": "IF PAIN",
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. ECOSPRIN 75",
+          "generic_ingredients": [
+            {
+              "generic": "aspirin",
+              "strength": "75 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "OD",
+          "timing": "AFTER LUNCH",
+          "duration_days": 30,
+          "action": "CONTINUE",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        }
+      ],
+      "in_hospital_only_medicines": [
+        "INJ. AMOXICILLIN-CLAVULANATE 1.2 GM I\\V BD",
+        "INJ. TRAMADOL 50 MG I\\V IN 100 ML NS"
+      ],
+      "warning_signs": [
+        "RECURRENCE OF GROIN SWELLING OR SEVERE PAIN",
+        "SCROTAL SWELLING OR REDNESS",
+        "IF FEVER > 100.4 F"
+      ],
+      "diet_activity": [
+        {
+          "instruction": "WEAR SCROTAL SUPPORT FOR 2 WEEKS",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "AVOID STRAINING AT STOOLS AND HEAVY WEIGHT LIFTING FOR 6 WEEKS",
+          "polarity": "AVOID"
+        },
+        {
+          "instruction": "HIGH FIBER DIET WITH PLENTY OF WATER",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "AVOID DRIVING FOR 2 WEEKS",
+          "polarity": "AVOID"
+        }
+      ],
+      "follow_ups": [
+        {
+          "when": "AFTER 7 DAYS",
+          "where_or_test": "SURGERY OPD"
+        }
+      ],
+      "edge_cases_present": [
+        "in_hospital_only",
+        "prn",
+        "combination_tablet",
+        "negated_instruction",
+        "comparison_values",
+        "relative_follow_up"
+      ]
+    }
+  },
+  {
+    "id": "FAKE0015",
+    "domain": "post-op recovery",
+    "summary_text": "FAKE - SYNTHETIC TEST DATA - NOT A REAL PATIENT\nPATIENT NAME : FAKE0015\nAGE / SEX : 42 YRS / FEMALE\nADMISSION DATE : 01/12/2026\nDISCHARGE DATE : 06/12/2026\nDEPARTMENT : OBSTETRICS & GYNECOLOGY\nICD CODE : D25.9\n\nFINAL DIAGNOSIS :\nSYMPTOMATIC MULTIPLE UTERINE FIBROIDS WITH MENORRHAGIA - POST TOTAL ABDOMINAL HYSTERECTOMY\n\nCHIEF COMPLAINTS & REASON FOR ADMISSION :\nC\\O HEAVY MENSTRUAL BLEEDING AND LOWER ABDOMINAL HEAVINESS SINCE 6 MONTHS.\n\nHISTORY :\nP2L2, BOTH NORMAL DELIVERIES. TREATED FOR ANEMIA PRE-OP.\n\nLOCAL EXAMINATION :\nPALLOR MILD. PR: 82/MIN, BP: 114\\72MMHG, TEMP: 98.4 F. P\\A: 16 WEEKS SIZE FIRM MOBILE UTERINE MASS PALPABLE.\n\nHOSPITAL COURSE & TREATMENT GIVEN :\nUNDERWENT TOTAL ABDOMINAL HYSTERECTOMY WITH BILATERAL SALPINGECTOMY ON 02/12/2026. GIVEN INJ. CEFTRIAXONE 1 GM I\\V BD, INJ. METRONIDAZOLE 500 MG I\\V TDS AND INJ. PARACETAMOL 1 GM I\\V TDS FOR 3 DAYS. STOP TAB. TRANEXAMIC ACID 500 MG WHICH PATIENT WAS TAKING PRIOR TO SURGERY FOR BLEEDING.\n\nSURGERY DETAILS :\nTOTAL ABDOMINAL HYSTERECTOMY WITH B\\L SALPINGECTOMY UNDER SPINAL ANESTHESIA ON 02/12/2026.\n\nCONDITION AT DISCHARGE :\nSTABLE, AFEBRILE, ABDOMINAL INCISION CLEAN AND DRY, NO VAGINAL BLEEDING.\n\nADVISE ON DISCHARGE :\n- HIGH PROTEIN AND IRON RICH DIET\n- AVOID LIFTING WEIGHTS > 5 KG FOR 6 WEEKS\n- AVOID VAGINAL DOUCHING OR INTERCOURSE FOR 6 WEEKS\n- DAILY SPONGE BATH; KEEP SURGICAL WOUND DRY\n\nFOLLOW UP DETAIL :\nREVIEW ON 15/12/2026 IN GYNECOLOGY OPD WITH HISTOPATHOLOGY REPORT.\n\nWHEN AND HOW TO OBTAIN EMERGENCY CARE :\n- HEAVY VAGINAL BLEEDING OR FOUL SMELLING DISCHARGE\n- IF FEVER > 100.4 F\n- SEVERE ABDOMINAL PAIN OR BURNING MICTURITION\n\nINVESTIGATION :\n01/12/2026: HB: 10.6 G/DL, USG PELVIS: MULTIPLE INTRAMURAL FIBROIDS, LARGEST 6.5 X 5.8 CM\n05/12/2026: HB: 10.2 G/DL\n\nADVICE ON DISCHARGE MEDICINE :\nS.NO | MEDICINE | DOSE | FREQUENCY | MORNING | NOON | EVENING | NIGHT | DAYS\n1 | TAB. CIPLOX 500 | 1 TAB | BD (AFTER FOOD) | YES | NO | NO | YES | 5\n2 | TAB. ZERODOL-SP | 1 TAB | BD (AFTER FOOD) | YES | NO | NO | YES | 5\n3 | CAP. AUTRIN | 1 CAP | OD (AFTER LUNCH) | NO | YES | NO | NO | 30\n4 | TAB. PAN 40 | 1 TAB | OD (EMPTY STOMACH) | YES | NO | NO | NO | 10",
+    "answer_key": {
+      "discharge_medicines": [
+        {
+          "name_as_written": "TAB. TRANEXAMIC ACID 500 MG",
+          "generic_ingredients": [
+            {
+              "generic": "tranexamic acid",
+              "strength": "500 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": null,
+          "frequency_as_written": null,
+          "timing": null,
+          "duration_days": null,
+          "action": "STOP",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. CIPLOX 500",
+          "generic_ingredients": [
+            {
+              "generic": "ciprofloxacin",
+              "strength": "500 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "BD",
+          "timing": "AFTER FOOD",
+          "duration_days": 5,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. ZERODOL-SP",
+          "generic_ingredients": [
+            {
+              "generic": "aceclofenac",
+              "strength": "100 mg"
+            },
+            {
+              "generic": "paracetamol",
+              "strength": "325 mg"
+            },
+            {
+              "generic": "serratiopeptidase",
+              "strength": "15 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "BD",
+          "timing": "AFTER FOOD",
+          "duration_days": 5,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "CAP. AUTRIN",
+          "generic_ingredients": [
+            {
+              "generic": "ferrous fumarate",
+              "strength": null
+            },
+            {
+              "generic": "folic acid",
+              "strength": null
+            },
+            {
+              "generic": "cyanocobalamin",
+              "strength": null
+            }
+          ],
+          "dose_form": "capsule",
+          "dose_quantity": "1 CAP",
+          "frequency_as_written": "OD",
+          "timing": "AFTER LUNCH",
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. PAN 40",
+          "generic_ingredients": [
+            {
+              "generic": "pantoprazole",
+              "strength": "40 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "OD",
+          "timing": "EMPTY STOMACH",
+          "duration_days": 10,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        }
+      ],
+      "in_hospital_only_medicines": [
+        "INJ. CEFTRIAXONE 1 GM I\\V BD",
+        "INJ. METRONIDAZOLE 500 MG I\\V TDS",
+        "INJ. PARACETAMOL 1 GM I\\V TDS"
+      ],
+      "warning_signs": [
+        "HEAVY VAGINAL BLEEDING OR FOUL SMELLING DISCHARGE",
+        "IF FEVER > 100.4 F",
+        "SEVERE ABDOMINAL PAIN OR BURNING MICTURITION"
+      ],
+      "diet_activity": [
+        {
+          "instruction": "HIGH PROTEIN AND IRON RICH DIET",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "AVOID LIFTING WEIGHTS > 5 KG FOR 6 WEEKS",
+          "polarity": "AVOID"
+        },
+        {
+          "instruction": "AVOID VAGINAL DOUCHING OR INTERCOURSE FOR 6 WEEKS",
+          "polarity": "AVOID"
+        },
+        {
+          "instruction": "DAILY SPONGE BATH; KEEP SURGICAL WOUND DRY",
+          "polarity": "DO"
+        }
+      ],
+      "follow_ups": [
+        {
+          "when": "15/12/2026",
+          "where_or_test": "GYNECOLOGY OPD WITH HISTOPATHOLOGY REPORT"
+        }
+      ],
+      "edge_cases_present": [
+        "stopped_med",
+        "in_hospital_only",
+        "combination_tablet",
+        "negated_instruction",
+        "comparison_values",
+        "fixed_date_follow_up"
+      ]
+    }
+  },
+  {
+    "id": "FAKE0016",
+    "domain": "post-op recovery",
+    "summary_text": "FAKE - SYNTHETIC TEST DATA - NOT A REAL PATIENT\nPATIENT NAME : FAKE0016\nAGE / SEX : 28 YRS / MALE\nADMISSION DATE : 06/12/2026\nDISCHARGE DATE : 09/12/2026\nDEPARTMENT : ENT\nICD CODE : J34.2\n\nFINAL DIAGNOSIS :\nDEVIATED NASAL SEPTUM WITH CHRONIC HYPERTROPHIC RHINITIS - POST SEPTOPLASTY AND TURBINOPLASTY\n\nCHIEF COMPLAINTS & REASON FOR ADMISSION :\nC\\O BILATERAL NASAL OBSTRUCTION, MOUTH BREATHING AND RECURRENT HEADACHES SINCE 2 YEARS.\n\nHISTORY :\nNO H\\O ASTHMA OR DRUG ALLERGY.\n\nLOCAL EXAMINATION :\nPR: 74/MIN, BP: 116\\74MMHG, TEMP: 98.4 F. ANTERIOR RHINOSCOPY: GROSS DNS TO LEFT WITH INFERIOR TURBINATE HYPERTROPHY.\n\nHOSPITAL COURSE & TREATMENT GIVEN :\nUNDERWENT ENDOSCOPIC SEPTOPLASTY ON 07/12/2026. BILATERAL ANTERIOR NASAL PACKING DONE, REMOVED ON 09/12/2026 WITHOUT ACTIVE BLEEDING. GIVEN INJ. AUGMENTIN 1.2 GM I\\V BD AND INJ. DEXAMETHASONE 8 MG I\\V BD IN HOSPITAL.\n\nSURGERY DETAILS :\nENDOSCOPIC SEPTOPLASTY WITH BILATERAL INFERIOR TURBINOPLASTY UNDER GENERAL ANESTHESIA ON 07/12/2026.\n\nCONDITION AT DISCHARGE :\nSTABLE, NO ACTIVE EPISTAXIS, NASAL AIRWAY PATENT.\n\nADVISE ON DISCHARGE :\n- PERFORM SALINE NASAL DOUCHING 4 TIMES DAILY\n- DO NOT BLOW NOSE FORCEFULLY FOR 2 WEEKS\n- SNEEZE WITH MOUTH OPEN\n- AVOID DUSTY ENVIRONMENT AND STEAM INHALATION FOR 1 WEEK\n\nFOLLOW UP DETAIL :\nREVIEW AFTER 7 DAYS IN ENT OPD FOR NASAL SUCTION CLEANING.\n\nWHEN AND HOW TO OBTAIN EMERGENCY CARE :\n- PROFUSE FRESH BLEEDING FROM NOSE OR MOUTH\n- SEVERE HEADACHE OR VISUAL DISTURBANCE\n- IF FEVER > 100 F\n\nINVESTIGATION :\n06/12/2026: HB: 14.6 G/DL, BT: 2 MIN 10 SEC, CT: 4 MIN 30 SEC, CT PNS: DNS TO LEFT WITH SPUR\n\nADVICE ON DISCHARGE MEDICINE :\nS.NO | MEDICINE | DOSE | FREQUENCY | MORNING | NOON | EVENING | NIGHT | DAYS\n1 | TAB. AUGMENTIN 625 DUO | 1 TAB | BD (AFTER FOOD) | YES | NO | NO | YES | 7\n2 | TAB. WYSOLONE | 20 MG X 3 DAYS, THEN 10 MG X 3 DAYS | OD (AFTER BREAKFAST) | YES | NO | NO | NO | 6\n3 | NASAL DROPS OTRIVIN (XYLOMETAZOLINE) | 2 DROPS EACH NOSTRIL | TDS | YES | YES | YES | NO | 5\n4 | TAB. ALLEGRA 120 | 1 TAB | HS | NO | NO | NO | YES | 10\n5 | TAB. DOLO 650 | 1 TAB | SOS (IF PAIN OR FEVER > 100 F) | NO | NO | NO | NO | ",
+    "answer_key": {
+      "discharge_medicines": [
+        {
+          "name_as_written": "TAB. AUGMENTIN 625 DUO",
+          "generic_ingredients": [
+            {
+              "generic": "amoxicillin",
+              "strength": "500 mg"
+            },
+            {
+              "generic": "clavulanic acid",
+              "strength": "125 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "BD",
+          "timing": "AFTER FOOD",
+          "duration_days": 7,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. WYSOLONE",
+          "generic_ingredients": [
+            {
+              "generic": "prednisolone",
+              "strength": null
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "20 MG X 3 DAYS, THEN 10 MG X 3 DAYS",
+          "frequency_as_written": "OD",
+          "timing": "AFTER BREAKFAST",
+          "duration_days": 6,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [
+            {
+              "dose": "20 MG",
+              "days": 3
+            },
+            {
+              "dose": "10 MG",
+              "days": 3
+            }
+          ],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "NASAL DROPS OTRIVIN (XYLOMETAZOLINE)",
+          "generic_ingredients": [
+            {
+              "generic": "xylometazoline",
+              "strength": null
+            }
+          ],
+          "dose_form": "drops",
+          "dose_quantity": "2 DROPS EACH NOSTRIL",
+          "frequency_as_written": "TDS",
+          "timing": null,
+          "duration_days": 5,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. ALLEGRA 120",
+          "generic_ingredients": [
+            {
+              "generic": "fexofenadine",
+              "strength": "120 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "HS",
+          "timing": null,
+          "duration_days": 10,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. DOLO 650",
+          "generic_ingredients": [
+            {
+              "generic": "paracetamol",
+              "strength": "650 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "SOS",
+          "timing": null,
+          "duration_days": null,
+          "action": "PRN_SOS",
+          "condition_if_prn": "IF PAIN OR FEVER > 100 F",
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        }
+      ],
+      "in_hospital_only_medicines": [
+        "INJ. AUGMENTIN 1.2 GM I\\V BD",
+        "INJ. DEXAMETHASONE 8 MG I\\V BD"
+      ],
+      "warning_signs": [
+        "PROFUSE FRESH BLEEDING FROM NOSE OR MOUTH",
+        "SEVERE HEADACHE OR VISUAL DISTURBANCE",
+        "IF FEVER > 100 F"
+      ],
+      "diet_activity": [
+        {
+          "instruction": "PERFORM SALINE NASAL DOUCHING 4 TIMES DAILY",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "DO NOT BLOW NOSE FORCEFULLY FOR 2 WEEKS",
+          "polarity": "AVOID"
+        },
+        {
+          "instruction": "SNEEZE WITH MOUTH OPEN",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "AVOID DUSTY ENVIRONMENT AND STEAM INHALATION FOR 1 WEEK",
+          "polarity": "AVOID"
+        }
+      ],
+      "follow_ups": [
+        {
+          "when": "AFTER 7 DAYS",
+          "where_or_test": "ENT OPD FOR NASAL SUCTION CLEANING"
+        }
+      ],
+      "edge_cases_present": [
+        "in_hospital_only",
+        "prn",
+        "taper",
+        "missing_duration",
+        "combination_tablet",
+        "drops",
+        "negated_instruction",
+        "comparison_values",
+        "relative_follow_up"
+      ]
+    }
+  },
+  {
+    "id": "FAKE0017",
+    "domain": "post-op recovery",
+    "summary_text": "FAKE - SYNTHETIC TEST DATA - NOT A REAL PATIENT\nPATIENT NAME : FAKE0017\nAGE / SEX : 51 YRS / MALE\nADMISSION DATE : 05/12/2026\nDISCHARGE DATE : 08/12/2026\nDEPARTMENT : UROLOGY\nICD CODE : N20.1\n\nFINAL DIAGNOSIS :\nLEFT LOWER URETERIC CALCULUS WITH HYDRONEPHROSIS - POST LEFT URSL AND DJ STENTING\n\nCHIEF COMPLAINTS & REASON FOR ADMISSION :\nC\\O SEVERE LEFT FLANK PAIN RADIATING TO GROIN WITH NAUSEA SINCE 3 DAYS.\n\nHISTORY :\nNO PREVIOUS H\\O RENAL STONES. NON-HYPERTENSIVE, NON-DIABETIC.\n\nLOCAL EXAMINATION :\nPR: 92/MIN, BP: 130\\82MMHG, TEMP: 98.6 F. P\\A: LEFT COSTOVERTEBRAL ANGLE TENDERNESS PRESENT.\n\nHOSPITAL COURSE & TREATMENT GIVEN :\nUNDERWENT LEFT URETEROSCOPIC LITHOTRIPSY (URSL) WITH DOUBLE-J STENT PLACEMENT ON 06/12/2026. GIVEN INJ. AMIKACIN 500 MG I\\V BD AND INJ. DROVERIN 40 MG I\\V SOS FOR COLIC IN HOSPITAL. STENT IN SITU.\n\nSURGERY DETAILS :\nLEFT URSL WITH HOLMIUM LASER FRAGMENTATION AND 6FR\\26CM DJ STENTING UNDER SPINAL ANESTHESIA ON 06/12/2026.\n\nCONDITION AT DISCHARGE :\nSTABLE, AFEBRILE, PASSING CLEAR URINE, MILD TERMINAL DYSURIA.\n\nADVISE ON DISCHARGE :\n- DRINK 3 LITRES OF WATER DAILY\n- AVOID EXCESS SALT, SPINACH, TOMATOES AND RED MEAT\n- DO NOT FORGET DJ STENT REMOVAL APPOINTMENT\n- MILD PINKISH URINE IS EXPECTED FOR 2 TO 3 DAYS\n\nFOLLOW UP DETAIL :\nREVIEW ON 22/12/2026 IN UROLOGY OPD FOR DJ STENT REMOVAL.\n\nWHEN AND HOW TO OBTAIN EMERGENCY CARE :\n- IF FEVER > 100.4 F WITH CHILLS\n- INABILITY TO PASS URINE OR SEVERE FLANK PAIN\n- HEAVY BLOOD CLOTS IN URINE\n\nINVESTIGATION :\n05/12/2026: SERUM CREATININE: 1.1 MG/DL, TLC: 11,400 /CUMM, NCCT KUB: 9 MM LEFT LOWER URETERIC CALCULUS\n07/12/2026: X-RAY KUB: DJ STENT IN GOOD POSITION\n\nADVICE ON DISCHARGE MEDICINE :\nS.NO | MEDICINE | DOSE | FREQUENCY | MORNING | NOON | EVENING | NIGHT | DAYS\n1 | TAB. LEVOFLOX 500 | 1 TAB | OD (AFTER FOOD) | YES | NO | NO | NO | 5\n2 | TAB. URIMAX 0.4 | 1 CAP | HS | NO | NO | NO | YES | 14\n3 | TAB. DROTIN-M | 1 TAB | SOS (IF PAIN) | NO | NO | NO | NO | 5\n4 | SYP. POTRATE-MB6 | 10 ML | BD (AFTER FOOD) | YES | NO | NO | YES | 14",
+    "answer_key": {
+      "discharge_medicines": [
+        {
+          "name_as_written": "TAB. LEVOFLOX 500",
+          "generic_ingredients": [
+            {
+              "generic": "levofloxacin",
+              "strength": "500 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "OD",
+          "timing": "AFTER FOOD",
+          "duration_days": 5,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. URIMAX 0.4",
+          "generic_ingredients": [
+            {
+              "generic": "tamsulosin",
+              "strength": "0.4 mg"
+            }
+          ],
+          "dose_form": "capsule",
+          "dose_quantity": "1 CAP",
+          "frequency_as_written": "HS",
+          "timing": null,
+          "duration_days": 14,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. DROTIN-M",
+          "generic_ingredients": [
+            {
+              "generic": "drotaverine",
+              "strength": "80 mg"
+            },
+            {
+              "generic": "mefenamic acid",
+              "strength": "250 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "SOS",
+          "timing": null,
+          "duration_days": 5,
+          "action": "PRN_SOS",
+          "condition_if_prn": "IF PAIN",
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "SYP. POTRATE-MB6",
+          "generic_ingredients": [
+            {
+              "generic": "potassium citrate",
+              "strength": null
+            },
+            {
+              "generic": "magnesium citrate",
+              "strength": null
+            },
+            {
+              "generic": "pyridoxine",
+              "strength": null
+            }
+          ],
+          "dose_form": "syrup",
+          "dose_quantity": "10 ML",
+          "frequency_as_written": "BD",
+          "timing": "AFTER FOOD",
+          "duration_days": 14,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        }
+      ],
+      "in_hospital_only_medicines": [
+        "INJ. AMIKACIN 500 MG I\\V BD",
+        "INJ. DROVERIN 40 MG I\\V SOS"
+      ],
+      "warning_signs": [
+        "IF FEVER > 100.4 F WITH CHILLS",
+        "INABILITY TO PASS URINE OR SEVERE FLANK PAIN",
+        "HEAVY BLOOD CLOTS IN URINE"
+      ],
+      "diet_activity": [
+        {
+          "instruction": "DRINK 3 LITRES OF WATER DAILY",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "AVOID EXCESS SALT, SPINACH, TOMATOES AND RED MEAT",
+          "polarity": "AVOID"
+        },
+        {
+          "instruction": "DO NOT FORGET DJ STENT REMOVAL APPOINTMENT",
+          "polarity": "AVOID"
+        },
+        {
+          "instruction": "MILD PINKISH URINE IS EXPECTED FOR 2 TO 3 DAYS",
+          "polarity": "DO"
+        }
+      ],
+      "follow_ups": [
+        {
+          "when": "22/12/2026",
+          "where_or_test": "UROLOGY OPD FOR DJ STENT REMOVAL"
+        }
+      ],
+      "edge_cases_present": [
+        "in_hospital_only",
+        "prn",
+        "combination_tablet",
+        "syrup_ml",
+        "negated_instruction",
+        "comparison_values",
+        "fixed_date_follow_up"
+      ]
+    }
+  },
+  {
+    "id": "FAKE0018",
+    "domain": "post-op recovery",
+    "summary_text": "FAKE - SYNTHETIC TEST DATA - NOT A REAL PATIENT\nPATIENT NAME : FAKE0018\nAGE / SEX : 63 YRS / FEMALE\nADMISSION DATE : 07/12/2026\nDISCHARGE DATE : 10/12/2026\nDEPARTMENT : OPHTHALMOLOGY\nICD CODE : H25.11\n\nFINAL DIAGNOSIS :\nRIGHT EYE SENILE MATURE CATARACT - POST RIGHT PHACOEMULSIFICATION WITH PCIOL IMPLANTATION\n\nCHIEF COMPLAINTS & REASON FOR ADMISSION :\nC\\O PAINLESS PROGRESSIVE DIMINUTION OF VISION IN RIGHT EYE SINCE 1 YEAR.\n\nHISTORY :\nK\\C\\O TYPE 2 DM ON TAB. GLYCOMET 500 BD. NO H\\O HYPERTENSION OR GLAUCOMA.\n\nLOCAL EXAMINATION :\nPR: 76/MIN, BP: 128\\78MMHG. VISUAL ACUITY: RE - HAND MOVEMENTS CLOSE TO FACE, LE - 6/18. SLIT LAMP RE: GRADE 4 NUCLEAR CATARACT.\n\nHOSPITAL COURSE & TREATMENT GIVEN :\nUNDERWENT RIGHT EYE PHACOEMULSIFICATION WITH FOLDABLE IOL IMPLANTATION ON 08/12/2026. POST-OP EYE PATCH REMOVED ON POD 1, CORNEA CLEAR, IOL WELL CENTERED. HOLD TAB. ECOSPRIN 75 MG FOR 5 DAYS POST-OP TO PREVENT ANTERIOR CHAMBER BLEED.\n\nSURGERY DETAILS :\nRIGHT EYE PHACOEMULSIFICATION WITH HYDROPHOBIC ACRYLIC PCIOL IMPLANTATION UNDER PERIBULBAR BLOCK ON 08/12/2026.\n\nCONDITION AT DISCHARGE :\nRE UNAIDED VISION 6/9, CORNEA CLEAR, PUPIL ROUND AND REACTING.\n\nADVISE ON DISCHARGE :\n- WEAR PROTECTIVE DARK GLASSES OUTDOORS FOR 2 WEEKS\n- DO NOT RUB OR PRESS THE OPERATED EYE\n- AVOID SPLASHING WATER DIRECTLY INTO EYES WHILE BATHING FOR 2 WEEKS\n- WASH HANDS BEFORE INSTILLING EYE DROPS; KEEP 5 MINS GAP BETWEEN DIFFERENT DROPS\n\nFOLLOW UP DETAIL :\nREVIEW AFTER 7 DAYS IN OPHTHALMOLOGY OPD.\n\nWHEN AND HOW TO OBTAIN EMERGENCY CARE :\n- SUDDEN DECREASE OR LOSS OF VISION IN OPERATED EYE\n- SEVERE EYE PAIN, REDNESS OR SWELLING OF EYELIDS\n- YELLOWISH DISCHARGE FROM EYE\n\nINVESTIGATION :\n07/12/2026: FBS: 116 MG/DL, HBA1C: 6.9%, A-SCAN BIOMETRY RE: IOL POWER +21.5 D\n\nADVICE ON DISCHARGE MEDICINE :\nS.NO | MEDICINE | DOSE | FREQUENCY | MORNING | NOON | EVENING | NIGHT | DAYS\n1 | EYE DROPS VIGAMOX (MOXIFLOXACIN) | 1 DROP RE | QID | YES | YES | YES | YES | 14\n2 | EYE DROPS PRED FORTE (PREDNISOLONE ACETATE) | 1 DROP RE | QID | YES | YES | YES | YES | 14\n3 | EYE DROPS NEVANAC (NEPAFENAC) | 1 DROP RE | TDS | YES | YES | YES | NO | 21\n4 | TAB. GLYCOMET 500 | 1 TAB | BD (AFTER FOOD) | YES | NO | NO | YES | 30\n5 | TAB. DOLO 650 | 1 TAB | SOS (IF EYE PAIN) | NO | NO | NO | NO | ",
+    "answer_key": {
+      "discharge_medicines": [
+        {
+          "name_as_written": "TAB. ECOSPRIN 75 MG",
+          "generic_ingredients": [
+            {
+              "generic": "aspirin",
+              "strength": "75 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": null,
+          "frequency_as_written": null,
+          "timing": null,
+          "duration_days": 5,
+          "action": "HOLD",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "EYE DROPS VIGAMOX (MOXIFLOXACIN)",
+          "generic_ingredients": [
+            {
+              "generic": "moxifloxacin",
+              "strength": null
+            }
+          ],
+          "dose_form": "drops",
+          "dose_quantity": "1 DROP RE",
+          "frequency_as_written": "QID",
+          "timing": null,
+          "duration_days": 14,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "EYE DROPS PRED FORTE (PREDNISOLONE ACETATE)",
+          "generic_ingredients": [
+            {
+              "generic": "prednisolone acetate",
+              "strength": null
+            }
+          ],
+          "dose_form": "drops",
+          "dose_quantity": "1 DROP RE",
+          "frequency_as_written": "QID",
+          "timing": null,
+          "duration_days": 14,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "EYE DROPS NEVANAC (NEPAFENAC)",
+          "generic_ingredients": [
+            {
+              "generic": "nepafenac",
+              "strength": null
+            }
+          ],
+          "dose_form": "drops",
+          "dose_quantity": "1 DROP RE",
+          "frequency_as_written": "TDS",
+          "timing": null,
+          "duration_days": 21,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. GLYCOMET 500",
+          "generic_ingredients": [
+            {
+              "generic": "metformin",
+              "strength": "500 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "BD",
+          "timing": "AFTER FOOD",
+          "duration_days": 30,
+          "action": "CONTINUE",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. DOLO 650",
+          "generic_ingredients": [
+            {
+              "generic": "paracetamol",
+              "strength": "650 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "SOS",
+          "timing": null,
+          "duration_days": null,
+          "action": "PRN_SOS",
+          "condition_if_prn": "IF EYE PAIN",
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        }
+      ],
+      "in_hospital_only_medicines": [],
+      "warning_signs": [
+        "SUDDEN DECREASE OR LOSS OF VISION IN OPERATED EYE",
+        "SEVERE EYE PAIN, REDNESS OR SWELLING OF EYELIDS",
+        "YELLOWISH DISCHARGE FROM EYE"
+      ],
+      "diet_activity": [
+        {
+          "instruction": "WEAR PROTECTIVE DARK GLASSES OUTDOORS FOR 2 WEEKS",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "DO NOT RUB OR PRESS THE OPERATED EYE",
+          "polarity": "AVOID"
+        },
+        {
+          "instruction": "AVOID SPLASHING WATER DIRECTLY INTO EYES WHILE BATHING FOR 2 WEEKS",
+          "polarity": "AVOID"
+        },
+        {
+          "instruction": "WASH HANDS BEFORE INSTILLING EYE DROPS; KEEP 5 MINS GAP BETWEEN DIFFERENT DROPS",
+          "polarity": "DO"
+        }
+      ],
+      "follow_ups": [
+        {
+          "when": "AFTER 7 DAYS",
+          "where_or_test": "OPHTHALMOLOGY OPD"
+        }
+      ],
+      "edge_cases_present": [
+        "held_med",
+        "prn",
+        "missing_duration",
+        "drops",
+        "negated_instruction",
+        "relative_follow_up"
+      ]
+    }
+  },
+  {
+    "id": "FAKE0019",
+    "domain": "post-op recovery",
+    "summary_text": "FAKE - SYNTHETIC TEST DATA - NOT A REAL PATIENT\nPATIENT NAME : FAKE0019\nAGE / SEX : 39 YRS / MALE\nADMISSION DATE : 06/12/2026\nDISCHARGE DATE : 11/12/2026\nDEPARTMENT : GENERAL SURGERY\nICD CODE : K64.2\n\nFINAL DIAGNOSIS :\nGRADE 3 INTERNAL HEMORRHOIDS - POST STAPLER HEMORRHOIDOPEXY\n\nCHIEF COMPLAINTS & REASON FOR ADMISSION :\nC\\O PAINLESS BLEEDING PER RECTUM AND PROLAPSING MASS DURING DEFECATION SINCE 1 YEAR.\n\nHISTORY :\nCHRONIC CONSTIPATION SINCE 5 YEARS. NO H\\O HTN OR DM.\n\nLOCAL EXAMINATION :\nPALLOR MILD. PR: 80/MIN, BP: 122\\78MMHG. PROCTOSCOPY: GRADE 3 HEMORRHOIDS AT 3, 7 AND 11 O'CLOCK POSITIONS.\n\nHOSPITAL COURSE & TREATMENT GIVEN :\nUNDERWENT MIPH (STAPLER HEMORRHOIDOPEXY) ON 07/12/2026. GIVEN INJ. METRONIDAZOLE 500 MG I\\V TDS AND INJ. PARACETAMOL 1 GM I\\V TDS FOR 2 DAYS. ANAL PACK REMOVED ON POD 1, SITZ BATH INITIATED.\n\nSURGERY DETAILS :\nMINIMALLY INVASIVE PROCEDURE FOR HEMORRHOIDS (STAPLER HEMORRHOIDOPEXY) UNDER SPINAL ANESTHESIA ON 07/12/2026.\n\nCONDITION AT DISCHARGE :\nSTABLE, AFEBRILE, PASSED SOFT STOOLS WITHOUT BLEEDING.\n\nADVISE ON DISCHARGE :\n- WARM WATER SITZ BATH FOR 15 MINUTES THRICE DAILY AND AFTER EVERY BOWEL MOVEMENT\n- HIGH FIBER DIET WITH FRUITS, VEGETABLES AND 3 LITRES WATER DAILY\n- AVOID SPICY FOOD, RED CHILLI AND ALCOHOL\n- DO NOT STRAIN DURING DEFECATION\n\nFOLLOW UP DETAIL :\nREVIEW AFTER 10 DAYS IN SURGERY OPD.\n\nWHEN AND HOW TO OBTAIN EMERGENCY CARE :\n- FRESH HEAVY BLEEDING PER RECTUM\n- SEVERE UNRELIEVED ANAL PAIN OR SWELLING\n- IF FEVER > 100.4 F OR URINARY RETENTION\n\nINVESTIGATION :\n06/12/2026: HB: 10.8 G/DL, PLATELETS: 2.6 LAKHS/CUMM\n\nADVICE ON DISCHARGE MEDICINE :\nS.NO | MEDICINE | DOSE | FREQUENCY | MORNING | NOON | EVENING | NIGHT | DAYS\n1 | TAB. FLAGYL 400 | 1 TAB | TDS (AFTER FOOD) | YES | YES | YES | NO | 5\n2 | TAB. ENZOFLAM | 1 TAB | BD (AFTER FOOD) | YES | NO | NO | YES | 5\n3 | SYP. DUPHALAC (LACTULOSE) | 15 ML | HS | NO | NO | NO | YES | 15\n4 | TAB. DAFLON 500 | 1 TAB | BD (AFTER FOOD) | YES | NO | NO | YES | 10\n5 | OINT. ANOBLISS (NIFEDIPINE + LIDOCAINE) | | BD (LOCAL APPLICATION) | YES | NO | NO | YES | 14",
+    "answer_key": {
+      "discharge_medicines": [
+        {
+          "name_as_written": "TAB. FLAGYL 400",
+          "generic_ingredients": [
+            {
+              "generic": "metronidazole",
+              "strength": "400 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "TDS",
+          "timing": "AFTER FOOD",
+          "duration_days": 5,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. ENZOFLAM",
+          "generic_ingredients": [
+            {
+              "generic": "diclofenac",
+              "strength": "50 mg"
+            },
+            {
+              "generic": "paracetamol",
+              "strength": "325 mg"
+            },
+            {
+              "generic": "serratiopeptidase",
+              "strength": "15 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "BD",
+          "timing": "AFTER FOOD",
+          "duration_days": 5,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "SYP. DUPHALAC (LACTULOSE)",
+          "generic_ingredients": [
+            {
+              "generic": "lactulose",
+              "strength": null
+            }
+          ],
+          "dose_form": "syrup",
+          "dose_quantity": "15 ML",
+          "frequency_as_written": "HS",
+          "timing": null,
+          "duration_days": 15,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. DAFLON 500",
+          "generic_ingredients": [
+            {
+              "generic": "diosmin",
+              "strength": "450 mg"
+            },
+            {
+              "generic": "hesperidin",
+              "strength": "50 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "BD",
+          "timing": "AFTER FOOD",
+          "duration_days": 10,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "OINT. ANOBLISS (NIFEDIPINE + LIDOCAINE)",
+          "generic_ingredients": [
+            {
+              "generic": "nifedipine",
+              "strength": null
+            },
+            {
+              "generic": "lidocaine",
+              "strength": null
+            }
+          ],
+          "dose_form": "ointment",
+          "dose_quantity": null,
+          "frequency_as_written": "BD",
+          "timing": "LOCAL APPLICATION",
+          "duration_days": 14,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        }
+      ],
+      "in_hospital_only_medicines": [
+        "INJ. METRONIDAZOLE 500 MG I\\V TDS",
+        "INJ. PARACETAMOL 1 GM I\\V TDS"
+      ],
+      "warning_signs": [
+        "FRESH HEAVY BLEEDING PER RECTUM",
+        "SEVERE UNRELIEVED ANAL PAIN OR SWELLING",
+        "IF FEVER > 100.4 F OR URINARY RETENTION"
+      ],
+      "diet_activity": [
+        {
+          "instruction": "WARM WATER SITZ BATH FOR 15 MINUTES THRICE DAILY AND AFTER EVERY BOWEL MOVEMENT",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "HIGH FIBER DIET WITH FRUITS, VEGETABLES AND 3 LITRES WATER DAILY",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "AVOID SPICY FOOD, RED CHILLI AND ALCOHOL",
+          "polarity": "AVOID"
+        },
+        {
+          "instruction": "DO NOT STRAIN DURING DEFECATION",
+          "polarity": "AVOID"
+        }
+      ],
+      "follow_ups": [
+        {
+          "when": "AFTER 10 DAYS",
+          "where_or_test": "SURGERY OPD"
+        }
+      ],
+      "edge_cases_present": [
+        "in_hospital_only",
+        "missing_dose",
+        "combination_tablet",
+        "syrup_ml",
+        "negated_instruction",
+        "comparison_values",
+        "relative_follow_up"
+      ]
+    }
+  },
+  {
+    "id": "FAKE0020",
+    "domain": "post-op recovery",
+    "summary_text": "FAKE - SYNTHETIC TEST DATA - NOT A REAL PATIENT\nPATIENT NAME : FAKE0020\nAGE / SEX : 45 YRS / FEMALE\nADMISSION DATE : 08/12/2026\nDISCHARGE DATE : 12/12/2026\nDEPARTMENT : ENDOCRINE & GENERAL SURGERY\nICD CODE : E04.2\n\nFINAL DIAGNOSIS :\nMULTINODULAR GOITER - POST TOTAL THYROIDECTOMY\n\nCHIEF COMPLAINTS & REASON FOR ADMISSION :\nC\\O PROGRESSIVELY ENLARGING SWELLING IN FRONT OF NECK SINCE 2 YEARS WITH MILD DYSPHAGIA.\n\nHISTORY :\nEUTHYROID PRE-OPERATIVELY. NO H\\O VOICE CHANGE OR BREATHLESSNESS.\n\nLOCAL EXAMINATION :\nPR: 78/MIN, BP: 120\\76MMHG. LOCAL NECK: 5 X 4 CM BILATERAL THYROID SWELLING MOVING WITH DEGLUTITION.\n\nHOSPITAL COURSE & TREATMENT GIVEN :\nUNDERWENT TOTAL THYROIDECTOMY ON 09/12/2026. BOTH RECURRENT LARYNGEAL NERVES AND PARATHYROIDS IDENTIFIED AND PRESERVED. GIVEN INJ. CEFTRIAXONE 1 GM I\\V BD AND INJ. CALCIUM GLUCONATE 10% 10 ML IN 100 ML NS I\\V ONCE ON POD 1 FOR MILD TINGLING. DRAIN REMOVED ON POD 2.\n\nSURGERY DETAILS :\nTOTAL THYROIDECTOMY UNDER GENERAL ANESTHESIA ON 09/12/2026.\n\nCONDITION AT DISCHARGE :\nSTABLE, VOICE NORMAL, NECK WOUND HEALTHY WITH SUBCUTICULAR SUTURES, NO CHVOSTEK SIGN.\n\nADVISE ON DISCHARGE :\n- TAKE THYROXINE TABLET EMPTY STOMACH EARLY MORNING; KEEP 1 HOUR GAP BEFORE CALCIUM TABLET OR FOOD\n- DO NOT STOP THYROID HORMONE REPLACEMENT LIFELONG\n- AVOID SUDDEN HYPEREXTENSION OF NECK FOR 2 WEEKS\n- KEEP NECK DRESSING CLEAN AND DRY\n\nFOLLOW UP DETAIL :\nREVIEW ON 19/12/2026 IN SURGERY OPD WITH SERUM CALCIUM AND HISTOPATHOLOGY REPORT.\n\nWHEN AND HOW TO OBTAIN EMERGENCY CARE :\n- TINGLING OR NUMBNESS AROUND MOUTH OR FINGERTIPS\n- MUSCLE CRAMPS OR SPASMS IN HANDS\n- NECK SWELLING OR DIFFICULTY IN BREATHING\n\nINVESTIGATION :\n08/12/2026: TSH: 2.1 MIU/L, FREE T4: 1.2 NG/DL, SERUM CALCIUM: 9.2 MG/DL\n11/12/2026: SERUM CALCIUM: 8.6 MG/DL\n\nADVICE ON DISCHARGE MEDICINE :\nS.NO | MEDICINE | DOSE | FREQUENCY | MORNING | NOON | EVENING | NIGHT | DAYS\n1 | TAB. ELTROXIN 100 MCG | 1 TAB | OD (EMPTY STOMACH) | YES | NO | NO | NO | 30\n2 | TAB. SHELCAL HD | 1 TAB | BD (AFTER FOOD) | NO | YES | NO | YES | 30\n3 | CAP. ROCALTROL 0.25 MCG | 1 CAP | OD (AFTER LUNCH) | NO | YES | NO | NO | 15\n4 | TAB. DOLO 650 | 1 TAB | SOS (IF PAIN) | NO | NO | NO | NO | 5",
+    "answer_key": {
+      "discharge_medicines": [
+        {
+          "name_as_written": "TAB. ELTROXIN 100 MCG",
+          "generic_ingredients": [
+            {
+              "generic": "levothyroxine",
+              "strength": "100 mcg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "OD",
+          "timing": "EMPTY STOMACH",
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. SHELCAL HD",
+          "generic_ingredients": [
+            {
+              "generic": "calcium",
+              "strength": "500 mg"
+            },
+            {
+              "generic": "vitamin d3",
+              "strength": "500 IU"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "BD",
+          "timing": "AFTER FOOD",
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "CAP. ROCALTROL 0.25 MCG",
+          "generic_ingredients": [
+            {
+              "generic": "calcitriol",
+              "strength": "0.25 mcg"
+            }
+          ],
+          "dose_form": "capsule",
+          "dose_quantity": "1 CAP",
+          "frequency_as_written": "OD",
+          "timing": "AFTER LUNCH",
+          "duration_days": 15,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. DOLO 650",
+          "generic_ingredients": [
+            {
+              "generic": "paracetamol",
+              "strength": "650 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "SOS",
+          "timing": null,
+          "duration_days": 5,
+          "action": "PRN_SOS",
+          "condition_if_prn": "IF PAIN",
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        }
+      ],
+      "in_hospital_only_medicines": [
+        "INJ. CEFTRIAXONE 1 GM I\\V BD",
+        "INJ. CALCIUM GLUCONATE 10% 10 ML IN 100 ML NS I\\V"
+      ],
+      "warning_signs": [
+        "TINGLING OR NUMBNESS AROUND MOUTH OR FINGERTIPS",
+        "MUSCLE CRAMPS OR SPASMS IN HANDS",
+        "NECK SWELLING OR DIFFICULTY IN BREATHING"
+      ],
+      "diet_activity": [
+        {
+          "instruction": "TAKE THYROXINE TABLET EMPTY STOMACH EARLY MORNING; KEEP 1 HOUR GAP BEFORE CALCIUM TABLET OR FOOD",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "DO NOT STOP THYROID HORMONE REPLACEMENT LIFELONG",
+          "polarity": "AVOID"
+        },
+        {
+          "instruction": "AVOID SUDDEN HYPEREXTENSION OF NECK FOR 2 WEEKS",
+          "polarity": "AVOID"
+        },
+        {
+          "instruction": "KEEP NECK DRESSING CLEAN AND DRY",
+          "polarity": "DO"
+        }
+      ],
+      "follow_ups": [
+        {
+          "when": "19/12/2026",
+          "where_or_test": "SURGERY OPD WITH SERUM CALCIUM AND HISTOPATHOLOGY REPORT"
+        }
+      ],
+      "edge_cases_present": [
+        "in_hospital_only",
+        "prn",
+        "combination_tablet",
+        "negated_instruction",
+        "fixed_date_follow_up"
+      ]
+    }
+  }
+]

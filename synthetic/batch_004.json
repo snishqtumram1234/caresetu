@@ -1,0 +1,1381 @@
+[
+  {
+    "id": "FAKE0031",
+    "domain": "respiratory",
+    "summary_text": "FAKE - SYNTHETIC TEST DATA - NOT A REAL PATIENT\nPATIENT NAME : FAKE0031\nAGE / SEX : 64 YRS / MALE\nADMISSION DATE : 02/12/2026\nDISCHARGE DATE : 07/12/2026\nDEPARTMENT : PULMONOLOGY\nICD CODE : J44.1\n\nFINAL DIAGNOSIS :\nACUTE EXACERBATION OF CHRONIC OBSTRUCTIVE PULMONARY DISEASE (COPD - GOLD STAGE III), TYPE 2 RESPIRATORY FAILURE (RESOLVED)\n\nCHIEF COMPLAINTS & REASON FOR ADMISSION :\nC\\O INCREASING BREATHLESSNESS (MMRC GRADE 4), COUGH WITH MUCOID EXPECTORATION AND WHEEZING SINCE 4 DAYS.\n\nHISTORY :\nK\\C\\O COPD SINCE 10 YEARS, EX-SMOKER (35 PACK-YEARS). NO H\\O DM OR HTN.\n\nLOCAL EXAMINATION :\nPR: 108/MIN, BP: 134\\84MMHG, RR: 28/MIN, SPO2: 86% ON ROOM AIR. RS: BARREL-SHAPED CHEST, B\\L DIFFUSE EXPIRATORY RONCHI AND PROLONGED EXPIRATION.\n\nHOSPITAL COURSE & TREATMENT GIVEN :\nMANAGED IN RICU WITH CONTROLLED OXYGEN VIA VENTURI MASK (28%), BIPAP SUPPORT FOR 36 HOURS, NEBULIZATION WITH DUOLIN AND BUDECORT 6 HOURLY, INJ. HYDROCORTISONE 100 MG I\\V TDS FOR 3 DAYS AND INJ. AZITHROMYCIN 500 MG I\\V OD FOR 3 DAYS. WEANED OFF BIPAP AND SHIFTED TO METERED DOSE INHALERS WITH SPACER.\n\nCONDITION AT DISCHARGE :\nCOMFORTABLE AT REST, SPO2 94% ON ROOM AIR, CHEST EXPANSION IMPROVED, MINIMAL WHEEZE.\n\nADVISE ON DISCHARGE :\n- USE METERED DOSE INHALERS WITH SPACER DEVICE; RINSE MOUTH AFTER STEROID INHALER\n- DO NOT STOP INHALERS EVEN WHEN FEELING WELL\n- STRICTLY AVOID SMOKING, MOSQUITO COILS, INCENSE SMOKE AND DUST\n- PERFORM PURSED-LIP BREATHING EXERCISES TWICE DAILY\n\nFOLLOW UP DETAIL :\nREVIEW AFTER 7 DAYS IN PULMONOLOGY OPD WITH SPIROMETRY.\n\nWHEN AND HOW TO OBTAIN EMERGENCY CARE :\n- IF SPO2 < 88% OR SEVERE BREATHLESSNESS AT REST\n- DROWSINESS, CONFUSION OR MORNING HEADACHE\n- HIGH FEVER WITH THICK GREENISH SPUTUM\n\nINVESTIGATION :\n02/12/2026: ABG: PH 7.31, PCO2 58 MMHG, PO2 52 MMHG, HCO3 29 MEQ/L, TLC: 13,200 /CUMM\n06/12/2026: ABG: PH 7.40, PCO2 44 MMHG, PO2 68 MMHG, CHEST X-RAY: HYPERINFLATED LUNG FIELDS, NO PNEUMOTHORAX\n\nADVICE ON DISCHARGE MEDICINE :\nS.NO | MEDICINE | DOSE | FREQUENCY | MORNING | NOON | EVENING | NIGHT | DAYS\n1 | INH. FORACORT 200 (FORMOTEROL + BUDESONIDE) | 2 PUFFS | BD | YES | NO | NO | YES | 30\n2 | INH. TIOVA (TIOTROPIUM) | 2 PUFFS | OD (MORNING) | YES | NO | NO | NO | 30\n3 | TAB. WYSOLONE | 30 MG X 3 DAYS, THEN 20 MG X 3 DAYS, THEN 10 MG X 3 DAYS | OD (AFTER BREAKFAST) | YES | NO | NO | NO | 9\n4 | TAB. DOXOLIN 400 (DOXOFYLLINE) | 1 TAB | BD (AFTER FOOD) | YES | NO | NO | YES | 15\n5 | INH. ASTHALIN (SALBUTAMOL) | 2 PUFFS | SOS (IF BREATHLESSNESS) | NO | NO | NO | NO | ",
+    "answer_key": {
+      "discharge_medicines": [
+        {
+          "name_as_written": "INH. FORACORT 200 (FORMOTEROL + BUDESONIDE)",
+          "generic_ingredients": [
+            {
+              "generic": "formoterol",
+              "strength": "6 mcg"
+            },
+            {
+              "generic": "budesonide",
+              "strength": "200 mcg"
+            }
+          ],
+          "dose_form": "inhaler",
+          "dose_quantity": "2 PUFFS",
+          "frequency_as_written": "BD",
+          "timing": null,
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "INH. TIOVA (TIOTROPIUM)",
+          "generic_ingredients": [
+            {
+              "generic": "tiotropium",
+              "strength": "9 mcg"
+            }
+          ],
+          "dose_form": "inhaler",
+          "dose_quantity": "2 PUFFS",
+          "frequency_as_written": "OD",
+          "timing": "MORNING",
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. WYSOLONE",
+          "generic_ingredients": [
+            {
+              "generic": "prednisolone",
+              "strength": null
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "30 MG X 3 DAYS, THEN 20 MG X 3 DAYS, THEN 10 MG X 3 DAYS",
+          "frequency_as_written": "OD",
+          "timing": "AFTER BREAKFAST",
+          "duration_days": 9,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [
+            {
+              "dose": "30 MG",
+              "days": 3
+            },
+            {
+              "dose": "20 MG",
+              "days": 3
+            },
+            {
+              "dose": "10 MG",
+              "days": 3
+            }
+          ],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. DOXOLIN 400 (DOXOFYLLINE)",
+          "generic_ingredients": [
+            {
+              "generic": "doxofylline",
+              "strength": "400 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "BD",
+          "timing": "AFTER FOOD",
+          "duration_days": 15,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "INH. ASTHALIN (SALBUTAMOL)",
+          "generic_ingredients": [
+            {
+              "generic": "salbutamol",
+              "strength": "100 mcg"
+            }
+          ],
+          "dose_form": "inhaler",
+          "dose_quantity": "2 PUFFS",
+          "frequency_as_written": "SOS",
+          "timing": null,
+          "duration_days": null,
+          "action": "PRN_SOS",
+          "condition_if_prn": "IF BREATHLESSNESS",
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        }
+      ],
+      "in_hospital_only_medicines": [
+        "NEBULIZATION WITH DUOLIN AND BUDECORT",
+        "INJ. HYDROCORTISONE 100 MG I\\V TDS",
+        "INJ. AZITHROMYCIN 500 MG I\\V OD"
+      ],
+      "warning_signs": [
+        "IF SPO2 < 88% OR SEVERE BREATHLESSNESS AT REST",
+        "DROWSINESS, CONFUSION OR MORNING HEADACHE",
+        "HIGH FEVER WITH THICK GREENISH SPUTUM"
+      ],
+      "diet_activity": [
+        {
+          "instruction": "USE METERED DOSE INHALERS WITH SPACER DEVICE; RINSE MOUTH AFTER STEROID INHALER",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "DO NOT STOP INHALERS EVEN WHEN FEELING WELL",
+          "polarity": "AVOID"
+        },
+        {
+          "instruction": "STRICTLY AVOID SMOKING, MOSQUITO COILS, INCENSE SMOKE AND DUST",
+          "polarity": "AVOID"
+        },
+        {
+          "instruction": "PERFORM PURSED-LIP BREATHING EXERCISES TWICE DAILY",
+          "polarity": "DO"
+        }
+      ],
+      "follow_ups": [
+        {
+          "when": "AFTER 7 DAYS",
+          "where_or_test": "PULMONOLOGY OPD WITH SPIROMETRY"
+        }
+      ],
+      "edge_cases_present": [
+        "in_hospital_only",
+        "prn",
+        "taper",
+        "missing_duration",
+        "combination_tablet",
+        "inhaler_puffs",
+        "negated_instruction",
+        "comparison_values",
+        "relative_follow_up"
+      ]
+    }
+  },
+  {
+    "id": "FAKE0032",
+    "domain": "respiratory",
+    "summary_text": "FAKE - SYNTHETIC TEST DATA - NOT A REAL PATIENT\nPATIENT NAME : FAKE0032\nAGE / SEX : 52 YRS / FEMALE\nADMISSION DATE : 03/12/2026\nDISCHARGE DATE : 08/12/2026\nDEPARTMENT : PULMONOLOGY\nICD CODE : J18.9\n\nFINAL DIAGNOSIS :\nRIGHT LOWER LOBE COMMUNITY-ACQUIRED PNEUMONIA (CAP), TYPE 2 DIABETES MELLITUS\n\nCHIEF COMPLAINTS & REASON FOR ADMISSION :\nC\\O HIGH GRADE FEVER WITH CHILLS, PRODUCTIVE COUGH WITH RUSTY SPUTUM AND RIGHT PLEURITIC CHEST PAIN SINCE 4 DAYS.\n\nHISTORY :\nK\\C\\O TYPE 2 DM SINCE 5 YEARS ON TAB. METFORMIN 500 MG BD. NO H\\O TB OR ASTHMA.\n\nLOCAL EXAMINATION :\nPR: 110/MIN, BP: 112\\72MMHG, RR: 24/MIN, TEMP: 102.4 F, SPO2: 91% ON ROOM AIR. RS: BRONCHIAL BREATH SOUNDS AND COARSE CREPITATIONS IN RIGHT INFRASCAPULAR AREA.\n\nHOSPITAL COURSE & TREATMENT GIVEN :\nADMITTED AND STARTED ON MOIST OXYGEN @ 2 L/MIN, INJ. CEFTRIAXONE 1 GM I\\V BD, INJ. AZITHROMYCIN 500 MG I\\V OD AND INJ. PARACETAMOL 1 GM I\\V SOS FOR FEVER. FEVER SUBSIDED BY DAY 3, OXYGEN WEANED OFF ON DAY 4. SHIFTED TO ORAL ANTIBIOTICS.\n\nCONDITION AT DISCHARGE :\nAFEBRILE FOR 48 HOURS, SPO2 97% ON ROOM AIR, APPETITE IMPROVED.\n\nADVISE ON DISCHARGE :\n- COMPLETE THE FULL COURSE OF ORAL ANTIBIOTICS\n- ADEQUATE HYDRATION (2.5 LITRES WARM FLUIDS DAILY) AND STEAM INHALATION TWICE DAILY\n- USE INCENTIVE SPIROMETER 10 BREATHS EVERY 2 HOURS WHILE AWAKE\n- AVOID COLD DRINKS AND CROWDED PLACES FOR 2 WEEKS\n\nFOLLOW UP DETAIL :\nREVIEW ON 18/12/2026 IN PULMONOLOGY OPD WITH REPEAT CHEST X-RAY PA.\n\nWHEN AND HOW TO OBTAIN EMERGENCY CARE :\n- IF FEVER > 101 F RECURS\n- IF SPO2 < 92% OR SHORTNESS OF BREATH\n- COUGHING UP BLOOD OR SEVERE CHEST PAIN\n\nINVESTIGATION :\n03/12/2026: TLC: 17,800 /CUMM, NEUTROPHILS: 86%, CRP: 142 MG/L, CHEST X-RAY: RIGHT LOWER ZONE HOMOGENOUS OPACITY WITH AIR BRONCHOGRAM\n07/12/2026: TLC: 9,400 /CUMM, CRP: 24 MG/L\n\nADVICE ON DISCHARGE MEDICINE :\nS.NO | MEDICINE | DOSE | FREQUENCY | MORNING | NOON | EVENING | NIGHT | DAYS\n1 | TAB. AUGMENTIN 625 DUO | 1 TAB | BD (AFTER FOOD) | YES | NO | NO | YES | 5\n2 | SYP. ASCORYL LS (LEVOSALBUTAMOL + AMBROXOL + GUAIFENESIN) | 10 ML | TDS | YES | YES | YES | NO | 7\n3 | TAB. GLYCOMET 500 | 1 TAB | BD (AFTER FOOD) | YES | NO | NO | YES | 30\n4 | TAB. DOLO 650 | 1 TAB | SOS (IF FEVER > 100 F) | NO | NO | NO | NO | \n5 | TAB. PAN 40 | 1 TAB | OD (EMPTY STOMACH) | YES | NO | NO | NO | 7",
+    "answer_key": {
+      "discharge_medicines": [
+        {
+          "name_as_written": "TAB. AUGMENTIN 625 DUO",
+          "generic_ingredients": [
+            {
+              "generic": "amoxicillin",
+              "strength": "500 mg"
+            },
+            {
+              "generic": "clavulanic acid",
+              "strength": "125 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "BD",
+          "timing": "AFTER FOOD",
+          "duration_days": 5,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "SYP. ASCORYL LS (LEVOSALBUTAMOL + AMBROXOL + GUAIFENESIN)",
+          "generic_ingredients": [
+            {
+              "generic": "levosalbutamol",
+              "strength": "1 mg"
+            },
+            {
+              "generic": "ambroxol",
+              "strength": "30 mg"
+            },
+            {
+              "generic": "guaifenesin",
+              "strength": "50 mg"
+            }
+          ],
+          "dose_form": "syrup",
+          "dose_quantity": "10 ML",
+          "frequency_as_written": "TDS",
+          "timing": null,
+          "duration_days": 7,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. GLYCOMET 500",
+          "generic_ingredients": [
+            {
+              "generic": "metformin",
+              "strength": "500 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "BD",
+          "timing": "AFTER FOOD",
+          "duration_days": 30,
+          "action": "CONTINUE",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. DOLO 650",
+          "generic_ingredients": [
+            {
+              "generic": "paracetamol",
+              "strength": "650 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "SOS",
+          "timing": null,
+          "duration_days": null,
+          "action": "PRN_SOS",
+          "condition_if_prn": "IF FEVER > 100 F",
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. PAN 40",
+          "generic_ingredients": [
+            {
+              "generic": "pantoprazole",
+              "strength": "40 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "OD",
+          "timing": "EMPTY STOMACH",
+          "duration_days": 7,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        }
+      ],
+      "in_hospital_only_medicines": [
+        "INJ. CEFTRIAXONE 1 GM I\\V BD",
+        "INJ. AZITHROMYCIN 500 MG I\\V OD",
+        "INJ. PARACETAMOL 1 GM I\\V SOS"
+      ],
+      "warning_signs": [
+        "IF FEVER > 101 F RECURS",
+        "IF SPO2 < 92% OR SHORTNESS OF BREATH",
+        "COUGHING UP BLOOD OR SEVERE CHEST PAIN"
+      ],
+      "diet_activity": [
+        {
+          "instruction": "COMPLETE THE FULL COURSE OF ORAL ANTIBIOTICS",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "ADEQUATE HYDRATION (2.5 LITRES WARM FLUIDS DAILY) AND STEAM INHALATION TWICE DAILY",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "USE INCENTIVE SPIROMETER 10 BREATHS EVERY 2 HOURS WHILE AWAKE",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "AVOID COLD DRINKS AND CROWDED PLACES FOR 2 WEEKS",
+          "polarity": "AVOID"
+        }
+      ],
+      "follow_ups": [
+        {
+          "when": "18/12/2026",
+          "where_or_test": "PULMONOLOGY OPD WITH REPEAT CHEST X-RAY PA"
+        }
+      ],
+      "edge_cases_present": [
+        "in_hospital_only",
+        "prn",
+        "missing_duration",
+        "combination_tablet",
+        "syrup_ml",
+        "negated_instruction",
+        "comparison_values",
+        "fixed_date_follow_up"
+      ]
+    }
+  },
+  {
+    "id": "FAKE0033",
+    "domain": "respiratory",
+    "summary_text": "FAKE - SYNTHETIC TEST DATA - NOT A REAL PATIENT\nPATIENT NAME : FAKE0033\nAGE / SEX : 27 YRS / FEMALE\nADMISSION DATE : 04/12/2026\nDISCHARGE DATE : 07/12/2026\nDEPARTMENT : PULMONOLOGY\nICD CODE : J45.901\n\nFINAL DIAGNOSIS :\nACUTE SEVERE EXACERBATION OF BRONCHIAL ASTHMA\n\nCHIEF COMPLAINTS & REASON FOR ADMISSION :\nC\\O ACUTE BREATHLESSNESS, CHEST TIGHTNESS AND DRY COUGH FOLLOWING EXPOSURE TO HOUSE DUST SINCE 1 DAY.\n\nHISTORY :\nK\\C\\O BRONCHIAL ASTHMA SINCE CHILDHOOD, USING INH. ASTHALIN SOS ONLY, NOT ON CONTROLLER INHALER. ALLERGIC TO ASPIRIN.\n\nLOCAL EXAMINATION :\nSPEAKING IN PHRASES. PR: 118/MIN, BP: 120\\78MMHG, RR: 28/MIN, SPO2: 90% ON ROOM AIR. RS: B\\L LOUD POLYPHONIC WHEEZE.\n\nHOSPITAL COURSE & TREATMENT GIVEN :\nTREATED IN ER WITH BACK-TO-BACK SALBUTAMOL + IPRATROPIUM NEBULIZATION, INJ. HYDROCORTISONE 100 MG I\\V STAT AND INJ. MAGNESIUM SULFATE 2 GM I\\V INFUSION OVER 20 MINS. SYMPTOMS IMPROVED RAPIDLY. INITIATED ON REGULAR ICS-LABA MAINTENANCE THERAPY.\n\nCONDITION AT DISCHARGE :\nSTABLE, SPEAKING FULL SENTENCES, SPO2 98% ON ROOM AIR, CHEST CLEAR.\n\nADVISE ON DISCHARGE :\n- USE SERETIDE EVOHALER DAILY MORNING AND NIGHT EVEN WITHOUT SYMPTOMS\n- GARGLE WITH WATER AFTER EVERY USE OF CONTROLLER INHALER\n- AVOID KNOWN TRIGGERS: DUST MITES, POLLEN, PET DANDER AND COLD AIR\n- DO NOT TAKE ASPIRIN OR BRUFEN PAINKILLERS\n\nFOLLOW UP DETAIL :\nREVIEW AFTER 14 DAYS IN ASTHMA CLINIC WITH PEAK FLOW DIARY.\n\nWHEN AND HOW TO OBTAIN EMERGENCY CARE :\n- BREATHLESSNESS NOT RELIEVED AFTER 4 PUFFS OF RESCUE INHALER\n- DIFFICULTY SPEAKING FULL SENTENCES OR BLUISH LIPS\n- IF SPO2 < 92%\n\nINVESTIGATION :\n04/12/2026: PEFR: 180 L/MIN (45% PREDICTED), AEC: 680 CELLS/CUMM, CHEST X-RAY: NORMAL\n06/12/2026: PEFR: 360 L/MIN (90% PREDICTED)\n\nADVICE ON DISCHARGE MEDICINE :\nS.NO | MEDICINE | DOSE | FREQUENCY | MORNING | NOON | EVENING | NIGHT | DAYS\n1 | INH. SERETIDE 250 EVOHALER (SALMETEROL + FLUTICASONE) | 2 PUFFS | BD | YES | NO | NO | YES | 30\n2 | TAB. WYSOLONE | 40 MG X 3 DAYS, THEN 20 MG X 2 DAYS | OD (AFTER BREAKFAST) | YES | NO | NO | NO | 5\n3 | TAB. MONTEK LC (MONTELUKAST + LEVOCETIRIZINE) | 1 TAB | HS | NO | NO | NO | YES | 30\n4 | INH. ASTHALIN (SALBUTAMOL) | 2 PUFFS | SOS (IF WHEEZE OR DYSPNEA) | NO | NO | NO | NO | ",
+    "answer_key": {
+      "discharge_medicines": [
+        {
+          "name_as_written": "INH. SERETIDE 250 EVOHALER (SALMETEROL + FLUTICASONE)",
+          "generic_ingredients": [
+            {
+              "generic": "salmeterol",
+              "strength": "25 mcg"
+            },
+            {
+              "generic": "fluticasone",
+              "strength": "250 mcg"
+            }
+          ],
+          "dose_form": "inhaler",
+          "dose_quantity": "2 PUFFS",
+          "frequency_as_written": "BD",
+          "timing": null,
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. WYSOLONE",
+          "generic_ingredients": [
+            {
+              "generic": "prednisolone",
+              "strength": null
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "40 MG X 3 DAYS, THEN 20 MG X 2 DAYS",
+          "frequency_as_written": "OD",
+          "timing": "AFTER BREAKFAST",
+          "duration_days": 5,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [
+            {
+              "dose": "40 MG",
+              "days": 3
+            },
+            {
+              "dose": "20 MG",
+              "days": 2
+            }
+          ],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. MONTEK LC (MONTELUKAST + LEVOCETIRIZINE)",
+          "generic_ingredients": [
+            {
+              "generic": "montelukast",
+              "strength": "10 mg"
+            },
+            {
+              "generic": "levocetirizine",
+              "strength": "5 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "HS",
+          "timing": null,
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "INH. ASTHALIN (SALBUTAMOL)",
+          "generic_ingredients": [
+            {
+              "generic": "salbutamol",
+              "strength": "100 mcg"
+            }
+          ],
+          "dose_form": "inhaler",
+          "dose_quantity": "2 PUFFS",
+          "frequency_as_written": "SOS",
+          "timing": null,
+          "duration_days": null,
+          "action": "PRN_SOS",
+          "condition_if_prn": "IF WHEEZE OR DYSPNEA",
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        }
+      ],
+      "in_hospital_only_medicines": [
+        "SALBUTAMOL + IPRATROPIUM NEBULIZATION",
+        "INJ. HYDROCORTISONE 100 MG I\\V STAT",
+        "INJ. MAGNESIUM SULFATE 2 GM I\\V INFUSION"
+      ],
+      "warning_signs": [
+        "BREATHLESSNESS NOT RELIEVED AFTER 4 PUFFS OF RESCUE INHALER",
+        "DIFFICULTY SPEAKING FULL SENTENCES OR BLUISH LIPS",
+        "IF SPO2 < 92%"
+      ],
+      "diet_activity": [
+        {
+          "instruction": "USE SERETIDE EVOHALER DAILY MORNING AND NIGHT EVEN WITHOUT SYMPTOMS",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "GARGLE WITH WATER AFTER EVERY USE OF CONTROLLER INHALER",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "AVOID KNOWN TRIGGERS: DUST MITES, POLLEN, PET DANDER AND COLD AIR",
+          "polarity": "AVOID"
+        },
+        {
+          "instruction": "DO NOT TAKE ASPIRIN OR BRUFEN PAINKILLERS",
+          "polarity": "AVOID"
+        }
+      ],
+      "follow_ups": [
+        {
+          "when": "AFTER 14 DAYS",
+          "where_or_test": "ASTHMA CLINIC WITH PEAK FLOW DIARY"
+        }
+      ],
+      "edge_cases_present": [
+        "in_hospital_only",
+        "prn",
+        "taper",
+        "missing_duration",
+        "combination_tablet",
+        "inhaler_puffs",
+        "negated_instruction",
+        "comparison_values",
+        "relative_follow_up"
+      ]
+    }
+  },
+  {
+    "id": "FAKE0034",
+    "domain": "respiratory",
+    "summary_text": "FAKE - SYNTHETIC TEST DATA - NOT A REAL PATIENT\nPATIENT NAME : FAKE0034\nAGE / SEX : 41 YRS / MALE\nADMISSION DATE : 01/12/2026\nDISCHARGE DATE : 06/12/2026\nDEPARTMENT : PULMONOLOGY\nICD CODE : A15.0\n\nFINAL DIAGNOSIS :\nSPUTUM POSITIVE PULMONARY TUBERCULOSIS (DRUG-SENSITIVE), TUBERCULOUS PLEURAL EFFUSION (RIGHT)\n\nCHIEF COMPLAINTS & REASON FOR ADMISSION :\nC\\O EVENING RISE OF TEMPERATURE, COUGH WITH EXPECTORATION, NIGHT SWEATS AND WEIGHT LOSS OF 6 KG SINCE 1 MONTH.\n\nHISTORY :\nNO PREVIOUS H\\O ATT INTAKE. NON-DIABETIC, HIV NON-REACTIVE.\n\nLOCAL EXAMINATION :\nPR: 98/MIN, BP: 114\\72MMHG, TEMP: 100.6 F, SPO2: 95% ON ROOM AIR. RS: STONY DULLNESS AND DECREASED BREATH SOUNDS OVER RIGHT INFRA-AXILLARY AND INFRASCAPULAR AREAS.\n\nHOSPITAL COURSE & TREATMENT GIVEN :\nTHERAPEUTIC THORACOCENTESIS DONE ON 02/12/2026, 900 ML STRAW-COLORED EXUDATIVE FLUID DRAINED. SPUTUM CBNAAT DETECTED MTB, RIFAMPICIN SENSITIVE. INITIATED ON WEIGHT-BASED FIRST-LINE ATT (4-FDC) AND PYRIDOXINE.\n\nSURGERY DETAILS :\nULTRASOUND-GUIDED RIGHT DIAGNOSTIC AND THERAPEUTIC PLEURAL TAPPING ON 02/12/2026.\n\nCONDITION AT DISCHARGE :\nSTABLE, AFEBRILE, BREATHLESSNESS RELIEVED, TOLERATING ATT WELL.\n\nADVISE ON DISCHARGE :\n- DO NOT SKIP OR STOP ANTI-TB MEDICINES; COMPLETE FULL 6 MONTHS COURSE\n- WEAR MASK AND PRACTICE COUGH HYGIENE IN WELL-VENTILATED ROOM FOR FIRST 3 WEEKS\n- HIGH PROTEIN DIET (EGGS, PULSES, PANEER, MILK)\n- REDDISH-ORANGE DISCOLORATION OF URINE IS NORMAL DUE TO RIFAMPICIN\n\nFOLLOW UP DETAIL :\nREVIEW AFTER 14 DAYS IN DOTS / PULMONOLOGY OPD WITH LFT REPORT.\n\nWHEN AND HOW TO OBTAIN EMERGENCY CARE :\n- YELLOWISH EYES OR DARK BROWN URINE WITH PERSISTENT VOMITING\n- BLURRING OF VISION OR DIFFICULTY DISTINGUISHING RED-GREEN COLORS\n- COUGHING UP LARGE AMOUNT OF FRESH BLOOD\n\nINVESTIGATION :\n01/12/2026: SPUTUM AFB: POSITIVE (2+), CBNAAT: MTB DETECTED (RIF SENSITIVE), PLEURAL FLUID ADA: 78 U/L\n05/12/2026: SGOT: 32 U/L, SGPT: 29 U/L, TOTAL BILIRUBIN: 0.7 MG/DL\n\nADVICE ON DISCHARGE MEDICINE :\nS.NO | MEDICINE | DOSE | FREQUENCY | MORNING | NOON | EVENING | NIGHT | DAYS\n1 | TAB. AKT-4 (RIFAMPICIN + ISONIAZID + PYRAZINAMIDE + ETHAMBUTOL) | 3 TABS | OD (EMPTY STOMACH) | YES | NO | NO | NO | 30\n2 | TAB. BENADON 40 (PYRIDOXINE) | 1 TAB | OD | YES | NO | NO | NO | 30\n3 | TAB. PANTOP 40 | 1 TAB | OD (EMPTY STOMACH) | YES | NO | NO | NO | 15\n4 | TAB. DOLO 650 | 1 TAB | SOS (IF FEVER > 100 F) | NO | NO | NO | NO | ",
+    "answer_key": {
+      "discharge_medicines": [
+        {
+          "name_as_written": "TAB. AKT-4 (RIFAMPICIN + ISONIAZID + PYRAZINAMIDE + ETHAMBUTOL)",
+          "generic_ingredients": [
+            {
+              "generic": "rifampicin",
+              "strength": "150 mg"
+            },
+            {
+              "generic": "isoniazid",
+              "strength": "75 mg"
+            },
+            {
+              "generic": "pyrazinamide",
+              "strength": "400 mg"
+            },
+            {
+              "generic": "ethambutol",
+              "strength": "275 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "3 TABS",
+          "frequency_as_written": "OD",
+          "timing": "EMPTY STOMACH",
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. BENADON 40 (PYRIDOXINE)",
+          "generic_ingredients": [
+            {
+              "generic": "pyridoxine",
+              "strength": "40 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "OD",
+          "timing": null,
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. PANTOP 40",
+          "generic_ingredients": [
+            {
+              "generic": "pantoprazole",
+              "strength": "40 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "OD",
+          "timing": "EMPTY STOMACH",
+          "duration_days": 15,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. DOLO 650",
+          "generic_ingredients": [
+            {
+              "generic": "paracetamol",
+              "strength": "650 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "SOS",
+          "timing": null,
+          "duration_days": null,
+          "action": "PRN_SOS",
+          "condition_if_prn": "IF FEVER > 100 F",
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        }
+      ],
+      "in_hospital_only_medicines": [],
+      "warning_signs": [
+        "YELLOWISH EYES OR DARK BROWN URINE WITH PERSISTENT VOMITING",
+        "BLURRING OF VISION OR DIFFICULTY DISTINGUISHING RED-GREEN COLORS",
+        "COUGHING UP LARGE AMOUNT OF FRESH BLOOD"
+      ],
+      "diet_activity": [
+        {
+          "instruction": "DO NOT SKIP OR STOP ANTI-TB MEDICINES; COMPLETE FULL 6 MONTHS COURSE",
+          "polarity": "AVOID"
+        },
+        {
+          "instruction": "WEAR MASK AND PRACTICE COUGH HYGIENE IN WELL-VENTILATED ROOM FOR FIRST 3 WEEKS",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "HIGH PROTEIN DIET (EGGS, PULSES, PANEER, MILK)",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "REDDISH-ORANGE DISCOLORATION OF URINE IS NORMAL DUE TO RIFAMPICIN",
+          "polarity": "DO"
+        }
+      ],
+      "follow_ups": [
+        {
+          "when": "AFTER 14 DAYS",
+          "where_or_test": "DOTS / PULMONOLOGY OPD WITH LFT REPORT"
+        }
+      ],
+      "edge_cases_present": [
+        "prn",
+        "missing_duration",
+        "combination_tablet",
+        "negated_instruction",
+        "comparison_values",
+        "relative_follow_up"
+      ]
+    }
+  },
+  {
+    "id": "FAKE0035",
+    "domain": "respiratory",
+    "summary_text": "FAKE - SYNTHETIC TEST DATA - NOT A REAL PATIENT\nPATIENT NAME : FAKE0035\nAGE / SEX : 58 YRS / FEMALE\nADMISSION DATE : 04/12/2026\nDISCHARGE DATE : 09/12/2026\nDEPARTMENT : PULMONOLOGY\nICD CODE : J84.10\n\nFINAL DIAGNOSIS :\nINTERSTITIAL LUNG DISEASE (NSIP PATTERN) - ACUTE EXACERBATION, CHRONIC HYPOXEMIC RESPIRATORY FAILURE\n\nCHIEF COMPLAINTS & REASON FOR ADMISSION :\nC\\O WORSENING DRY COUGH AND PROGRESSIVE SHORTNESS OF BREATH ON MINIMAL EXERTION SINCE 1 WEEK.\n\nHISTORY :\nK\\C\\O ILD FOR 2 YEARS, RHEUMATOID ARTHRITIS IN REMISSION. NON-SMOKER.\n\nLOCAL EXAMINATION :\nPR: 94/MIN, BP: 122\\78MMHG, RR: 24/MIN, SPO2: 85% ON ROOM AIR, 94% ON 2 L/MIN O2. RS: B\\L FINE END-INSPIRATORY VELCRO CREPITATIONS.\n\nHOSPITAL COURSE & TREATMENT GIVEN :\nHRCT CHEST SHOWED GROUND GLASS OPACITIES OVER BASAL RETICULAR CHANGES; CTPA NEGATIVE FOR PE. TREATED WITH INJ. METHYLPREDNISOLONE 500 MG I\\V OD FOR 3 DAYS FOLLOWED BY ORAL STEROID TAPER AND ANTIFIBROTIC THERAPY. ARRANGED HOME OXYGEN CONCENTRATOR @ 2 L/MIN.\n\nCONDITION AT DISCHARGE :\nSTABLE, SPO2 94% ON 2 L/MIN OXYGEN, DYSPNEA IMPROVED.\n\nADVISE ON DISCHARGE :\n- USE HOME OXYGEN CONCENTRATOR AT 2 L/MIN FOR AT LEAST 16 HOURS DAILY INCLUDING SLEEP\n- DO NOT STOP ORAL STEROID ABRUPTLY; FOLLOW TAPERING SCHEDULE STRICTLY\n- AVOID EXPOSURE TO BIRDS, MOLD, SMOKE AND SICK CONTACTS\n- TAKE ANTIFIBROTIC CAPSULE STRICTLY WITH FULL MEAL TO AVOID NAUSEA\n\nFOLLOW UP DETAIL :\nREVIEW ON 23/12/2026 IN ILD CLINIC WITH LFT AND 6-MINUTE WALK TEST.\n\nWHEN AND HOW TO OBTAIN EMERGENCY CARE :\n- IF SPO2 < 88% DESPITE HOME OXYGEN\n- HIGH FEVER WITH NEW SPUTUM PRODUCTION\n- SEVERE YELLOWING OF EYES OR PERSISTENT DIARRHEA\n\nINVESTIGATION :\n04/12/2026: HRCT CHEST: B\\L SUBPLEURAL RETICULATION, TRACTION BRONCHIECTASIS AND NEW GGOs, KL-6 ELEVATED\n08/12/2026: SGPT: 34 U/L, FBS: 118 MG/DL\n\nADVICE ON DISCHARGE MEDICINE :\nS.NO | MEDICINE | DOSE | FREQUENCY | MORNING | NOON | EVENING | NIGHT | DAYS\n1 | TAB. MEDROL 16 (METHYLPREDNISOLONE) | 32 MG X 5 DAYS, THEN 24 MG X 5 DAYS, THEN 16 MG X 5 DAYS | OD (AFTER BREAKFAST) | YES | NO | NO | NO | 15\n2 | CAP. NINTENA 150 (NINTEDANIB) | 1 CAP | BD (WITH FOOD) | YES | NO | NO | YES | 30\n3 | TAB. BACTRIM DS (SULFAMETHOXAZOLE + TRIMETHOPRIM) | 1 TAB | OD | YES | NO | NO | NO | 30\n4 | TAB. PANTOP 40 | 1 TAB | OD (EMPTY STOMACH) | YES | NO | NO | NO | 30\n5 | TAB. SHELCAL 500 | 1 TAB | OD (AFTER LUNCH) | NO | YES | NO | NO | 30",
+    "answer_key": {
+      "discharge_medicines": [
+        {
+          "name_as_written": "TAB. MEDROL 16 (METHYLPREDNISOLONE)",
+          "generic_ingredients": [
+            {
+              "generic": "methylprednisolone",
+              "strength": "16 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "32 MG X 5 DAYS, THEN 24 MG X 5 DAYS, THEN 16 MG X 5 DAYS",
+          "frequency_as_written": "OD",
+          "timing": "AFTER BREAKFAST",
+          "duration_days": 15,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [
+            {
+              "dose": "32 MG",
+              "days": 5
+            },
+            {
+              "dose": "24 MG",
+              "days": 5
+            },
+            {
+              "dose": "16 MG",
+              "days": 5
+            }
+          ],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "CAP. NINTENA 150 (NINTEDANIB)",
+          "generic_ingredients": [
+            {
+              "generic": "nintedanib",
+              "strength": "150 mg"
+            }
+          ],
+          "dose_form": "capsule",
+          "dose_quantity": "1 CAP",
+          "frequency_as_written": "BD",
+          "timing": "WITH FOOD",
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. BACTRIM DS (SULFAMETHOXAZOLE + TRIMETHOPRIM)",
+          "generic_ingredients": [
+            {
+              "generic": "sulfamethoxazole",
+              "strength": "800 mg"
+            },
+            {
+              "generic": "trimethoprim",
+              "strength": "160 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "OD",
+          "timing": null,
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. PANTOP 40",
+          "generic_ingredients": [
+            {
+              "generic": "pantoprazole",
+              "strength": "40 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "OD",
+          "timing": "EMPTY STOMACH",
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. SHELCAL 500",
+          "generic_ingredients": [
+            {
+              "generic": "calcium",
+              "strength": "500 mg"
+            },
+            {
+              "generic": "vitamin d3",
+              "strength": null
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "OD",
+          "timing": "AFTER LUNCH",
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        }
+      ],
+      "in_hospital_only_medicines": [
+        "INJ. METHYLPREDNISOLONE 500 MG I\\V OD"
+      ],
+      "warning_signs": [
+        "IF SPO2 < 88% DESPITE HOME OXYGEN",
+        "HIGH FEVER WITH NEW SPUTUM PRODUCTION",
+        "SEVERE YELLOWING OF EYES OR PERSISTENT DIARRHEA"
+      ],
+      "diet_activity": [
+        {
+          "instruction": "USE HOME OXYGEN CONCENTRATOR AT 2 L/MIN FOR AT LEAST 16 HOURS DAILY INCLUDING SLEEP",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "DO NOT STOP ORAL STEROID ABRUPTLY; FOLLOW TAPERING SCHEDULE STRICTLY",
+          "polarity": "AVOID"
+        },
+        {
+          "instruction": "AVOID EXPOSURE TO BIRDS, MOLD, SMOKE AND SICK CONTACTS",
+          "polarity": "AVOID"
+        },
+        {
+          "instruction": "TAKE ANTIFIBROTIC CAPSULE STRICTLY WITH FULL MEAL TO AVOID NAUSEA",
+          "polarity": "DO"
+        }
+      ],
+      "follow_ups": [
+        {
+          "when": "23/12/2026",
+          "where_or_test": "ILD CLINIC WITH LFT AND 6-MINUTE WALK TEST"
+        }
+      ],
+      "edge_cases_present": [
+        "in_hospital_only",
+        "taper",
+        "combination_tablet",
+        "negated_instruction",
+        "comparison_values",
+        "fixed_date_follow_up"
+      ]
+    }
+  },
+  {
+    "id": "FAKE0036",
+    "domain": "respiratory",
+    "summary_text": "FAKE - SYNTHETIC TEST DATA - NOT A REAL PATIENT\nPATIENT NAME : FAKE0036\nAGE / SEX : 33 YRS / MALE\nADMISSION DATE : 05/12/2026\nDISCHARGE DATE : 10/12/2026\nDEPARTMENT : PULMONOLOGY\nICD CODE : J93.11\n\nFINAL DIAGNOSIS :\nPRIMARY SPONTANEOUS PNEUMOTHORAX (LEFT SIDE) - POST INTERCOSTAL DRAINAGE TUBE INSERTION\n\nCHIEF COMPLAINTS & REASON FOR ADMISSION :\nC\\O SUDDEN SHARP LEFT-SIDED CHEST PAIN AND BREATHLESSNESS SINCE 6 HOURS.\n\nHISTORY :\nTALL THIN BUILD, SMOKER (5 CIGARETTES/DAY FOR 6 YEARS). NO H\\O TRAUMA.\n\nLOCAL EXAMINATION :\nPR: 104/MIN, BP: 118\\76MMHG, RR: 24/MIN, SPO2: 92% ON ROOM AIR. RS: HYPER-RESONANT PERCUSSION NOTE AND ABSENT BREATH SOUNDS OVER LEFT HEMITHORAX.\n\nHOSPITAL COURSE & TREATMENT GIVEN :\nCHEST X-RAY SHOWED LARGE LEFT PNEUMOTHORAX (45%). 24FR INTERCOSTAL CHEST DRAIN (ICD) INSERTED IN LEFT 5TH ICS ON 05/12/2026. GIVEN INJ. CEFUROXIME 1.5 GM I\\V BD AND INJ. TRAMADOL 50 MG I\\V SOS FOR PAIN. LUNG EXPANDED COMPLETELY BY DAY 3, AIR LEAK STOPPED. ICD REMOVED ON 09/12/2026 AND CHECK X-RAY CONFIRMED FULL EXPANSION.\n\nSURGERY DETAILS :\nLEFT TUBE THORACOSTOMY (ICD INSERTION) UNDER LOCAL ANESTHESIA ON 05/12/2026; REMOVED ON 09/12/2026.\n\nCONDITION AT DISCHARGE :\nSTABLE, SPO2 98% ON ROOM AIR, LEFT CHEST AIR ENTRY EQUAL, ICD SITE SUTURE INTACT.\n\nADVISE ON DISCHARGE :\n- STRICTLY AVOID AIR TRAVEL AND SCUBA DIVING UNTIL CLEARED BY PULMONOLOGIST\n- COMPLETE CESSATION OF SMOKING\n- AVOID HEAVY WEIGHT LIFTING AND STRENUOUS EXERCISE FOR 4 WEEKS\n- KEEP LEFT CHEST WOUND DRESSING CLEAN AND DRY\n\nFOLLOW UP DETAIL :\nREVIEW AFTER 7 DAYS IN PULMONOLOGY OPD FOR SUTURE REMOVAL AND CHEST X-RAY.\n\nWHEN AND HOW TO OBTAIN EMERGENCY CARE :\n- SUDDEN RECURRENCE OF SHARP CHEST PAIN OR BREATHLESSNESS\n- SWELLING OR CRACKLING SENSATION UNDER SKIN OF CHEST OR NECK\n- IF SPO2 < 92% OR FEVER > 100.4 F\n\nINVESTIGATION :\n05/12/2026: CHEST X-RAY PA: LARGE LEFT PNEUMOTHORAX WITH COLLAPSED LEFT LUNG MARGIN\n09/12/2026: CHEST X-RAY PA (POST ICD REMOVAL): LEFT LUNG FULLY EXPANDED, NO RESIDUAL PNEUMOTHORAX\n\nADVICE ON DISCHARGE MEDICINE :\nS.NO | MEDICINE | DOSE | FREQUENCY | MORNING | NOON | EVENING | NIGHT | DAYS\n1 | TAB. CEFTUM 500 | 1 TAB | BD (AFTER FOOD) | YES | NO | NO | YES | 5\n2 | TAB. ULTRACET | 1 TAB | BD (AFTER FOOD) | YES | NO | NO | YES | 5\n3 | TAB. PAN 40 | 1 TAB | OD (BEFORE BREAKFAST) | YES | NO | NO | NO | 7\n4 | TAB. DOLO 650 | 1 TAB | SOS (IF PAIN) | NO | NO | NO | NO | ",
+    "answer_key": {
+      "discharge_medicines": [
+        {
+          "name_as_written": "TAB. CEFTUM 500",
+          "generic_ingredients": [
+            {
+              "generic": "cefuroxime",
+              "strength": "500 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "BD",
+          "timing": "AFTER FOOD",
+          "duration_days": 5,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. ULTRACET",
+          "generic_ingredients": [
+            {
+              "generic": "tramadol",
+              "strength": "37.5 mg"
+            },
+            {
+              "generic": "paracetamol",
+              "strength": "325 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "BD",
+          "timing": "AFTER FOOD",
+          "duration_days": 5,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. PAN 40",
+          "generic_ingredients": [
+            {
+              "generic": "pantoprazole",
+              "strength": "40 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "OD",
+          "timing": "BEFORE BREAKFAST",
+          "duration_days": 7,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. DOLO 650",
+          "generic_ingredients": [
+            {
+              "generic": "paracetamol",
+              "strength": "650 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "SOS",
+          "timing": null,
+          "duration_days": null,
+          "action": "PRN_SOS",
+          "condition_if_prn": "IF PAIN",
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        }
+      ],
+      "in_hospital_only_medicines": [
+        "INJ. CEFUROXIME 1.5 GM I\\V BD",
+        "INJ. TRAMADOL 50 MG I\\V SOS"
+      ],
+      "warning_signs": [
+        "SUDDEN RECURRENCE OF SHARP CHEST PAIN OR BREATHLESSNESS",
+        "SWELLING OR CRACKLING SENSATION UNDER SKIN OF CHEST OR NECK",
+        "IF SPO2 < 92% OR FEVER > 100.4 F"
+      ],
+      "diet_activity": [
+        {
+          "instruction": "STRICTLY AVOID AIR TRAVEL AND SCUBA DIVING UNTIL CLEARED BY PULMONOLOGIST",
+          "polarity": "AVOID"
+        },
+        {
+          "instruction": "COMPLETE CESSATION OF SMOKING",
+          "polarity": "AVOID"
+        },
+        {
+          "instruction": "AVOID HEAVY WEIGHT LIFTING AND STRENUOUS EXERCISE FOR 4 WEEKS",
+          "polarity": "AVOID"
+        },
+        {
+          "instruction": "KEEP LEFT CHEST WOUND DRESSING CLEAN AND DRY",
+          "polarity": "DO"
+        }
+      ],
+      "follow_ups": [
+        {
+          "when": "AFTER 7 DAYS",
+          "where_or_test": "PULMONOLOGY OPD FOR SUTURE REMOVAL AND CHEST X-RAY"
+        }
+      ],
+      "edge_cases_present": [
+        "in_hospital_only",
+        "prn",
+        "missing_duration",
+        "combination_tablet",
+        "negated_instruction",
+        "comparison_values",
+        "relative_follow_up"
+      ]
+    }
+  },
+  {
+    "id": "FAKE0037",
+    "domain": "respiratory",
+    "summary_text": "FAKE - SYNTHETIC TEST DATA - NOT A REAL PATIENT\nPATIENT NAME : FAKE0037\nAGE / SEX : 48 YRS / MALE\nADMISSION DATE : 06/12/2026\nDISCHARGE DATE : 10/12/2026\nDEPARTMENT : PULMONOLOGY & SLEEP MEDICINE\nICD CODE : G47.33\n\nFINAL DIAGNOSIS :\nSEVERE OBSTRUCTIVE SLEEP APNEA (OSA) WITH OBESITY HYPOVENTILATION SYNDROME, SYSTEMIC HYPERTENSION\n\nCHIEF COMPLAINTS & REASON FOR ADMISSION :\nC\\O EXCESSIVE DAYTIME SLEEPINESS, LOUD SNORING, WITNESSED APNEIC SPELLS AND MORNING HEADACHES SINCE 1 YEAR.\n\nHISTORY :\nBMI: 36.2 KG/M2. K\\C\\O HTN ON TAB. AMLODIPINE 5 MG OD. STOP TAB. ALPRAZOLAM 0.5 MG WHICH PATIENT WAS TAKING FOR INSOMNIA AS SEDATIVES WORSEN SLEEP APNEA.\n\nLOCAL EXAMINATION :\nNECK CIRCUMFERENCE: 44 CM. PR: 82/MIN, BP: 142\\90MMHG, SPO2: 92% ON ROOM AIR. MALLAMPATI GRADE 4 AIRWAY.\n\nHOSPITAL COURSE & TREATMENT GIVEN :\nUNDERWENT OVERNIGHT POLYSOMNOGRAPHY WHICH REVEALED SEVERE OSA (AHI 48/HR, NADIR SPO2 74%). CPAP TITRATION STUDY PERFORMED ON NIGHT 2; OPTIMAL PRESSURE DETERMINED AT 12 CM H2O WITH ELIMINATION OF APNEAS AND NORMALIZATION OF SPO2.\n\nCONDITION AT DISCHARGE :\nSTABLE, ALERT, EDUCATED ON AUTO-CPAP MASK FITTING AND HUMIDIFIER CARE.\n\nADVISE ON DISCHARGE :\n- USE AUTO-CPAP MACHINE AT PRESSURE 12 CM H2O EVERY NIGHT DURING SLEEP\n- DO NOT TAKE SLEEPING PILLS, SEDATIVES OR ALCOHOL BEFORE BEDTIME\n- STRUCTURED WEIGHT LOSS PROGRAM AND DAILY 40 MINUTES WALKING\n- AVOID SLEEPING FLAT ON BACK; PREFER SIDE SLEEPING\n\nFOLLOW UP DETAIL :\nREVIEW ON 24/12/2026 IN SLEEP CLINIC WITH CPAP COMPLIANCE DATA CARD.\n\nWHEN AND HOW TO OBTAIN EMERGENCY CARE :\n- SEVERE DAYTIME DROWSINESS WHILE DRIVING OR CONFUSION\n- SWELLING OF LEGS OR BREATHLESSNESS ON LYING DOWN\n- IF SPO2 < 90% WHILE AWAKE\n\nINVESTIGATION :\n06/12/2026: PSG: AHI 48 EVENTS/HR, MIN SPO2 74%, ABG: PH 7.38, PCO2 48 MMHG, TSH: 3.1 MIU/L\n\nADVICE ON DISCHARGE MEDICINE :\nS.NO | MEDICINE | DOSE | FREQUENCY | MORNING | NOON | EVENING | NIGHT | DAYS\n1 | TAB. AMLODIPINE 5 MG | 1 TAB | OD | YES | NO | NO | NO | 30\n2 | NASAL SPRAY FLOMIST (FLUTICASONE FUROATE) | 2 SPRAYS EACH NOSTRIL | OD (NIGHT) | NO | NO | NO | YES | 30\n3 | TAB. NEUROBION FORTE | 1 TAB | OD (AFTER LUNCH) | NO | YES | NO | NO | 30",
+    "answer_key": {
+      "discharge_medicines": [
+        {
+          "name_as_written": "TAB. ALPRAZOLAM 0.5 MG",
+          "generic_ingredients": [
+            {
+              "generic": "alprazolam",
+              "strength": "0.5 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": null,
+          "frequency_as_written": null,
+          "timing": null,
+          "duration_days": null,
+          "action": "STOP",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. AMLODIPINE 5 MG",
+          "generic_ingredients": [
+            {
+              "generic": "amlodipine",
+              "strength": "5 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "OD",
+          "timing": null,
+          "duration_days": 30,
+          "action": "CONTINUE",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "NASAL SPRAY FLOMIST (FLUTICASONE FUROATE)",
+          "generic_ingredients": [
+            {
+              "generic": "fluticasone furoate",
+              "strength": null
+            }
+          ],
+          "dose_form": "nasal spray",
+          "dose_quantity": "2 SPRAYS EACH NOSTRIL",
+          "frequency_as_written": "OD",
+          "timing": "NIGHT",
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. NEUROBION FORTE",
+          "generic_ingredients": [
+            {
+              "generic": "vitamin b complex",
+              "strength": null
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "OD",
+          "timing": "AFTER LUNCH",
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        }
+      ],
+      "in_hospital_only_medicines": [],
+      "warning_signs": [
+        "SEVERE DAYTIME DROWSINESS WHILE DRIVING OR CONFUSION",
+        "SWELLING OF LEGS OR BREATHLESSNESS ON LYING DOWN",
+        "IF SPO2 < 90% WHILE AWAKE"
+      ],
+      "diet_activity": [
+        {
+          "instruction": "USE AUTO-CPAP MACHINE AT PRESSURE 12 CM H2O EVERY NIGHT DURING SLEEP",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "DO NOT TAKE SLEEPING PILLS, SEDATIVES OR ALCOHOL BEFORE BEDTIME",
+          "polarity": "AVOID"
+        },
+        {
+          "instruction": "STRUCTURED WEIGHT LOSS PROGRAM AND DAILY 40 MINUTES WALKING",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "AVOID SLEEPING FLAT ON BACK; PREFER SIDE SLEEPING",
+          "polarity": "AVOID"
+        }
+      ],
+      "follow_ups": [
+        {
+          "when": "24/12/2026",
+          "where_or_test": "SLEEP CLINIC WITH CPAP COMPLIANCE DATA CARD"
+        }
+      ],
+      "edge_cases_present": [
+        "stopped_med",
+        "negated_instruction",
+        "comparison_values",
+        "fixed_date_follow_up"
+      ]
+    }
+  },
+  {
+    "id": "FAKE0038",
+    "domain": "respiratory",
+    "summary_text": "FAKE - SYNTHETIC TEST DATA - NOT A REAL PATIENT\nPATIENT NAME : FAKE0038\nAGE / SEX : 56 YRS / FEMALE\nADMISSION DATE : 07/12/2026\nDISCHARGE DATE : 11/12/2026\nDEPARTMENT : PULMONOLOGY\nICD CODE : J47.1\n\nFINAL DIAGNOSIS :\nINFECTIVE EXACERBATION OF NON-CYSTIC FIBROSIS BRONCHIECTASIS (PSEUDOMONAS COLONIZATION)\n\nCHIEF COMPLAINTS & REASON FOR ADMISSION :\nC\\O COPIOUS FOUL-SMELLING PURULENT SPUTUM, STREAKY HEMOPTYSIS AND LOW-GRADE FEVER SINCE 5 DAYS.\n\nHISTORY :\nH\\O PULMONARY TUBERCULOSIS TREATED 15 YEARS BACK. RECURRENT CHEST INFECTIONS.\n\nLOCAL EXAMINATION :\nCLUBBING GRADE 2 PRESENT. PR: 92/MIN, BP: 118\\74MMHG, TEMP: 100.2 F, SPO2: 93% ON ROOM AIR. RS: B\\L COARSE LEATHY CRACKLES OVER LOWER ZONES.\n\nHOSPITAL COURSE & TREATMENT GIVEN :\nSPUTUM CULTURE GREW PSEUDOMONAS AERUGINOSA SENSITIVE TO PIPERACILLIN-TAZOBACTAM AND CIPROFLOXACIN. TREATED WITH INJ. PIPERACILLIN-TAZOBACTAM 4.5 GM I\\V TDS FOR 4 DAYS, CHEST PHYSIOTHERAPY AND POSTURAL DRAINAGE. HEMOPTYSIS RESOLVED.\n\nCONDITION AT DISCHARGE :\nSTABLE, AFEBRILE, SPUTUM VOLUME REDUCED AND MUCOID, SPO2 96% ON ROOM AIR.\n\nADVISE ON DISCHARGE :\n- PERFORM POSTURAL DRAINAGE AND ACTIVE CYCLE BREATHING TECHNIQUE MORNING AND EVENING\n- USE ACAPELLA FLUTTER DEVICE TWICE DAILY FOR AIRWAY CLEARANCE\n- DRINK AT LEAST 2.5 LITRES OF WATER DAILY TO KEEP SPUTUM THIN\n- DO NOT TAKE COUGH SUPPRESSANT SYRUPS (CODEINE OR DEXTROMETHORPHAN)\n\nFOLLOW UP DETAIL :\nREVIEW AFTER 10 DAYS IN BRONCHIECTASIS CLINIC.\n\nWHEN AND HOW TO OBTAIN EMERGENCY CARE :\n- COUGHING UP > 2 TABLESPOONS OF FRESH BLOOD\n- IF SPO2 < 90% OR SEVERE BREATHLESSNESS\n- HIGH GRADE FEVER WITH INCREASED PURULENT SPUTUM\n\nINVESTIGATION :\n07/12/2026: HRCT CHEST: B\\L LOWER LOBE CYSTIC AND VARICOSE BRONCHIECTASIS, SPUTUM C&S: PSEUDOMONAS AERUGINOSA\n10/12/2026: TLC: 8,600 /CUMM, CRP: 14 MG/L\n\nADVICE ON DISCHARGE MEDICINE :\nS.NO | MEDICINE | DOSE | FREQUENCY | MORNING | NOON | EVENING | NIGHT | DAYS\n1 | TAB. CIPLOX 750 (CIPROFLOXACIN) | 1 TAB | BD (AFTER FOOD) | YES | NO | NO | YES | 10\n2 | TAB. MUCOMIX 600 (ACETYLCYSTEINE) | 1 TAB | BD (DISSOLVED IN WATER) | YES | NO | NO | YES | 15\n3 | INH. DUOLIN (IPRATROPIUM + LEVOSALBUTAMOL) | 2 PUFFS | TDS | YES | YES | YES | NO | 30\n4 | TAB. PAUSE 500 (TRANEXAMIC ACID) | 1 TAB | SOS (IF STREAKY BLOOD IN SPUTUM) | NO | NO | NO | NO | 5",
+    "answer_key": {
+      "discharge_medicines": [
+        {
+          "name_as_written": "TAB. CIPLOX 750 (CIPROFLOXACIN)",
+          "generic_ingredients": [
+            {
+              "generic": "ciprofloxacin",
+              "strength": "750 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "BD",
+          "timing": "AFTER FOOD",
+          "duration_days": 10,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. MUCOMIX 600 (ACETYLCYSTEINE)",
+          "generic_ingredients": [
+            {
+              "generic": "acetylcysteine",
+              "strength": "600 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "BD",
+          "timing": "DISSOLVED IN WATER",
+          "duration_days": 15,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "INH. DUOLIN (IPRATROPIUM + LEVOSALBUTAMOL)",
+          "generic_ingredients": [
+            {
+              "generic": "ipratropium",
+              "strength": "20 mcg"
+            },
+            {
+              "generic": "levosalbutamol",
+              "strength": "50 mcg"
+            }
+          ],
+          "dose_form": "inhaler",
+          "dose_quantity": "2 PUFFS",
+          "frequency_as_written": "TDS",
+          "timing": null,
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. PAUSE 500 (TRANEXAMIC ACID)",
+          "generic_ingredients": [
+            {
+              "generic": "tranexamic acid",
+              "strength": "500 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "SOS",
+          "timing": null,
+          "duration_days": 5,
+          "action": "PRN_SOS",
+          "condition_if_prn": "IF STREAKY BLOOD IN SPUTUM",
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        }
+      ],
+      "in_hospital_only_medicines": [
+        "INJ. PIPERACILLIN-TAZOBACTAM 4.5 GM I\\V TDS"
+      ],
+      "warning_signs": [
+        "COUGHING UP > 2 TABLESPOONS OF FRESH BLOOD",
+        "IF SPO2 < 90% OR SEVERE BREATHLESSNESS",
+        "HIGH GRADE FEVER WITH INCREASED PURULENT SPUTUM"
+      ],
+      "diet_activity": [
+        {
+          "instruction": "PERFORM POSTURAL DRAINAGE AND ACTIVE CYCLE BREATHING TECHNIQUE MORNING AND EVENING",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "USE ACAPELLA FLUTTER DEVICE TWICE DAILY FOR AIRWAY CLEARANCE",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "DRINK AT LEAST 2.5 LITRES OF WATER DAILY TO KEEP SPUTUM THIN",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "DO NOT TAKE COUGH SUPPRESSANT SYRUPS (CODEINE OR DEXTROMETHORPHAN)",
+          "polarity": "AVOID"
+        }
+      ],
+      "follow_ups": [
+        {
+          "when": "AFTER 10 DAYS",
+          "where_or_test": "BRONCHIECTASIS CLINIC"
+        }
+      ],
+      "edge_cases_present": [
+        "in_hospital_only",
+        "prn",
+        "inhaler_puffs",
+        "negated_instruction",
+        "comparison_values",
+        "relative_follow_up"
+      ]
+    }
+  },
+  {
+    "id": "FAKE0039",
+    "domain": "respiratory",
+    "summary_text": "FAKE - SYNTHETIC TEST DATA - NOT A REAL PATIENT\nPATIENT NAME : FAKE0039\nAGE / SEX : 45 YRS / MALE\nADMISSION DATE : 08/12/2026\nDISCHARGE DATE : 12/12/2026\nDEPARTMENT : PULMONOLOGY\nICD CODE : J09.X1\n\nFINAL DIAGNOSIS :\nINFLUENZA A (H1N1) VIRAL PNEUMONITIS WITH ACUTE BRONCHITIS\n\nCHIEF COMPLAINTS & REASON FOR ADMISSION :\nC\\O HIGH FEVER, BODY ACHE, SORE THROAT, DRY COUGH AND BREATHLESSNESS SINCE 3 DAYS.\n\nHISTORY :\nNO KNOWN CHRONIC ILLNESSES. UNVACCINATED FOR SEASONAL FLU.\n\nLOCAL EXAMINATION :\nPR: 106/MIN, BP: 116\\74MMHG, RR: 24/MIN, TEMP: 102.0 F, SPO2: 91% ON ROOM AIR. RS: B\\L SCATTERED CREPITATIONS.\n\nHOSPITAL COURSE & TREATMENT GIVEN :\nTHROAT SWAB RT-PCR POSITIVE FOR INFLUENZA A (H1N1). ISOLATED IN RESPIRATORY WARD, TREATED WITH OXYGEN SUPPLEMENTATION, CAP. OSELTAMIVIR 75 MG BD, INJ. PARACETAMOL 1 GM I\\V TDS AND NEBULIZATION WITH BUDECORT BD. FEVER AND HYPOXIA RESOLVED.\n\nCONDITION AT DISCHARGE :\nAFEBRILE, SPO2 97% ON ROOM AIR, VITALS STABLE.\n\nADVISE ON DISCHARGE :\n- COMPLETE REMAINING DOSES OF ANTIVIRAL CAPSULES\n- HOME ISOLATION FOR NEXT 3 DAYS; WEAR SURGICAL MASK AROUND FAMILY MEMBERS\n- PLENTY OF WARM LIQUIDS, SOUPS AND LIGHT NUTRITIOUS DIET\n- AVOID STRENUOUS EXERCISE FOR 2 WEEKS POST VIRAL ILLNESS\n\nFOLLOW UP DETAIL :\nREVIEW AFTER 7 DAYS IN PULMONOLOGY OPD.\n\nWHEN AND HOW TO OBTAIN EMERGENCY CARE :\n- IF SPO2 < 92% OR RECURRING BREATHLESSNESS\n- RETURN OF HIGH FEVER AFTER INITIAL IMPROVEMENT\n- SEVERE DIZZINESS OR CHEST PAIN\n\nINVESTIGATION :\n08/12/2026: H1N1 RT-PCR: POSITIVE, TLC: 4,200 /CUMM, LYMPHOCYTES: 14%, CHEST X-RAY: B\\L PERIHILAR INTERSTITIAL INFILTRATES\n\nADVICE ON DISCHARGE MEDICINE :\nS.NO | MEDICINE | DOSE | FREQUENCY | MORNING | NOON | EVENING | NIGHT | DAYS\n1 | CAP. FLUVIR 75 (OSELTAMIVIR) | 1 CAP | BD (AFTER FOOD) | YES | NO | NO | YES | 2\n2 | TAB. MONTELUKAST 10 MG | 1 TAB | HS | NO | NO | NO | YES | 14\n3 | TAB. DOLO 650 | 1 TAB | SOS (IF FEVER > 100 F OR BODY ACHE) | NO | NO | NO | NO | \n4 | SYP. GRILINCTUS-BM (TERBUTALINE + BROMHEXINE) | 10 ML | TDS | YES | YES | YES | NO | 5",
+    "answer_key": {
+      "discharge_medicines": [
+        {
+          "name_as_written": "CAP. FLUVIR 75 (OSELTAMIVIR)",
+          "generic_ingredients": [
+            {
+              "generic": "oseltamivir",
+              "strength": "75 mg"
+            }
+          ],
+          "dose_form": "capsule",
+          "dose_quantity": "1 CAP",
+          "frequency_as_written": "BD",
+          "timing": "AFTER FOOD",
+          "duration_days": 2,
+          "action": "CONTINUE",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. MONTELUKAST 10 MG",
+          "generic_ingredients": [
+            {
+              "generic": "montelukast",
+              "strength": "10 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "HS",
+          "timing": null,
+          "duration_days": 14,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. DOLO 650",
+          "generic_ingredients": [
+            {
+              "generic": "paracetamol",
+              "strength": "650 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "SOS",
+          "timing": null,
+          "duration_days": null,
+          "action": "PRN_SOS",
+          "condition_if_prn": "IF FEVER > 100 F OR BODY ACHE",
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "SYP. GRILINCTUS-BM (TERBUTALINE + BROMHEXINE)",
+          "generic_ingredients": [
+            {
+              "generic": "terbutaline",
+              "strength": "2.5 mg"
+            },
+            {
+              "generic": "bromhexine",
+              "strength": "8 mg"
+            }
+          ],
+          "dose_form": "syrup",
+          "dose_quantity": "10 ML",
+          "frequency_as_written": "TDS",
+          "timing": null,
+          "duration_days": 5,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        }
+      ],
+      "in_hospital_only_medicines": [
+        "INJ. PARACETAMOL 1 GM I\\V TDS",
+        "NEBULIZATION WITH BUDECORT BD"
+      ],
+      "warning_signs": [
+        "IF SPO2 < 92% OR RECURRING BREATHLESSNESS",
+        "RETURN OF HIGH FEVER AFTER INITIAL IMPROVEMENT",
+        "SEVERE DIZZINESS OR CHEST PAIN"
+      ],
+      "diet_activity": [
+        {
+          "instruction": "COMPLETE REMAINING DOSES OF ANTIVIRAL CAPSULES",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "HOME ISOLATION FOR NEXT 3 DAYS; WEAR SURGICAL MASK AROUND FAMILY MEMBERS",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "PLENTY OF WARM LIQUIDS, SOUPS AND LIGHT NUTRITIOUS DIET",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "AVOID STRENUOUS EXERCISE FOR 2 WEEKS POST VIRAL ILLNESS",
+          "polarity": "AVOID"
+        }
+      ],
+      "follow_ups": [
+        {
+          "when": "AFTER 7 DAYS",
+          "where_or_test": "PULMONOLOGY OPD"
+        }
+      ],
+      "edge_cases_present": [
+        "in_hospital_only",
+        "prn",
+        "missing_duration",
+        "syrup_ml",
+        "negated_instruction",
+        "comparison_values",
+        "relative_follow_up"
+      ]
+    }
+  },
+  {
+    "id": "FAKE0040",
+    "domain": "respiratory",
+    "summary_text": "FAKE - SYNTHETIC TEST DATA - NOT A REAL PATIENT\nPATIENT NAME : FAKE0040\nAGE / SEX : 38 YRS / FEMALE\nADMISSION DATE : 06/12/2026\nDISCHARGE DATE : 11/12/2026\nDEPARTMENT : PULMONOLOGY\nICD CODE : B44.81\n\nFINAL DIAGNOSIS :\nALLERGIC BRONCHOPULMONARY ASPERGILLOSIS (ABPA) IN ASTHMA - ACUTE FLARE\n\nCHIEF COMPLAINTS & REASON FOR ADMISSION :\nC\\O UNCONTROLLED ASTHMA SYMPTOMS, COUGH WITH BROWNISH MUCOID PLUGS AND WHEEZING SINCE 2 WEEKS.\n\nHISTORY :\nK\\C\\O BRONCHIAL ASTHMA SINCE 12 YEARS ON INH. FORACORT 200 BD.\n\nLOCAL EXAMINATION :\nPR: 96/MIN, BP: 118\\76MMHG, RR: 22/MIN, SPO2: 94% ON ROOM AIR. RS: B\\L SCATTERED RONCHI AND COARSE CREPITATIONS.\n\nHOSPITAL COURSE & TREATMENT GIVEN :\nEVALUATED FOR DIFFICULT-TO-CONTROL ASTHMA. TOTAL SERUM IGE MARKEDLY ELEVATED (2,450 IU/ML), ASPERGILLUS FUMIGATUS SPECIFIC IGE POSITIVE, HRCT SHOWED CENTRAL BRONCHIECTASIS WITH FINGER-IN-GLOVE MUCOID IMPACTION. INITIATED ON ORAL SYSTEMIC CORTICOSTEROID TAPER AND ORAL ITRACONAZOLE.\n\nCONDITION AT DISCHARGE :\nSTABLE, WHEEZING MINIMAL, SPO2 97% ON ROOM AIR.\n\nADVISE ON DISCHARGE :\n- TAKE ITRACONAZOLE CAPSULES IMMEDIATELY AFTER A FULL MEAL FOR BETTER ABSORPTION\n- DO NOT TAKE ANTACIDS OR PANTOPRAZOLE WITHIN 2 HOURS OF ITRACONAZOLE\n- RINSE MOUTH THOROUGHLY AFTER USING INHALER\n- AVOID DAMP AREAS, COMPOST, GARDENING SOIL AND OLD DUSTY BOOKS\n\nFOLLOW UP DETAIL :\nREVIEW ON 26/12/2026 IN PULMONOLOGY OPD WITH TOTAL SERUM IGE AND LFT.\n\nWHEN AND HOW TO OBTAIN EMERGENCY CARE :\n- IF SPO2 < 92% OR SEVERE ASTHMA ATTACK\n- YELLOWING OF EYES, DARK URINE OR SEVERE NAUSEA\n- HIGH FEVER OR COUGHING UP BLOOD\n\nINVESTIGATION :\n06/12/2026: TOTAL IGE: 2,450 IU/ML, AEC: 1,120 CELLS/CUMM, A. FUMIGATUS IGE: 18.4 KUA/L, SGPT: 26 U/L\n\nADVICE ON DISCHARGE MEDICINE :\nS.NO | MEDICINE | DOSE | FREQUENCY | MORNING | NOON | EVENING | NIGHT | DAYS\n1 | TAB. WYSOLONE | 30 MG X 7 DAYS, THEN 20 MG X 7 DAYS | OD (AFTER BREAKFAST) | YES | NO | NO | NO | 14\n2 | CAP. CANDITRAL 100 (ITRACONAZOLE) | 2 CAPS | BD (AFTER FOOD) | YES | NO | NO | YES | 30\n3 | INH. FORACORT 400 (FORMOTEROL + BUDESONIDE) | 2 PUFFS | BD | YES | NO | NO | YES | 30\n4 | INH. ASTHALIN (SALBUTAMOL) | 2 PUFFS | SOS (IF BREATHLESSNESS) | NO | NO | NO | NO | ",
+    "answer_key": {
+      "discharge_medicines": [
+        {
+          "name_as_written": "TAB. WYSOLONE",
+          "generic_ingredients": [
+            {
+              "generic": "prednisolone",
+              "strength": null
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "30 MG X 7 DAYS, THEN 20 MG X 7 DAYS",
+          "frequency_as_written": "OD",
+          "timing": "AFTER BREAKFAST",
+          "duration_days": 14,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [
+            {
+              "dose": "30 MG",
+              "days": 7
+            },
+            {
+              "dose": "20 MG",
+              "days": 7
+            }
+          ],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "CAP. CANDITRAL 100 (ITRACONAZOLE)",
+          "generic_ingredients": [
+            {
+              "generic": "itraconazole",
+              "strength": "100 mg"
+            }
+          ],
+          "dose_form": "capsule",
+          "dose_quantity": "2 CAPS",
+          "frequency_as_written": "BD",
+          "timing": "AFTER FOOD",
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "INH. FORACORT 400 (FORMOTEROL + BUDESONIDE)",
+          "generic_ingredients": [
+            {
+              "generic": "formoterol",
+              "strength": "6 mcg"
+            },
+            {
+              "generic": "budesonide",
+              "strength": "400 mcg"
+            }
+          ],
+          "dose_form": "inhaler",
+          "dose_quantity": "2 PUFFS",
+          "frequency_as_written": "BD",
+          "timing": null,
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "INH. ASTHALIN (SALBUTAMOL)",
+          "generic_ingredients": [
+            {
+              "generic": "salbutamol",
+              "strength": "100 mcg"
+            }
+          ],
+          "dose_form": "inhaler",
+          "dose_quantity": "2 PUFFS",
+          "frequency_as_written": "SOS",
+          "timing": null,
+          "duration_days": null,
+          "action": "PRN_SOS",
+          "condition_if_prn": "IF BREATHLESSNESS",
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        }
+      ],
+      "in_hospital_only_medicines": [],
+      "warning_signs": [
+        "IF SPO2 < 92% OR SEVERE ASTHMA ATTACK",
+        "YELLOWING OF EYES, DARK URINE OR SEVERE NAUSEA",
+        "HIGH FEVER OR COUGHING UP BLOOD"
+      ],
+      "diet_activity": [
+        {
+          "instruction": "TAKE ITRACONAZOLE CAPSULES IMMEDIATELY AFTER A FULL MEAL FOR BETTER ABSORPTION",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "DO NOT TAKE ANTACIDS OR PANTOPRAZOLE WITHIN 2 HOURS OF ITRACONAZOLE",
+          "polarity": "AVOID"
+        },
+        {
+          "instruction": "RINSE MOUTH THOROUGHLY AFTER USING INHALER",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "AVOID DAMP AREAS, COMPOST, GARDENING SOIL AND OLD DUSTY BOOKS",
+          "polarity": "AVOID"
+        }
+      ],
+      "follow_ups": [
+        {
+          "when": "26/12/2026",
+          "where_or_test": "PULMONOLOGY OPD WITH TOTAL SERUM IGE AND LFT"
+        }
+      ],
+      "edge_cases_present": [
+        "prn",
+        "taper",
+        "missing_duration",
+        "inhaler_puffs",
+        "negated_instruction",
+        "comparison_values",
+        "fixed_date_follow_up"
+      ]
+    }
+  }
+]
