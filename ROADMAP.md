@@ -159,7 +159,7 @@ bank must be checked by a native speaker on the team.
    sent to LLM (assert in test).
 **Done when:** all checks pass; a team member has reviewed the Hindi.
 
-### [ ] Chunk 8 — Feature 3a: safety checks (tests first)
+### [x] Chunk 8 — Feature 3a: safety checks (tests first)
 **Goal:** catch every faithfulness error before the patient sees it.
 **Before coding:** none beyond Chunks 2–7.
 **Not in this chunk:** auto-repair, readability.
