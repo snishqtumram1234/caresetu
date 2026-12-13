@@ -335,6 +335,12 @@ def _concept_diff(out: list[Issue], cid: str, lang: str, got: set[str], source: 
         out.append(Issue(MISSING, cid, f"{lang} drops {', '.join(sorted(source - got))}"))
 
 
+def _negation(out: list[Issue], cid: str, kind: str, got: int, source: int) -> None:
+    """Fewer negatives than the source (a "not" lost), or any where it has none."""
+    if got < source or (source == 0 and got > 0):
+        out.append(Issue(kind, cid, f"{got} negative words, the source has {source}"))
+
+
 def free_text_issues(
     clause_id: str, source: str, en: str, hi: str | None
 ) -> list[Issue]:
@@ -348,6 +354,8 @@ def free_text_issues(
     new = _new_words(en_up, src)
     if new:
         out.append(Issue(INVENTED, clause_id, f"English words not in the source: {', '.join(new)}"))
+    src_negatives = len(NEGATION_EN_WORDS.findall(src))
+    _negation(out, clause_id, NEGATION_EN, len(NEGATION_EN_WORDS.findall(en_up)), src_negatives)
     if hi is not None:
         _concept_diff(out, clause_id, "Hindi", _concepts(_hindi(hi), HI_CONCEPTS), src_concepts)
     return out
