@@ -197,7 +197,7 @@ bank must be checked by a native speaker on the team.
 2. Jinja2 template (autoescape) → WeasyPrint → verify: open the PDF and look at it.
 **Done when:** all checks pass; EN + HI PDFs checked by eye.
 
-### [ ] Chunk 11 — Supabase
+### [x] Chunk 11 — Supabase
 **Goal:** the 5 tables, locked down.
 **Before coding:** Supabase project created; CLI linked; keys in `.env` only.
 **Not in this chunk:** API code.
