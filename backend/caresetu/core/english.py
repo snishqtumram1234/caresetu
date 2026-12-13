@@ -57,6 +57,9 @@ DOSE_UNIT = re.compile(
     r"(?:([0-9]+(?:\.[0-9]+)?(?:/[0-9]+)?)\s*)?(?<![A-Z])"
     r"(TABS?|CAPS?|PUFFS?|UNITS?|DROPS?|SPRAYS?|ML|MG|MCG|GM|IU)(?![A-Z])"
 )
+# Taper words in a dose: "30 MG X 3 DAYS, THEN 20 MG ..."
+TAPER_DAYS = re.compile(r"\s*X\s*([0-9]+)\s*DAYS?(?![A-Z])")
+THEN = re.compile(r",?\s*THEN(?![A-Z])")
 COUNT_UNITS = {"TAB", "TABS", "CAP", "CAPS", "PUFF", "PUFFS", "UNIT", "UNITS"}
 COUNT_UNITS |= {"DROP", "DROPS", "SPRAY", "SPRAYS", "ML"}
 UNIT = {  # (one, many)
@@ -96,7 +99,10 @@ def dose_words(dose: str) -> str:
             return unit[0]
         return f"{number} {unit[0] if number == '1' or '/' in number else unit[1]}"
 
-    return DOSE_UNIT.sub(plain, dose)
+    dose = TAPER_DAYS.sub(
+        lambda f: f" for {f[1]} {'day' if f[1] == '1' else 'days'}", dose
+    )
+    return THEN.sub(", then", DOSE_UNIT.sub(plain, dose))
 
 
 def _when(m: Medicine) -> str:

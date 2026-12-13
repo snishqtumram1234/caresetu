@@ -138,7 +138,7 @@ def test_mg_only_tablet_dose_is_never_turned_into_a_count() -> None:
     assert lines["how_much"] == ("Take 40 mg (number of tablets not written)")
     taper = "30 MG X 3 DAYS, THEN 20 MG X 3 DAYS"
     assert medicine_lines(med(dose_quantity=taper))["how_much"] == (
-        "Take 30 mg X 3 DAYS, THEN 20 mg X 3 DAYS (number of tablets not written)"
+        "Take 30 mg for 3 days, then 20 mg for 3 days (number of tablets not written)"
     )
     caps = medicine_lines(med(dose_form="capsule", dose_quantity="100 MG"))
     assert caps["how_much"].endswith("(number of capsules not written)")
@@ -238,3 +238,10 @@ def test_frequency_cell_that_only_repeats_the_timing_is_not_repeated() -> None:
         )
     )
     assert lines["when"] == "before breakfast (morning)"
+
+
+def test_taper_words_are_plain() -> None:
+    lines = medicine_lines(
+        med(dose_form=None, dose_quantity="40 MG X 1 DAY, THEN 20 MG X 2 DAYS")
+    )
+    assert lines["how_much"] == "40 mg for 1 day, then 20 mg for 2 days"

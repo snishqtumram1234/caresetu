@@ -9,7 +9,7 @@ from simplify.py when given.
 
 import re
 
-from caresetu.core.english import DOSE_UNIT, mg_only
+from caresetu.core.english import DOSE_UNIT, TAPER_DAYS, THEN, mg_only
 from caresetu.core.hindi_phrases import (
     ACTION,
     AFTER_UNIT,
@@ -42,7 +42,8 @@ def dose_hi(dose: str) -> str:
         word = NUMBER_WORD.get(number)
         return f"{number} ({word}) {unit}" if word else f"{number} {unit}"
 
-    return DOSE_UNIT.sub(plain, dose)
+    dose = TAPER_DAYS.sub(lambda f: f" {f[1]} दिन तक", dose)
+    return THEN.sub(", फिर", DOSE_UNIT.sub(plain, dose))
 
 
 def _copy(text: str, review: list[str]) -> str:

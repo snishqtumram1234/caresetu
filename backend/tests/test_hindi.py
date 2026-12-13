@@ -317,3 +317,10 @@ def test_number_words_are_not_spoken_twice() -> None:
 
 def test_every_number_word_is_one_to_ten() -> None:
     assert sorted(hindi_phrases.NUMBER_WORD) == sorted(str(n) for n in range(1, 11))
+
+
+def test_taper_words_in_hindi() -> None:
+    dose = "30 MG X 3 DAYS, THEN 20 MG X 3 DAYS"
+    assert hi(med(dose_form=None, dose_quantity=dose))["how_much"] == (
+        "30 मिलीग्राम 3 दिन तक, फिर 20 मिलीग्राम 3 दिन तक"
+    )
