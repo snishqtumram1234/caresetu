@@ -156,7 +156,7 @@ Stretch: audio, 7-day tick-box timetable, QR share link.
   into the PDF. PyMuPDF gives justified text word by word. A wrapped table cell
   → rows flagged `LAYOUT_UNCERTAIN` with both readings kept (PA01, PA10).
 - LLM (Chunk 5): Groq `openai/gpt-oss-120b`, free tier 8,000 tokens a minute
-  (one summary uses about 6,500, so a large retry fails with HTTP 413). Gemini's
+  (one summary uses about 6,500, so a large retry fails with HTTP 413). Also 200,000 tokens a day (about 30 summaries). Gemini's
   free tier allows only 20 requests a day per model. Scores: `docs/scores.md`.
 - Exact output format / string matching evaluate.py expects: pending: evaluate.py not released.
 - Is readability scored inside evaluate.py? pending: evaluate.py not released.
