@@ -127,7 +127,7 @@ by code. Scores in `docs/scores.md`.*
 4. One real-API test marked `live`, skipped by default.
 **Done when:** all checks pass; live test passes on 3 real summaries.
 
-### [ ] Chunk 5 — CLI + baseline score
+### [x] Chunk 5 — CLI + baseline score
 **Goal:** a real number to beat.
 **Before coding:** output format exactly as evaluate.py expects (Chunk 0).
 **Not in this chunk:** any quality improvements.
