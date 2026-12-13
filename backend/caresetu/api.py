@@ -9,6 +9,7 @@ Logins are out of scope; only the local website may call it (CORS).
 
 import hashlib
 import logging
+import os
 import re
 import tempfile
 import uuid
@@ -55,8 +56,12 @@ def get_store() -> Store:
 
 @lru_cache
 def get_llm() -> LLM | None:
-    """Groq with the disk cache, or None (rules only, plan flagged) without a key."""
+    """Groq with the disk cache, or None (rules only, plan flagged) without a key
+    or with CARESETU_NO_LLM=1 (the browser test uses that: no tokens)."""
     from caresetu.core.llm import cached, groq_from_env
+
+    if os.environ.get("CARESETU_NO_LLM") == "1":
+        return None
 
     try:
         groq, model_id = groq_from_env()

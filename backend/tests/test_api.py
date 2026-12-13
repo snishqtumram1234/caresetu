@@ -458,3 +458,12 @@ def test_round_trip_on_the_real_project() -> None:
         assert "Take 2 tablets" in pdf_text(sheet.content)
     finally:
         app.dependency_overrides.clear()
+
+
+def test_no_llm_switch_gives_rules_only(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("CARESETU_NO_LLM", "1")
+    get_llm.cache_clear()
+    try:
+        assert get_llm() is None
+    finally:
+        get_llm.cache_clear()
