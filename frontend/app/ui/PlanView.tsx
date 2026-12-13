@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 import { editLine, getPlan, publish, sheetUrl, type Lang, type Line, type Plan } from "./api";
@@ -231,7 +232,10 @@ export default function PlanView({ initial }: { initial: Plan }) {
 
       <div className={styles.publish}>
         {published ? (
-          <strong>Published</strong>
+          <>
+            <strong>Published</strong>
+            <Link href={`/sheet/${plan.id}`}>Open patient sheet</Link>
+          </>
         ) : (
           <>
             {plan.needs_human_review && (

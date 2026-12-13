@@ -42,4 +42,16 @@ test("upload, review, edit and publish a discharge summary", async ({ page, requ
   const pdf = await request.get(sheet!);
   expect(pdf.status()).toBe(200);
   expect(pdf.headers()["content-type"]).toBe("application/pdf");
+
+  // Page 2: the patient sheet, in Hindi, downloaded as a file.
+  await page.getByRole("link", { name: "Open patient sheet" }).click();
+  await expect(page.getByRole("heading", { name: /Patient sheet/ })).toBeVisible();
+  await expect(page.getByText(/· Published/)).toBeVisible();
+  await page.getByRole("button", { name: "हिन्दी" }).click();
+  await expect(page.getByTitle("Sheet preview")).toHaveAttribute("src", /lang=hi$/);
+  const [file] = await Promise.all([
+    page.waitForEvent("download"),
+    page.getByRole("link", { name: "Download PDF" }).click(),
+  ]);
+  expect(file.suggestedFilename()).toMatch(/^caresetu-.+-hi\.pdf$/);
 });

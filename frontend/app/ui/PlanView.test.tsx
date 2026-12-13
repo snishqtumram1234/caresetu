@@ -122,5 +122,7 @@ describe("PlanView", () => {
     const sheet = screen.getByRole("link", { name: /English sheet/ }) as HTMLAnchorElement;
     expect(sheet.href).toMatch(/\/api\/care-plans\/plan-1\/fridge-sheet\.pdf\?lang=en$/);
     expect(screen.queryByRole("button", { name: /^Edit / })).toBeNull();
+    const open = screen.getByRole("link", { name: "Open patient sheet" }) as HTMLAnchorElement;
+    expect(open.getAttribute("href")).toBe("/sheet/plan-1");
   });
 });

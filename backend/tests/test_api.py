@@ -467,3 +467,15 @@ def test_no_llm_switch_gives_rules_only(monkeypatch: pytest.MonkeyPatch) -> None
         assert get_llm() is None
     finally:
         get_llm.cache_clear()
+
+
+def test_fridge_sheet_downloads_with_a_file_name(api: TestClient) -> None:
+    plan = processed(api)
+    url = f"/api/care-plans/{plan['id']}/fridge-sheet.pdf"
+    shown = api.get(url, params={"lang": "hi"})
+    assert shown.headers["content-disposition"] == "inline"
+    saved = api.get(url, params={"lang": "hi", "download": 1})
+    assert saved.status_code == 200
+    assert saved.headers["content-disposition"] == (
+        f'attachment; filename="caresetu-{plan["id"]}-hi.pdf"'
+    )
