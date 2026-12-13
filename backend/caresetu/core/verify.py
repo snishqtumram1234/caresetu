@@ -18,11 +18,20 @@ What it can and cannot see:
   not word by word.
 """
 
+import re
 from dataclasses import dataclass
 
+from caresetu.core.english import follow_up_line, medicine_lines
+from caresetu.core.hindi import follow_up_line_hi, medicine_lines_hi, tts
 from caresetu.core.ingest import Document
-from caresetu.core.rules import follow_ups, table_medicines, warning_signs
-from caresetu.core.schema import CarePlan, MedAction
+from caresetu.core.rules import (
+    follow_ups,
+    parse_frequency,
+    table_medicines,
+    warning_signs,
+)
+from caresetu.core.schema import CarePlan, MedAction, Medicine
+from caresetu.core.simplify import NUMBER
 
 # ASSUMPTION: evaluate.py is not released; these names are ours.
 NOT_GROUNDED = "NOT_GROUNDED"
@@ -112,6 +121,98 @@ def _omission(
     return out
 
 
+def _written_in(value: str, text: str) -> bool:
+    """value appears in text as whole words (case and spacing ignored)."""
+    pattern = r"(?<![A-Z0-9])" + re.escape(_norm(value)) + r"(?![A-Z0-9])"
+    return re.search(pattern, _norm(text)) is not None
+
+
+def _medicine_facts(doc: Document, plan: CarePlan) -> list[Issue]:
+    """Dose, frequency and duration: a table row must hold what the rules copy
+    from it; any other medicine's values must be written in its block."""
+    rows = {m.clause_id: m for m in table_medicines(doc)[0]}
+    blocks = {b.clause_id: b.raw_text for b in doc.blocks}
+    out = []
+    for m in plan.medicines:
+        cid, row = m.clause_id, rows.get(m.clause_id)
+        if row is not None:
+            if m.drug_name_source != row.drug_name_source:
+                out.append(Issue(MISSING, cid, f"name {m.drug_name_source!r}, table says {row.drug_name_source!r}"))
+            if m.dose_quantity != row.dose_quantity:
+                out.append(Issue(DOSE_CHANGED, cid, f"dose {m.dose_quantity!r}, table says {row.dose_quantity!r}"))
+            if (m.frequency_code, m.frequency_text) != (row.frequency_code, row.frequency_text):
+                out.append(
+                    Issue(FREQUENCY_CHANGED, cid, f"frequency {m.frequency_text!r}, table says {row.frequency_text!r}")
+                )
+            if (m.duration_days, m.duration_text) != (row.duration_days, row.duration_text):
+                out.append(
+                    Issue(DURATION_CHANGED, cid, f"days {m.duration_text!r}, table says {row.duration_text!r}")
+                )
+        else:
+            block = blocks.get(cid, "")
+            for value, kind in (
+                (m.drug_name_source, NOT_GROUNDED),
+                (m.dose_quantity, DOSE_CHANGED),
+                (m.frequency_text, FREQUENCY_CHANGED),
+                (m.duration_text, DURATION_CHANGED),
+            ):
+                if value and not _written_in(value, block):
+                    out.append(Issue(kind, cid, f"{value!r} not written in its block"))
+            if m.frequency_code and m.frequency_code != parse_frequency(m.frequency_text).code:
+                out.append(Issue(FREQUENCY_CHANGED, cid, f"code {m.frequency_code} for {m.frequency_text!r}"))
+        for t in m.taper_phases:
+            if not _written_in(t.dose, doc.text):
+                out.append(Issue(DOSE_CHANGED, cid, f"taper dose {t.dose!r} not in the summary"))
+            for n in NUMBER.findall(t.days):
+                if not _written_in(n, doc.text):
+                    out.append(Issue(DURATION_CHANGED, cid, f"taper days {t.days!r} not in the summary"))
+    return out
+
+
+# A line field that differs from the rebuilt line, by what that field says.
+FIELD_KIND = {"how_much": DOSE_CHANGED, "when": FREQUENCY_CHANGED, "how_long": DURATION_CHANGED}
+
+
+def _compare(out: list[Issue], cid: str, lang: str, want: dict[str, str], got: dict[str, str]) -> None:
+    for key in sorted(want.keys() | got.keys()):
+        w, g = want.get(key), got.get(key)
+        if w == g:
+            continue
+        kind = FIELD_KIND.get(key, LINE_CHANGED)
+        out.append(Issue(kind, cid, f"{lang} {key} is {g!r}, the plan gives {w!r}"))
+
+
+def _lines(
+    plan: CarePlan,
+    simple: dict[str, tuple[str, str]],
+    en_medicines: list[dict[str, str]],
+    en_follow_ups: list[str],
+    hi_medicines: list[dict[str, dict[str, str]]],
+    hi_follow_ups: list[str],
+) -> list[Issue]:
+    """Code-built lines must equal the lines rebuilt from the plan. Lines are
+    compared only when their counts match (a count mismatch is reported apart)."""
+    out: list[Issue] = []
+    simple_hi = {source: pair[1] for source, pair in simple.items()}
+    home: list[Medicine] = [m for m in plan.medicines if m.med_action != MedAction.IN_HOSPITAL_ONLY]
+    if len(en_medicines) == len(home):
+        for m, en in zip(home, en_medicines, strict=True):
+            _compare(out, m.clause_id, "English", medicine_lines(m), en)
+    if len(hi_medicines) == len(home):
+        for m, hi in zip(home, hi_medicines, strict=True):
+            display = medicine_lines_hi(m, simple_hi, [])
+            _compare(out, m.clause_id, "Hindi", display, hi.get("display", {}))
+            spoken = {k: tts(v) for k, v in display.items()}
+            _compare(out, m.clause_id, "Hindi audio", spoken, hi.get("tts", {}))
+    if len(en_follow_ups) == len(plan.follow_ups):
+        for f, line in zip(plan.follow_ups, en_follow_ups, strict=True):
+            _compare(out, f.clause_id, "English", {"follow_up": follow_up_line(f)}, {"follow_up": line})
+    if len(hi_follow_ups) == len(plan.follow_ups):
+        for f, line in zip(plan.follow_ups, hi_follow_ups, strict=True):
+            _compare(out, f.clause_id, "Hindi", {"follow_up": follow_up_line_hi(f, [])}, {"follow_up": line})
+    return out
+
+
 def free_text_issues(
     clause_id: str, source: str, en: str, hi: str | None
 ) -> list[Issue]:
@@ -131,4 +232,6 @@ def check(
     return [
         *_grounding(doc, plan),
         *_omission(doc, plan, en_medicines, en_follow_ups, hi_medicines, hi_follow_ups),
+        *_medicine_facts(doc, plan),
+        *_lines(plan, simple, en_medicines, en_follow_ups, hi_medicines, hi_follow_ups),
     ]
