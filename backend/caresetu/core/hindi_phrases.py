@@ -92,7 +92,7 @@ TTS_UNIT = {
     "SPRAY": "स्प्रे",
     "SPRAYS": "स्प्रे",
 }
-# NEW 2026-12-13, to be checked by a team member: number words shown beside the
+# Added 2026-12-13, checked by a team member the same day: number words shown beside the
 # digit in a dose ("2 (दो) गोली"), and the note for a tablet dose given only in
 # mg (never turned into a count of tablets).
 NUMBER_WORD = {

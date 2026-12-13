@@ -9,8 +9,8 @@ plan). STOP / HOLD medicines get their own list. Every string is escaped (autoes
 is below 11pt; a long plan spills onto page 2 instead of shrinking. A plan that
 still needs a human gets a "draft" banner.
 
-The Hindi headings in LABELS are new wording, checked by a team member before
-merge like the phrase bank.
+The Hindi words in LABELS and FORM were checked by a team member on
+2026-12-13, like the phrase bank.
 """
 
 import re
