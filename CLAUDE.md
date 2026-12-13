@@ -170,4 +170,9 @@ Stretch: audio, 7-day tick-box timetable, QR share link.
   the API roles by default, so service_role needs explicit GRANTs. RLS tests:
   `pytest -m supabase` against the hosted project (keys from `.env` and
   `frontend/.env.local`). `SUPABASE_URL` in `.env` ends in `/rest/v1/`: strip it.
+- Frontend (Chunk 13): Next.js 16 — read `frontend/node_modules/next/dist/docs/`
+  first. Page 1 polls `GET /api/jobs/{id}` (no Realtime; the browser has no
+  Supabase key). E2E: `cd frontend; npx playwright test` starts the API
+  (`CARESETU_NO_LLM=1`, rules only) and `next dev`, and adds rows to the hosted
+  Supabase project. Postgres jsonb reorders keys: never rely on JSON key order.
 - Gold split: pending: gold examples not released; `data/gold_split.json` not created.
