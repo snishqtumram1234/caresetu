@@ -195,3 +195,18 @@ def test_leftover_prompt_is_small_and_skips_lab_results() -> None:
     assert "WAS STOPPED" in prompt
     assert "TROP I POSITIVE" not in prompt
     assert "name: TAB. PAN 40" in prompt
+
+
+def test_stop_note_on_a_text_block_says_a_medicine_may_be_missing() -> None:
+    """FAKE0001: the LLM put a STOP medicine from the text in row_notes, so it
+    was dropped with a vague note. It must stay loud for the reviewer."""
+    text = block_id(SUMMARY, "WAS STOPPED")
+    note = {"clause_id": text, "med_action": "STOP", "patient_subject": "PATIENT"}
+    plan, review = hybrid(ingest_text(SUMMARY), lambda _: reply(row_notes=[note]))
+    assert len(plan.medicines) == 2
+    assert any("medicine may be missing" in r and text in r for r in review)
+
+
+def test_prompt_says_text_medicines_never_go_in_row_notes() -> None:
+    prompt = build_leftover_prompt(ingest_text(SUMMARY))
+    assert "never in row_notes" in prompt

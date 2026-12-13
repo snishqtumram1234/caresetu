@@ -37,10 +37,9 @@ from caresetu.core.schema import (
     FollowUp,
     MedAction,
     Medicine,
-    Polarity,
     WarningSign,
 )
-from caresetu.core.simplify import NUMBER
+from caresetu.core.simplify import NUMBER, as_read
 
 # ASSUMPTION: evaluate.py is not released; these names are ours.
 NOT_GROUNDED = "NOT_GROUNDED"
@@ -338,8 +337,6 @@ NEGATION_EN_WORDS = re.compile(
     r"\b(?:NOT|NO|NEVER|AVOID\w*|DON'?T|CANNOT|CAN'?T|STOP\w*|QUIT\w*|CESSATION"
     r"|WITHOUT|INABILITY|UNABLE|RESTRICT\w*|LIMIT\w*)\b"
 )
-# A plain prohibition (not just "stop" or "without").
-PROHIBITION = re.compile(r"\b(?:NOT|NO|NEVER|AVOID\w*|DON'?T|CANNOT|CAN'?T)\b")
 # The same in Hindi: न and मत only as whole words (मत is also in मतलब).
 NEGATION_HI_WORDS = re.compile(
     "नहीं|बच(?:ें|े|ना)|परहेज|बिना|बंद|सीमित|(?<![\u0900-\u097f])(?:न|मत)(?![\u0900-\u097f])"
@@ -521,14 +518,6 @@ def _parity(
     return out
 
 
-def _as_read(d: DietActivity) -> str:
-    """The instruction as the patient must follow it. The plan keeps "avoid" in
-    polarity, and the instruction text may have lost it ("AVOID X" -> "X")."""
-    if d.polarity == Polarity.AVOID and not PROHIBITION.search(_norm(d.instruction)):
-        return "AVOID " + d.instruction
-    return d.instruction
-
-
 def _free_text(plan: CarePlan, simple: dict[str, tuple[str, str]]) -> list[Issue]:
     """The plan's own free text against its quotes (items from one block are
     joined, so a split instruction is compared whole), then each simplified
@@ -539,8 +528,7 @@ def _free_text(plan: CarePlan, simple: dict[str, tuple[str, str]]) -> list[Issue
     # text sent to the simplifier -> (clause id, the text as the patient must read it)
     sources: dict[str, tuple[str, str]] = {}
     items = [
-        (d.clause_id, d.raw_quote, {d.instruction: _as_read(d)})
-        for d in plan.diet_activity
+        (d.clause_id, d.raw_quote, {as_read(d): as_read(d)}) for d in plan.diet_activity
     ]
     for w in plan.warning_signs:
         said = [w.trigger_condition, *([w.action] if w.action else [])]

@@ -264,7 +264,7 @@ def test_avoid_polarity_counts_as_negation(en: str, caught: bool) -> None:
     """The plan may keep "avoid" only in polarity; the rewrite must still say it."""
     case = fake01()
     case.plan.diet_activity[1].instruction = "SWEETS AND SUGAR"
-    case.simple = {"SWEETS AND SUGAR": (en, "मिठाई और चीनी न खाएं।")}
+    case.simple = {"AVOID SWEETS AND SUGAR": (en, "मिठाई और चीनी न खाएं।")}
     case = build(case.doc, case.plan, case.simple)
     assert (NEGATION_EN in kinds(case)) is caught
 

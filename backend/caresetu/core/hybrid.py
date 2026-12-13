@@ -70,9 +70,12 @@ are already copied by code. Report only what is left, as JSON with all five keys
 2. row_notes: one entry for a table row ONLY when the text shows it is something
    other than a new medicine for the patient: CONTINUE (already took it before
    admission), STOP, HOLD, PRN_SOS (only if needed), a tapering dose, or meant
-   for the MOTHER or BABY.
+   for the MOTHER or BABY. Its clause_id is the table row's own block (the one
+   with "name:").
 3. other_medicines: medicines NOT in the table that the summary says to stop,
    hold or take after discharge. Never list medicines given only in hospital.
+   A medicine named only in the text goes here, never in row_notes, even when
+   it is stopped.
 4. diet_activity: every diet, activity and care instruction. category DIET,
    ACTIVITY or OTHER; polarity DO or AVOID; a "do not" instruction is AVOID.
    Notes that are not instructions (e.g. a pending report) are left out.
@@ -150,9 +153,16 @@ def _merge(plan: CarePlan, found: Leftovers, review: list[str]) -> None:
     for note in found.row_notes:
         med = rows.get(note.clause_id)
         if med is None:
-            review.append(
-                f"{note.clause_id}: LLM note for a row that is not in the table"
-            )
+            if note.med_action in (MedAction.STOP, MedAction.HOLD):
+                review.append(
+                    f"{note.clause_id}: LLM says {note.med_action} for a medicine "
+                    "outside the table but gave no name: a medicine may be missing, "
+                    "read this block"
+                )
+            else:
+                review.append(
+                    f"{note.clause_id}: LLM note for a row that is not in the table"
+                )
             continue
         med.patient_subject = note.patient_subject
         med.taper_phases = note.taper_phases
