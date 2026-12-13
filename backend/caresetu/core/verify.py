@@ -37,6 +37,7 @@ from caresetu.core.schema import (
     FollowUp,
     MedAction,
     Medicine,
+    Polarity,
     WarningSign,
 )
 from caresetu.core.simplify import NUMBER
@@ -334,11 +335,14 @@ HI_CONCEPTS = {
 }
 # Negation, plus words that stop or limit; counted in the English text.
 NEGATION_EN_WORDS = re.compile(
-    r"\b(?:NOT|NO|NEVER|AVOID\w*|DON'?T|CANNOT|CAN'?T|STOP\w*|WITHOUT|RESTRICT\w*|LIMIT\w*)\b"
+    r"\b(?:NOT|NO|NEVER|AVOID\w*|DON'?T|CANNOT|CAN'?T|STOP\w*|QUIT\w*|CESSATION"
+    r"|WITHOUT|INABILITY|UNABLE|RESTRICT\w*|LIMIT\w*)\b"
 )
+# A plain prohibition (not just "stop" or "without").
+PROHIBITION = re.compile(r"\b(?:NOT|NO|NEVER|AVOID\w*|DON'?T|CANNOT|CAN'?T)\b")
 # The same in Hindi: न and मत only as whole words (मत is also in मतलब).
 NEGATION_HI_WORDS = re.compile(
-    "नहीं|बच(?:ें|े|ना)|परहेज|बिना|बंद|(?<![\u0900-\u097f])(?:न|मत)(?![\u0900-\u097f])"
+    "नहीं|बच(?:ें|े|ना)|परहेज|बिना|बंद|सीमित|(?<![\u0900-\u097f])(?:न|मत)(?![\u0900-\u097f])"
 )
 STOPWORDS = frozenset(
     "A AN THE AND OR TO OF IN ON AT FOR WITH BY FROM AS SO IF THEN THAN YOU YOUR "  # noqa: SIM905
@@ -374,6 +378,11 @@ _PLAIN = {
     "ASK": "CONSULT CONSULTING",
     "EAT": "DIET FOOD MEAL",
     "HOSPITAL": "OPD EMERGENCY CASUALTY",
+    "CHANGE": "DRESSING",
+    "MORE": "INCREASED",
+    "FOLLOW": "DIET",
+    "SHOE": "FOOTWEAR",
+    "WEAR": "FOOTWEAR",
 }
 
 
@@ -518,44 +527,50 @@ def _parity(
     return out
 
 
+def _as_read(d: DietActivity) -> str:
+    """The instruction as the patient must follow it. The plan keeps "avoid" in
+    polarity, and the instruction text may have lost it ("AVOID X" -> "X")."""
+    if d.polarity == Polarity.AVOID and not PROHIBITION.search(_norm(d.instruction)):
+        return "AVOID " + d.instruction
+    return d.instruction
+
+
 def _free_text(plan: CarePlan, simple: dict[str, tuple[str, str]]) -> list[Issue]:
     """The plan's own free text against its quotes (items from one block are
     joined, so a split instruction is compared whole), then each simplified
-    text against the plan text it rewrites."""
+    text against the plan text it rewrites, read with its polarity."""
     out: list[Issue] = []
     texts: dict[str, list[str]] = {}
     quotes: dict[str, list[str]] = {}
-    sources: dict[str, str] = {}
-    for cid, quote, parts in [
-        *((d.clause_id, d.raw_quote, [d.instruction]) for d in plan.diet_activity),
-        *(
-            (
-                w.clause_id,
-                w.raw_quote,
-                [w.trigger_condition, *([w.action] if w.action else [])],
-            )
-            for w in plan.warning_signs
-        ),
-    ]:
-        texts.setdefault(cid, []).extend(parts)
+    # text sent to the simplifier -> (clause id, the text as the patient must read it)
+    sources: dict[str, tuple[str, str]] = {}
+    items = [
+        (d.clause_id, d.raw_quote, {d.instruction: _as_read(d)})
+        for d in plan.diet_activity
+    ]
+    for w in plan.warning_signs:
+        said = [w.trigger_condition, *([w.action] if w.action else [])]
+        items.append((w.clause_id, w.raw_quote, {t: t for t in said}))
+    for cid, quote, parts in items:
+        texts.setdefault(cid, []).extend(parts.values())
         quotes.setdefault(cid, []).append(quote)
-        sources.update(dict.fromkeys(parts, cid))
-    for cid, parts in texts.items():
+        sources.update({sent: (cid, read) for sent, read in parts.items()})
+    for cid, joined in texts.items():
         quote = " ".join(dict.fromkeys(quotes[cid]))
-        out += free_text_issues(cid, quote, " ".join(parts), None)
+        out += free_text_issues(cid, quote, " ".join(joined), None)
     for m in plan.medicines:
         if m.conditional_note:
-            sources.setdefault(m.conditional_note, m.clause_id)
-    for source, (en, hi) in simple.items():
-        where = sources.get(source)
-        if where is None:
+            sources.setdefault(m.conditional_note, (m.clause_id, m.conditional_note))
+    for sent, (en, hi) in simple.items():
+        if sent not in sources:
             out.append(
                 Issue(
-                    INVENTED, "", f"simplified text has no source in the plan: {source}"
+                    INVENTED, "", f"simplified text has no source in the plan: {sent}"
                 )
             )
         else:
-            out += free_text_issues(where, source, en, hi)
+            where, read = sources[sent]
+            out += free_text_issues(where, read, en, hi)
     return out
 
 
