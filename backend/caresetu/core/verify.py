@@ -467,19 +467,13 @@ def free_text_issues(
             )
         )
     src_negatives = len(NEGATION_EN_WORDS.findall(src))
-    _negation(
-        out,
-        clause_id,
-        NEGATION_EN,
-        len(NEGATION_EN_WORDS.findall(en_up)),
-        src_negatives,
-    )
+    en_negatives = len(NEGATION_EN_WORDS.findall(en_up))
+    _negation(out, clause_id, NEGATION_EN, en_negatives, src_negatives)
     if hi is not None:
         hi = _hindi(hi)
         _concept_diff(out, clause_id, "Hindi", _concepts(hi, HI_CONCEPTS), src_concepts)
         hi_negatives = len(NEGATION_HI_WORDS.findall(hi))
         _negation(out, clause_id, NEGATION_HI, hi_negatives, src_negatives)
-        en_negatives = len(NEGATION_EN_WORDS.findall(en_up))
         if (
             _facts(hi) != _facts(en_up)
             or _concepts(hi, HI_CONCEPTS) != _concepts(en_up, EN_CONCEPTS)

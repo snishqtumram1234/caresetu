@@ -16,6 +16,10 @@ with a `FAKE` marker line, and every patient name is `FAKE01`, `FAKE02` and so o
 - **No expected outputs.** The care-plan format depends on `evaluate.py`, which hasn't
   been released yet. Add expected outputs only after Chunk 0.
 - Never copy these into `data/`.
+- `simplified_pairs.json` (Chunk 8): 20 advice lines from the synthetic dev
+  summaries, each with a hand-written good English + Hindi simplification and
+  one bad version the safety checker must catch. Test data only; the Hindi has
+  not been checked by a native speaker.
 
 | Edge case | FAKE01 cardiac + diabetes | FAKE02 maternity (LSCS) | FAKE03 respiratory (COPD) |
 |---|---|---|---|
