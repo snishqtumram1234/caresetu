@@ -112,8 +112,12 @@ readability score (~Class 8), a 1-page A4 fridge sheet PDF.
 Stretch: audio, 7-day tick-box timetable, QR share link.
 
 ### The 3 core features
-1. **Read & structure** — LLM fills a strict Pydantic schema. Unstated fields stay
-   `null`. Never guess timings, doses or durations.
+1. **Read & structure** — into a strict Pydantic schema. Hybrid (team decision
+   2026-12-13): code copies table rows, warning signs and follow-ups; the LLM
+   reads only the rest (STOP/HOLD in text, tapers, mother/baby, diet/activity)
+   and can never change a table dose or frequency. No usable LLM reply → keep the
+   code's plan and mark it for review. Unstated fields stay `null`. Never guess
+   timings, doses or durations.
 2. **Write in English + Hindi** — medicine/dose/frequency/date lines come from
    Python templates + a Hindi phrase bank (no LLM). The LLM only simplifies
    free-text advice (diet, activity, warning signs).

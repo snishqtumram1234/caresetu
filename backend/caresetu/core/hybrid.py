@@ -1,0 +1,195 @@
+"""Feature 1, hybrid: rules copy the structured parts, the LLM reads the rest.
+
+The LLM only says what the rules cannot: STOP / HOLD / CONTINUE, medicines
+written outside the table, mother or baby, tapers, and diet / activity advice.
+It can never change a table row's name, dose, frequency or duration. Without a
+usable reply the rules' plan is returned and the gaps are listed for review.
+"""
+
+import json
+
+from pydantic import BaseModel, ConfigDict
+
+from caresetu.core.extract import LLM
+from caresetu.core.ingest import Document
+from caresetu.core.rules import follow_ups, table_medicines, warning_signs
+from caresetu.core.schema import (
+    CarePlan,
+    DietActivity,
+    FollowUp,
+    MedAction,
+    Medicine,
+    Subject,
+    TaperPhase,
+    WarningSign,
+)
+
+# Lab results and examination findings hold no instructions.
+SKIPPED_HEADINGS = {"INVESTIGATION", "LOCAL EXAMINATION"}
+
+
+class RowNote(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    clause_id: str
+    med_action: MedAction
+    patient_subject: Subject
+    conditional_note: str | None = None
+    taper_phases: list[TaperPhase] = []
+
+
+class OtherMedicine(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    clause_id: str
+    raw_quote: str
+    name: str
+    med_action: MedAction
+    patient_subject: Subject
+    dose_quantity: str | None = None
+    frequency_text: str | None = None
+    conditional_note: str | None = None
+
+
+class Leftovers(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    row_notes: list[RowNote]
+    other_medicines: list[OtherMedicine]
+    warning_signs: list[WarningSign]
+    diet_activity: list[DietActivity]
+    follow_ups: list[FollowUp]
+
+
+RULES = """You read a hospital discharge summary given as numbered blocks.
+The medicine table, the emergency-care warning signs and the follow-up section
+are already copied by code. Report only what is left, as JSON with all five keys
+(use [] when there is nothing).
+
+1. Never guess. Copy text as written. Unstated -> null.
+2. row_notes: one entry for a table row ONLY when the text shows it is something
+   other than a new medicine for the patient: CONTINUE (already took it before
+   admission), STOP, HOLD, PRN_SOS (only if needed), a tapering dose, or meant
+   for the MOTHER or BABY.
+3. other_medicines: medicines NOT in the table that the summary says to stop,
+   hold or take after discharge. Never list medicines given only in hospital.
+4. diet_activity: every diet, activity and care instruction. category DIET,
+   ACTIVITY or OTHER; polarity DO or AVOID; a "do not" instruction is AVOID.
+   Notes that are not instructions (e.g. a pending report) are left out.
+5. warning_signs and follow_ups: only those written outside their own sections.
+
+Every entry has the clause_id of its block and raw_quote copied from it.
+Reply with JSON only, matching this JSON schema:
+"""
+
+
+def build_leftover_prompt(doc: Document) -> str:
+    lines = []
+    for b in doc.blocks:
+        if b.heading in SKIPPED_HEADINGS:
+            continue
+        if b.row_cells and b.row_cells.get("name"):
+            cells = b.row_cells
+            text = f"name: {cells['name']} | frequency: {cells.get('frequency') or '(empty)'}"
+        else:
+            text = b.raw_text
+        lines.append(f"{b.clause_id} [{b.section_tag}] {text}")
+    schema = json.dumps(Leftovers.model_json_schema(), separators=(",", ":"))
+    return f"{RULES}{schema}\n\nSUMMARY BLOCKS:\n" + "\n".join(lines) + "\n"
+
+
+def _parse(reply: str, doc: Document) -> Leftovers:
+    found = Leftovers.model_validate_json(reply.strip())
+    known = {b.clause_id for b in doc.blocks}
+    cited = [
+        *(i.clause_id for i in found.row_notes),
+        *(i.clause_id for i in found.other_medicines),
+        *(i.clause_id for i in found.warning_signs),
+        *(i.clause_id for i in found.diet_activity),
+        *(i.clause_id for i in found.follow_ups),
+    ]
+    unknown = sorted(set(cited) - known)
+    if unknown:
+        raise ValueError(f"clause_id not in the summary: {', '.join(unknown)}")
+    return found
+
+
+def _ask(doc: Document, llm: LLM) -> Leftovers:
+    prompt = build_leftover_prompt(doc)
+    reply = llm(prompt)
+    try:
+        return _parse(reply, doc)
+    except ValueError as err:
+        # the previous reply is not sent back: it would double the request size
+        return _parse(
+            llm(f"{prompt}\nA reply was rejected: {err}\nReturn correct JSON."), doc
+        )
+
+
+def hybrid(doc: Document, llm: LLM | None) -> tuple[CarePlan, list[str]]:
+    medicines, review = table_medicines(doc)
+    plan = CarePlan(
+        medicines=medicines,
+        warning_signs=warning_signs(doc),
+        diet_activity=[],
+        follow_ups=follow_ups(doc),
+    )
+    unread = "not read (no LLM): STOP/HOLD medicines in text, tapers, diet and activity advice"
+    if llm is None:
+        return plan, [*review, unread]
+    try:
+        found = _ask(doc, llm)
+    except Exception as err:  # noqa: BLE001 - quota or bad reply: keep the rules' plan
+        return plan, [*review, f"{unread} [{type(err).__name__}: {str(err)[:200]}]"]
+    _merge(plan, found, review)
+    return plan, review
+
+
+def _merge(plan: CarePlan, found: Leftovers, review: list[str]) -> None:
+    rows = {m.clause_id: m for m in plan.medicines}
+    for note in found.row_notes:
+        med = rows.get(note.clause_id)
+        if med is None:
+            review.append(
+                f"{note.clause_id}: LLM note for a row that is not in the table"
+            )
+            continue
+        med.patient_subject = note.patient_subject
+        med.taper_phases = note.taper_phases
+        med.conditional_note = med.conditional_note or note.conditional_note
+        if note.med_action in (MedAction.STOP, MedAction.HOLD):
+            med.med_action = note.med_action
+            review.append(
+                f"{med.clause_id} {med.drug_name_source}: in the table but the text says "
+                f"{note.med_action}, check"
+            )
+        elif med.med_action != MedAction.PRN_SOS:  # the table's SOS stays
+            med.med_action = note.med_action
+    names = {m.drug_name_source.upper() for m in plan.medicines}
+    for other in found.other_medicines:
+        if (
+            other.med_action == MedAction.IN_HOSPITAL_ONLY
+            or other.name.upper() in names
+        ):
+            continue
+        plan.medicines.append(
+            Medicine(
+                clause_id=other.clause_id,
+                raw_quote=other.raw_quote,
+                drug_name_source=other.name,
+                med_action=other.med_action,
+                patient_subject=other.patient_subject,
+                dose_quantity=other.dose_quantity,
+                frequency_text=other.frequency_text,
+                conditional_note=other.conditional_note,
+            )
+        )
+    plan.diet_activity = found.diet_activity
+    seen_warnings = {w.clause_id for w in plan.warning_signs}
+    plan.warning_signs += [
+        w for w in found.warning_signs if w.clause_id not in seen_warnings
+    ]
+    seen_follow_ups = {f.clause_id for f in plan.follow_ups}
+    plan.follow_ups += [
+        f for f in found.follow_ups if f.clause_id not in seen_follow_ups
+    ]

@@ -1,0 +1,186 @@
+"""Rules, no LLM: table rows, warning signs and follow-ups copied from the blocks.
+
+Values are copied as written. Anything the rules do not recognise is None and
+listed for review, never guessed.
+
+ASSUMPTION: the frequency words come from the sample PDFs and the synthetic
+batches; the official glossary is not released.
+"""
+
+import re
+from dataclasses import dataclass
+
+from caresetu.core.ingest import LAYOUT_UNCERTAIN, Block, Document, SectionTag
+from caresetu.core.schema import (
+    FollowUp,
+    Frequency,
+    MedAction,
+    Medicine,
+    Subject,
+    WarningSign,
+)
+
+# The one place that maps written frequencies to codes.
+FREQUENCIES = {
+    "OD": Frequency.OD,
+    "ONCE A DAY": Frequency.OD,
+    "ONCE A DAILY": Frequency.OD,
+    "BD": Frequency.BD,
+    "TWICE A DAY": Frequency.BD,
+    "TWICE A DAILY": Frequency.BD,
+    "TWICE ADAY": Frequency.BD,
+    "TDS": Frequency.TDS,
+    "THRICE A DAY": Frequency.TDS,
+    "QID": Frequency.QID,
+    "HS": Frequency.HS,
+    "AT NIGHT": Frequency.HS,
+}
+PRN = re.compile(r"\b(SOS|IF NEEDED|IF REQUIRED?|AS PER NEED|IF CONSTIPATION)\b")
+# A timing phrase written after (or instead of) the frequency.
+TIMING = re.compile(
+    r"(BEFORE|AFTER) (BREAKFAST|LUNCH|DINNER|MEALS?|FOOD)|WITH (FOOD|MEALS?)"
+)
+FORMS = {
+    "TAB": "tablet",
+    "CAP": "capsule",
+    "SYP": "syrup",
+    "SYRUP": "syrup",
+    "INJ": "injection",
+    "INH": "inhaler",
+    "DROPS": "drops",
+}
+SLOTS = ("morning", "noon", "evening", "night")
+
+
+@dataclass
+class ParsedFrequency:
+    code: Frequency | None = None
+    timing: str | None = None
+    prn: bool = False
+    condition: str | None = None
+
+
+def parse_frequency(text: str | None) -> ParsedFrequency:
+    if not text:
+        return ParsedFrequency()
+    upper = " ".join(text.upper().split())
+    notes = re.findall(r"\((.*?)\)", upper)
+    base = " ".join(re.sub(r"\(.*?\)", " ", upper).split())
+    if PRN.search(base):
+        return ParsedFrequency(
+            code=Frequency.SOS, prn=True, condition=notes[0] if notes else text.strip()
+        )
+    timing = ", ".join(notes) or None
+    found = TIMING.search(base)
+    if found and base.endswith(found.group()):
+        base = base[: found.start()].strip()
+        timing = ", ".join([found.group(), *notes])
+        if not base:
+            return ParsedFrequency(timing=timing)
+    code = FREQUENCIES.get(base)
+    return ParsedFrequency(code=code, timing=timing if code else None)
+
+
+def _agreed(block: Block, key: str) -> str | None:
+    """The cell value; None when a shifted row's two readings differ."""
+    cells = block.row_cells or {}
+    if LAYOUT_UNCERTAIN not in block.flags:
+        return cells.get(key)
+    if block.row_cells_shifted is None:
+        return None
+    value = cells.get(key)
+    return value if block.row_cells_shifted.get(key) == value else None
+
+
+def table_medicines(doc: Document) -> tuple[list[Medicine], list[str]]:
+    medicines, review = [], []
+    for block in doc.blocks:
+        if not (
+            block.row_cells
+            and block.row_cells.get("sr_no")
+            and block.row_cells.get("name")
+        ):
+            continue
+        name = str(block.row_cells["name"])
+        written = _agreed(block, "frequency")
+        freq = parse_frequency(written)
+        dose = _agreed(block, "dose")
+        days = _agreed(block, "days")
+        slots = [s.title() for s in SLOTS if (_agreed(block, s) or "").upper() == "YES"]
+        timing = ", ".join(t for t in [freq.timing, *slots] if t) or None
+        if LAYOUT_UNCERTAIN in block.flags:
+            review.append(
+                f"{block.clause_id} {name}: table may be shifted, check the row"
+            )
+        elif written and freq.code is None and freq.timing is None:
+            review.append(f"{block.clause_id} {name}: unknown frequency {written!r}")
+        first_word = name.upper().replace(".", " ").split()[0]
+        medicines.append(
+            Medicine(
+                clause_id=block.clause_id,
+                raw_quote=block.raw_text,
+                drug_name_source=name,
+                dose_quantity=None if dose == "0" else dose,
+                dose_form=FORMS.get(first_word),
+                frequency_code=freq.code,
+                frequency_text=written,
+                timing=timing,
+                duration_days=int(days)
+                if days and days.isdigit() and int(days)
+                else None,
+                duration_text=days,
+                med_action=MedAction.PRN_SOS if freq.prn else MedAction.START,
+                conditional_note=freq.condition,
+                patient_subject=Subject.BABY
+                if "BABY" in name.upper()
+                else Subject.PATIENT,
+            )
+        )
+    return medicines, review
+
+
+def _section_lines(doc: Document, tag: SectionTag) -> list[tuple[Block, str]]:
+    """The section's text lines without heading, intro, bullets or empty markers."""
+    out = []
+    for block in doc.blocks:
+        if block.section_tag != tag:
+            continue
+        text = block.raw_text
+        if block.heading and text.upper().startswith(block.heading):
+            text = text[len(block.heading) :].lstrip(" :")
+        text = re.sub(
+            r"^PLEASE LOOK FOR FOLLOWING SIGNS\s*(&|AND)\s*SYMPTOMS(\s+LIKE)?[\s,:]*",
+            "",
+            text,
+            flags=re.IGNORECASE,
+        )
+        text = text.lstrip("-•* \t").strip()
+        if not re.search(r"[A-Za-z0-9]", text):
+            continue
+        if text.upper().rstrip(".") in ("NA", "NAD", "NIL", "DOCTOR INCHARGE"):
+            continue
+        out.append((block, text))
+    return out
+
+
+def warning_signs(doc: Document) -> list[WarningSign]:
+    return [
+        WarningSign(clause_id=b.clause_id, raw_quote=text, trigger_condition=text)
+        for b, text in _section_lines(doc, SectionTag.WARNING_SIGNS)
+    ]
+
+
+def follow_ups(doc: Document) -> list[FollowUp]:
+    out = []
+    for block, text in _section_lines(doc, SectionTag.FOLLOW_UP):
+        date = re.search(r"\b\d{1,2}/\d{1,2}/\d{2,4}\b", text)
+        relative = re.search(r"\bAFTER \d+ (DAY|WEEK|MONTH)S?\b", text, re.IGNORECASE)
+        out.append(
+            FollowUp(
+                clause_id=block.clause_id,
+                raw_quote=text,
+                when_text=relative.group() if relative else None,
+                calendar_date=date.group() if date else None,
+            )
+        )
+    return out

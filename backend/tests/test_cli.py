@@ -12,16 +12,9 @@ ADVICE ON DISCHARGE MEDICINE :
 S.NO | MEDICINE | DOSE | FREQUENCY | MORNING | NOON | EVENING | NIGHT | DAYS
 1 | TAB. PCM | 500 MG | TWICE A DAY | YES | NO | NO | YES | 5
 """
-PLAN = {
-    "medicines": [
-        {
-            "clause_id": "CL005",
-            "raw_quote": "TAB. PCM",
-            "drug_name_source": "TAB. PCM",
-            "med_action": "START",
-            "patient_subject": "PATIENT",
-        }
-    ],
+LEFTOVERS: dict[str, list[str]] = {
+    "row_notes": [],
+    "other_medicines": [],
     "warning_signs": [],
     "diet_activity": [],
     "follow_ups": [],
@@ -30,10 +23,10 @@ PLAN = {
 
 def fake_llm(prompt: str) -> str:
     # the document with "BAD" in it never gets a valid reply
-    return "not json" if "BAD" in prompt else json.dumps(PLAN)
+    return "not json" if "BAD" in prompt else json.dumps(LEFTOVERS)
 
 
-def test_run_writes_one_plan_per_document_and_survives_a_failure(
+def test_run_writes_one_plan_per_document_and_survives_a_bad_reply(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     batch = [
@@ -47,16 +40,29 @@ def test_run_writes_one_plan_per_document_and_survives_a_failure(
 
     code = main(["run", "--input", str(source), "--out", str(out)], llm=fake_llm)
 
-    assert code == 1  # one document failed
+    assert code == 0
     plan = CarePlan.model_validate_json(
         (out / "FAKE9001.json").read_text(encoding="utf-8")
     )
     assert plan.medicines[0].drug_name_source == "TAB. PCM"
-    assert (out / "FAKE9003.json").exists()
-    assert not (out / "FAKE9002.json").exists()
-    error = json.loads((out / "FAKE9002.error.json").read_text(encoding="utf-8"))
-    assert "ExtractionError" in error["error"]
-    assert "2/3 documents written" in capsys.readouterr().out
+    # the bad reply still leaves a rules-only plan, marked for review
+    assert (out / "FAKE9002.json").exists()
+    review = json.loads((out / "FAKE9002.review.json").read_text(encoding="utf-8"))
+    assert "ValidationError" in review[-1]
+    assert not (out / "FAKE9001.review.json").exists()
+    assert "3/3 documents written" in capsys.readouterr().out
+
+
+def test_run_without_llm_needs_no_key(tmp_path: Path) -> None:
+    (tmp_path / "one.txt").write_text(SUMMARY, encoding="utf-8")
+    out = tmp_path / "out"
+    assert (
+        main(
+            ["run", "--input", str(tmp_path / "one.txt"), "--out", str(out), "--no-llm"]
+        )
+        == 0
+    )
+    assert sorted(p.name for p in out.iterdir()) == ["one.json", "one.review.json"]
 
 
 def test_run_on_a_folder_of_text_files(tmp_path: Path) -> None:
@@ -82,7 +88,7 @@ def test_run_keeps_only_the_chosen_split(tmp_path: Path) -> None:
     main(
         ["run", "--input", str(source), "--out", str(out), "--ids", "dev"], llm=fake_llm
     )
-    assert [p.stem for p in out.iterdir()] == [split["dev"][0]]
+    assert [p.name for p in out.iterdir()] == [f"{split['dev'][0]}.json"]
 
 
 def test_score_counts_absent_plans_as_failed(
