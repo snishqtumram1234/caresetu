@@ -1,8 +1,387 @@
-from fastapi import FastAPI
+"""The API the website's pages 1-2 need (Chunk 12).
+
+Upload -> background job (same pipeline as the CLI) -> read the plan -> a
+doctor edits lines (audit-logged) -> publish -> fridge sheet PDF. Rows live in
+Supabase (store.py) with the secret key; nothing secret is ever put in a
+response, and a failed job reports a fixed message, never the error itself.
+Logins are out of scope; only the local website may call it (CORS).
+"""
+
+import hashlib
+import logging
+import tempfile
+import uuid
+from collections import Counter
+from datetime import UTC, datetime
+from functools import lru_cache
+from pathlib import Path
+from typing import Annotated, Any, Literal, cast
+
+from fastapi import BackgroundTasks, Depends, FastAPI, File, HTTPException, UploadFile
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import Response
+from pydantic import BaseModel, StringConstraints
+
+from caresetu.core.extract import LLM
+from caresetu.core.hindi import tts
+from caresetu.core.hybrid import hybrid
+from caresetu.core.ingest import Document, ingest_pdf, ingest_text
+from caresetu.core.repair import Result, finish
+from caresetu.core.schema import CarePlan, MedAction
+from caresetu.core.simplify import as_read, free_texts
+from caresetu.store import Row, Store, SupabaseStore
+
+log = logging.getLogger(__name__)
+CACHE = Path(__file__).resolve().parents[2] / ".cache" / "llm"
+MAX_UPLOAD = 10 * 1024 * 1024
+TYPES = {".pdf": "application/pdf", ".txt": "text/plain"}
+FAILED = "Processing failed. Try again or check the file."
+Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
 
 app = FastAPI(title="CareSetu")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000"],
+    allow_methods=["GET", "POST", "PATCH"],
+    allow_headers=["Content-Type"],
+)
+
+
+@lru_cache
+def get_store() -> Store:
+    return SupabaseStore.from_env()
+
+
+@lru_cache
+def get_llm() -> LLM | None:
+    """Groq with the disk cache, or None (rules only, plan flagged) without a key."""
+    from caresetu.core.llm import cached, groq_from_env
+
+    try:
+        groq, model_id = groq_from_env()
+    except RuntimeError:
+        return None
+    return cached(groq, model_id, CACHE)
+
+
+StoreDep = Annotated[Store, Depends(get_store)]
 
 
 @app.get("/health")
 def health() -> dict[str, str]:
     return {"status": "ok"}
+
+
+# --- process ------------------------------------------------------------------
+
+
+def _ingest(data: bytes, suffix: str) -> Document:
+    if suffix == ".txt":
+        return ingest_text(data.decode("utf-8"))
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "upload.pdf"
+        path.write_bytes(data)
+        return ingest_pdf(path)
+
+
+def _job(store: Store, job_id: str, **changes: Any) -> None:
+    changes["updated_at"] = datetime.now(UTC).isoformat()
+    store.update("jobs", changes, job_id=job_id)
+
+
+def _outputs(result: Result) -> tuple[Row, Row]:
+    en_free, hi_free = {}, {}
+    for text in free_texts(result.plan):
+        en, hi = result.simple.get(text, (text, None))
+        en_free[text], hi_free[text] = en, hi  # hi None: shown as written
+    en_out = {**result.english, "free_text": en_free}
+    hi_out = {**result.hindi, "free_text": hi_free}
+    return en_out, hi_out
+
+
+def run_job(
+    store: Store, llm: LLM | None, job_id: str, document_id: str, doc: Document
+) -> None:
+    try:
+        _job(store, job_id, stage="extracting", progress_pct=30)
+        plan, plan_review = hybrid(doc, llm)
+        _job(store, job_id, stage="verifying", progress_pct=70)
+        result = finish(doc, plan, plan_review, llm)
+        en_out, hi_out = _outputs(result)
+        version = 1 + len(store.select("care_plans", document_id=document_id))
+        row = store.insert(
+            "care_plans",
+            {
+                "document_id": document_id,
+                "version": version,
+                "canonical_json": plan.model_dump(mode="json"),
+                "en_output_json": en_out,
+                "hi_output_json": hi_out,
+                "readability_json": result.readability,
+                "status": "needs_review" if result.needs_human_review else "draft",
+            },
+        )
+        store.insert(
+            "verification_runs",
+            {
+                "care_plan_id": row["id"],
+                "layer_results_json": {
+                    "review": result.review,
+                    "notes": result.notes,
+                    "issues": [vars(i) for i in result.issues],
+                },
+                "repair_diffs_json": dict(result.stats),
+                "overall_status": "needs_review"
+                if result.needs_human_review
+                else "pass",
+            },
+        )
+        _job(store, job_id, stage="ready", progress_pct=100, care_plan_id=row["id"])
+    except Exception:
+        log.exception("job %s failed", job_id)  # details in the server log only
+        _job(store, job_id, stage="failed", error_msg=FAILED)
+
+
+@app.post("/api/documents/process", status_code=202)
+async def process(
+    background: BackgroundTasks,
+    store: StoreDep,
+    llm: Annotated[LLM | None, Depends(get_llm)],
+    file: Annotated[UploadFile, File()],
+) -> dict[str, str]:
+    suffix = Path(file.filename or "").suffix.lower()
+    if suffix not in TYPES:
+        raise HTTPException(422, "Upload a .pdf or .txt discharge summary.")
+    data = await file.read(MAX_UPLOAD + 1)
+    if not data or len(data) > MAX_UPLOAD:
+        raise HTTPException(422, "The file is empty or larger than 10 MB.")
+    try:
+        doc = _ingest(data, suffix)
+    except Exception:  # noqa: BLE001 - any unreadable upload is the user's 422
+        raise HTTPException(422, "Could not read this file.") from None
+    sha = hashlib.sha256(data).hexdigest()
+    found = store.select("documents", content_sha256=sha)
+    if found:
+        document = found[0]
+    else:
+        store.upload("uploads", f"{sha}{suffix}", data, TYPES[suffix])
+        document = store.insert(
+            "documents",
+            {
+                "content_sha256": sha,
+                "filename": Path(file.filename or "").name,
+                "raw_text": doc.text,
+                "offset_ledger_json": [b.model_dump(mode="json") for b in doc.blocks],
+            },
+        )
+    job = store.insert("jobs", {"document_id": document["id"], "stage": "queued"})
+    background.add_task(run_job, store, llm, job["job_id"], document["id"], doc)
+    return {"job_id": job["job_id"], "document_id": document["id"]}
+
+
+# --- read ---------------------------------------------------------------------
+
+
+def _one(store: Store, table: str, key: str, value: str) -> Row:
+    try:
+        uuid.UUID(value)
+    except ValueError:
+        raise HTTPException(404, "Not found.") from None
+    rows = store.select(table, **{key: value})
+    if not rows:
+        raise HTTPException(404, "Not found.")
+    return rows[0]
+
+
+@app.get("/api/jobs/{job_id}")
+def job_status(job_id: str, store: StoreDep) -> dict[str, Any]:
+    job = _one(store, "jobs", "job_id", job_id)
+    return {
+        "job_id": job["job_id"],
+        "stage": job["stage"],
+        "progress_pct": job.get("progress_pct", 0),
+        "error_msg": job.get("error_msg"),
+        "care_plan_id": job.get("care_plan_id"),
+    }
+
+
+def _lines(plan: CarePlan, blocks: list[Row], en_out: Row, hi_out: Row) -> list[Row]:
+    """Every line of the plan in both languages, with its clause and the place
+    in the source text it came from. line_id is the clause id, plus ".2", ".3"
+    when one clause gives more than one line."""
+    where = {b["clause_id"]: b for b in blocks}
+    lines: list[Row] = []
+
+    def add(clause_id: str, kind: str, en: Row, hi: Row, **extra: Any) -> None:
+        n = sum(1 for ln in lines if ln["clause_id"] == clause_id)
+        block = where.get(clause_id)
+        lines.append(
+            {
+                "line_id": clause_id if n == 0 else f"{clause_id}.{n + 1}",
+                "clause_id": clause_id,
+                "kind": kind,
+                "en": en,
+                "hi": hi,
+                "source": {"start": block["start"], "end": block["end"]}
+                if block
+                else None,
+                **extra,
+            }
+        )
+
+    home = [m for m in plan.medicines if m.med_action != MedAction.IN_HOSPITAL_ONLY]
+    for m, en, hi in zip(home, en_out["medicines"], hi_out["medicines"], strict=True):
+        add(m.clause_id, "medicine", en, hi["display"])
+    for f, en, hi in zip(
+        plan.follow_ups, en_out["follow_ups"], hi_out["follow_ups"], strict=True
+    ):
+        add(f.clause_id, "follow_up", {"text": en}, {"text": hi})
+    shown = [
+        (w.clause_id, t)
+        for w in plan.warning_signs
+        for t in (w.trigger_condition, w.action)
+        if t
+    ]
+    shown += [(d.clause_id, as_read(d)) for d in plan.diet_activity]
+    for clause_id, text in shown:
+        en, hi = en_out["free_text"].get(text, text), hi_out["free_text"].get(text)
+        add(clause_id, "free_text", {"text": en}, {"text": hi}, source_text=text)
+    return lines
+
+
+def _plan_view(store: Store, row: Row) -> Row:
+    document = store.select("documents", id=row["document_id"])[0]
+    runs = store.select("verification_runs", care_plan_id=row["id"])
+    review = runs[-1]["layer_results_json"]["review"] if runs else []
+    plan = CarePlan.model_validate(row["canonical_json"])
+    return {
+        "id": row["id"],
+        "document_id": row["document_id"],
+        "version": row["version"],
+        "status": row["status"],
+        "needs_human_review": row["status"] == "needs_review",
+        "review": review,
+        "lines": _lines(
+            plan,
+            document["offset_ledger_json"] or [],
+            row["en_output_json"],
+            row["hi_output_json"],
+        ),
+        "document": {"filename": document["filename"], "text": document["raw_text"]},
+    }
+
+
+@app.get("/api/care-plans/{plan_id}")
+def get_plan(plan_id: str, store: StoreDep) -> Row:
+    return _plan_view(store, _one(store, "care_plans", "id", plan_id))
+
+
+# --- edit + publish -----------------------------------------------------------
+
+
+class Edit(BaseModel):
+    lang: Literal["en", "hi"]
+    field: str
+    text: Text
+    reviewer_name: Text
+    reason: str | None = None
+
+
+@app.patch("/api/care-plans/{plan_id}/clause/{line_id}")
+def edit_line(plan_id: str, line_id: str, edit: Edit, store: StoreDep) -> Row:
+    row = _one(store, "care_plans", "id", plan_id)
+    if row["status"] == "published":
+        raise HTTPException(409, "This plan is published and can no longer be edited.")
+    lines = _plan_view(store, row)["lines"]
+    line = next((ln for ln in lines if ln["line_id"] == line_id), None)
+    if line is None:
+        raise HTTPException(404, "No such line in this plan.")
+    if edit.field not in line[edit.lang]:
+        raise HTTPException(422, f"Field must be one of: {', '.join(line[edit.lang])}.")
+    before = line[edit.lang][edit.field]
+    out = row["en_output_json" if edit.lang == "en" else "hi_output_json"]
+    same_kind = [ln["line_id"] for ln in lines if ln["kind"] == line["kind"]]
+    i = same_kind.index(line_id)
+    if line["kind"] == "medicine" and edit.lang == "en":
+        out["medicines"][i][edit.field] = edit.text
+    elif line["kind"] == "medicine":
+        out["medicines"][i]["display"][edit.field] = edit.text
+        out["medicines"][i]["tts"][edit.field] = tts(edit.text)  # spoken text follows
+    elif line["kind"] == "follow_up":
+        out["follow_ups"][i] = edit.text
+    else:
+        out["free_text"][line["source_text"]] = edit.text
+    column = "en_output_json" if edit.lang == "en" else "hi_output_json"
+    store.update("care_plans", {column: out}, id=plan_id)
+    store.insert(
+        "review_audit_logs",
+        {
+            "care_plan_id": plan_id,
+            "reviewer_name": edit.reviewer_name,
+            "action": "edit",
+            "clause_id": line["clause_id"],
+            "before_text": before,
+            "after_text": edit.text,
+            "reason": edit.reason,
+        },
+    )
+    line[edit.lang][edit.field] = edit.text
+    return cast(Row, line)
+
+
+class Publish(BaseModel):
+    reviewer_name: Text
+    acknowledge_flags: bool = False
+    reason: str | None = None
+
+
+@app.post("/api/care-plans/{plan_id}/publish")
+def publish(plan_id: str, body: Publish, store: StoreDep) -> dict[str, str]:
+    row = _one(store, "care_plans", "id", plan_id)
+    if row["status"] == "published":
+        raise HTTPException(409, "Already published.")
+    if row["status"] == "needs_review" and not body.acknowledge_flags:
+        raise HTTPException(
+            422, "This plan has review flags: confirm you checked them."
+        )
+    store.update("care_plans", {"status": "published"}, id=plan_id)
+    store.insert(
+        "review_audit_logs",
+        {
+            "care_plan_id": plan_id,
+            "reviewer_name": body.reviewer_name,
+            "action": "publish",
+            "reason": body.reason,
+        },
+    )
+    return {"id": plan_id, "status": "published"}
+
+
+# --- fridge sheet -------------------------------------------------------------
+
+
+@app.get("/api/care-plans/{plan_id}/fridge-sheet.pdf")
+def fridge_sheet(plan_id: str, lang: Literal["en", "hi"], store: StoreDep) -> Response:
+    from caresetu.core.fridge import sheet_pdf  # needs WeasyPrint's libraries
+
+    row = _one(store, "care_plans", "id", plan_id)
+    en_out, hi_out = row["en_output_json"], row["hi_output_json"]
+    simple = {
+        t: (en, hi_out["free_text"].get(t)) for t, en in en_out["free_text"].items()
+    }
+    view = _plan_view(store, row)
+    review = (
+        [] if row["status"] == "published" else view["review"] or ["not published yet"]
+    )
+    result = Result(
+        plan=CarePlan.model_validate(row["canonical_json"]),
+        simple=cast(dict[str, tuple[str, str]], simple),
+        english=en_out,
+        hindi=hi_out,
+        issues=[],
+        review=review,
+        notes=[],
+        stats=Counter(),
+        readability=row["readability_json"] or [],
+    )
+    return Response(sheet_pdf(result, lang), media_type="application/pdf")
