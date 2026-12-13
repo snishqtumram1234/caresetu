@@ -1,0 +1,105 @@
+##### FAKE — HAND-WRITTEN TEST FIXTURE. NOT HACKATHON DATA. NOT CLINICAL ADVICE. #####
+                                                            Discharge Summary
+ Patient Name              : FAKE02                                             Age / Sex                        : 28 Y/ Female
+ Address                    :                                                   IPD No.                          :
+
+ UHID No.                       :                                                Discharge Date                     10/12/2026            12:40:
+
+ Mob No.                         :                                                                     Ward                                         :
+ Admission Date             : 06/12/2026            08:05                       Category                         :
+
+ Room No.                      :                                                Department                           :Gynaecology & Obstetrics
+ Doctor Incharge            :
+
+
+ICD CODE :
+    .Z3A.38
+
+
+FINAL DIAGNOSIS :
+    G2P1L1/38+1 WEEKS/PREV. LSCS/RH NEGATIVE
+    ELECTIVE LS CS DONE I/V/O PREV. LS CS ON 06/12/2026
+
+
+CHIEF COMPLAINTS & REASON FOR ADMISIION :
+    POG 38+1 WEEKS NOW ADMITTED HERE FOR ELECTIVE LSCS
+
+
+HISTORY :
+    OBS HISTORY-PREVIOUS LS CS IN 2023/ MALE CHILD
+
+
+LOCAL EXAMINATION :
+    CONSCIOUS -
+    PR: 84/MIN, BP: 110/70 MMHG, RR: 18/MIN, TEMP: AFEBRILE°F
+    CHEST -B/L CHEST CLEAR
+    ABDOMEN -P/A UTERUS TERM
+    CVS -S1 S2 HEARD
+    CNS -CONSCIOUS
+
+
+HOSPITAL COURSE & TREATMENT GIVEN :
+    A   28   YEARS   OLD   FEMALE   PATIENT   PRESENTED   IN   OUR   HOSPITAL   FOR   ELECTIVE   LS   CS.   PATIENT   WAS
+    MANAGED   SURGICALLY   HERE   WITH   LS   CS   ON   06/12/2026   AND   WITH   I/V   ANTIBIOTICS,PPI,   ANALGESICS
+    AND    ALL    OTHER    NECESSARY    SUPPORTIVE    MEASURES.    PATIENT    TOLERATED    WELL    TO    THE    TREATMENT
+    AND NOW BEING DISCHARGED IN HEMODYNAMICALLY STABLE CONDITION.
+    MOTHER BLOOD GROUP - O NEGATIVE
+    BABY BLOOD GROUP - O POSITIVE
+    INJ ANTI D 300MCG I/M GIVEN POST OPERATIVELY WITHIN 72 HOURS OF DELIVERY.
+    BABY DETAILS -
+    BABY GIRL
+    DATE 06/12/2026
+    TIME-10.12 AM
+    BIRTH WEIGHT-2.95KG
+
+
+SURGERY DETAILS :
+    SURGERY- ELECTIVE LSCS
+    ANAESTHESIA- S.A
+    INCISION- PFANNENSTIEL
+    BABY DELIVERED AS VERTEX- CRIED IMMEDIATELY
+    BABY HANDED OVER TO PAEDIATRICIAN
+    UTERINE INCISION SUTURED IN LAYERS.
+    ABDOMEN CLOSED IN LAYERS. STERILE DRESSING APPLIED.
+
+
+CONDITION AT DISCHARGE :
+    G.C STABLE
+    WOUND HEALTHY
+
+
+ADVISE ON DISCHARGE :
+    PLENTY OF FLUIDS.
+    HIGH PROTEIN DIET.
+    EXCLUSIVE BREAST FEEDING FOR 6 MONTHS.
+    AVOID COUGH, CONSTIPATION, LIFTING HEAVY WEIGHT.
+    LEG EXERCISES AND AMBULATION.
+    KEEP WOUND CLEAN AND DRY. DO NOT APPLY ANYTHING ON WOUND.
+    ABSTINENCE/CONTRACEPTION X6 WEEKS.
+    BABY - VITAMIN D3 DROPS 400 IU ONCE A DAY
+    BABY - FOLLOW VACCINATION SCHEDULE AS PER PAEDIATRICIAN
+
+
+FOLLOW UP DETAIL :
+    FOLLOW UP ON 13/12/2026 (POST OP DAY 7) FOR S/R IN OPD.
+    BABY - PAEDIATRIC OPD AFTER 1 WEEK.
+
+
+WHEN AND HOW TO OBTAIN EMERGENCY CARE :
+    PLEASE LOOK FOR FOLLOWING SIGNS & SYMPTOMS LIKE PAIN, SOAKAGE/PUS FROM WOUND, EXCESSIVE BLEEDING, FEVER > 100 F ETC.....
+    BABY - NOT FEEDING WELL, YELLOWISH SKIN, FEVER
+
+
+INVESTIGATION :
+    ( 2026-12-07 )
+    HAEMOGLOBIN (HB) 10.4, PLATELET COUNT 2.10, TOTAL LEUCOCYTE COUNT (TLC) 11200,
+
+
+
+    ADVICE ON DISCHARGE MEDICINE                            Dose         Frequency                Morning       Noon     Evening       Night       Days
+1            TAB CEPODEM                                    200MG        TWICE A DAY               Yes         No         No            Yes         5
+2            CAP. PAN D                                     40MG         ONCE A DAY                Yes         No         No            No          5
+3            TAB. OROFER XT                                 1 TAB        ONCE A DAY                No          Yes        No            No
+4            TAB. SHELCAL                                   500MG        ONCE A DAY                No          No         No            Yes         30
+5            SYP. DUPHALAC                                  15 ML        IF CONSTIPATION           No          No         No            Yes         0
+6            TAB DOLO                                       650MG        IF REQUIRED               No          No         No            No          0
