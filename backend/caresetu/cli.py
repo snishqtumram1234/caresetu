@@ -1,6 +1,6 @@
 """Command line: run the pipeline over many summaries, then score the results.
 
-    python -m caresetu.cli run --input <dir|file|batch.json> ... --out <dir> [--ids dev] [--no-llm]
+    python -m caresetu.cli run --input <dir|file|batch.json> ... --out <dir> [--ids dev] [--no-llm] [--pdf]
     python -m caresetu.cli score --pred <dir> [--ids dev] [--verbose]
 
 run writes <id>.json (a CarePlan) per document, <id>.out.json (the checked
@@ -8,7 +8,8 @@ English and Hindi lines, simplified free text, problems found, readability) and
 <id>.review.json listing what a human must check. A document that fails gets
 <id>.error.json and the batch keeps going. --no-llm uses the rules alone (no
 key, no limits; free text is shown as written). score compares <id>.json files
-with the synthetic answer keys (our scorer, not evaluate.py).
+with the synthetic answer keys (our scorer, not evaluate.py). --pdf also writes
+the A4 fridge sheets <id>.en.pdf and <id>.hi.pdf.
 """
 
 import argparse
@@ -74,7 +75,9 @@ def lines_json(result: Result) -> str:
     )
 
 
-def run(inputs: list[Path], out: Path, ids: str | None, llm: LLM | None) -> int:
+def run(
+    inputs: list[Path], out: Path, ids: str | None, llm: LLM | None, pdf: bool = False
+) -> int:
     docs = [d for p in inputs for d in load_inputs(p)]
     if ids is not None:
         keep = split_ids(ids)
@@ -84,7 +87,14 @@ def run(inputs: list[Path], out: Path, ids: str | None, llm: LLM | None) -> int:
     stats: Counter[str] = Counter()
     grades: list[float] = []
     for n, (doc_id, doc) in enumerate(docs, start=1):
-        for old in ("json", "out.json", "review.json", "error.json"):  # earlier run
+        for old in (
+            "json",
+            "out.json",
+            "review.json",
+            "error.json",
+            "en.pdf",
+            "hi.pdf",
+        ):
             (out / f"{doc_id}.{old}").unlink(missing_ok=True)
         try:
             plan, plan_review = hybrid(doc, llm)
@@ -103,6 +113,11 @@ def run(inputs: list[Path], out: Path, ids: str | None, llm: LLM | None) -> int:
             plan.model_dump_json(indent=2), encoding="utf-8"
         )
         (out / f"{doc_id}.out.json").write_text(lines_json(result), encoding="utf-8")
+        if pdf:
+            from caresetu.core.fridge import sheet_pdf  # needs WeasyPrint's libraries
+
+            for lang in ("en", "hi"):
+                (out / f"{doc_id}.{lang}.pdf").write_bytes(sheet_pdf(result, lang))
         stats += result.stats
         grades += [float(r["en_grade"]) for r in result.readability]  # type: ignore[arg-type]
         review = result.review
@@ -154,6 +169,7 @@ def main(argv: Sequence[str] | None = None, llm: LLM | None = None) -> int:
     run_cmd.add_argument("--out", type=Path, required=True)
     run_cmd.add_argument("--ids", choices=["dev", "holdout"])
     run_cmd.add_argument("--no-llm", action="store_true", help="rules only")
+    run_cmd.add_argument("--pdf", action="store_true", help="write fridge sheets")
     score_cmd = commands.add_parser(
         "score", help="score plans against the synthetic keys"
     )
@@ -171,7 +187,7 @@ def main(argv: Sequence[str] | None = None, llm: LLM | None = None) -> int:
 
         groq, model_id = groq_from_env()
         llm = cached(groq, model_id, CACHE)
-    return run(args.input, args.out, args.ids, llm)
+    return run(args.input, args.out, args.ids, llm, args.pdf)
 
 
 if __name__ == "__main__":
