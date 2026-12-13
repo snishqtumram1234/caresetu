@@ -19,6 +19,7 @@ What it can and cannot see:
 """
 
 import re
+import unicodedata
 from dataclasses import dataclass
 
 from caresetu.core.english import follow_up_line, medicine_lines
@@ -144,6 +145,8 @@ def _medicine_facts(doc: Document, plan: CarePlan) -> list[Issue]:
                 out.append(
                     Issue(FREQUENCY_CHANGED, cid, f"frequency {m.frequency_text!r}, table says {row.frequency_text!r}")
                 )
+            if m.timing != row.timing:
+                out.append(Issue(INVENTED, cid, f"timing {m.timing!r}, table says {row.timing!r}"))
             if (m.duration_days, m.duration_text) != (row.duration_days, row.duration_text):
                 out.append(
                     Issue(DURATION_CHANGED, cid, f"days {m.duration_text!r}, table says {row.duration_text!r}")
@@ -155,6 +158,7 @@ def _medicine_facts(doc: Document, plan: CarePlan) -> list[Issue]:
                 (m.dose_quantity, DOSE_CHANGED),
                 (m.frequency_text, FREQUENCY_CHANGED),
                 (m.duration_text, DURATION_CHANGED),
+                (m.timing, INVENTED),
             ):
                 if value and not _written_in(value, block):
                     out.append(Issue(kind, cid, f"{value!r} not written in its block"))
@@ -179,6 +183,8 @@ def _compare(out: list[Issue], cid: str, lang: str, want: dict[str, str], got: d
         if w == g:
             continue
         kind = FIELD_KIND.get(key, LINE_CHANGED)
+        if w is None or (g is not None and w in g):  # text added to the line
+            kind = INVENTED
         out.append(Issue(kind, cid, f"{lang} {key} is {g!r}, the plan gives {w!r}"))
 
 
@@ -213,10 +219,171 @@ def _lines(
     return out
 
 
+# Timing and meal words: an instruction the source must already give.
+EN_CONCEPTS = {
+    "MORNING": r"\bMORNING",
+    "NOON": r"\b(?:AFTER)?NOON\b|\bLUNCH",
+    "EVENING": r"\bEVENING",
+    "NIGHT": r"\bNIGHT|\bBEDTIME|\bDINNER",
+    "BREAKFAST": r"\bBREAKFAST",
+    "FOOD": r"\bFOODS?\b|\bMEALS?\b|\bLUNCH|\bDINNER",
+    "EMPTY STOMACH": r"\bEMPTY STOMACH",
+    "BEFORE": r"\bBEFORE\b",
+    "AFTER": r"\bAFTER\b",
+    "ONCE": r"\bONCE\b",
+    "TWICE": r"\bTWICE\b",
+    "THRICE": r"\bTHRICE\b|\bTHREE TIMES\b",
+}
+# Devanagari has no \b that Python's re handles well: plain substrings.
+HI_CONCEPTS = {
+    "MORNING": "सुबह",
+    "NOON": "दोपहर",
+    "EVENING": "शाम",
+    "NIGHT": "रात",
+    "BREAKFAST": "नाश्त",
+    "FOOD": "खाना|खाने|भोजन",
+    "EMPTY STOMACH": "खाली पेट",
+    "BEFORE": "पहले",
+    "AFTER": "बाद",
+    "ONCE": "एक बार",
+    "TWICE": "दो बार",
+    "THRICE": "तीन बार",
+}
+# Negation, plus words that stop or limit; counted in the English text.
+NEGATION_EN_WORDS = re.compile(
+    r"\b(?:NOT|NO|NEVER|AVOID\w*|DON'?T|CANNOT|CAN'?T|STOP\w*|WITHOUT|RESTRICT\w*|LIMIT\w*)\b"
+)
+STOPWORDS = frozenset(
+    "A AN THE AND OR TO OF IN ON AT FOR WITH BY FROM AS SO IF THEN THAN YOU YOUR "
+    "IT ITS IS ARE BE BEEN WAS WERE THIS THAT THESE THOSE ANY ALL EVERY EACH DO "
+    "DOES DON CAN T S PLEASE VERY ALSO THING THINGS".split()
+)
+# Plain-language words allowed when the source has one of the listed words.
+_PLAIN = {
+    "MEDICINE": "MEDICATION MED DRUG TAB TABLET",
+    "TABLET": "TAB",
+    "FAST": "BRISK",
+    "DAY": "DAILY",
+    "BLOOD": "GRBS RBS FBS PPBS GLUCOSE",
+    "SUGAR": "GRBS RBS FBS PPBS GLUCOSE",
+    "CHECK": "MONITOR INSPECT RECORD",
+    "LIMIT": "RESTRICT RESTRICTION",
+    "WAIT": "GAP",
+    "MINUTE": "MIN MINS",
+    "HOUR": "HR HRS",
+    "HARD": "STRENUOUS HEAVY",
+    "PUT": "APPLY",
+    "STITCH": "SUTURE",
+    "SIT": "SITZ",
+    "THREE": "THRICE",
+    "TWO": "TWICE",
+    "ONE": "ONCE",
+    "TIME": "ONCE TWICE THRICE",
+    "BREATH": "SOB DYSPNOEA BREATHLESSNESS",
+    "BREATHLESS": "SOB DYSPNOEA BREATHLESSNESS",
+    "SHORTNESS": "SOB DYSPNOEA",
+    "DOCTOR": "CONSULT CONSULTING PHYSICIAN OPD CARDIOLOGIST",
+    "HEART": "CARDIOLOGIST CARDIAC CARDIOLOGY",
+    "ASK": "CONSULT CONSULTING",
+    "EAT": "DIET FOOD MEAL",
+    "HOSPITAL": "OPD EMERGENCY CASUALTY",
+}
+
+
+def _stem(word: str) -> str:
+    """Rough English stem, used on both sides: WALKING/WALK, MINUTES/MINUTE."""
+    for suffix in ("ING", "ED", "LY", "S"):
+        if word.endswith(suffix) and len(word) - len(suffix) >= 3:
+            word = word[: -len(suffix)]
+            break
+    if len(word) > 3 and word[-1] == word[-2]:
+        word = word[:-1]
+    return word.rstrip("E") or word
+
+
+PLAIN = {_stem(k): {_stem(v) for v in vs.split()} for k, vs in _PLAIN.items()}
+
+
+def _hindi(text: str) -> str:
+    return unicodedata.normalize("NFC", text)
+
+
+def _facts(text: str) -> tuple[list[str], int, int]:
+    return sorted(NUMBER.findall(text)), text.count("<"), text.count(">")
+
+
+def _concepts(text: str, table: dict[str, str]) -> set[str]:
+    return {name for name, pattern in table.items() if re.search(pattern, text)}
+
+
+def _new_words(text: str, source: str) -> list[str]:
+    known = {_stem(w) for w in re.findall("[A-Z]+", source)}
+    new = []
+    for word in re.findall("[A-Z]+", text):
+        if word in STOPWORDS or NEGATION_EN_WORDS.fullmatch(word):
+            continue
+        stem = _stem(word)
+        if stem not in known and not PLAIN.get(stem, set()) & known:
+            new.append(word.lower())
+    return list(dict.fromkeys(new))
+
+
+def _concept_diff(out: list[Issue], cid: str, lang: str, got: set[str], source: set[str]) -> None:
+    if got - source:
+        out.append(Issue(INVENTED, cid, f"{lang} adds {', '.join(sorted(got - source))}"))
+    if source - got:
+        out.append(Issue(MISSING, cid, f"{lang} drops {', '.join(sorted(source - got))}"))
+
+
 def free_text_issues(
     clause_id: str, source: str, en: str, hi: str | None
 ) -> list[Issue]:
-    return []
+    """A rewrite of one source text (English, and Hindi when given)."""
+    out: list[Issue] = []
+    src, en_up = _norm(source), _norm(en)
+    if _facts(en_up) != _facts(src):
+        out.append(Issue(NUMBER_CHANGED, clause_id, f"English numbers or < > differ: {en}"))
+    src_concepts = _concepts(src, EN_CONCEPTS)
+    _concept_diff(out, clause_id, "English", _concepts(en_up, EN_CONCEPTS), src_concepts)
+    new = _new_words(en_up, src)
+    if new:
+        out.append(Issue(INVENTED, clause_id, f"English words not in the source: {', '.join(new)}"))
+    if hi is not None:
+        _concept_diff(out, clause_id, "Hindi", _concepts(_hindi(hi), HI_CONCEPTS), src_concepts)
+    return out
+
+
+def _free_text(plan: CarePlan, simple: dict[str, tuple[str, str]]) -> list[Issue]:
+    """The plan's own free text against its quotes (items from one block are
+    joined, so a split instruction is compared whole), then each simplified
+    text against the plan text it rewrites."""
+    out: list[Issue] = []
+    texts: dict[str, list[str]] = {}
+    quotes: dict[str, list[str]] = {}
+    sources: dict[str, str] = {}
+    for cid, quote, parts in [
+        *((d.clause_id, d.raw_quote, [d.instruction]) for d in plan.diet_activity),
+        *(
+            (w.clause_id, w.raw_quote, [w.trigger_condition, *([w.action] if w.action else [])])
+            for w in plan.warning_signs
+        ),
+    ]:
+        texts.setdefault(cid, []).extend(parts)
+        quotes.setdefault(cid, []).append(quote)
+        sources.update(dict.fromkeys(parts, cid))
+    for cid, parts in texts.items():
+        quote = " ".join(dict.fromkeys(quotes[cid]))
+        out += free_text_issues(cid, quote, " ".join(parts), None)
+    for m in plan.medicines:
+        if m.conditional_note:
+            sources.setdefault(m.conditional_note, m.clause_id)
+    for source, (en, hi) in simple.items():
+        cid = sources.get(source)
+        if cid is None:
+            out.append(Issue(INVENTED, "", f"simplified text has no source in the plan: {source}"))
+        else:
+            out += free_text_issues(cid, source, en, hi)
+    return out
 
 
 def check(
@@ -234,4 +401,5 @@ def check(
         *_omission(doc, plan, en_medicines, en_follow_ups, hi_medicines, hi_follow_ups),
         *_medicine_facts(doc, plan),
         *_lines(plan, simple, en_medicines, en_follow_ups, hi_medicines, hi_follow_ups),
+        *_free_text(plan, simple),
     ]
