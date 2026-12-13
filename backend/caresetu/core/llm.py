@@ -1,4 +1,4 @@
-"""The Gemini client and the on-disk cache for LLM replies.
+"""The Groq client and the on-disk cache for LLM replies.
 
 Each reply is cached by sha256(model id + full prompt). The prompt holds the
 source blocks and the prompt rules (versioned by extract.PROMPT_VERSION), so a
@@ -10,30 +10,30 @@ import os
 from pathlib import Path
 
 from dotenv import load_dotenv
-from google import genai
-from google.genai import types
+from groq import Groq
 
 from caresetu.core.extract import LLM, PROMPT_VERSION
 
 
-def gemini_from_env() -> tuple[LLM, str]:
-    """A Gemini caller and its model id, from GEMINI_API_KEY and GEMINI_MODEL in .env."""
+def groq_from_env() -> tuple[LLM, str]:
+    """A Groq caller and its model id, from GROQ_API_KEY and GROQ_MODEL in .env."""
     load_dotenv()
-    key, model = os.environ.get("GEMINI_API_KEY"), os.environ.get("GEMINI_MODEL")
+    key, model = os.environ.get("GROQ_API_KEY"), os.environ.get("GROQ_MODEL")
     if not key or not model:
-        raise RuntimeError(
-            "Set GEMINI_API_KEY and GEMINI_MODEL in .env (see .env.example)"
-        )
-    client = genai.Client(api_key=key)
-    config = types.GenerateContentConfig(
-        response_mime_type="application/json", temperature=0
-    )
+        raise RuntimeError("Set GROQ_API_KEY and GROQ_MODEL in .env (see .env.example)")
+    # The SDK waits and retries on "rate limit" (429) and server errors.
+    client = Groq(api_key=key, max_retries=5)
 
     def call(prompt: str) -> str:
-        reply = client.models.generate_content(
-            model=model, contents=prompt, config=config
+        reply = client.chat.completions.create(
+            model=model,
+            messages=[{"role": "user", "content": prompt}],
+            temperature=0,
+            # Free tier allows 8,000 tokens a minute: keep the hidden reasoning short.
+            reasoning_effort="low",
+            response_format={"type": "json_object"},
         )
-        return reply.text or ""
+        return reply.choices[0].message.content or ""
 
     return call, model
 
