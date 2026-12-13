@@ -3,22 +3,29 @@
     python -m caresetu.cli run --input <dir|file|batch.json> ... --out <dir> [--ids dev] [--no-llm]
     python -m caresetu.cli score --pred <dir> [--ids dev] [--verbose]
 
-run writes <id>.json (a CarePlan) per document, plus <id>.review.json listing
-what a human must check. A document that fails gets <id>.error.json and the
-batch keeps going. --no-llm uses the rules alone (no key, no limits). score compares <id>.json files with the
-synthetic answer keys (our scorer, not evaluate.py).
+run writes <id>.json (a CarePlan) per document, <id>.out.json (the checked
+English and Hindi lines, simplified free text, problems found, readability) and
+<id>.review.json listing what a human must check. A document that fails gets
+<id>.error.json and the batch keeps going. --no-llm uses the rules alone (no
+key, no limits; free text is shown as written). score compares <id>.json files
+with the synthetic answer keys (our scorer, not evaluate.py).
 """
 
 import argparse
 import json
 import sys
+from collections import Counter
 from collections.abc import Sequence
+from dataclasses import asdict
 from pathlib import Path
 
 from caresetu.core.extract import LLM
 from caresetu.core.hybrid import hybrid
 from caresetu.core.ingest import Document, ingest_file, ingest_text
+from caresetu.core.readability import EN_TARGET
+from caresetu.core.repair import Result, finish
 from caresetu.core.schema import CarePlan
+from caresetu.core.simplify import free_texts
 from caresetu.score import score_doc, summarize
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -44,6 +51,29 @@ def split_ids(name: str) -> set[str]:
     return set(split[name])
 
 
+def lines_json(result: Result) -> str:
+    free_text = []
+    for text in free_texts(result.plan):
+        en, hi = result.simple.get(text, (text, None))
+        free_text.append({"source": text, "en": en, "hi": hi})
+    return json.dumps(
+        {
+            "needs_human_review": result.needs_human_review,
+            "review": result.review,
+            "notes": result.notes,
+            "issues": [asdict(i) for i in result.issues],
+            "english": result.english,
+            "hindi": result.hindi,
+            # hi None: not simplified, the source text is shown as written
+            "free_text": free_text,
+            "readability": result.readability,
+            "repair": dict(result.stats),
+        },
+        ensure_ascii=False,
+        indent=2,
+    )
+
+
 def run(inputs: list[Path], out: Path, ids: str | None, llm: LLM | None) -> int:
     docs = [d for p in inputs for d in load_inputs(p)]
     if ids is not None:
@@ -51,11 +81,14 @@ def run(inputs: list[Path], out: Path, ids: str | None, llm: LLM | None) -> int:
         docs = [d for d in docs if d[0] in keep]
     out.mkdir(parents=True, exist_ok=True)
     failed = reviews = 0
+    stats: Counter[str] = Counter()
+    grades: list[float] = []
     for n, (doc_id, doc) in enumerate(docs, start=1):
-        for old in ("json", "review.json", "error.json"):  # from an earlier run
+        for old in ("json", "out.json", "review.json", "error.json"):  # earlier run
             (out / f"{doc_id}.{old}").unlink(missing_ok=True)
         try:
-            plan, review = hybrid(doc, llm)
+            plan, plan_review = hybrid(doc, llm)
+            result = finish(doc, plan, plan_review, llm)
         except Exception as err:  # noqa: BLE001 - one bad document must not stop 2,000
             failed += 1
             error = {"error": f"{type(err).__name__}: {err}"}
@@ -69,6 +102,10 @@ def run(inputs: list[Path], out: Path, ids: str | None, llm: LLM | None) -> int:
         (out / f"{doc_id}.json").write_text(
             plan.model_dump_json(indent=2), encoding="utf-8"
         )
+        (out / f"{doc_id}.out.json").write_text(lines_json(result), encoding="utf-8")
+        stats += result.stats
+        grades += [float(r["en_grade"]) for r in result.readability]  # type: ignore[arg-type]
+        review = result.review
         if review:
             reviews += 1
             (out / f"{doc_id}.review.json").write_text(
@@ -79,6 +116,10 @@ def run(inputs: list[Path], out: Path, ids: str | None, llm: LLM | None) -> int:
     print(
         f"{len(docs) - failed}/{len(docs)} documents written to {out}, {reviews} need review"
     )
+    print("repair:", ", ".join(f"{k} {v}" for k, v in sorted(stats.items())) or "none")
+    if grades:
+        easy = sum(g <= EN_TARGET for g in grades)
+        print(f"readability: {easy}/{len(grades)} simplified lines at Class 8 or below")
     return 1 if failed else 0
 
 
