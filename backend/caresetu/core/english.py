@@ -3,8 +3,13 @@
 ASSUMPTION: evaluate.py is not released. The wording follows the phrase bank in
 docs/spec.pdf ("once daily", not "OD"); if evaluate.py wants other strings, only
 the dicts below change. Doses, dates and source text are copied as written: no
-unit is ever added and nothing unstated is filled in.
+unit is ever added and nothing unstated is filled in. Only the unit words in a
+dose are made plain ("1 TAB" -> "1 tablet"); numbers never change. A tablet dose
+given only in mg is never turned into a count (that would need the tablet's
+strength): the line says the count is not written.
 """
+
+import re
 
 from caresetu.core.schema import (
     CarePlan,
@@ -47,6 +52,51 @@ SUBJECT = {
     Subject.BABY: "For baby: ",
 }
 SLOTS = {"Morning", "Noon", "Evening", "Night"}
+# A unit in a dose, with the number before it if any ("2 PUFFS", "1/2 TAB").
+DOSE_UNIT = re.compile(
+    r"(?:([0-9]+(?:\.[0-9]+)?(?:/[0-9]+)?)\s*)?(?<![A-Z])"
+    r"(TABS?|CAPS?|PUFFS?|UNITS?|DROPS?|SPRAYS?|ML|MG|MCG|GM|IU)(?![A-Z])"
+)
+COUNT_UNITS = {"TAB", "TABS", "CAP", "CAPS", "PUFF", "PUFFS", "UNIT", "UNITS"}
+COUNT_UNITS |= {"DROP", "DROPS", "SPRAY", "SPRAYS", "ML"}
+UNIT = {  # (one, many)
+    "TAB": ("tablet", "tablets"),
+    "CAP": ("capsule", "capsules"),
+    "PUFF": ("puff", "puffs"),
+    "UNIT": ("unit", "units"),
+    "DROP": ("drop", "drops"),
+    "SPRAY": ("spray", "sprays"),
+    "ML": ("ml", "ml"),
+    "MG": ("mg", "mg"),
+    "MCG": ("mcg", "mcg"),
+    "GM": ("g", "g"),
+    "IU": ("IU", "IU"),
+}
+MG_ONLY = {
+    "tablet": "(number of tablets not written)",
+    "capsule": "(number of capsules not written)",
+}
+
+
+def unit_key(unit: str) -> str:
+    """TABS -> TAB, PUFFS -> PUFF; ML, MG and the like stay."""
+    return unit[:-1] if unit.endswith("S") and unit[:-1] in UNIT else unit
+
+
+def mg_only(m: Medicine) -> bool:
+    """A tablet/capsule dose given in mg (or mcg, g) with no count of tablets."""
+    units = {found[2] for found in DOSE_UNIT.finditer(m.dose_quantity or "")}
+    return m.dose_form in MG_ONLY and bool(units) and not units & COUNT_UNITS
+
+
+def dose_words(dose: str) -> str:
+    def plain(found: re.Match[str]) -> str:
+        number, unit = found[1], UNIT[unit_key(found[2])]
+        if number is None:
+            return unit[0]
+        return f"{number} {unit[0] if number == '1' or '/' in number else unit[1]}"
+
+    return DOSE_UNIT.sub(plain, dose)
 
 
 def _when(m: Medicine) -> str:
@@ -75,7 +125,8 @@ def _note(m: Medicine) -> str:
     parts = [m.conditional_note] if m.conditional_note else []
     for t in m.taper_phases:
         freq = FREQUENCY[t.frequency_code] if t.frequency_code else ""
-        parts.append(", ".join(filter(None, [f"Days {t.days}: {t.dose}", freq])))
+        dose = dose_words(t.dose)
+        parts.append(", ".join(filter(None, [f"Days {t.days}: {dose}", freq])))
     return "; ".join(parts)
 
 
@@ -84,7 +135,10 @@ def medicine_lines(m: Medicine) -> dict[str, str]:
     if m.dose_quantity is None:
         how_much = NOT_SPECIFIED
     else:
-        how_much = f"{verb} {m.dose_quantity}" if verb else m.dose_quantity
+        dose = dose_words(m.dose_quantity)
+        how_much = f"{verb} {dose}" if verb else dose
+        if mg_only(m):
+            how_much += " " + MG_ONLY[m.dose_form or ""]
     return {
         "action": ACTION[m.med_action],
         "what": SUBJECT[m.patient_subject] + m.drug_name_source,

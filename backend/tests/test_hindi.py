@@ -117,14 +117,14 @@ def test_stop_uses_the_spec_wording() -> None:
 )
 def test_verb_follows_dose_form(form: str, verb: str) -> None:
     assert hi(med(dose_form=form, dose_quantity="2 PUFFS"))["how_much"] == (
-        f"2 PUFFS {verb}"
+        f"2 (दो) पफ {verb}"
     )
 
 
 def test_drug_name_and_dose_are_copied_as_written() -> None:
     lines = hi(med(dose_form=None, dose_quantity="14 UNITS - 0 - 10 UNITS"))
     assert lines["what"] == "TAB. PANTOCID 40 MG"
-    assert lines["how_much"] == "14 UNITS - 0 - 10 UNITS"
+    assert lines["how_much"] == "14 यूनिट - 0 - 10 (दस) यूनिट"
 
 
 def test_full_line() -> None:
@@ -134,7 +134,7 @@ def test_full_line() -> None:
     assert lines == {
         "action": "यह दवाई शुरू करें",
         "what": "TAB. PANTOCID 40 MG",
-        "how_much": "1 TAB खाएं",
+        "how_much": "1 (एक) गोली खाएं",
         "when": "दिन में दो बार, खाना खाने के बाद (सुबह, रात)",
         "how_long": "30 दिन तक",
         "note": "",
@@ -193,7 +193,7 @@ def test_note_uses_the_simplified_hindi_when_given() -> None:
         {"IF FEVER > 100 F": "बुखार 100 F से ऊपर हो तो"},
         review,
     )
-    assert lines["note"] == "बुखार 100 F से ऊपर हो तो; दिन 1-3: 30 MG, दिन में एक बार"
+    assert lines["note"] == "बुखार 100 F से ऊपर हो तो; दिन 1-3: 30 मिलीग्राम, दिन में एक बार"
     assert review == []
 
 
@@ -250,7 +250,7 @@ def test_plan_skips_in_hospital_only_and_gives_display_and_tts() -> None:
     medicines, _, _ = hindi_plan(plan, {})
     assert len(medicines) == 1
     line = medicines[0]
-    assert line["display"]["how_much"] == "1 TAB खाएं"
+    assert line["display"]["how_much"] == "1 (एक) गोली खाएं"
     assert line["tts"]["how_much"] == "1 गोली खाएं"
 
 
@@ -284,3 +284,36 @@ def test_frequency_cell_that_only_repeats_the_timing_is_not_repeated() -> None:
     )
     assert lines["when"] == "नाश्ते से पहले (सुबह)"
     assert review == []
+
+
+@pytest.mark.parametrize(
+    ("dose", "words"),
+    [
+        ("1 TAB", "1 (एक) गोली"),
+        ("2 TAB", "2 (दो) गोली"),
+        ("1/2 TAB", "1/2 गोली"),
+        ("2 PUFFS", "2 (दो) पफ"),
+        ("8 UNITS", "8 (आठ) यूनिट"),
+        ("5 ML", "5 (पाँच) मिलीलीटर"),
+        ("16 UNITS", "16 यूनिट"),
+        ("2 SPRAYS EACH NOSTRIL", "2 (दो) स्प्रे EACH NOSTRIL"),
+    ],
+)
+def test_dose_in_hindi_words(dose: str, words: str) -> None:
+    assert hi(med(dose_form=None, dose_quantity=dose))["how_much"] == words
+
+
+def test_mg_only_tablet_dose_is_never_turned_into_a_count_hi() -> None:
+    assert hi(med(dose_quantity="40 MG"))["how_much"] == (
+        "40 मिलीग्राम खाएं (कितनी गोली, यह नहीं लिखा)"
+    )
+    caps = hi(med(dose_form="capsule", dose_quantity="100 MG"))["how_much"]
+    assert caps.endswith("(कितने कैप्सूल, यह नहीं लिखा)")
+
+
+def test_number_words_are_not_spoken_twice() -> None:
+    assert tts("1 (एक) गोली खाएं") == "1 गोली खाएं"
+
+
+def test_every_number_word_is_one_to_ten() -> None:
+    assert sorted(hindi_phrases.NUMBER_WORD) == sorted(str(n) for n in range(1, 11))
