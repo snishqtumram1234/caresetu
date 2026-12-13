@@ -116,6 +116,9 @@ open questions listed for the team (not guessed).
    fields stay `null` → verify: fail, then pass.
 2. Prompt with gold-dev few-shot examples (never holdout) → verify: holdout ids
    not referenced anywhere.
+   *Team decision 2026-12-13: zero-shot for now. The synthetic answer keys lack
+   clause ids, category and frequency code, so few-shot waits for the real gold
+   examples on hackathon day. `synthetic/split.json` exists (35 dev / 15 holdout).*
 3. Disk cache → verify: second run makes zero API calls.
 4. One real-API test marked `live`, skipped by default.
 **Done when:** all checks pass; live test passes on 3 real summaries.
