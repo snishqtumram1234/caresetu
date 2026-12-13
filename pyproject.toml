@@ -7,6 +7,7 @@ dependencies = [
     "groq>=1.0",
     "pydantic>=2",
     "pymupdf>=1.24",
+    "pyphen>=0.14",
     "python-dotenv>=1.0",
     "weasyprint>=66",
 ]
@@ -46,5 +47,5 @@ mypy_path = "backend"
 explicit_package_bases = true
 
 [[tool.mypy.overrides]]
-module = ["weasyprint", "weasyprint.*"]
+module = ["weasyprint", "weasyprint.*", "pyphen"]
 ignore_missing_imports = true
