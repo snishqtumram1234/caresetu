@@ -1,7 +1,7 @@
 """Hindi phrase bank for the code-built lines (no LLM).
 
-DRAFT: written by Claude, NOT yet checked by a native Hindi speaker on the team.
-Chunk 7 is not done until it is. Keys match the dicts in english.py. Digits stay
+Drafted by Claude; checked by a team member on 2026-12-13 (no changes). Any
+change here needs the same check again. Keys match the dicts in english.py. Digits stay
 0-9 so every number can be compared with the English line.
 """
 
