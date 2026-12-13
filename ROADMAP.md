@@ -107,6 +107,10 @@ open questions listed for the team (not guessed).
 
 ## Phase B — Core engine (CLI only, no website)
 
+*Team decision 2026-12-13: Feature 1 is now hybrid (`core/rules.py` +
+`core/hybrid.py`), added after Chunk 5 to fit free LLM quotas and to copy doses
+by code. Scores in `docs/scores.md`.*
+
 ### [x] Chunk 4 — Feature 1: LLM extraction
 **Goal:** blocks → valid CarePlan JSON, nothing invented.
 **Before coding:** confirm LLM provider/model and that the key is in `.env`.

@@ -37,3 +37,33 @@ What is behind the numbers:
 
 A partial run on `gemini-3.8-flash` (15 of 35, daily quota hit) gave 71/76; it
 is not comparable and not a baseline.
+
+## Python rules (2026-12-13)
+
+- Code: `a9b0220`, same 35 dev summaries, `run --no-llm` (no model, no key)
+- **151/163 key medicines fully correct (92.6%)**
+
+| Error | Baseline | Rules only |
+|---|---|---|
+| missing_medicine | 14 | 11 |
+| wrong_action | 14 | 0 |
+| wrong_frequency | 3 | 0 |
+| wrong_dose | 2 | 1 |
+| invented_medicine | 2 | 0 |
+| missing_warning | 6 | 0 |
+| missing_follow_up | 2 | 0 |
+| missing_advice | 8 | 142 (all advice: needs the model) |
+
+- The missing medicines are ones written only in sentences (e.g. STOP), which
+  need the model. Every rules-only plan is marked for review.
+- The rules' frequency words were chosen after reading the dev tables, and these
+  synthetic tables are far cleaner than the real PDFs. Holdout untouched.
+
+### Hybrid: not measured yet
+
+Groq's daily limit allowed the model on only 4 of 35 (FAKE0001–0004), giving
+151/163 again with 126 missing advice. Rerun
+`python -m caresetu.cli run ... --ids dev` when the quota is back.
+Seen in those 4: on FAKE0001 the model reported the STOP medicine as a table
+note instead of `other_medicines`, so it was missed (the plan was marked for
+review). The prompt needs fixing before the next run.

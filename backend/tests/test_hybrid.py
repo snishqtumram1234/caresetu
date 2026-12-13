@@ -1,0 +1,197 @@
+import json
+from pathlib import Path
+
+import pytest
+
+from caresetu.core.hybrid import build_leftover_prompt, hybrid
+from caresetu.core.ingest import ingest_file, ingest_text
+from caresetu.core.rules import parse_frequency, table_medicines
+from caresetu.core.schema import Frequency, MedAction, Subject
+
+SAMPLES = Path(__file__).resolve().parents[2] / "data" / "Discharge Summary Sample"
+
+SUMMARY = """HOSPITAL COURSE & TREATMENT GIVEN :
+TAB. GLIMEPIRIDE 1MG WAS STOPPED DUE TO LOW SUGAR.
+
+ADVISE ON DISCHARGE :
+- DO NOT SMOKE.
+
+FOLLOW UP DETAIL :
+REVIEW AFTER 7 DAYS IN CARDIOLOGY OPD.
+
+WHEN AND HOW TO OBTAIN EMERGENCY CARE :
+PLEASE LOOK FOR FOLLOWING SIGNS & SYMPTOMS LIKE
+- CHEST PAIN
+- RBS < 70 MG/DL
+
+INVESTIGATION :
+TROP I POSITIVE
+
+ADVICE ON DISCHARGE MEDICINE :
+S.NO | MEDICINE | DOSE | FREQUENCY | MORNING | NOON | EVENING | NIGHT | DAYS
+1 | TAB. DOLO 650 | 1 TAB | SOS (IF FEVER > 100 F) | NO | NO | NO | NO | 0
+2 | TAB. PAN 40 | 1 TAB | OD (BEFORE BREAKFAST) | YES | NO | NO | NO | 15
+"""
+
+
+def block_id(text: str, needle: str) -> str:
+    return next(b.clause_id for b in ingest_text(text).blocks if needle in b.raw_text)
+
+
+def reply(**parts: object) -> str:
+    empty: dict[str, object] = {
+        "row_notes": [],
+        "other_medicines": [],
+        "warning_signs": [],
+        "diet_activity": [],
+        "follow_ups": [],
+    }
+    return json.dumps(empty | parts)
+
+
+@pytest.mark.parametrize(
+    ("text", "code", "timing", "prn"),
+    [
+        ("OD", Frequency.OD, None, False),
+        ("ONCE A DAILY", Frequency.OD, None, False),
+        ("TWICE ADAY", Frequency.BD, None, False),
+        ("THRICE A DAY", Frequency.TDS, None, False),
+        ("AT NIGHT", Frequency.HS, None, False),
+        ("QID", Frequency.QID, None, False),
+        ("BD (AFTER FOOD)", Frequency.BD, "AFTER FOOD", False),
+        ("TWICE A DAY AFTER MEAL", Frequency.BD, "AFTER MEAL", False),
+        ("BEFORE BREAKFAST", None, "BEFORE BREAKFAST", False),
+        ("SOS (IF PAIN)", Frequency.SOS, None, True),
+        ("AS PER NEED", Frequency.SOS, None, True),
+        ("IF REQUIRE", Frequency.SOS, None, True),
+        ("IF CONSTIPATION", Frequency.SOS, None, True),
+        ("AT NIGHT {SOS}", Frequency.SOS, None, True),
+        # cut off or unknown: never guessed
+        ("TWICE A DAY WITH MEA", None, None, False),
+        ("MEA", None, None, False),
+        ("B", None, None, False),
+        (None, None, None, False),
+    ],
+)
+def test_parse_frequency(
+    text: str | None, code: Frequency | None, timing: str | None, prn: bool
+) -> None:
+    parsed = parse_frequency(text)
+    assert (parsed.code, parsed.timing, parsed.prn) == (code, timing, prn)
+
+
+def test_table_rows_are_copied_from_cells() -> None:
+    meds, review = table_medicines(ingest_text(SUMMARY))
+    dolo, pan = meds
+    assert dolo.med_action == MedAction.PRN_SOS
+    assert dolo.conditional_note == "IF FEVER > 100 F"
+    assert (dolo.duration_days, dolo.duration_text) == (None, "0")
+    assert (pan.drug_name_source, pan.dose_quantity) == ("TAB. PAN 40", "1 TAB")
+    assert (pan.frequency_code, pan.duration_days) == (Frequency.OD, 15)
+    assert pan.timing == "BEFORE BREAKFAST, Morning"
+    assert pan.dose_form == "tablet"
+    assert pan.med_action == MedAction.START
+    assert review == []
+
+
+def test_empty_and_zero_cells_stay_null() -> None:
+    meds, _ = table_medicines(ingest_file(SAMPLES / "PA02.pdf"))
+    pcm = meds[0]
+    assert (pcm.dose_quantity, pcm.frequency_code, pcm.duration_days) == (
+        None,
+        None,
+        None,
+    )
+    assert meds[4].dose_quantity is None  # printed as "0"
+
+
+def test_shifted_rows_keep_only_what_both_readings_agree_on() -> None:
+    meds, review = table_medicines(ingest_file(SAMPLES / "PA01.pdf"))
+    assert [m.frequency_code for m in meds] == [Frequency.BD, None, None, None, None]
+    assert [m.dose_quantity for m in meds][1:3] == ["1 TAB.", "HALF TAB"]
+    assert any("TAB. TAMSULOSIN" in r for r in review)
+
+
+def test_no_llm_keeps_the_rules_and_asks_for_review() -> None:
+    plan, review = hybrid(ingest_text(SUMMARY), None)
+    assert [m.drug_name_source for m in plan.medicines] == [
+        "TAB. DOLO 650",
+        "TAB. PAN 40",
+    ]
+    assert [w.trigger_condition for w in plan.warning_signs] == [
+        "CHEST PAIN",
+        "RBS < 70 MG/DL",
+    ]
+    assert plan.follow_ups[0].when_text == "AFTER 7 DAYS"
+    assert plan.diet_activity == []
+    assert any("STOP" in r for r in review)
+
+
+def test_llm_adds_the_leftovers() -> None:
+    stop = block_id(SUMMARY, "WAS STOPPED")
+    smoke = block_id(SUMMARY, "SMOKE")
+    text = reply(
+        other_medicines=[
+            {
+                "clause_id": stop,
+                "raw_quote": "TAB. GLIMEPIRIDE 1MG WAS STOPPED",
+                "name": "TAB. GLIMEPIRIDE 1MG",
+                "med_action": "STOP",
+                "patient_subject": "PATIENT",
+            }
+        ],
+        diet_activity=[
+            {
+                "clause_id": smoke,
+                "raw_quote": "DO NOT SMOKE",
+                "category": "OTHER",
+                "polarity": "AVOID",
+                "instruction": "Do not smoke",
+            }
+        ],
+    )
+    plan, review = hybrid(ingest_text(SUMMARY), lambda _: text)
+    assert [(m.drug_name_source, m.med_action) for m in plan.medicines][-1] == (
+        "TAB. GLIMEPIRIDE 1MG",
+        MedAction.STOP,
+    )
+    assert plan.diet_activity[0].instruction == "Do not smoke"
+    assert review == []
+
+
+def test_llm_cannot_change_dose_or_drop_the_sos_label() -> None:
+    row = block_id(SUMMARY, "TAB. DOLO")
+    note = {"clause_id": row, "med_action": "START", "patient_subject": "MOTHER"}
+    plan, _ = hybrid(ingest_text(SUMMARY), lambda _: reply(row_notes=[note]))
+    dolo = plan.medicines[0]
+    assert dolo.med_action == MedAction.PRN_SOS
+    assert dolo.dose_quantity == "1 TAB"
+    assert dolo.patient_subject == Subject.MOTHER
+
+
+def test_stop_in_text_beats_the_table_and_is_flagged() -> None:
+    row = block_id(SUMMARY, "TAB. PAN 40")
+    note = {"clause_id": row, "med_action": "STOP", "patient_subject": "PATIENT"}
+    plan, review = hybrid(ingest_text(SUMMARY), lambda _: reply(row_notes=[note]))
+    assert plan.medicines[1].med_action == MedAction.STOP
+    assert any("TAB. PAN 40" in r for r in review)
+
+
+def test_bad_reply_twice_falls_back_to_rules() -> None:
+    calls: list[str] = []
+
+    def bad(prompt: str) -> str:
+        calls.append(prompt)
+        return "not json"
+
+    plan, review = hybrid(ingest_text(SUMMARY), bad)
+    assert len(calls) == 2
+    assert len(plan.medicines) == 2
+    assert review
+
+
+def test_leftover_prompt_is_small_and_skips_lab_results() -> None:
+    prompt = build_leftover_prompt(ingest_text(SUMMARY))
+    assert "WAS STOPPED" in prompt
+    assert "TROP I POSITIVE" not in prompt
+    assert "name: TAB. PAN 40" in prompt

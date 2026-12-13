@@ -1,10 +1,11 @@
 """Command line: run the pipeline over many summaries, then score the results.
 
-    python -m caresetu.cli run --input <dir|file|batch.json> ... --out <dir> [--ids dev]
+    python -m caresetu.cli run --input <dir|file|batch.json> ... --out <dir> [--ids dev] [--no-llm]
     python -m caresetu.cli score --pred <dir> [--ids dev] [--verbose]
 
-run writes <id>.json (a CarePlan) per document, or <id>.error.json when the
-document fails; the batch keeps going. score compares <id>.json files with the
+run writes <id>.json (a CarePlan) per document, plus <id>.review.json listing
+what a human must check. A document that fails gets <id>.error.json and the
+batch keeps going. --no-llm uses the rules alone (no key, no limits). score compares <id>.json files with the
 synthetic answer keys (our scorer, not evaluate.py).
 """
 
@@ -14,7 +15,8 @@ import sys
 from collections.abc import Sequence
 from pathlib import Path
 
-from caresetu.core.extract import LLM, extract
+from caresetu.core.extract import LLM
+from caresetu.core.hybrid import hybrid
 from caresetu.core.ingest import Document, ingest_file, ingest_text
 from caresetu.core.schema import CarePlan
 from caresetu.score import score_doc, summarize
@@ -42,16 +44,18 @@ def split_ids(name: str) -> set[str]:
     return set(split[name])
 
 
-def run(inputs: list[Path], out: Path, ids: str | None, llm: LLM) -> int:
+def run(inputs: list[Path], out: Path, ids: str | None, llm: LLM | None) -> int:
     docs = [d for p in inputs for d in load_inputs(p)]
     if ids is not None:
         keep = split_ids(ids)
         docs = [d for d in docs if d[0] in keep]
     out.mkdir(parents=True, exist_ok=True)
-    failed = 0
+    failed = reviews = 0
     for n, (doc_id, doc) in enumerate(docs, start=1):
+        for old in ("json", "review.json", "error.json"):  # from an earlier run
+            (out / f"{doc_id}.{old}").unlink(missing_ok=True)
         try:
-            plan = extract(doc, llm)
+            plan, review = hybrid(doc, llm)
         except Exception as err:  # noqa: BLE001 - one bad document must not stop 2,000
             failed += 1
             error = {"error": f"{type(err).__name__}: {err}"}
@@ -65,8 +69,16 @@ def run(inputs: list[Path], out: Path, ids: str | None, llm: LLM) -> int:
         (out / f"{doc_id}.json").write_text(
             plan.model_dump_json(indent=2), encoding="utf-8"
         )
-        print(f"[{n}/{len(docs)}] {doc_id}: ok", flush=True)
-    print(f"{len(docs) - failed}/{len(docs)} documents written to {out}")
+        if review:
+            reviews += 1
+            (out / f"{doc_id}.review.json").write_text(
+                json.dumps(review, indent=2), encoding="utf-8"
+            )
+        status = f"needs review ({review[-1][:120]})" if review else "ok"
+        print(f"[{n}/{len(docs)}] {doc_id}: {status}", flush=True)
+    print(
+        f"{len(docs) - failed}/{len(docs)} documents written to {out}, {reviews} need review"
+    )
     return 1 if failed else 0
 
 
@@ -100,6 +112,7 @@ def main(argv: Sequence[str] | None = None, llm: LLM | None = None) -> int:
     run_cmd.add_argument("--input", type=Path, nargs="+", required=True)
     run_cmd.add_argument("--out", type=Path, required=True)
     run_cmd.add_argument("--ids", choices=["dev", "holdout"])
+    run_cmd.add_argument("--no-llm", action="store_true", help="rules only")
     score_cmd = commands.add_parser(
         "score", help="score plans against the synthetic keys"
     )
@@ -110,7 +123,9 @@ def main(argv: Sequence[str] | None = None, llm: LLM | None = None) -> int:
 
     if args.command == "score":
         return score(args.pred, args.ids, args.verbose)
-    if llm is None:
+    if args.no_llm:
+        llm = None
+    elif llm is None:
         from caresetu.core.llm import cached, groq_from_env
 
         groq, model_id = groq_from_env()
