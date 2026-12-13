@@ -151,6 +151,10 @@ Stretch: audio, 7-day tick-box timetable, QR share link.
   medicine table on the last page. Plain-text extraction scrambles the table and
   the PDF layout itself shifts rows after a wrapped cell — see `docs/phase0.md` §5.
   Format of the full 2,000: pending, not released.
+- Ingestion (Chunk 3, `core/ingest.py`): for PDFs, block offsets point into a
+  text we build (one line per printed line, table rows joined with " | "), not
+  into the PDF. PyMuPDF gives justified text word by word. A wrapped table cell
+  → rows flagged `LAYOUT_UNCERTAIN` with both readings kept (PA01, PA10).
 - Exact output format / string matching evaluate.py expects: pending: evaluate.py not released.
 - Is readability scored inside evaluate.py? pending: evaluate.py not released.
 - Gold split: pending: gold examples not released; `data/gold_split.json` not created.
