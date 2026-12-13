@@ -1,0 +1,91 @@
+"""Hindi phrase bank for the code-built lines (no LLM).
+
+DRAFT: written by Claude, NOT yet checked by a native Hindi speaker on the team.
+Chunk 7 is not done until it is. Keys match the dicts in english.py. Digits stay
+0-9 so every number can be compared with the English line.
+"""
+
+from caresetu.core.schema import Frequency, MedAction, Subject
+
+NOT_SPECIFIED_HI = "डिस्चार्ज पर्चे में नहीं लिखा है"
+ZERO_DAYS_HI = "डिस्चार्ज पर्चे में साफ़ नहीं है (0 लिखा है)"
+FOLLOW_UP_HI = "डॉक्टर को दिखाएं: "
+
+FREQUENCY = {
+    Frequency.OD: "दिन में एक बार",
+    Frequency.BD: "दिन में दो बार",
+    Frequency.TDS: "दिन में तीन बार",
+    Frequency.QID: "दिन में चार बार",
+    Frequency.HS: "रात को सोने से पहले",
+    Frequency.SOS: "ज़रूरत होने पर ही",
+}
+ACTION = {
+    MedAction.START: "यह दवाई शुरू करें",
+    MedAction.CONTINUE: "यह दवाई लेते रहें",
+    MedAction.STOP: "यह दवाई बंद कर दें",
+    MedAction.HOLD: "अभी यह दवाई न लें",
+    MedAction.PRN_SOS: "ज़रूरत होने पर ही लें",
+}
+VERB = {
+    "tablet": "खाएं",
+    "capsule": "खाएं",
+    "syrup": "पिएं",
+    "drops": "डालें",
+    "inhaler": "लें",
+    "cream": "लगाएं",
+    "injection": "लगाएं",
+}
+SUBJECT = {
+    Subject.PATIENT: "",
+    Subject.MOTHER: "माँ के लिए: ",
+    Subject.BABY: "बच्चे के लिए: ",
+}
+SLOT = {"Morning": "सुबह", "Noon": "दोपहर", "Evening": "शाम", "Night": "रात"}
+
+_MEAL = {
+    "FOOD": "खाना खाने",
+    "MEAL": "खाना खाने",
+    "MEALS": "खाना खाने",
+    "BREAKFAST": "नाश्ते",
+    "LUNCH": "दोपहर के खाने",
+    "DINNER": "रात के खाने",
+}
+# Written timing words; covers everything core/rules.py TIMING can find.
+TIMING = {
+    **{f"BEFORE {k}": f"{v} से पहले" for k, v in _MEAL.items()},
+    **{f"AFTER {k}": f"{v} के बाद" for k, v in _MEAL.items()},
+    "WITH FOOD": "खाने के साथ",
+    "WITH MEAL": "खाने के साथ",
+    "WITH MEALS": "खाने के साथ",
+    "EMPTY STOMACH": "खाली पेट",
+    "AT NIGHT": "रात को",
+    "MORNING": "सुबह",
+    "NIGHT": "रात",
+}
+# "AFTER 7 DAYS" -> "7 दिन बाद"
+AFTER_UNIT = {
+    "DAY": "दिन",
+    "DAYS": "दिन",
+    "WEEK": "हफ़्ते",
+    "WEEKS": "हफ़्ते",
+    "MONTH": "महीने",
+    "MONTHS": "महीने",
+}
+# Spoken units for tts_text only; the display text keeps the dose as written.
+TTS_UNIT = {
+    "TAB": "गोली",
+    "TABS": "गोली",
+    "CAP": "कैप्सूल",
+    "CAPS": "कैप्सूल",
+    "MG": "मिलीग्राम",
+    "MCG": "माइक्रोग्राम",
+    "GM": "ग्राम",
+    "ML": "मिलीलीटर",
+    "UNIT": "यूनिट",
+    "UNITS": "यूनिट",
+    "IU": "इंटरनेशनल यूनिट",
+    "PUFF": "पफ",
+    "PUFFS": "पफ",
+    "DROP": "बूंद",
+    "DROPS": "बूंद",
+}
