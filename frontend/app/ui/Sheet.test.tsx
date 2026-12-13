@@ -36,6 +36,20 @@ describe("Sheet", () => {
     expect(screen.queryByText(/Draft/)).toBeNull();
   });
 
+  it("switches to the 7-day timetable in the chosen language", async () => {
+    mockPlan("published");
+    render(<Sheet planId="plan-1" />);
+    await screen.findByText(/FAKE01\.txt/);
+    await userEvent.click(screen.getByRole("button", { name: "हिन्दी" }));
+    await userEvent.click(screen.getByRole("button", { name: "7-day timetable" }));
+    const preview = screen.getByTitle("Sheet preview") as HTMLIFrameElement;
+    const download = screen.getByRole("link", { name: "Download PDF" }) as HTMLAnchorElement;
+    expect(preview.src).toMatch(/\/api\/care-plans\/plan-1\/timetable\.pdf\?lang=hi$/);
+    expect(download.href).toMatch(/timetable\.pdf\?lang=hi&download=1$/);
+    await userEvent.click(screen.getByRole("button", { name: "Fridge sheet" }));
+    expect(preview.src).toMatch(/fridge-sheet\.pdf\?lang=hi$/);
+  });
+
   it("says when the plan is still a draft", async () => {
     mockPlan("needs_review");
     render(<Sheet planId="plan-1" />);

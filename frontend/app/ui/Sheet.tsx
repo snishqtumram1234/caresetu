@@ -3,14 +3,16 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-import { getPlan, sheetUrl, type Lang, type Plan } from "./api";
+import { getPlan, sheetUrl, type Lang, type Plan, type SheetKind } from "./api";
 import styles from "./review.module.css";
 
-// Page 2: the A4 fridge sheet in English or Hindi, previewed and downloadable.
+// Page 2: the A4 fridge sheet or the 7-day timetable, in English or Hindi,
+// previewed and downloadable.
 export default function Sheet({ planId }: { planId: string }) {
   const [plan, setPlan] = useState<Plan | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [lang, setLang] = useState<Lang>("en");
+  const [kind, setKind] = useState<SheetKind>("fridge-sheet");
 
   useEffect(() => {
     getPlan(planId).then(setPlan, (e: unknown) =>
@@ -24,7 +26,7 @@ export default function Sheet({ planId }: { planId: string }) {
 
   if (error) return <p className={styles.error}>{error}</p>;
   if (!plan) return <p>Loading…</p>;
-  const url = sheetUrl(plan.id, lang);
+  const url = sheetUrl(plan.id, lang, kind);
   return (
     <>
       <div className={styles.toolbar}>
@@ -38,6 +40,22 @@ export default function Sheet({ planId }: { planId: string }) {
           </button>
           <button type="button" aria-pressed={lang === "hi"} onClick={() => setLang("hi")}>
             हिन्दी
+          </button>
+        </span>
+        <span className={styles.langs}>
+          <button
+            type="button"
+            aria-pressed={kind === "fridge-sheet"}
+            onClick={() => setKind("fridge-sheet")}
+          >
+            Fridge sheet
+          </button>
+          <button
+            type="button"
+            aria-pressed={kind === "timetable"}
+            onClick={() => setKind("timetable")}
+          >
+            7-day timetable
           </button>
         </span>
         <a href={`${url}&download=1`}>Download PDF</a>
