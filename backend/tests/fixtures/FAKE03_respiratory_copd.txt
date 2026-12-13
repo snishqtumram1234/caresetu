@@ -1,0 +1,92 @@
+##### FAKE — HAND-WRITTEN TEST FIXTURE. NOT HACKATHON DATA. NOT CLINICAL ADVICE. #####
+                                                           Discharge Summary
+ Patient Name              : FAKE03                                             Age / Sex                       : 67 Y/ Male
+ Address                   :                                                    IPD No.                         :
+
+ UHID No.                       :                                               Discharge Date                     11/12/2026            17:20:
+
+ Mob No.                         :                                                                     Ward                                         :
+ Admission Date            :  05/12/2026            21:45                      Category                         :
+
+ Room No.                      :                                                Department                           :Pulmonary Medicine
+ Doctor Incharge           :
+
+
+ICD CODE :
+    J44.1
+
+
+FINAL DIAGNOSIS :
+    ACUTE EXACERBATION OF COPD
+
+
+CHIEF COMPLAINTS & REASON FOR ADMISIION :
+    C/O   BREATHLESSNESS   INCREASED   SINCE   3   DAYS   WITH   COUGH   WITH   EXPECTORATION,   WHEEZE,   NO   H/O
+    FEVER, NO H/O CHEST PAIN
+
+
+HISTORY :
+    K/C/O- COPD SINCE 8 YEARS ON INHALERS AND TAB. DOXOFYLLINE
+    EX-SMOKER (STOPPED 2 YEARS BACK)
+
+
+LOCAL EXAMINATION :
+    CONSCIOUS -CONSCIOUS/ORIENTED
+    PR: 104/MIN, BP: 130/80 MMHG, RR: 28/MIN, TEMP: AFEBRILE°F, SPO2- 86% ON RA
+    CHEST -B/L WHEEZE+, B/L AE DECREASED
+    ABDOMEN -SOFT/NON-TENDER
+    CVS -S1S2+
+    CNS -E4V5M6
+
+
+HOSPITAL COURSE & TREATMENT GIVEN :
+    A   67   YEAR   MALE   ADMITTED   HERE   WITH   ABOVE   MENTIONED   COMPLAINTS.   ALL   THE   RELEVANT
+    INVESTIGATIONS   WERE   DONE   AND   REPORT   ATTACHED   WITH   DISCHARGE   SUMMARY.   PATIENT   WAS   MANAGED
+    WITH   O2   SUPPORT,   NEB.   DUOLIN   6   HOURLY,   NEB.   BUDECORT,   INJ.   HYDROCORT   100MG   I\V   8   HOURLY,
+    I/V   ANTIBIOTICS,   PPI   AND   OTHER   SUPPORTIVE   MEASURES.   HR   WAS   110-120/MIN   ON   07/12/2026   HENCE
+    TAB.   DOXOFYLLINE   WAS   WITHHELD.   PATIENT   WEANED   OFF   O2   ON   10/12/2026.   NOW   PATIENT   IS   BEING
+    DISCHARGED WITH VITALS , BP-124/78MMHG, HR- 88/MIN, RR- 20/MIN, SPO2- 94% ON RA
+
+
+SURGERY DETAILS :
+    NA
+
+
+CONDITION AT DISCHARGE :
+    STABLE
+
+
+ADVISE ON DISCHARGE :
+    TAB. PREDNISOLONE 40MG ONCE A DAY X 5 DAYS, THEN 20MG ONCE A DAY X 5 DAYS, THEN 10MG ONCE A DAY X 5 DAYS, THEN STOP
+    DO NOT STOP INHALERS EVEN IF FEELING BETTER
+    RINSE MOUTH WITH WATER AFTER FORACORT INHALER
+    TAB. DOXOFYLLINE 400MG - WITHHELD, RESTART ONLY AFTER OPD REVIEW
+    AVOID SMOKE, DUST AND COLD AIR
+    DEEP BREATHING EXERCISES
+
+
+FOLLOW UP DETAIL :
+    REVIEW AFTER 7 DAYS IN PULMONARY MEDICINE OPD WITH CHEST X-RAY
+
+
+WHEN AND HOW TO OBTAIN EMERGENCY CARE :
+    PLEASE LOOK FOR FOLLOWING SIGNS & SYMPTOMS LIKE
+    BREATHING DIFFICULTY NOT RELIEVED BY LEVOLIN INHALER
+    IF SPO2 < 90% ON PULSE OXIMETER COME TO EMERGENCY
+    BLUISH LIPS
+    DROWSINESS/CONFUSION
+
+
+INVESTIGATION :
+    ( 2026-12-06 )
+    TOTAL LEUCOCYTE COUNT (TLC) 12400, HAEMOGLOBIN (HB) 13.9, CHEST XRAY S/O HYPERINFLATED LUNG FIELDS,
+
+
+
+    ADVICE ON DISCHARGE MEDICINE                           Dose         Frequency                Morning     Noon      Evening       Night       Days
+1            INH. FORACORT 200                             2 PUFFS      TWICE A DAY              Yes         No         No           Yes         30
+2            INH. LEVOLIN                                  2 PUFFS      SOS                      No          No         No           No          0
+3            TAB. PREDNISOLONE                             40MG         ONCE A DAY               Yes         No         No           No          5
+4            TAB. MONTELUKAST                                           ONCE A DAY               No          No         No           Yes         30
+5            TAB. AZITHROMYCIN                             500MG        ONCE A DAY               Yes         No         No           No          3
+6            TAB. PANTOP                                   40MG         BEFORE BREAKFAST         Yes         No         No           No          15

@@ -1,0 +1,97 @@
+##### FAKE — HAND-WRITTEN TEST FIXTURE. NOT HACKATHON DATA. NOT CLINICAL ADVICE. #####
+                                                            Discharge Summary
+ Patient Name              : FAKE01                                             Age / Sex                        : 58 Y/ Male
+ Address                    :                                                   IPD No.                          :
+
+ UHID No.                       :                                                Discharge Date                     12/12/2026            11:30:
+
+ Mob No.                         :                                                                     Ward                                         :
+ Admission Date             : 08/12/2026            02:15                       Category                         :
+
+ Room No.                      :                                                Department                           :Internal Medicine
+ Doctor Incharge            :
+
+
+ICD CODE :
+    I21.4
+    E11.9
+
+
+FINAL DIAGNOSIS :
+    NSTEMI
+    K/C/O T2DM
+
+
+CHIEF COMPLAINTS & REASON FOR ADMISIION :
+    C\O CHEST PAIN SINCE 3 HOURS
+    SWEATING
+    GHABRAHAT
+
+
+HISTORY :
+    K/C/O T2DM SINCE 6 YEARS ON TAB. METFORMIN AND TAB. GLIMEPIRIDE
+    N\H\O HTN
+
+
+LOCAL EXAMINATION :
+    CONSCIOUS -CONSCIOUS/ORIENTED
+    PR: 96/MIN, BP: 140/90 MMHG, RR: 20/MIN, TEMP: AFEBRILE°F
+    CHEST -B/L AE+
+    ABDOMEN -SOFT/NON TENDER
+    CVS -S1S2+
+    CNS -E4V5M6
+
+
+HOSPITAL COURSE & TREATMENT GIVEN :
+    58   YEARS   OLD   MALE   PATIENT   CAME   IN   EMERGENCY   WITH   ABOVE   MENTIONED   COMPLAINTS.   ECG   S/O
+    ST   DEPRESSION   IN   V4-V6,   TROP   I   POSITIVE.   CARDIOLOGY   CONSULT   TAKEN.   PATIENT   WAS   MANAGED   WITH
+    INJ.   HEPARIN,   NTG   INFUSION   (TAPERED   AND   STOPPED),   I\V   FLUIDS,   PPI   AND   ANTI-PLATELETS.   BLOOD   SUGAR
+    WAS   CONTROLLED   WITH   INJ.   ACTRAPID   AS   PER   RBS.   ON   09/12/2026   EPISODE   OF   HYPOGLYCEMIA   (RBS-
+    54MG/DL)   NOTED,   HENCE   TAB.   GLIMEPIRIDE   WAS   STOPPED.   PATIENT   IS   NOW   CHEST   PAIN   FREE   AND   BEING
+    DISCHARGED IN HEMODYNAMICALLY STABLE CONDITION WITH FOLLOWING ADVISE.
+
+
+SURGERY DETAILS :
+    NA
+
+
+CONDITION AT DISCHARGE :
+    STABLE
+    BP- 120/80MMHG, HR- 76/MIN, SPO2- 98% ON RA, RBS- 148MG /DL
+
+
+ADVISE ON DISCHARGE :
+    LOW SALT, LOW FAT DIABETIC DIET
+    AVOID SWEETS AND SUGAR
+    WALK 15-20 MINUTES DAILY, AVOID HEAVY EXERTION
+    TAB. GLIMEPIRIDE 1MG - STOPPED. DO NOT RESTART WITHOUT DOCTOR ADVICE
+    CHECK RBS DAILY. IF RBS > 200 MG/DL OR < 70 MG/DL CONTACT OPD
+    DO NOT STOP TAB. CLOPIDOGREL AND ECOSPRIN AV WITHOUT ASKING CARDIOLOGIST
+
+
+FOLLOW UP DETAIL :
+    FOLLOW UP IN CARDIOLOGY OPD ON 20/12/2026 WITH ECG AND FASTING BLOOD SUGAR
+
+
+WHEN AND HOW TO OBTAIN EMERGENCY CARE :
+    PLEASE LOOK FOR FOLLOWING SIGNS & SYMPTOMS LIKE
+    CHEST PAIN NOT RELIEVED BY TAB. SORBITRATE
+    SOB
+    SWEATING WITH GHABRAHAT
+    GIDDINESS/RBS < 70 MG/DL
+
+
+INVESTIGATION :
+    ( 2026-12-08 )
+    TROP I POSITIVE, RBS 286, HBA1C 8.4, SERUM CREATININE 0.92, POTASSIUM 4.1, SODIUM 138,
+
+
+
+    ADVICE ON DISCHARGE MEDICINE                              Dose         Frequency                 Morning      Noon      Evening       Night        Days
+1             TAB. ECOSPRIN AV                                75/20 MG     ONCE A DAY                No           No         No            Yes         30
+2             TAB. CLOPIDOGREL                                75MG         ONCE A DAY                Yes          No         No            No          30
+3             TAB. METOPROLOL XL                              25MG         ONCE A DAY                Yes          No         No            No          30
+4             TAB. METFORMIN                                  500MG        TWICE A DAY AFTER MEAL    Yes          No         No            Yes         30
+5             TAB. PAN                                        40MG         BEFORE BREAKFAST          Yes          No         No            No          15
+6             TAB. SORBITRATE                                 5MG          SOS                       No           No         No            No          0
+7             TAB. RAMIPRIL                                   2.5MG                                  No           No         No            No          30
