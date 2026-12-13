@@ -1,0 +1,1406 @@
+[
+  {
+    "id": "FAKE0021",
+    "domain": "cardiac",
+    "summary_text": "FAKE - SYNTHETIC TEST DATA - NOT A REAL PATIENT\nPATIENT NAME : FAKE0021\nAGE / SEX : 62 YRS / MALE\nADMISSION DATE : 01/12/2026\nDISCHARGE DATE : 05/12/2026\nDEPARTMENT : CARDIOLOGY\nICD CODE : I21.09\n\nFINAL DIAGNOSIS :\nACUTE ANTERIOR WALL ST-ELEVATION MYOCARDIAL INFARCTION (AWSTEMI) - POST PRIMARY PCI TO LAD, SYSTEMIC HYPERTENSION\n\nCHIEF COMPLAINTS & REASON FOR ADMISSION :\nC\\O RETROSTERNAL CHEST PAIN RADIATING TO LEFT ARM WITH PROFUSE SWEATING SINCE 3 HOURS.\n\nHISTORY :\nK\\C\\O HYPERTENSION SINCE 6 YEARS ON TAB. AMLODIPINE 5 MG OD. SMOKER FOR 20 YEARS. NON-DIABETIC.\n\nLOCAL EXAMINATION :\nPR: 96/MIN, BP: 108\\70MMHG, RR: 20/MIN, SPO2: 96% ON ROOM AIR. CVS: S1 S2 NORMAL, NO MURMUR. RS: B\\L CLEAR.\n\nHOSPITAL COURSE & TREATMENT GIVEN :\nECG SHOWED ST ELEVATION IN V1-V5. LOADED WITH TAB. ECOSPRIN 300 MG, TAB. BRILINTA 180 MG AND TAB. ATORVA 80 MG IN ER. TAKEN FOR EMERGENCY CORONARY ANGIOGRAPHY WHICH REVEALED 100% PROXIMAL LAD OCCLUSION. PRIMARY PTCA + STENTING TO LAD DONE ON 01/12/2026. GIVEN INJ. HEPARIN 5000 IU I\\V INTRA-OP AND INJ. PANTOPRAZOLE 40 MG I\\V OD IN CCU. STOP TAB. AMLODIPINE 5 MG IN VIEW OF LOW-NORMAL BP.\n\nSURGERY DETAILS :\nCORONARY ANGIOGRAPHY + PRIMARY PCI WITH DRUG ELUTING STENT TO PROXIMAL LAD VIA RIGHT RADIAL ROUTE ON 01/12/2026.\n\nCONDITION AT DISCHARGE :\nHEMODYNAMICALLY STABLE, CHEST PAIN FREE, RADIAL PUNCTURE SITE HEALTHY.\n\nADVISE ON DISCHARGE :\n- DO NOT STOP BLOOD THINNER TABLETS (ECOSPRIN AND BRILINTA) WITHOUT CARDIOLOGIST PERMISSION\n- LOW SALT, LOW CHOLESTEROL HEART-HEALTHY DIET\n- COMPLETE CESSATION OF SMOKING AND TOBACCO\n- AVOID HEAVY LIFTING WITH RIGHT ARM FOR 1 WEEK\n\nFOLLOW UP DETAIL :\nREVIEW AFTER 7 DAYS IN CARDIOLOGY OPD WITH ECG.\n\nWHEN AND HOW TO OBTAIN EMERGENCY CARE :\n- RECURRENT CHEST PAIN, HEAVINESS OR LEFT ARM PAIN\n- SUDDEN SHORTNESS OF BREATH OR PROFUSE SWEATING\n- BLEEDING FROM GUMS, NOSE OR BLACK TARRY STOOLS\n- IF BP < 90/60 MMHG OR PR < 50/MIN\n\nINVESTIGATION :\n01/12/2026: TROPONIN-I: 18.4 NG/ML, CK-MB: 92 U/L, SERUM CREATININE: 1.0 MG/DL, LDL: 148 MG/DL\n04/12/2026: 2D ECHO: REGIONAL WALL MOTION ABNORMALITY IN LAD TERRITORY, LVEF 42%\n\nADVICE ON DISCHARGE MEDICINE :\nS.NO | MEDICINE | DOSE | FREQUENCY | MORNING | NOON | EVENING | NIGHT | DAYS\n1 | TAB. ECOSPRIN 75 | 1 TAB | OD (AFTER LUNCH) | NO | YES | NO | NO | 30\n2 | TAB. BRILINTA 90 | 1 TAB | BD (AFTER FOOD) | YES | NO | NO | YES | 30\n3 | TAB. ATORVA 80 | 1 TAB | HS | NO | NO | NO | YES | 30\n4 | TAB. METOLAR XR 25 | 1 TAB | OD | YES | NO | NO | NO | 30\n5 | TAB. PAN 40 | 1 TAB | OD (EMPTY STOMACH) | YES | NO | NO | NO | 30\n6 | TAB. SORBITRATE 5 | 1 TAB | SOS (SUBLINGUAL IF CHEST PAIN) | NO | NO | NO | NO | ",
+    "answer_key": {
+      "discharge_medicines": [
+        {
+          "name_as_written": "TAB. AMLODIPINE 5 MG",
+          "generic_ingredients": [
+            {
+              "generic": "amlodipine",
+              "strength": "5 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": null,
+          "frequency_as_written": null,
+          "timing": null,
+          "duration_days": null,
+          "action": "STOP",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. ECOSPRIN 75",
+          "generic_ingredients": [
+            {
+              "generic": "aspirin",
+              "strength": "75 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "OD",
+          "timing": "AFTER LUNCH",
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. BRILINTA 90",
+          "generic_ingredients": [
+            {
+              "generic": "ticagrelor",
+              "strength": "90 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "BD",
+          "timing": "AFTER FOOD",
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. ATORVA 80",
+          "generic_ingredients": [
+            {
+              "generic": "atorvastatin",
+              "strength": "80 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "HS",
+          "timing": null,
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. METOLAR XR 25",
+          "generic_ingredients": [
+            {
+              "generic": "metoprolol succinate",
+              "strength": "25 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "OD",
+          "timing": null,
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. PAN 40",
+          "generic_ingredients": [
+            {
+              "generic": "pantoprazole",
+              "strength": "40 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "OD",
+          "timing": "EMPTY STOMACH",
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. SORBITRATE 5",
+          "generic_ingredients": [
+            {
+              "generic": "isosorbide dinitrate",
+              "strength": "5 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "SOS",
+          "timing": null,
+          "duration_days": null,
+          "action": "PRN_SOS",
+          "condition_if_prn": "SUBLINGUAL IF CHEST PAIN",
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        }
+      ],
+      "in_hospital_only_medicines": [
+        "INJ. HEPARIN 5000 IU I\\V INTRA-OP",
+        "INJ. PANTOPRAZOLE 40 MG I\\V OD"
+      ],
+      "warning_signs": [
+        "RECURRENT CHEST PAIN, HEAVINESS OR LEFT ARM PAIN",
+        "SUDDEN SHORTNESS OF BREATH OR PROFUSE SWEATING",
+        "BLEEDING FROM GUMS, NOSE OR BLACK TARRY STOOLS",
+        "IF BP < 90/60 MMHG OR PR < 50/MIN"
+      ],
+      "diet_activity": [
+        {
+          "instruction": "DO NOT STOP BLOOD THINNER TABLETS (ECOSPRIN AND BRILINTA) WITHOUT CARDIOLOGIST PERMISSION",
+          "polarity": "AVOID"
+        },
+        {
+          "instruction": "LOW SALT, LOW CHOLESTEROL HEART-HEALTHY DIET",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "COMPLETE CESSATION OF SMOKING AND TOBACCO",
+          "polarity": "AVOID"
+        },
+        {
+          "instruction": "AVOID HEAVY LIFTING WITH RIGHT ARM FOR 1 WEEK",
+          "polarity": "AVOID"
+        }
+      ],
+      "follow_ups": [
+        {
+          "when": "AFTER 7 DAYS",
+          "where_or_test": "CARDIOLOGY OPD WITH ECG"
+        }
+      ],
+      "edge_cases_present": [
+        "stopped_med",
+        "in_hospital_only",
+        "prn",
+        "missing_duration",
+        "negated_instruction",
+        "comparison_values",
+        "relative_follow_up"
+      ]
+    }
+  },
+  {
+    "id": "FAKE0022",
+    "domain": "cardiac",
+    "summary_text": "FAKE - SYNTHETIC TEST DATA - NOT A REAL PATIENT\nPATIENT NAME : FAKE0022\nAGE / SEX : 69 YRS / FEMALE\nADMISSION DATE : 02/12/2026\nDISCHARGE DATE : 07/12/2026\nDEPARTMENT : CARDIOLOGY\nICD CODE : I50.9\n\nFINAL DIAGNOSIS :\nACUTE DECOMPENSATED HEART FAILURE (HFrEF, LVEF 30%), ISCHEMIC CARDIOMYOPATHY, CHRONIC KIDNEY DISEASE STAGE 3\n\nCHIEF COMPLAINTS & REASON FOR ADMISSION :\nC\\O PROGRESSIVE BREATHLESSNESS (NYHA CLASS IV), ORTHOPNEA AND BILATERAL LEG SWELLING SINCE 5 DAYS.\n\nHISTORY :\nK\\C\\O OLD ANTERIOR WALL MI (2022), TYPE 2 DM AND HTN. IRREGULAR WITH MEDICATIONS AND FLUID RESTRICTION.\n\nLOCAL EXAMINATION :\nJVP RAISED, B\\L PITTING PEDAL EDEMA PRESENT. PR: 102/MIN, BP: 136\\86MMHG, RR: 26/MIN, SPO2: 89% ON ROOM AIR. RS: B\\L BASAL CREPITATIONS.\n\nHOSPITAL COURSE & TREATMENT GIVEN :\nMANAGED IN CCU WITH OXYGEN SUPPORT, NON-INVASIVE VENTILATION INITIALLY, INJ. FUROSEMIDE 40 MG I\\V TDS AND INJ. NITROGLYCERIN I\\V INFUSION FOR 24 HOURS. ACHIEVED NET NEGATIVE FLUID BALANCE OF 3.8 LITRES. INITIATED ON GUIDELINE-DIRECTED MEDICAL THERAPY (ARNI, BETA BLOCKER, SGLT2I, MRA). HOLD TAB. TELMISARTAN 40 MG PRIOR TO INITIATING ARNI.\n\nCONDITION AT DISCHARGE :\nCOMFORTABLE AT REST, SPO2 97% ON ROOM AIR, LUNGS CLEAR, PEDAL EDEMA MINIMAL.\n\nADVISE ON DISCHARGE :\n- STRICT FLUID RESTRICTION TO 1.2 LITRES PER DAY\n- STRICT LOW SALT DIET (< 2 GM SODIUM PER DAY)\n- RECORD DAILY MORNING BODY WEIGHT BEFORE BREAKFAST\n- AVOID NSAIDS AND OVER-THE-COUNTER PAIN MEDICATIONS\n\nFOLLOW UP DETAIL :\nREVIEW ON 17/12/2026 IN HEART FAILURE CLINIC WITH SERUM CREATININE, POTASSIUM AND NT-PROBNP.\n\nWHEN AND HOW TO OBTAIN EMERGENCY CARE :\n- RAPID WEIGHT GAIN > 2 KG IN 3 DAYS\n- WORSENING BREATHLESSNESS OR INABILITY TO LIE FLAT\n- DIZZINESS, FAINTING OR IF BP < 90/60 MMHG\n\nINVESTIGATION :\n02/12/2026: NT-PROBNP: 6,840 PG/ML, SERUM CREATININE: 1.6 MG/DL, SERUM POTASSIUM: 4.3 MEQ/L\n06/12/2026: SERUM CREATININE: 1.5 MG/DL, SERUM POTASSIUM: 4.6 MEQ/L, 2D ECHO: LVEF 30%\n\nADVICE ON DISCHARGE MEDICINE :\nS.NO | MEDICINE | DOSE | FREQUENCY | MORNING | NOON | EVENING | NIGHT | DAYS\n1 | TAB. VYMADA 50 (SACUBITRIL + VALSARTAN) | 1 TAB | BD | YES | NO | NO | YES | 30\n2 | TAB. DYTOR 20 (TORSEMIDE) | 1 TAB | OD (MORNING) | YES | NO | NO | NO | 30\n3 | TAB. ALDACTONE 25 (SPIRONOLACTONE) | 1 TAB | OD (AFTER LUNCH) | NO | YES | NO | NO | 30\n4 | TAB. FORXIGA 10 (DAPAGLIFLOZIN) | 1 TAB | OD | YES | NO | NO | NO | 30\n5 | TAB. CARCA 3.125 (CARVEDILOL) | 1 TAB | BD (AFTER FOOD) | YES | NO | NO | YES | 30\n6 | TAB. ECOSPRIN AV 75/20 | 1 TAB | HS | NO | NO | NO | YES | 30",
+    "answer_key": {
+      "discharge_medicines": [
+        {
+          "name_as_written": "TAB. TELMISARTAN 40 MG",
+          "generic_ingredients": [
+            {
+              "generic": "telmisartan",
+              "strength": "40 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": null,
+          "frequency_as_written": null,
+          "timing": null,
+          "duration_days": null,
+          "action": "HOLD",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. VYMADA 50 (SACUBITRIL + VALSARTAN)",
+          "generic_ingredients": [
+            {
+              "generic": "sacubitril",
+              "strength": "24 mg"
+            },
+            {
+              "generic": "valsartan",
+              "strength": "26 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "BD",
+          "timing": null,
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. DYTOR 20 (TORSEMIDE)",
+          "generic_ingredients": [
+            {
+              "generic": "torsemide",
+              "strength": "20 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "OD",
+          "timing": "MORNING",
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. ALDACTONE 25 (SPIRONOLACTONE)",
+          "generic_ingredients": [
+            {
+              "generic": "spironolactone",
+              "strength": "25 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "OD",
+          "timing": "AFTER LUNCH",
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. FORXIGA 10 (DAPAGLIFLOZIN)",
+          "generic_ingredients": [
+            {
+              "generic": "dapagliflozin",
+              "strength": "10 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "OD",
+          "timing": null,
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. CARCA 3.125 (CARVEDILOL)",
+          "generic_ingredients": [
+            {
+              "generic": "carvedilol",
+              "strength": "3.125 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "BD",
+          "timing": "AFTER FOOD",
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. ECOSPRIN AV 75/20",
+          "generic_ingredients": [
+            {
+              "generic": "aspirin",
+              "strength": "75 mg"
+            },
+            {
+              "generic": "atorvastatin",
+              "strength": "20 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "HS",
+          "timing": null,
+          "duration_days": 30,
+          "action": "CONTINUE",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        }
+      ],
+      "in_hospital_only_medicines": [
+        "INJ. FUROSEMIDE 40 MG I\\V TDS",
+        "INJ. NITROGLYCERIN I\\V INFUSION"
+      ],
+      "warning_signs": [
+        "RAPID WEIGHT GAIN > 2 KG IN 3 DAYS",
+        "WORSENING BREATHLESSNESS OR INABILITY TO LIE FLAT",
+        "DIZZINESS, FAINTING OR IF BP < 90/60 MMHG"
+      ],
+      "diet_activity": [
+        {
+          "instruction": "STRICT FLUID RESTRICTION TO 1.2 LITRES PER DAY",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "STRICT LOW SALT DIET (< 2 GM SODIUM PER DAY)",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "RECORD DAILY MORNING BODY WEIGHT BEFORE BREAKFAST",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "AVOID NSAIDS AND OVER-THE-COUNTER PAIN MEDICATIONS",
+          "polarity": "AVOID"
+        }
+      ],
+      "follow_ups": [
+        {
+          "when": "17/12/2026",
+          "where_or_test": "HEART FAILURE CLINIC WITH SERUM CREATININE, POTASSIUM AND NT-PROBNP"
+        }
+      ],
+      "edge_cases_present": [
+        "held_med",
+        "in_hospital_only",
+        "combination_tablet",
+        "negated_instruction",
+        "comparison_values",
+        "fixed_date_follow_up"
+      ]
+    }
+  },
+  {
+    "id": "FAKE0023",
+    "domain": "cardiac",
+    "summary_text": "FAKE - SYNTHETIC TEST DATA - NOT A REAL PATIENT\nPATIENT NAME : FAKE0023\nAGE / SEX : 74 YRS / MALE\nADMISSION DATE : 03/12/2026\nDISCHARGE DATE : 08/12/2026\nDEPARTMENT : CARDIOLOGY\nICD CODE : I48.91\n\nFINAL DIAGNOSIS :\nNON-VALVULAR ATRIAL FIBRILLATION WITH FAST VENTRICULAR RATE, ESSENTIAL HYPERTENSION\n\nCHIEF COMPLAINTS & REASON FOR ADMISSION :\nC\\O PALPITATIONS, DIZZINESS AND EASY FATIGABILITY SINCE 2 DAYS.\n\nHISTORY :\nK\\C\\O HTN SINCE 12 YEARS ON TAB. LOSARTAN 50 MG OD. CHA2DS2-VASC SCORE: 3.\n\nLOCAL EXAMINATION :\nPR: 148/MIN (IRREGULARLY IRREGULAR), BP: 112\\74MMHG, SPO2: 96% ON ROOM AIR. CVS: VARIABLE S1, NO MURMUR.\n\nHOSPITAL COURSE & TREATMENT GIVEN :\nECG CONFIRMED ATRIAL FIBRILLATION WITH FVR. VENTRICULAR RATE CONTROLLED IN CCU WITH INJ. DILTIAZEM 15 MG I\\V BOLUS FOLLOWED BY INJ. AMIODARONE 150 MG I\\V INFUSION OVER 10 MINS. CONVERTED TO SINUS RHYTHM. STARTED ON ORAL ANTICOAGULATION FOR STROKE PREVENTION. STOP TAB. ECOSPRIN 75 MG WHICH PATIENT WAS TAKING ON HIS OWN TO AVOID BLEEDING RISK WITH APIXABAN.\n\nCONDITION AT DISCHARGE :\nSTABLE, IN NORMAL SINUS RHYTHM, HR 72/MIN, BP 124/78 MMHG.\n\nADVISE ON DISCHARGE :\n- DO NOT STOP APIXABAN WITHOUT CONSULTING CARDIOLOGIST\n- AVOID EXCESS CAFFEINE, ENERGY DRINKS AND ALCOHOL\n- USE SOFT BRISTLE TOOTHBRUSH AND ELECTRIC RAZOR TO MINIMIZE BLEEDING\n- CHECK PULSE RATE DAILY\n\nFOLLOW UP DETAIL :\nREVIEW AFTER 14 DAYS IN CARDIOLOGY OPD WITH ECG AND HOLTER REPORT.\n\nWHEN AND HOW TO OBTAIN EMERGENCY CARE :\n- UNUSUAL BLEEDING, BLOOD IN URINE OR BLACK STOOLS\n- SUDDEN WEAKNESS ON ONE SIDE OF BODY OR SLURRED SPEECH\n- FAST PALPITATIONS OR IF PR > 120/MIN\n\nINVESTIGATION :\n03/12/2026: TSH: 1.9 MIU/L, SERUM POTASSIUM: 4.2 MEQ/L, SERUM MAGNESIUM: 2.0 MG/DL\n05/12/2026: 2D ECHO: DILATED LEFT ATRIUM (44 MM), NO LA CLOT, LVEF 58%\n\nADVICE ON DISCHARGE MEDICINE :\nS.NO | MEDICINE | DOSE | FREQUENCY | MORNING | NOON | EVENING | NIGHT | DAYS\n1 | TAB. ELIQUIS 5 (APIXABAN) | 1 TAB | BD | YES | NO | NO | YES | 30\n2 | TAB. CORDARONE 200 (AMIODARONE) | 1 TAB | TDS (AFTER FOOD) | YES | YES | YES | NO | 7\n3 | TAB. METOLAR XR 50 | 1 TAB | OD | YES | NO | NO | NO | 30\n4 | TAB. LOSAR 50 (LOSARTAN) | 1 TAB | OD | YES | NO | NO | NO | 30",
+    "answer_key": {
+      "discharge_medicines": [
+        {
+          "name_as_written": "TAB. ECOSPRIN 75 MG",
+          "generic_ingredients": [
+            {
+              "generic": "aspirin",
+              "strength": "75 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": null,
+          "frequency_as_written": null,
+          "timing": null,
+          "duration_days": null,
+          "action": "STOP",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. ELIQUIS 5 (APIXABAN)",
+          "generic_ingredients": [
+            {
+              "generic": "apixaban",
+              "strength": "5 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "BD",
+          "timing": null,
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. CORDARONE 200 (AMIODARONE)",
+          "generic_ingredients": [
+            {
+              "generic": "amiodarone",
+              "strength": "200 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "TDS",
+          "timing": "AFTER FOOD",
+          "duration_days": 7,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. METOLAR XR 50",
+          "generic_ingredients": [
+            {
+              "generic": "metoprolol succinate",
+              "strength": "50 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "OD",
+          "timing": null,
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. LOSAR 50 (LOSARTAN)",
+          "generic_ingredients": [
+            {
+              "generic": "losartan",
+              "strength": "50 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "OD",
+          "timing": null,
+          "duration_days": 30,
+          "action": "CONTINUE",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        }
+      ],
+      "in_hospital_only_medicines": [
+        "INJ. DILTIAZEM 15 MG I\\V BOLUS",
+        "INJ. AMIODARONE 150 MG I\\V INFUSION"
+      ],
+      "warning_signs": [
+        "UNUSUAL BLEEDING, BLOOD IN URINE OR BLACK STOOLS",
+        "SUDDEN WEAKNESS ON ONE SIDE OF BODY OR SLURRED SPEECH",
+        "FAST PALPITATIONS OR IF PR > 120/MIN"
+      ],
+      "diet_activity": [
+        {
+          "instruction": "DO NOT STOP APIXABAN WITHOUT CONSULTING CARDIOLOGIST",
+          "polarity": "AVOID"
+        },
+        {
+          "instruction": "AVOID EXCESS CAFFEINE, ENERGY DRINKS AND ALCOHOL",
+          "polarity": "AVOID"
+        },
+        {
+          "instruction": "USE SOFT BRISTLE TOOTHBRUSH AND ELECTRIC RAZOR TO MINIMIZE BLEEDING",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "CHECK PULSE RATE DAILY",
+          "polarity": "DO"
+        }
+      ],
+      "follow_ups": [
+        {
+          "when": "AFTER 14 DAYS",
+          "where_or_test": "CARDIOLOGY OPD WITH ECG AND HOLTER REPORT"
+        }
+      ],
+      "edge_cases_present": [
+        "stopped_med",
+        "in_hospital_only",
+        "negated_instruction",
+        "comparison_values",
+        "relative_follow_up"
+      ]
+    }
+  },
+  {
+    "id": "FAKE0024",
+    "domain": "cardiac",
+    "summary_text": "FAKE - SYNTHETIC TEST DATA - NOT A REAL PATIENT\nPATIENT NAME : FAKE0024\nAGE / SEX : 76 YRS / MALE\nADMISSION DATE : 04/12/2026\nDISCHARGE DATE : 09/12/2026\nDEPARTMENT : CARDIOLOGY\nICD CODE : I44.2\n\nFINAL DIAGNOSIS :\nCOMPLETE HEART BLOCK (THIRD-DEGREE AV BLOCK) - POST DUAL CHAMBER PERMANENT PACEMAKER IMPLANTATION (DDDR)\n\nCHIEF COMPLAINTS & REASON FOR ADMISSION :\nC\\O TWO EPISODES OF SYNCOPE AND EXTREME DIZZINESS SINCE 1 DAY.\n\nHISTORY :\nK\\C\\O TYPE 2 DM ON TAB. GLYCOMET 500 BD. NO H\\O CHEST PAIN.\n\nLOCAL EXAMINATION :\nPR: 34/MIN (REGULAR), BP: 100\\60MMHG, SPO2: 97% ON ROOM AIR. CVS: CANNON A WAVES IN JVP.\n\nHOSPITAL COURSE & TREATMENT GIVEN :\nECG SHOWED COMPLETE AV DISSOCIATION WITH VENTRICULAR ESCAPE RATE 34/MIN. TEMPORARY PACEMAKER INSERTED IN ER. UNDERWENT PERMANENT DUAL CHAMBER PACEMAKER IMPLANTATION ON 05/12/2026. GIVEN INJ. CEFUROXIME 1.5 GM I\\V BD FOR 3 DAYS POST-PROCEDURE. STOP TAB. ATENOLOL 50 MG WHICH PATIENT WAS TAKING PRIOR TO ADMISSION.\n\nSURGERY DETAILS :\nDUAL CHAMBER PERMANENT PACEMAKER (DDDR) IMPLANTATION VIA LEFT SUBCLAVIAN VEIN UNDER LOCAL ANESTHESIA ON 05/12/2026.\n\nCONDITION AT DISCHARGE :\nSTABLE, PACEMAKER INTERROGATION NORMAL, PACED RHYTHM AT 65/MIN, LEFT INFRACLAVICULAR POCKET WOUND CLEAN.\n\nADVISE ON DISCHARGE :\n- KEEP PACEMAKER IDENTIFICATION CARD WITH YOU AT ALL TIMES\n- AVOID LIFTING LEFT ARM ABOVE SHOULDER LEVEL FOR 4 WEEKS\n- AVOID STRONG MAGNETIC FIELDS, MRI SCANS AND METAL DETECTORS CLOSE TO CHEST\n- KEEP MOBILE PHONE ON RIGHT EAR (OPPOSITE SIDE OF PACEMAKER)\n\nFOLLOW UP DETAIL :\nREVIEW ON 18/12/2026 IN PACEMAKER CLINIC FOR SUTURE REMOVAL AND DEVICE CHECK.\n\nWHEN AND HOW TO OBTAIN EMERGENCY CARE :\n- DIZZINESS, FAINTING SPELLS OR HICCUPS\n- SWELLING, REDNESS OR FLUID OOZING OVER PACEMAKER POCKET\n- IF PR < 60/MIN\n\nINVESTIGATION :\n04/12/2026: SERUM POTASSIUM: 4.1 MEQ/L, TROPONIN-I: NEGATIVE\n06/12/2026: CHEST X-RAY PA: PACEMAKER LEADS WELL POSITIONED IN RA AND RV APEX\n\nADVICE ON DISCHARGE MEDICINE :\nS.NO | MEDICINE | DOSE | FREQUENCY | MORNING | NOON | EVENING | NIGHT | DAYS\n1 | TAB. AUGMENTIN 625 DUO | 1 TAB | BD (AFTER FOOD) | YES | NO | NO | YES | 5\n2 | TAB. GLYCOMET 500 | 1 TAB | BD (AFTER FOOD) | YES | NO | NO | YES | 30\n3 | TAB. DOLO 650 | 1 TAB | SOS (IF PAIN) | NO | NO | NO | NO | 5\n4 | TAB. PANTOP 40 | 1 TAB | OD (BEFORE BREAKFAST) | YES | NO | NO | NO | 10",
+    "answer_key": {
+      "discharge_medicines": [
+        {
+          "name_as_written": "TAB. ATENOLOL 50 MG",
+          "generic_ingredients": [
+            {
+              "generic": "atenolol",
+              "strength": "50 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": null,
+          "frequency_as_written": null,
+          "timing": null,
+          "duration_days": null,
+          "action": "STOP",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. AUGMENTIN 625 DUO",
+          "generic_ingredients": [
+            {
+              "generic": "amoxicillin",
+              "strength": "500 mg"
+            },
+            {
+              "generic": "clavulanic acid",
+              "strength": "125 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "BD",
+          "timing": "AFTER FOOD",
+          "duration_days": 5,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. GLYCOMET 500",
+          "generic_ingredients": [
+            {
+              "generic": "metformin",
+              "strength": "500 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "BD",
+          "timing": "AFTER FOOD",
+          "duration_days": 30,
+          "action": "CONTINUE",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. DOLO 650",
+          "generic_ingredients": [
+            {
+              "generic": "paracetamol",
+              "strength": "650 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "SOS",
+          "timing": null,
+          "duration_days": 5,
+          "action": "PRN_SOS",
+          "condition_if_prn": "IF PAIN",
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. PANTOP 40",
+          "generic_ingredients": [
+            {
+              "generic": "pantoprazole",
+              "strength": "40 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "OD",
+          "timing": "BEFORE BREAKFAST",
+          "duration_days": 10,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        }
+      ],
+      "in_hospital_only_medicines": [
+        "INJ. CEFUROXIME 1.5 GM I\\V BD"
+      ],
+      "warning_signs": [
+        "DIZZINESS, FAINTING SPELLS OR HICCUPS",
+        "SWELLING, REDNESS OR FLUID OOZING OVER PACEMAKER POCKET",
+        "IF PR < 60/MIN"
+      ],
+      "diet_activity": [
+        {
+          "instruction": "KEEP PACEMAKER IDENTIFICATION CARD WITH YOU AT ALL TIMES",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "AVOID LIFTING LEFT ARM ABOVE SHOULDER LEVEL FOR 4 WEEKS",
+          "polarity": "AVOID"
+        },
+        {
+          "instruction": "AVOID STRONG MAGNETIC FIELDS, MRI SCANS AND METAL DETECTORS CLOSE TO CHEST",
+          "polarity": "AVOID"
+        },
+        {
+          "instruction": "KEEP MOBILE PHONE ON RIGHT EAR (OPPOSITE SIDE OF PACEMAKER)",
+          "polarity": "DO"
+        }
+      ],
+      "follow_ups": [
+        {
+          "when": "18/12/2026",
+          "where_or_test": "PACEMAKER CLINIC FOR SUTURE REMOVAL AND DEVICE CHECK"
+        }
+      ],
+      "edge_cases_present": [
+        "stopped_med",
+        "in_hospital_only",
+        "prn",
+        "combination_tablet",
+        "negated_instruction",
+        "comparison_values",
+        "fixed_date_follow_up"
+      ]
+    }
+  },
+  {
+    "id": "FAKE0025",
+    "domain": "cardiac",
+    "summary_text": "FAKE - SYNTHETIC TEST DATA - NOT A REAL PATIENT\nPATIENT NAME : FAKE0025\nAGE / SEX : 55 YRS / FEMALE\nADMISSION DATE : 05/12/2026\nDISCHARGE DATE : 08/12/2026\nDEPARTMENT : CARDIOLOGY\nICD CODE : I16.0\n\nFINAL DIAGNOSIS :\nHYPERTENSIVE URGENCY, LEFT VENTRICULAR HYPERTROPHY WITH DIASTOLIC DYSFUNCTION\n\nCHIEF COMPLAINTS & REASON FOR ADMISSION :\nC\\O SEVERE OCCIPITAL HEADACHE, GIDDINESS AND BLURRING OF VISION SINCE 1 DAY. RECORDED BP 210\\124 MMHG AT CLINIC.\n\nHISTORY :\nK\\C\\O HYPERTENSION SINCE 7 YEARS, STOPPED MEDICATIONS 2 WEEKS BACK ON HER OWN.\n\nLOCAL EXAMINATION :\nPR: 88/MIN, BP: 204\\120MMHG, SPO2: 98% ON ROOM AIR. FUNDUS: GRADE 2 HYPERTENSIVE RETINOPATHY, NO PAPILLEDEMA. CNS: NO FOCAL NEUROLOGICAL DEFICIT.\n\nHOSPITAL COURSE & TREATMENT GIVEN :\nADMITTED FOR CONTROLLED BP REDUCTION. GIVEN INJ. LABETALOL 20 MG I\\V STAT FOLLOWED BY ORAL ANTIHYPERTENSIVES. BP GRADUALLY BROUGHT DOWN TO 134\\82 MMHG OVER 36 HOURS. RENAL DOPPLER NORMAL.\n\nCONDITION AT DISCHARGE :\nSTABLE, HEADACHE RESOLVED, BP 130\\80 MMHG.\n\nADVISE ON DISCHARGE :\n- DO NOT STOP BLOOD PRESSURE MEDICATIONS ABRUPTLY\n- STRICT LOW SALT DIET; AVOID PICKLES, PAPAD, PROCESSED AND BAKERY FOODS\n- MAINTAIN HOME BP LOG MORNING AND EVENING\n- REGULAR 30 MINUTES BRISK WALKING DAILY\n\nFOLLOW UP DETAIL :\nREVIEW AFTER 10 DAYS IN CARDIOLOGY OPD WITH HOME BP CHART.\n\nWHEN AND HOW TO OBTAIN EMERGENCY CARE :\n- IF BP > 180/110 MMHG\n- SEVERE HEADACHE, CHEST PAIN OR BREATHLESSNESS\n- NUMBNESS OR WEAKNESS IN FACE OR LIMBS\n\nINVESTIGATION :\n05/12/2026: SERUM CREATININE: 0.9 MG/DL, SERUM POTASSIUM: 4.0 MEQ/L, URINE PROTEIN: TRACE\n07/12/2026: 2D ECHO: CONCENTRIC LVH, GRADE 1 DIASTOLIC DYSFUNCTION, LVEF 62%\n\nADVICE ON DISCHARGE MEDICINE :\nS.NO | MEDICINE | DOSE | FREQUENCY | MORNING | NOON | EVENING | NIGHT | DAYS\n1 | TAB. TELMA-AM (TELMISARTAN 40MG + AMLODIPINE 5MG) | 1 TAB | OD | YES | NO | NO | NO | 30\n2 | TAB. CHLORTHALIDONE 12.5 MG | 1 TAB | OD (MORNING) | YES | NO | NO | NO | 30\n3 | TAB. ROSUVAS 10 (ROSUVASTATIN) | 1 TAB | HS | NO | NO | NO | YES | 30\n4 | TAB. DOLO 650 | 1 TAB | SOS (IF HEADACHE) | NO | NO | NO | NO | ",
+    "answer_key": {
+      "discharge_medicines": [
+        {
+          "name_as_written": "TAB. TELMA-AM (TELMISARTAN 40MG + AMLODIPINE 5MG)",
+          "generic_ingredients": [
+            {
+              "generic": "telmisartan",
+              "strength": "40 mg"
+            },
+            {
+              "generic": "amlodipine",
+              "strength": "5 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "OD",
+          "timing": null,
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. CHLORTHALIDONE 12.5 MG",
+          "generic_ingredients": [
+            {
+              "generic": "chlorthalidone",
+              "strength": "12.5 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "OD",
+          "timing": "MORNING",
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. ROSUVAS 10 (ROSUVASTATIN)",
+          "generic_ingredients": [
+            {
+              "generic": "rosuvastatin",
+              "strength": "10 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "HS",
+          "timing": null,
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. DOLO 650",
+          "generic_ingredients": [
+            {
+              "generic": "paracetamol",
+              "strength": "650 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "SOS",
+          "timing": null,
+          "duration_days": null,
+          "action": "PRN_SOS",
+          "condition_if_prn": "IF HEADACHE",
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        }
+      ],
+      "in_hospital_only_medicines": [
+        "INJ. LABETALOL 20 MG I\\V STAT"
+      ],
+      "warning_signs": [
+        "IF BP > 180/110 MMHG",
+        "SEVERE HEADACHE, CHEST PAIN OR BREATHLESSNESS",
+        "NUMBNESS OR WEAKNESS IN FACE OR LIMBS"
+      ],
+      "diet_activity": [
+        {
+          "instruction": "DO NOT STOP BLOOD PRESSURE MEDICATIONS ABRUPTLY",
+          "polarity": "AVOID"
+        },
+        {
+          "instruction": "STRICT LOW SALT DIET; AVOID PICKLES, PAPAD, PROCESSED AND BAKERY FOODS",
+          "polarity": "AVOID"
+        },
+        {
+          "instruction": "MAINTAIN HOME BP LOG MORNING AND EVENING",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "REGULAR 30 MINUTES BRISK WALKING DAILY",
+          "polarity": "DO"
+        }
+      ],
+      "follow_ups": [
+        {
+          "when": "AFTER 10 DAYS",
+          "where_or_test": "CARDIOLOGY OPD WITH HOME BP CHART"
+        }
+      ],
+      "edge_cases_present": [
+        "in_hospital_only",
+        "prn",
+        "missing_duration",
+        "combination_tablet",
+        "negated_instruction",
+        "comparison_values",
+        "relative_follow_up"
+      ]
+    }
+  },
+  {
+    "id": "FAKE0026",
+    "domain": "cardiac",
+    "summary_text": "FAKE - SYNTHETIC TEST DATA - NOT A REAL PATIENT\nPATIENT NAME : FAKE0026\nAGE / SEX : 44 YRS / FEMALE\nADMISSION DATE : 04/12/2026\nDISCHARGE DATE : 09/12/2026\nDEPARTMENT : CARDIOLOGY & CTVS\nICD CODE : I05.0\n\nFINAL DIAGNOSIS :\nRHEUMATIC HEART DISEASE, SEVERE MITRAL STENOSIS - POST BALLOON MITRAL VALVOTOMY (BMV)\n\nCHIEF COMPLAINTS & REASON FOR ADMISSION :\nC\\O EXERTIONAL DYSPNEA (NYHA CLASS III) AND PALPITATIONS SINCE 6 MONTHS.\n\nHISTORY :\nK\\C\\O RHD ON INJ. PENIDURE 12 LAKH IU I\\M EVERY 21 DAYS. IN NORMAL SINUS RHYTHM.\n\nLOCAL EXAMINATION :\nPR: 82/MIN, BP: 110\\70MMHG, SPO2: 98% ON ROOM AIR. CVS: LOUD S1, OPENING SNAP WITH MID-DIASTOLIC RUMBLING MURMUR AT APEX.\n\nHOSPITAL COURSE & TREATMENT GIVEN :\nUNDERWENT PERCUTANEOUS TRANSMITRAL COMMISSUROTOMY (BMV) ON 06/12/2026. MITRAL VALVE AREA INCREASED FROM 0.8 CM2 TO 1.8 CM2, MEAN GRADIENT DROPPED FROM 18 MMHG TO 5 MMHG. GIVEN INJ. HEPARIN 4000 IU I\\V INTRA-OP AND INJ. CEFAZOLIN 1 GM I\\V BD FOR 2 DAYS.\n\nSURGERY DETAILS :\nBALLOON MITRAL VALVOTOMY USING INOUE BALLOON VIA RIGHT FEMORAL VEIN ON 06/12/2026.\n\nCONDITION AT DISCHARGE :\nSTABLE, SYMPTOMATICALLY IMPROVED, RIGHT GROIN PUNCTURE SITE HEALTHY.\n\nADVISE ON DISCHARGE :\n- DO NOT SKIP MONTHLY PENICILLIN PROPHYLAXIS INJECTION\n- INFORM DENTIST OR SURGEON PRIOR TO ANY PROCEDURE FOR ENDOCARDITIS PROPHYLAXIS\n- AVOID STRENUOUS EXERTION AND SQUATTING FOR 1 WEEK\n- MODERATE SALT RESTRICTION IN DIET\n\nFOLLOW UP DETAIL :\nREVIEW ON 20/12/2026 IN CARDIOLOGY OPD WITH 2D ECHO.\n\nWHEN AND HOW TO OBTAIN EMERGENCY CARE :\n- SWELLING, BLEEDING OR THROBBING MASS IN RIGHT GROIN\n- HIGH GRADE FEVER LASTING > 3 DAYS\n- SUDDEN BREATHLESSNESS OR HEMOPTYSIS\n\nINVESTIGATION :\n04/12/2026: PRE-BMV ECHO: MVA 0.8 CM2, MEAN MV GRADIENT 18 MMHG, PASP 56 MMHG, NO LA CLOT\n07/12/2026: POST-BMV ECHO: MVA 1.8 CM2, MEAN MV GRADIENT 5 MMHG, TRIVIAL MR\n\nADVICE ON DISCHARGE MEDICINE :\nS.NO | MEDICINE | DOSE | FREQUENCY | MORNING | NOON | EVENING | NIGHT | DAYS\n1 | INJ. PENIDURE LA 12 (BENZATHINE PENICILLIN) | 12 LAKH IU | | NO | NO | NO | NO | \n2 | TAB. METOLAR XR 25 | 1 TAB | OD | YES | NO | NO | NO | 30\n3 | TAB. LASIX 40 | 1 TAB | OD (MORNING) | YES | NO | NO | NO | 15\n4 | TAB. PAN 40 | 1 TAB | OD (EMPTY STOMACH) | YES | NO | NO | NO | 10",
+    "answer_key": {
+      "discharge_medicines": [
+        {
+          "name_as_written": "INJ. PENIDURE LA 12 (BENZATHINE PENICILLIN)",
+          "generic_ingredients": [
+            {
+              "generic": "benzathine penicillin",
+              "strength": "12 lakh IU"
+            }
+          ],
+          "dose_form": "injection",
+          "dose_quantity": "12 LAKH IU",
+          "frequency_as_written": null,
+          "timing": null,
+          "duration_days": null,
+          "action": "CONTINUE",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. METOLAR XR 25",
+          "generic_ingredients": [
+            {
+              "generic": "metoprolol succinate",
+              "strength": "25 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "OD",
+          "timing": null,
+          "duration_days": 30,
+          "action": "CONTINUE",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. LASIX 40",
+          "generic_ingredients": [
+            {
+              "generic": "furosemide",
+              "strength": "40 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "OD",
+          "timing": "MORNING",
+          "duration_days": 15,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. PAN 40",
+          "generic_ingredients": [
+            {
+              "generic": "pantoprazole",
+              "strength": "40 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "OD",
+          "timing": "EMPTY STOMACH",
+          "duration_days": 10,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        }
+      ],
+      "in_hospital_only_medicines": [
+        "INJ. HEPARIN 4000 IU I\\V INTRA-OP",
+        "INJ. CEFAZOLIN 1 GM I\\V BD"
+      ],
+      "warning_signs": [
+        "SWELLING, BLEEDING OR THROBBING MASS IN RIGHT GROIN",
+        "HIGH GRADE FEVER LASTING > 3 DAYS",
+        "SUDDEN BREATHLESSNESS OR HEMOPTYSIS"
+      ],
+      "diet_activity": [
+        {
+          "instruction": "DO NOT SKIP MONTHLY PENICILLIN PROPHYLAXIS INJECTION",
+          "polarity": "AVOID"
+        },
+        {
+          "instruction": "INFORM DENTIST OR SURGEON PRIOR TO ANY PROCEDURE FOR ENDOCARDITIS PROPHYLAXIS",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "AVOID STRENUOUS EXERTION AND SQUATTING FOR 1 WEEK",
+          "polarity": "AVOID"
+        },
+        {
+          "instruction": "MODERATE SALT RESTRICTION IN DIET",
+          "polarity": "DO"
+        }
+      ],
+      "follow_ups": [
+        {
+          "when": "20/12/2026",
+          "where_or_test": "CARDIOLOGY OPD WITH 2D ECHO"
+        }
+      ],
+      "edge_cases_present": [
+        "in_hospital_only",
+        "missing_frequency",
+        "missing_duration",
+        "negated_instruction",
+        "comparison_values",
+        "fixed_date_follow_up"
+      ]
+    }
+  },
+  {
+    "id": "FAKE0027",
+    "domain": "cardiac",
+    "summary_text": "FAKE - SYNTHETIC TEST DATA - NOT A REAL PATIENT\nPATIENT NAME : FAKE0027\nAGE / SEX : 58 YRS / MALE\nADMISSION DATE : 06/12/2026\nDISCHARGE DATE : 10/12/2026\nDEPARTMENT : CARDIOLOGY\nICD CODE : I20.0\n\nFINAL DIAGNOSIS :\nUNSTABLE ANGINA, CORONARY ARTERY DISEASE - SINGLE VESSEL DISEASE (RCA), DYSLIPIDEMIA\n\nCHIEF COMPLAINTS & REASON FOR ADMISSION :\nC\\O NEW ONSET REST ANGINA AND EPIGASTRIC DISCOMFORT SINCE 2 DAYS.\n\nHISTORY :\nK\\C\\O DYSLIPIDEMIA, EX-SMOKER. NO H\\O DM OR HTN.\n\nLOCAL EXAMINATION :\nPR: 74/MIN, BP: 126\\80MMHG, SPO2: 98% ON ROOM AIR. CVS: S1 S2 NORMAL. RS: CLEAR.\n\nHOSPITAL COURSE & TREATMENT GIVEN :\nECG SHOWED T WAVE INVERSION IN INFERIOR LEADS (II, III, AVF), TROPONIN NEGATIVE. GIVEN INJ. ENOXAPARIN 60 MG S\\C BD FOR 3 DAYS IN WARD. CORONARY ANGIOGRAM SHOWED 85% MID-RCA STENOSIS. SUCCESSFUL PTCA + DES TO RCA DONE ON 08/12/2026.\n\nSURGERY DETAILS :\nCORONARY ANGIOGRAPHY + PCI WITH STENT TO MID-RCA VIA RIGHT RADIAL ARTERY ON 08/12/2026.\n\nCONDITION AT DISCHARGE :\nSTABLE, PAIN FREE, VITALS NORMAL.\n\nADVISE ON DISCHARGE :\n- DO NOT MISS CLOPIDOGREL OR ASPIRIN DOSES FOR AT LEAST 12 MONTHS\n- CARDIAC REHABILITATION: GRADUAL WALKING STARTING 15 MINS TWICE DAILY\n- AVOID GHEE, BUTTER, RED MEAT AND FRIED SNACKS\n- STRESS MANAGEMENT AND ADEQUATE SLEEP\n\nFOLLOW UP DETAIL :\nREVIEW AFTER 7 DAYS IN CARDIOLOGY OPD.\n\nWHEN AND HOW TO OBTAIN EMERGENCY CARE :\n- CHEST PAIN NOT RELIEVED AFTER 1 SUBLINGUAL SORBITRATE TABLET\n- BLACK STOOLS, BLOOD VOMITING OR UNEXPLAINED BRUISING\n- GIDDINESS OR SYNCOPE\n\nINVESTIGATION :\n06/12/2026: TROPONIN-I: < 0.01 NG/ML, TOTAL CHOLESTEROL: 242 MG/DL, LDL: 162 MG/DL, TRIGLYCERIDES: 190 MG/DL\n\nADVICE ON DISCHARGE MEDICINE :\nS.NO | MEDICINE | DOSE | FREQUENCY | MORNING | NOON | EVENING | NIGHT | DAYS\n1 | TAB. CLOPITAB-A 75 (CLOPIDOGREL 75MG + ASPIRIN 75MG) | 1 TAB | OD (AFTER LUNCH) | NO | YES | NO | NO | 30\n2 | TAB. ROSUVAS 40 | 1 TAB | HS | NO | NO | NO | YES | 30\n3 | TAB. RAMIPRIL 2.5 MG | 1 TAB | OD | YES | NO | NO | NO | 30\n4 | TAB. NIKORAN 5 (NICORANDIL) | 1 TAB | BD | YES | NO | NO | YES | 30\n5 | TAB. SORBITRATE 5 | 1 TAB | SOS (IF CHEST PAIN) | NO | NO | NO | NO | ",
+    "answer_key": {
+      "discharge_medicines": [
+        {
+          "name_as_written": "TAB. CLOPITAB-A 75 (CLOPIDOGREL 75MG + ASPIRIN 75MG)",
+          "generic_ingredients": [
+            {
+              "generic": "clopidogrel",
+              "strength": "75 mg"
+            },
+            {
+              "generic": "aspirin",
+              "strength": "75 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "OD",
+          "timing": "AFTER LUNCH",
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. ROSUVAS 40",
+          "generic_ingredients": [
+            {
+              "generic": "rosuvastatin",
+              "strength": "40 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "HS",
+          "timing": null,
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. RAMIPRIL 2.5 MG",
+          "generic_ingredients": [
+            {
+              "generic": "ramipril",
+              "strength": "2.5 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "OD",
+          "timing": null,
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. NIKORAN 5 (NICORANDIL)",
+          "generic_ingredients": [
+            {
+              "generic": "nicorandil",
+              "strength": "5 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "BD",
+          "timing": null,
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. SORBITRATE 5",
+          "generic_ingredients": [
+            {
+              "generic": "isosorbide dinitrate",
+              "strength": "5 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "SOS",
+          "timing": null,
+          "duration_days": null,
+          "action": "PRN_SOS",
+          "condition_if_prn": "IF CHEST PAIN",
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        }
+      ],
+      "in_hospital_only_medicines": [
+        "INJ. ENOXAPARIN 60 MG S\\C BD"
+      ],
+      "warning_signs": [
+        "CHEST PAIN NOT RELIEVED AFTER 1 SUBLINGUAL SORBITRATE TABLET",
+        "BLACK STOOLS, BLOOD VOMITING OR UNEXPLAINED BRUISING",
+        "GIDDINESS OR SYNCOPE"
+      ],
+      "diet_activity": [
+        {
+          "instruction": "DO NOT MISS CLOPIDOGREL OR ASPIRIN DOSES FOR AT LEAST 12 MONTHS",
+          "polarity": "AVOID"
+        },
+        {
+          "instruction": "CARDIAC REHABILITATION: GRADUAL WALKING STARTING 15 MINS TWICE DAILY",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "AVOID GHEE, BUTTER, RED MEAT AND FRIED SNACKS",
+          "polarity": "AVOID"
+        },
+        {
+          "instruction": "STRESS MANAGEMENT AND ADEQUATE SLEEP",
+          "polarity": "DO"
+        }
+      ],
+      "follow_ups": [
+        {
+          "when": "AFTER 7 DAYS",
+          "where_or_test": "CARDIOLOGY OPD"
+        }
+      ],
+      "edge_cases_present": [
+        "in_hospital_only",
+        "prn",
+        "missing_duration",
+        "combination_tablet",
+        "negated_instruction",
+        "relative_follow_up"
+      ]
+    }
+  },
+  {
+    "id": "FAKE0028",
+    "domain": "cardiac",
+    "summary_text": "FAKE - SYNTHETIC TEST DATA - NOT A REAL PATIENT\nPATIENT NAME : FAKE0028\nAGE / SEX : 36 YRS / FEMALE\nADMISSION DATE : 07/12/2026\nDISCHARGE DATE : 11/12/2026\nDEPARTMENT : CARDIOLOGY\nICD CODE : I30.9\n\nFINAL DIAGNOSIS :\nACUTE IDIOPATHIC PERICARDITIS WITH MILD PERICARDIAL EFFUSION\n\nCHIEF COMPLAINTS & REASON FOR ADMISSION :\nC\\O SHARP PLEURITIC CHEST PAIN RELIEVED ON LEANING FORWARD AND LOW GRADE FEVER SINCE 3 DAYS.\n\nHISTORY :\nRECENT UPPER RESPIRATORY TRACT INFECTION 1 WEEK BACK. NO H\\O TUBERCULOSIS OR AUTOIMMUNE DISEASE.\n\nLOCAL EXAMINATION :\nPR: 98/MIN, BP: 118\\76MMHG, TEMP: 100.0 F, SPO2: 99% ON ROOM AIR. CVS: PERICARDIAL FRICTION RUB AUDIBLE AT LEFT LOWER STERNAL BORDER.\n\nHOSPITAL COURSE & TREATMENT GIVEN :\nECG SHOWED DIFFUSE CONCAVE ST ELEVATION AND PR DEPRESSION. TROPONIN NORMAL. TREATED WITH HIGH-DOSE ASPIRIN AND COLCHICINE. GIVEN INJ. PANTOPRAZOLE 40 MG I\\V OD DURING STAY. PAIN AND FRICTION RUB RESOLVED.\n\nCONDITION AT DISCHARGE :\nAFEBRILE, PAIN FREE, VITALS STABLE.\n\nADVISE ON DISCHARGE :\n- RESTRICT STRENUOUS PHYSICAL ACTIVITY AND EXERCISE FOR 4 WEEKS\n- TAKE MEDICATIONS STRICTLY AFTER MEALS TO PREVENT GASTRIC IRRITATION\n- AVOID ALCOHOL AND SMOKING\n\nFOLLOW UP DETAIL :\nREVIEW ON 21/12/2026 IN CARDIOLOGY OPD WITH REPEAT 2D ECHO AND CRP.\n\nWHEN AND HOW TO OBTAIN EMERGENCY CARE :\n- RECURRENT CHEST PAIN OR BREATHLESSNESS\n- DIZZINESS, LIGHTHEADEDNESS OR IF BP < 90/60 MMHG\n- PERSISTENT DIARRHEA OR ABDOMINAL CRAMPS\n\nINVESTIGATION :\n07/12/2026: CRP: 68 MG/L, ESR: 54 MM/HR, TROPONIN-I: NEGATIVE, 2D ECHO: 6 MM POSTERIOR PERICARDIAL EFFUSION, NO TAMPONADE\n10/12/2026: CRP: 18 MG/L, 2D ECHO: MINIMAL EFFUSION (3 MM)\n\nADVICE ON DISCHARGE MEDICINE :\nS.NO | MEDICINE | DOSE | FREQUENCY | MORNING | NOON | EVENING | NIGHT | DAYS\n1 | TAB. ECOSPRIN 325 | 2 TABS | TDS (AFTER FOOD) | YES | YES | YES | NO | 14\n2 | TAB. ZYCOLCHIN 0.5 (COLCHICINE) | 1 TAB | BD (AFTER FOOD) | YES | NO | NO | YES | 30\n3 | TAB. PANTOP 40 | 1 TAB | BD (BEFORE FOOD) | YES | NO | NO | YES | 14",
+    "answer_key": {
+      "discharge_medicines": [
+        {
+          "name_as_written": "TAB. ECOSPRIN 325",
+          "generic_ingredients": [
+            {
+              "generic": "aspirin",
+              "strength": "325 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "2 TABS",
+          "frequency_as_written": "TDS",
+          "timing": "AFTER FOOD",
+          "duration_days": 14,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. ZYCOLCHIN 0.5 (COLCHICINE)",
+          "generic_ingredients": [
+            {
+              "generic": "colchicine",
+              "strength": "0.5 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "BD",
+          "timing": "AFTER FOOD",
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. PANTOP 40",
+          "generic_ingredients": [
+            {
+              "generic": "pantoprazole",
+              "strength": "40 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "BD",
+          "timing": "BEFORE FOOD",
+          "duration_days": 14,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        }
+      ],
+      "in_hospital_only_medicines": [
+        "INJ. PANTOPRAZOLE 40 MG I\\V OD"
+      ],
+      "warning_signs": [
+        "RECURRENT CHEST PAIN OR BREATHLESSNESS",
+        "DIZZINESS, LIGHTHEADEDNESS OR IF BP < 90/60 MMHG",
+        "PERSISTENT DIARRHEA OR ABDOMINAL CRAMPS"
+      ],
+      "diet_activity": [
+        {
+          "instruction": "RESTRICT STRENUOUS PHYSICAL ACTIVITY AND EXERCISE FOR 4 WEEKS",
+          "polarity": "AVOID"
+        },
+        {
+          "instruction": "TAKE MEDICATIONS STRICTLY AFTER MEALS TO PREVENT GASTRIC IRRITATION",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "AVOID ALCOHOL AND SMOKING",
+          "polarity": "AVOID"
+        }
+      ],
+      "follow_ups": [
+        {
+          "when": "21/12/2026",
+          "where_or_test": "CARDIOLOGY OPD WITH REPEAT 2D ECHO AND CRP"
+        }
+      ],
+      "edge_cases_present": [
+        "in_hospital_only",
+        "negated_instruction",
+        "comparison_values",
+        "fixed_date_follow_up"
+      ]
+    }
+  },
+  {
+    "id": "FAKE0029",
+    "domain": "cardiac",
+    "summary_text": "FAKE - SYNTHETIC TEST DATA - NOT A REAL PATIENT\nPATIENT NAME : FAKE0029\nAGE / SEX : 49 YRS / MALE\nADMISSION DATE : 08/12/2026\nDISCHARGE DATE : 12/12/2026\nDEPARTMENT : CARDIOLOGY\nICD CODE : I26.99\n\nFINAL DIAGNOSIS :\nACUTE SUBMASSIVE PULMONARY EMBOLISM, RIGHT LOWER LIMB DEEP VEIN THROMBOSIS (DVT)\n\nCHIEF COMPLAINTS & REASON FOR ADMISSION :\nC\\O SUDDEN ONSET BREATHLESSNESS, PLEURITIC CHEST PAIN AND RIGHT CALF SWELLING SINCE 1 DAY.\n\nHISTORY :\nRECENT LONG-HAUL FLIGHT (14 HOURS) 4 DAYS PRIOR TO ADMISSION. NO H\\O MALIGNANCY OR PREVIOUS VTE.\n\nLOCAL EXAMINATION :\nPR: 114/MIN, BP: 116\\74MMHG, RR: 24/MIN, SPO2: 90% ON ROOM AIR. LOCAL: RIGHT CALF WARM, TENDER AND CIRCUMFERENCE 3 CM GREATER THAN LEFT.\n\nHOSPITAL COURSE & TREATMENT GIVEN :\nCT PULMONARY ANGIOGRAM CONFIRMED BILATERAL SEGMENTAL PULMONARY EMBOLI. VENOUS DOPPLER SHOWED RIGHT POPLITEAL VEIN THROMBOSIS. TREATED WITH INJ. ENOXAPARIN 60 MG S\\C BD FOR 4 DAYS, THEN TRANSITIONED TO ORAL RIVAROXABAN LOADING REGIMEN.\n\nCONDITION AT DISCHARGE :\nHEMODYNAMICALLY STABLE, SPO2 97% ON ROOM AIR, DYSPNEA RESOLVED.\n\nADVISE ON DISCHARGE :\n- DO NOT STOP RIVAROXABAN WITHOUT MEDICAL ADVICE; MUST BE TAKEN WITH FOOD\n- WEAR GRADUATED COMPRESSION STOCKINGS ON RIGHT LEG DURING DAYTIME\n- AVOID PROLONGED IMMOBILITY; WALK EVERY HOUR DURING TRAVEL\n- AVOID CONTACT SPORTS AND HIGH-RISK FALL ACTIVITIES\n\nFOLLOW UP DETAIL :\nREVIEW AFTER 14 DAYS IN CARDIOLOGY OPD.\n\nWHEN AND HOW TO OBTAIN EMERGENCY CARE :\n- SUDDEN SHORTNESS OF BREATH OR COUGHING UP BLOOD\n- BLEEDING FROM ANY SITE, RED URINE OR BLACK STOOLS\n- SEVERE HEADACHE AFTER MINOR HEAD INJURY\n\nINVESTIGATION :\n08/12/2026: D-DIMER: 4,250 NG/ML, TROPONIN-I: 0.14 NG/ML, 2D ECHO: MILD RV DILATATION, PASP 44 MMHG\n\nADVICE ON DISCHARGE MEDICINE :\nS.NO | MEDICINE | DOSE | FREQUENCY | MORNING | NOON | EVENING | NIGHT | DAYS\n1 | TAB. XARELTO 15 (RIVAROXABAN) | 1 TAB | BD (WITH FOOD) | YES | NO | NO | YES | 17\n2 | TAB. PANTOP 40 | 1 TAB | OD (BEFORE BREAKFAST) | YES | NO | NO | NO | 17\n3 | TAB. DOLO 650 | 1 TAB | SOS (IF PAIN) | NO | NO | NO | NO | ",
+    "answer_key": {
+      "discharge_medicines": [
+        {
+          "name_as_written": "TAB. XARELTO 15 (RIVAROXABAN)",
+          "generic_ingredients": [
+            {
+              "generic": "rivaroxaban",
+              "strength": "15 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "BD",
+          "timing": "WITH FOOD",
+          "duration_days": 17,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. PANTOP 40",
+          "generic_ingredients": [
+            {
+              "generic": "pantoprazole",
+              "strength": "40 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "OD",
+          "timing": "BEFORE BREAKFAST",
+          "duration_days": 17,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. DOLO 650",
+          "generic_ingredients": [
+            {
+              "generic": "paracetamol",
+              "strength": "650 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "SOS",
+          "timing": null,
+          "duration_days": null,
+          "action": "PRN_SOS",
+          "condition_if_prn": "IF PAIN",
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        }
+      ],
+      "in_hospital_only_medicines": [
+        "INJ. ENOXAPARIN 60 MG S\\C BD"
+      ],
+      "warning_signs": [
+        "SUDDEN SHORTNESS OF BREATH OR COUGHING UP BLOOD",
+        "BLEEDING FROM ANY SITE, RED URINE OR BLACK STOOLS",
+        "SEVERE HEADACHE AFTER MINOR HEAD INJURY"
+      ],
+      "diet_activity": [
+        {
+          "instruction": "DO NOT STOP RIVAROXABAN WITHOUT MEDICAL ADVICE; MUST BE TAKEN WITH FOOD",
+          "polarity": "AVOID"
+        },
+        {
+          "instruction": "WEAR GRADUATED COMPRESSION STOCKINGS ON RIGHT LEG DURING DAYTIME",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "AVOID PROLONGED IMMOBILITY; WALK EVERY HOUR DURING TRAVEL",
+          "polarity": "AVOID"
+        },
+        {
+          "instruction": "AVOID CONTACT SPORTS AND HIGH-RISK FALL ACTIVITIES",
+          "polarity": "AVOID"
+        }
+      ],
+      "follow_ups": [
+        {
+          "when": "AFTER 14 DAYS",
+          "where_or_test": "CARDIOLOGY OPD"
+        }
+      ],
+      "edge_cases_present": [
+        "in_hospital_only",
+        "prn",
+        "missing_duration",
+        "negated_instruction",
+        "relative_follow_up"
+      ]
+    }
+  },
+  {
+    "id": "FAKE0030",
+    "domain": "cardiac",
+    "summary_text": "FAKE - SYNTHETIC TEST DATA - NOT A REAL PATIENT\nPATIENT NAME : FAKE0030\nAGE / SEX : 65 YRS / MALE\nADMISSION DATE : 06/12/2026\nDISCHARGE DATE : 12/12/2026\nDEPARTMENT : CARDIOTHORACIC & VASCULAR SURGERY\nICD CODE : I25.10\n\nFINAL DIAGNOSIS :\nCORONARY ARTERY DISEASE - TRIPLE VESSEL DISEASE - POST OFF-PUMP CORONARY ARTERY BYPASS GRAFTING (CABG X 3)\n\nCHIEF COMPLAINTS & REASON FOR ADMISSION :\nC\\O EXERTIONAL ANGINA (CCS CLASS III) SINCE 4 MONTHS.\n\nHISTORY :\nK\\C\\O TYPE 2 DM AND HYPERTENSION SINCE 10 YEARS.\n\nLOCAL EXAMINATION :\nPR: 78/MIN, BP: 124\\78MMHG, SPO2: 98% ON ROOM AIR. CVS: S1 S2 NORMAL. RS: B\\L CLEAR.\n\nHOSPITAL COURSE & TREATMENT GIVEN :\nUNDERWENT OFF-PUMP CABG X 3 GRAFTS (LIMA TO LAD, SVG TO OM1 AND PDA) ON 07/12/2026. GIVEN INJ. CEFUROXIME 1.5 GM I\\V BD AND INJ. FENTANYL INFUSION IN CTVS ICU. EXTUBATED ON POD 1, DRAINS REMOVED ON POD 3, AMBULATION AND INCENTIVE SPIROMETRY STARTED.\n\nSURGERY DETAILS :\nOFF-PUMP CORONARY ARTERY BYPASS GRAFTING (3 GRAFTS) VIA MIDLINE STERNOTOMY ON 07/12/2026.\n\nCONDITION AT DISCHARGE :\nSTABLE, AFEBRILE, STERNAL AND LEFT LEG HARVEST WOUNDS CLEAN AND DRY.\n\nADVISE ON DISCHARGE :\n- USE INCENTIVE SPIROMETER 10 TIMES EVERY WAKING HOUR\n- WEAR CHEST BINDER WHILE COUGHING OR WALKING FOR 6 WEEKS\n- AVOID LIFTING WEIGHTS > 3 KG OR PUSHING/PULLING WITH ARMS FOR 8 WEEKS\n- DO NOT DRIVE FOR 6 WEEKS\n\nFOLLOW UP DETAIL :\nREVIEW ON 22/12/2026 IN CTVS OPD WITH CHEST X-RAY PA AND FBS/PPBS.\n\nWHEN AND HOW TO OBTAIN EMERGENCY CARE :\n- CLICKING SOUND OR INSTABILITY IN BREASTBONE\n- REDNESS, SWELLING OR PUS FROM CHEST OR LEG WOUND\n- IF FEVER > 100.4 F OR CHEST PAIN\n\nINVESTIGATION :\n06/12/2026: HB: 13.4 G/DL, HBA1C: 7.4%, SERUM CREATININE: 1.0 MG/DL\n11/12/2026: HB: 11.2 G/DL, CHEST X-RAY: STERNAL WIRES INTACT, LUNGS EXPANDED\n\nADVICE ON DISCHARGE MEDICINE :\nS.NO | MEDICINE | DOSE | FREQUENCY | MORNING | NOON | EVENING | NIGHT | DAYS\n1 | TAB. ECOSPRIN AV 75/20 | 1 TAB | HS | NO | NO | NO | YES | 30\n2 | TAB. CLOPITAB 75 (CLOPIDOGREL) | 1 TAB | OD (AFTER LUNCH) | NO | YES | NO | NO | 30\n3 | TAB. METOLAR XR 25 | 1 TAB | OD | YES | NO | NO | NO | 30\n4 | TAB. GLYCOMET-GP 1 (GLIMEPIRIDE 1MG + METFORMIN 500MG) | 1 TAB | BD (BEFORE FOOD) | YES | NO | NO | YES | 30\n5 | TAB. ULTRACET | 1 TAB | BD (AFTER FOOD) | YES | NO | NO | YES | 7\n6 | TAB. PAN 40 | 1 TAB | OD (EMPTY STOMACH) | YES | NO | NO | NO | 15",
+    "answer_key": {
+      "discharge_medicines": [
+        {
+          "name_as_written": "TAB. ECOSPRIN AV 75/20",
+          "generic_ingredients": [
+            {
+              "generic": "aspirin",
+              "strength": "75 mg"
+            },
+            {
+              "generic": "atorvastatin",
+              "strength": "20 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "HS",
+          "timing": null,
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. CLOPITAB 75 (CLOPIDOGREL)",
+          "generic_ingredients": [
+            {
+              "generic": "clopidogrel",
+              "strength": "75 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "OD",
+          "timing": "AFTER LUNCH",
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. METOLAR XR 25",
+          "generic_ingredients": [
+            {
+              "generic": "metoprolol succinate",
+              "strength": "25 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "OD",
+          "timing": null,
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. GLYCOMET-GP 1 (GLIMEPIRIDE 1MG + METFORMIN 500MG)",
+          "generic_ingredients": [
+            {
+              "generic": "glimepiride",
+              "strength": "1 mg"
+            },
+            {
+              "generic": "metformin",
+              "strength": "500 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "BD",
+          "timing": "BEFORE FOOD",
+          "duration_days": 30,
+          "action": "CONTINUE",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. ULTRACET",
+          "generic_ingredients": [
+            {
+              "generic": "tramadol",
+              "strength": "37.5 mg"
+            },
+            {
+              "generic": "paracetamol",
+              "strength": "325 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "BD",
+          "timing": "AFTER FOOD",
+          "duration_days": 7,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. PAN 40",
+          "generic_ingredients": [
+            {
+              "generic": "pantoprazole",
+              "strength": "40 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 TAB",
+          "frequency_as_written": "OD",
+          "timing": "EMPTY STOMACH",
+          "duration_days": 15,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        }
+      ],
+      "in_hospital_only_medicines": [
+        "INJ. CEFUROXIME 1.5 GM I\\V BD",
+        "INJ. FENTANYL INFUSION"
+      ],
+      "warning_signs": [
+        "CLICKING SOUND OR INSTABILITY IN BREASTBONE",
+        "REDNESS, SWELLING OR PUS FROM CHEST OR LEG WOUND",
+        "IF FEVER > 100.4 F OR CHEST PAIN"
+      ],
+      "diet_activity": [
+        {
+          "instruction": "USE INCENTIVE SPIROMETER 10 TIMES EVERY WAKING HOUR",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "WEAR CHEST BINDER WHILE COUGHING OR WALKING FOR 6 WEEKS",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "AVOID LIFTING WEIGHTS > 3 KG OR PUSHING/PULLING WITH ARMS FOR 8 WEEKS",
+          "polarity": "AVOID"
+        },
+        {
+          "instruction": "DO NOT DRIVE FOR 6 WEEKS",
+          "polarity": "AVOID"
+        }
+      ],
+      "follow_ups": [
+        {
+          "when": "22/12/2026",
+          "where_or_test": "CTVS OPD WITH CHEST X-RAY PA AND FBS/PPBS"
+        }
+      ],
+      "edge_cases_present": [
+        "in_hospital_only",
+        "combination_tablet",
+        "negated_instruction",
+        "comparison_values",
+        "fixed_date_follow_up"
+      ]
+    }
+  }
+]
