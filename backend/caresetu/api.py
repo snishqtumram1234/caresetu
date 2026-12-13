@@ -397,7 +397,11 @@ def publish(plan_id: str, body: Publish, store: StoreDep) -> dict[str, str]:
 
 
 @app.get("/api/care-plans/{plan_id}/fridge-sheet.pdf")
-def fridge_sheet(plan_id: str, lang: Literal["en", "hi"], store: StoreDep) -> Response:
+def fridge_sheet(
+    plan_id: str, lang: Literal["en", "hi"], store: StoreDep, download: bool = False
+) -> Response:
+    """The A4 sheet; download=1 saves it as a file (a link's download attribute
+    does not work across origins, and the website is on another port)."""
     from caresetu.core.fridge import sheet_pdf  # needs WeasyPrint's libraries
 
     row = _one(store, "care_plans", "id", plan_id)
@@ -420,4 +424,9 @@ def fridge_sheet(plan_id: str, lang: Literal["en", "hi"], store: StoreDep) -> Re
         stats=Counter(),
         readability=row["readability_json"] or [],
     )
-    return Response(sheet_pdf(result, lang), media_type="application/pdf")
+    name = f'attachment; filename="caresetu-{plan_id}-{lang}.pdf"'
+    return Response(
+        sheet_pdf(result, lang),
+        media_type="application/pdf",
+        headers={"Content-Disposition": name if download else "inline"},
+    )
