@@ -8,6 +8,7 @@ Logins are out of scope; only the local website may call it (CORS).
 """
 
 import hashlib
+import json
 import logging
 import os
 import re
@@ -71,6 +72,32 @@ def get_llm() -> LLM | None:
 
 
 StoreDep = Annotated[Store, Depends(get_store)]
+
+
+SCORES = Path(__file__).resolve().parents[2] / "docs" / "scores.json"
+
+
+@app.get("/api/scores")
+def scores() -> Any:
+    """Page 3 scorecard: our scorer's numbers, as recorded in docs/scores.json."""
+    return json.loads(SCORES.read_text(encoding="utf-8"))
+
+
+@app.get("/api/demo/mutations")
+def mutations() -> list[str]:
+    from caresetu.demo import MUTATIONS
+
+    return list(MUTATIONS)
+
+
+@app.post("/api/demo/mutate/{name}")
+def mutate(name: str) -> dict[str, object]:
+    """Page 3 demo: break a clean case one way and run the real checker on it."""
+    from caresetu.demo import MUTATIONS, run
+
+    if name not in MUTATIONS:
+        raise HTTPException(404, "No such mutation.")
+    return run(name)
 
 
 @app.get("/health")
