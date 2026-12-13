@@ -1,0 +1,122 @@
+[
+  {
+    "source": "DO NOT STOP INSULIN OR ORAL MEDICATIONS WITHOUT CONSULTING DOCTOR.",
+    "en": "Do not stop insulin or your oral medicines without consulting the doctor.",
+    "hi": "डॉक्टर से पूछे बिना इंसुलिन या मुँह से लेने वाली दवाइयाँ बंद न करें।",
+    "bad": {"kind": "NEGATION_EN", "en": "Stop insulin or your oral medicines without consulting the doctor."}
+  },
+  {
+    "source": "AVOID SUGAR, SWEETS, JAGGERY AND FRIED FOODS.",
+    "en": "Avoid sugar, sweets, jaggery and fried food.",
+    "hi": "चीनी, मिठाई, गुड़ और तला हुआ खाना न खाएं।",
+    "bad": {"kind": "NEGATION_HI", "hi": "चीनी, मिठाई, गुड़ और तला हुआ खाना खाएं।"}
+  },
+  {
+    "source": "BRISK WALKING FOR 30 MINUTES DAILY.",
+    "en": "Walk fast for 30 minutes every day.",
+    "hi": "रोज़ 30 मिनट तेज़ चलें।",
+    "bad": {"kind": "INVENTED", "en": "Walk fast for 30 minutes every morning."}
+  },
+  {
+    "source": "CHECK GRBS AT HOME DAILY BEFORE BREAKFAST.",
+    "en": "Check your blood sugar (GRBS) at home every day before breakfast.",
+    "hi": "रोज़ नाश्ते से पहले घर पर ब्लड शुगर (GRBS) जांचें।",
+    "bad": {"kind": "INVENTED", "en": "Check your blood sugar (GRBS) at home every day after breakfast."}
+  },
+  {
+    "source": "DRINK PLENTY OF ORAL FLUIDS (2.5 TO 3 LITRES PER DAY).",
+    "en": "Drink plenty of fluids (2.5 to 3 litres per day).",
+    "hi": "खूब पानी और तरल पिएं (दिन में 2.5 से 3 लीटर)।",
+    "bad": {"kind": "NUMBER_CHANGED", "en": "Drink plenty of fluids (2 to 3 litres per day)."}
+  },
+  {
+    "source": "AVOID SKIPPING MEALS AFTER TAKING INSULIN.",
+    "en": "Do not skip meals after taking insulin.",
+    "hi": "इंसुलिन लेने के बाद खाना न छोड़ें।",
+    "bad": {"kind": "NEGATION_HI", "hi": "इंसुलिन लेने के बाद खाना छोड़ें।"}
+  },
+  {
+    "source": "AVOID WALKING BAREFOOT INDOORS OR OUTDOORS.",
+    "en": "Do not walk barefoot indoors or outdoors.",
+    "hi": "घर के अंदर या बाहर नंगे पैर न चलें।",
+    "bad": {"kind": "NEGATION_EN", "en": "Walk barefoot indoors or outdoors."}
+  },
+  {
+    "source": "RESTRICT FLUID INTAKE TO 1.5 LITRES PER DAY.",
+    "en": "Limit fluids to 1.5 litres per day.",
+    "hi": "दिन में 1.5 लीटर से ज़्यादा तरल न पिएं।",
+    "bad": {"kind": "NEGATION_HI", "hi": "दिन में 1.5 लीटर से ज़्यादा तरल पिएं।"}
+  },
+  {
+    "source": "AVOID NSAIDS / OVER-THE-COUNTER PAINKILLERS.",
+    "en": "Avoid NSAIDs and over-the-counter painkillers.",
+    "hi": "NSAIDS और बिना पर्चे वाली दर्द की दवाइयाँ न लें।",
+    "bad": {"kind": "NEGATION_EN", "en": "Take NSAIDs and over-the-counter painkillers."}
+  },
+  {
+    "source": "MONITOR BLOOD SUGAR TWICE DAILY WHILE ON TAPERING STEROID.",
+    "en": "Check blood sugar twice a day while on the tapering steroid.",
+    "hi": "स्टेरॉयड की खुराक घटने तक दिन में दो बार ब्लड शुगर जांचें।",
+    "bad": {"kind": "HINDI_MISMATCH", "hi": "स्टेरॉयड की खुराक घटने तक दिन में एक बार ब्लड शुगर जांचें।"}
+  },
+  {
+    "source": "TAKE THYROID TABLET EMPTY STOMACH EARLY MORNING; MAINTAIN 45 MINS GAP BEFORE TEA OR BREAKFAST.",
+    "en": "Take the thyroid tablet early morning on an empty stomach; wait 45 minutes before tea or breakfast.",
+    "hi": "थायरॉइड की गोली सुबह जल्दी खाली पेट लें; चाय या नाश्ते से 45 मिनट पहले लें।",
+    "bad": {"kind": "INVENTED", "en": "Take the thyroid tablet early morning after breakfast; wait 45 minutes before tea."}
+  },
+  {
+    "source": "SOFT BLAND DIET FOR 5 DAYS THEN NORMAL DIET",
+    "en": "Soft, bland diet for 5 days, then normal diet.",
+    "hi": "5 दिन तक नरम, सादा आहार, फिर सामान्य आहार।",
+    "bad": {"kind": "NUMBER_CHANGED", "en": "Soft, bland diet for 7 days, then normal diet."}
+  },
+  {
+    "source": "AVOID HEAVY LIFTING AND STRENUOUS EXERCISE FOR 4 WEEKS",
+    "en": "Do not lift heavy things or do hard exercise for 4 weeks.",
+    "hi": "4 हफ़्ते तक भारी सामान न उठाएं और ज़्यादा मेहनत वाली कसरत न करें।",
+    "bad": {"kind": "NEGATION_HI", "hi": "4 हफ़्ते तक भारी सामान उठाएं और ज़्यादा मेहनत वाली कसरत करें।"}
+  },
+  {
+    "source": "DO NOT APPLY ANY OINTMENT OR POWDER OVER SUTURES",
+    "en": "Do not put any ointment or powder on the stitches.",
+    "hi": "टांकों पर कोई मरहम या पाउडर न लगाएं।",
+    "bad": {"kind": "NEGATION_EN", "en": "Put ointment or powder on the stitches."}
+  },
+  {
+    "source": "AVOID LIFTING WEIGHTS > 5 KG FOR 6 WEEKS",
+    "en": "Do not lift weights > 5 kg for 6 weeks.",
+    "hi": "6 हफ़्ते तक > 5 KG वज़न न उठाएं।",
+    "bad": {"kind": "NUMBER_CHANGED", "en": "Do not lift weights > 15 kg for 6 weeks."}
+  },
+  {
+    "source": "DRINK 3 LITRES OF WATER DAILY",
+    "en": "Drink 3 litres of water every day.",
+    "hi": "रोज़ 3 लीटर पानी पिएं।",
+    "bad": {"kind": "INVENTED", "en": "Drink 3 litres of water every day with food."}
+  },
+  {
+    "source": "DO NOT RUB OR PRESS THE OPERATED EYE",
+    "en": "Do not rub or press the eye that was operated on.",
+    "hi": "ऑपरेशन वाली आंख को न रगड़ें और न दबाएं।",
+    "bad": {"kind": "NEGATION_HI", "hi": "ऑपरेशन वाली आंख को रगड़ें और दबाएं।"}
+  },
+  {
+    "source": "WARM WATER SITZ BATH FOR 15 MINUTES THRICE DAILY AND AFTER EVERY BOWEL MOVEMENT",
+    "en": "Sit in a warm water bath for 15 minutes three times a day and after every bowel movement.",
+    "hi": "दिन में तीन बार और हर बार मल त्याग के बाद 15 मिनट गुनगुने पानी में बैठें।",
+    "bad": {"kind": "INVENTED", "en": "Sit in a warm water bath for 15 minutes once a day and after every bowel movement."}
+  },
+  {
+    "source": "DO NOT MISS CLOPIDOGREL OR ASPIRIN DOSES FOR AT LEAST 12 MONTHS",
+    "en": "Do not miss any clopidogrel or aspirin dose for at least 12 months.",
+    "hi": "कम से कम 12 महीने तक clopidogrel या aspirin की कोई खुराक न छोड़ें।",
+    "bad": {"kind": "NUMBER_CHANGED", "en": "Do not miss any clopidogrel or aspirin dose for at least 2 months."}
+  },
+  {
+    "source": "USE SERETIDE EVOHALER DAILY MORNING AND NIGHT EVEN WITHOUT SYMPTOMS",
+    "en": "Use the Seretide Evohaler every morning and night, even without symptoms.",
+    "hi": "लक्षण न होने पर भी Seretide Evohaler रोज़ सुबह और रात लें।",
+    "bad": {"kind": "HINDI_MISMATCH", "hi": "लक्षण न होने पर भी Seretide Evohaler रोज़ सुबह लें।"}
+  }
+]
