@@ -201,3 +201,14 @@ def test_follow_up_with_nothing_stated() -> None:
 def test_follow_up_with_only_a_date() -> None:
     fu = FollowUp(clause_id="CL025", raw_quote="R", calendar_date="12/01/27")
     assert follow_up_line(fu) == "See the doctor: 12/01/27"
+
+
+def test_frequency_cell_that_only_repeats_the_timing_is_not_repeated() -> None:
+    lines = medicine_lines(
+        med(
+            frequency_code=None,
+            frequency_text="BEFORE BREAKFAST",
+            timing="BEFORE BREAKFAST, Morning",
+        )
+    )
+    assert lines["when"] == "before breakfast (morning)"

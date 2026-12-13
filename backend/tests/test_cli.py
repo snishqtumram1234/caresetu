@@ -62,7 +62,11 @@ def test_run_without_llm_needs_no_key(tmp_path: Path) -> None:
         )
         == 0
     )
-    assert sorted(p.name for p in out.iterdir()) == ["one.json", "one.review.json"]
+    assert sorted(p.name for p in out.iterdir()) == [
+        "one.json",
+        "one.out.json",
+        "one.review.json",
+    ]
 
 
 def test_run_on_a_folder_of_text_files(tmp_path: Path) -> None:
@@ -72,7 +76,7 @@ def test_run_on_a_folder_of_text_files(tmp_path: Path) -> None:
     (folder / "notes.md").write_text("ignored", encoding="utf-8")
     out = tmp_path / "out"
     assert main(["run", "--input", str(folder), "--out", str(out)], llm=fake_llm) == 0
-    assert sorted(p.name for p in out.iterdir()) == ["one.json"]
+    assert sorted(p.name for p in out.iterdir()) == ["one.json", "one.out.json"]
 
 
 def test_run_keeps_only_the_chosen_split(tmp_path: Path) -> None:
@@ -88,7 +92,8 @@ def test_run_keeps_only_the_chosen_split(tmp_path: Path) -> None:
     main(
         ["run", "--input", str(source), "--out", str(out), "--ids", "dev"], llm=fake_llm
     )
-    assert [p.name for p in out.iterdir()] == [f"{split['dev'][0]}.json"]
+    kept = split["dev"][0]
+    assert sorted(p.name for p in out.iterdir()) == [f"{kept}.json", f"{kept}.out.json"]
 
 
 def test_score_counts_absent_plans_as_failed(
@@ -98,3 +103,17 @@ def test_score_counts_absent_plans_as_failed(
     out = capsys.readouterr().out
     assert out.startswith("35 documents, 0/")
     assert "missing_medicine" in out
+
+
+def test_run_writes_the_checked_lines(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    (tmp_path / "one.txt").write_text(SUMMARY, encoding="utf-8")
+    out = tmp_path / "out"
+    main(["run", "--input", str(tmp_path / "one.txt"), "--out", str(out)], llm=fake_llm)
+    lines = json.loads((out / "one.out.json").read_text(encoding="utf-8"))
+    assert lines["needs_human_review"] is False
+    assert lines["issues"] == []
+    assert lines["english"]["medicines"][0]["how_much"] == "Take 500 MG"
+    assert lines["hindi"]["medicines"][0]["display"]["when"].startswith("दिन में दो बार")
+    assert "repair:" in capsys.readouterr().out

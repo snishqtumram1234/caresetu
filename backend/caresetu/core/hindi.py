@@ -34,11 +34,13 @@ def _copy(text: str, review: list[str]) -> str:
 
 
 def _when(m: Medicine, review: list[str]) -> str:
+    parts = [p.strip() for p in (m.timing or "").split(",") if p.strip()]
     if m.frequency_code:
         freq: str | None = FREQUENCY[m.frequency_code]
-    else:
-        freq = _copy(m.frequency_text, review) if m.frequency_text else None
-    parts = [p.strip() for p in (m.timing or "").split(",") if p.strip()]
+    elif m.frequency_text and m.frequency_text not in parts:
+        freq = _copy(m.frequency_text, review)
+    else:  # unstated, or the cell only gave a timing (shown below)
+        freq = None
     words = ", ".join(TIMING.get(p) or _copy(p, review) for p in parts if p not in SLOT)
     slots = ", ".join(SLOT[p] for p in parts if p in SLOT)
     timing = " ".join(filter(None, [words, f"({slots})" if slots else ""]))

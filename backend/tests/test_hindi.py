@@ -269,3 +269,18 @@ def test_numbers_match_english_on_every_dev_plan() -> None:
                 assert numbers(en) == numbers(hi_text), (doc_id, en, hi_text)
                 checked += 1
     assert checked > 100
+
+
+def test_frequency_cell_that_only_repeats_the_timing_is_not_repeated() -> None:
+    review: list[str] = []
+    lines = medicine_lines_hi(
+        med(
+            frequency_code=None,
+            frequency_text="BEFORE BREAKFAST",
+            timing="BEFORE BREAKFAST, Morning",
+        ),
+        {},
+        review,
+    )
+    assert lines["when"] == "नाश्ते से पहले (सुबह)"
+    assert review == []

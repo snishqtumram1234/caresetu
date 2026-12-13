@@ -52,6 +52,8 @@ SLOTS = {"Morning", "Noon", "Evening", "Night"}
 def _when(m: Medicine) -> str:
     freq = FREQUENCY[m.frequency_code] if m.frequency_code else m.frequency_text
     parts = [p.strip() for p in (m.timing or "").split(",") if p.strip()]
+    if not m.frequency_code and freq in parts:  # the cell only gave a timing
+        freq = None
     words = ", ".join(p.lower() for p in parts if p not in SLOTS)
     slots = ", ".join(p.lower() for p in parts if p in SLOTS)
     timing = " ".join(filter(None, [words, f"({slots})" if slots else ""]))
