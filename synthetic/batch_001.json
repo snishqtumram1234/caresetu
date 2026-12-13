@@ -1,0 +1,1435 @@
+[
+  {
+    "id": "FAKE0001",
+    "domain": "diabetes",
+    "summary_text": "FAKE - SYNTHETIC TEST DATA - NOT A REAL PATIENT\nPATIENT NAME : FAKE0001\nAGE / SEX : 58 YRS / MALE\nADMISSION DATE : 10/11/2026\nDISCHARGE DATE : 14/11/2026\nDEPARTMENT : ENDOCRINOLOGY & GENERAL MEDICINE\nICD CODE : E11.65\n\nFINAL DIAGNOSIS :\nTYPE 2 DIABETES MELLITUS WITH UNCONTROLLED HYPERGLYCEMIA, SYSTEMIC HYPERTENSION\n\nCHIEF COMPLAINTS & REASON FOR ADMISSION :\nC\\O INCREASED FREQUENCY OF MICTURITION, EXCESSIVE THIRST AND GENERALIZED WEAKNESS SINCE 10 DAYS. ROUTINE GRBS SHOWED 386 MG/DL.\n\nHISTORY :\nK\\C\\O TYPE 2 DM ON ORAL HYPOGLYCEMIC AGENTS SINCE 8 YEARS. K\\C\\O HYPERTENSION SINCE 5 YEARS. NO H\\O CHEST PAIN OR BREATHLESSNESS.\n\nLOCAL EXAMINATION :\nCONSCIOUS, ORIENTED. PR: 84/MIN, BP: 130\\80MMHG, TEMP: 98.4 F, SPO2: 98% ON ROOM AIR. CVS: S1 S2 NORMAL. RS: B\\L NVBS.\n\nHOSPITAL COURSE & TREATMENT GIVEN :\nPATIENT ADMITTED WITH SEVERE HYPERGLYCEMIA. INITIAL HYDRATION GIVEN WITH INJ. NORMAL SALINE 1000 ML I\\V OVER 6 HOURS. BLOOD SUGARS MONITORED 4 HOURLY AND CONTROLLED INITIALLY WITH INJ. HUMAN ACTRAPID I\\V INFUSION AS PER SLIDING SCALE, LATER SHIFTED TO SUBCUTANEOUS BASAL-BOLUS INSULIN AND ORAL AGENTS. STOP TAB. GLIBENCLAMIDE 5 MG WHICH PATIENT WAS TAKING PRIOR TO ADMISSION DUE TO HYPOGLYCEMIA RISK.\n\nCONDITION AT DISCHARGE :\nSTABLE, AFEBRILE, HYDRATED, BLOOD SUGARS WELL CONTROLLED.\n\nADVISE ON DISCHARGE :\n- FOLLOW STRICT DIABETIC DIET, SMALL FREQUENT MEALS.\n- AVOID SUGAR, SWEETS, JAGGERY AND FRIED FOODS.\n- BRISK WALKING FOR 30 MINUTES DAILY.\n- DO NOT STOP INSULIN OR ORAL MEDICATIONS WITHOUT CONSULTING DOCTOR.\n- CHECK GRBS AT HOME DAILY BEFORE BREAKFAST.\n\nFOLLOW UP DETAIL :\nREVIEW AFTER 7 DAYS IN ENDOCRINOLOGY OPD WITH FBS AND PPBS REPORTS.\n\nWHEN AND HOW TO OBTAIN EMERGENCY CARE :\n- IF RBS > 300 MG/DL OR RBS < 70 MG/DL\n- SWEATING, TREMORS, DIZZINESS OR CONFUSION\n- PERSISTENT VOMITING OR ABDOMINAL PAIN\n\nINVESTIGATION :\n10/11/2026: FBS: 294 MG/DL, PPBS: 412 MG/DL, HBA1C: 10.4%, SERUM CREATININE: 1.0 MG/DL, URINE KETONES: NEGATIVE\n13/11/2026: FBS: 128 MG/DL, PPBS: 164 MG/DL\n\nADVICE ON DISCHARGE MEDICINE :\nS.NO | MEDICINE | DOSE | FREQUENCY | MORNING | NOON | EVENING | NIGHT | DAYS\n1 | INJ. INSULIN GLARGINE (LANTUS) | 16 UNITS | ONCE A DAY (AT NIGHT) | NO | NO | NO | YES | 30\n2 | TAB. GLYCOMET-GP 2 (GLIMEPIRIDE 2MG + METFORMIN 500MG) | 1 TAB | BD (BEFORE FOOD) | YES | NO | NO | YES | 30\n3 | TAB. TELMA 40 (TELMISARTAN) | 1 TAB | OD | YES | NO | NO | NO | 30\n4 | TAB. PANTOP 40 (PANTOPRAZOLE) | 1 TAB | OD (EMPTY STOMACH) | YES | NO | NO | NO | 15",
+    "answer_key": {
+      "discharge_medicines": [
+        {
+          "name_as_written": "TAB. GLIBENCLAMIDE 5 MG",
+          "generic_ingredients": [
+            {
+              "generic": "glibenclamide",
+              "strength": "5 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": null,
+          "frequency_as_written": null,
+          "timing": null,
+          "duration_days": null,
+          "action": "STOP",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "INJ. INSULIN GLARGINE (LANTUS)",
+          "generic_ingredients": [
+            {
+              "generic": "insulin glargine",
+              "strength": "16 units"
+            }
+          ],
+          "dose_form": "injection",
+          "dose_quantity": "16 units",
+          "frequency_as_written": "ONCE A DAY",
+          "timing": "AT NIGHT",
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. GLYCOMET-GP 2 (GLIMEPIRIDE 2MG + METFORMIN 500MG)",
+          "generic_ingredients": [
+            {
+              "generic": "glimepiride",
+              "strength": "2 mg"
+            },
+            {
+              "generic": "metformin",
+              "strength": "500 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 tablet",
+          "frequency_as_written": "BD",
+          "timing": "BEFORE FOOD",
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. TELMA 40 (TELMISARTAN)",
+          "generic_ingredients": [
+            {
+              "generic": "telmisartan",
+              "strength": "40 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 tablet",
+          "frequency_as_written": "OD",
+          "timing": null,
+          "duration_days": 30,
+          "action": "CONTINUE",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. PANTOP 40 (PANTOPRAZOLE)",
+          "generic_ingredients": [
+            {
+              "generic": "pantoprazole",
+              "strength": "40 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 tablet",
+          "frequency_as_written": "OD",
+          "timing": "EMPTY STOMACH",
+          "duration_days": 15,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        }
+      ],
+      "in_hospital_only_medicines": [
+        "INJ. NORMAL SALINE 1000 ML I\\V OVER 6 HOURS",
+        "INJ. HUMAN ACTRAPID I\\V INFUSION"
+      ],
+      "warning_signs": [
+        "IF RBS > 300 MG/DL OR RBS < 70 MG/DL",
+        "SWEATING, TREMORS, DIZZINESS OR CONFUSION",
+        "PERSISTENT VOMITING OR ABDOMINAL PAIN"
+      ],
+      "diet_activity": [
+        {
+          "instruction": "FOLLOW STRICT DIABETIC DIET, SMALL FREQUENT MEALS",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "AVOID SUGAR, SWEETS, JAGGERY AND FRIED FOODS",
+          "polarity": "AVOID"
+        },
+        {
+          "instruction": "BRISK WALKING FOR 30 MINUTES DAILY",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "DO NOT STOP INSULIN OR ORAL MEDICATIONS WITHOUT CONSULTING DOCTOR",
+          "polarity": "AVOID"
+        },
+        {
+          "instruction": "CHECK GRBS AT HOME DAILY BEFORE BREAKFAST",
+          "polarity": "DO"
+        }
+      ],
+      "follow_ups": [
+        {
+          "when": "AFTER 7 DAYS",
+          "where_or_test": "ENDOCRINOLOGY OPD WITH FBS AND PPBS REPORTS"
+        }
+      ],
+      "edge_cases_present": [
+        "stopped_med",
+        "in_hospital_only",
+        "combination_tablet",
+        "insulin_units",
+        "negated_instruction",
+        "comparison_values",
+        "relative_follow_up"
+      ]
+    }
+  },
+  {
+    "id": "FAKE0002",
+    "domain": "diabetes",
+    "summary_text": "FAKE - SYNTHETIC TEST DATA - NOT A REAL PATIENT\nPATIENT NAME : FAKE0002\nAGE / SEX : 46 YRS / FEMALE\nADMISSION DATE : 02/12/2026\nDISCHARGE DATE : 06/12/2026\nDEPARTMENT : GENERAL MEDICINE\nICD CODE : E11.10\n\nFINAL DIAGNOSIS :\nNEWLY DETECTED TYPE 2 DIABETES MELLITUS WITH DIABETIC KETOACIDOSIS (RESOLVED), URINARY TRACT INFECTION\n\nCHIEF COMPLAINTS & REASON FOR ADMISSION :\nC\\O BURNING MICTURITION, FEVER WITH CHILLS AND VOMITING SINCE 3 DAYS.\n\nHISTORY :\nNO PREVIOUS H\\O DIABETES OR HYPERTENSION. NO KNOWN DRUG ALLERGIES.\n\nLOCAL EXAMINATION :\nDROWSY BUT AROUSABLE, DEHYDRATED. PR: 112/MIN, BP: 100\\60MMHG, TEMP: 101.2 F, SPO2: 97% ON ROOM AIR. P\\A: SOFT, MILD SUPRAPUBIC TENDERNESS.\n\nHOSPITAL COURSE & TREATMENT GIVEN :\nADMITTED IN ICU FOR DKA MANAGEMENT. TREATED WITH I\\V FLUIDS, INJ. REGULAR INSULIN INFUSION, POTASSIUM SUPPLEMENTATION AND EMPIRICAL ANTIBIOTIC INJ. CEFTRIAXONE 1 GM I\\V BD FOR 4 DAYS. URINE CULTURE GREW E. COLI SENSITIVE TO NITROFURANTOIN. KETOACIDOSIS RESOLVED WITHIN 24 HOURS AND PATIENT TRANSFERRED TO WARD.\n\nCONDITION AT DISCHARGE :\nCONSCIOUS, ORIENTED, AFEBRILE, TOLERATING ORAL DIET WELL.\n\nADVISE ON DISCHARGE :\n- DRINK PLENTY OF ORAL FLUIDS (2.5 TO 3 LITRES PER DAY).\n- MAINTAIN STRICT PERINEAL HYGIENE.\n- AVOID SKIPPING MEALS AFTER TAKING INSULIN.\n\nFOLLOW UP DETAIL :\nFOLLOW UP ON 16/12/2026 AT MEDICINE OPD WITH REPEAT URINE ROUTINE AND FBS.\n\nWHEN AND HOW TO OBTAIN EMERGENCY CARE :\n- IF FEVER > 100 F RECURS\n- RECURRENT VOMITING OR INABILITY TO TOLERATE ORAL FLUIDS\n- FAST BREATHING OR FRUITY SMELL IN BREATH\n\nINVESTIGATION :\n02/12/2026: RBS: 468 MG/DL, PH: 7.18, HCO3: 11 MEQ/L, URINE KETONES: +++, WBC: 16,400 /CUMM\n05/12/2026: FBS: 134 MG/DL, PPBS: 178 MG/DL, SERUM POTASSIUM: 4.2 MEQ/L\n\nADVICE ON DISCHARGE MEDICINE :\nS.NO | MEDICINE | DOSE | FREQUENCY | MORNING | NOON | EVENING | NIGHT | DAYS\n1 | INJ. HUMAN MIXTARD 30/70 | 14 UNITS - 0 - 10 UNITS | BD (30 MINS BEFORE FOOD) | YES | NO | NO | YES | 30\n2 | CAP. NIFTRAN (NITROFURANTOIN) | 100 MG | BD (AFTER FOOD) | YES | NO | NO | YES | 5\n3 | TAB. DOLO 650 (PARACETAMOL) | 1 TAB | SOS (IF FEVER > 100 F) | NO | NO | NO | NO | \n4 | SYP. CITRALKA (DISODIUM HYDROGEN CITRATE) | 10 ML | TDS (DILUTED IN WATER) | YES | YES | YES | NO | 7",
+    "answer_key": {
+      "discharge_medicines": [
+        {
+          "name_as_written": "INJ. HUMAN MIXTARD 30/70",
+          "generic_ingredients": [
+            {
+              "generic": "soluble insulin",
+              "strength": "30%"
+            },
+            {
+              "generic": "isophane insulin",
+              "strength": "70%"
+            }
+          ],
+          "dose_form": "injection",
+          "dose_quantity": "14 units morning, 10 units night",
+          "frequency_as_written": "BD",
+          "timing": "30 MINS BEFORE FOOD",
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "CAP. NIFTRAN (NITROFURANTOIN)",
+          "generic_ingredients": [
+            {
+              "generic": "nitrofurantoin",
+              "strength": "100 mg"
+            }
+          ],
+          "dose_form": "capsule",
+          "dose_quantity": "100 mg",
+          "frequency_as_written": "BD",
+          "timing": "AFTER FOOD",
+          "duration_days": 5,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. DOLO 650 (PARACETAMOL)",
+          "generic_ingredients": [
+            {
+              "generic": "paracetamol",
+              "strength": "650 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 tablet",
+          "frequency_as_written": "SOS",
+          "timing": null,
+          "duration_days": null,
+          "action": "PRN_SOS",
+          "condition_if_prn": "IF FEVER > 100 F",
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "SYP. CITRALKA (DISODIUM HYDROGEN CITRATE)",
+          "generic_ingredients": [
+            {
+              "generic": "disodium hydrogen citrate",
+              "strength": null
+            }
+          ],
+          "dose_form": "syrup",
+          "dose_quantity": "10 ml",
+          "frequency_as_written": "TDS",
+          "timing": "DILUTED IN WATER",
+          "duration_days": 7,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        }
+      ],
+      "in_hospital_only_medicines": [
+        "INJ. REGULAR INSULIN INFUSION",
+        "INJ. CEFTRIAXONE 1 GM I\\V BD"
+      ],
+      "warning_signs": [
+        "IF FEVER > 100 F RECURS",
+        "RECURRENT VOMITING OR INABILITY TO TOLERATE ORAL FLUIDS",
+        "FAST BREATHING OR FRUITY SMELL IN BREATH"
+      ],
+      "diet_activity": [
+        {
+          "instruction": "DRINK PLENTY OF ORAL FLUIDS (2.5 TO 3 LITRES PER DAY)",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "MAINTAIN STRICT PERINEAL HYGIENE",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "AVOID SKIPPING MEALS AFTER TAKING INSULIN",
+          "polarity": "AVOID"
+        }
+      ],
+      "follow_ups": [
+        {
+          "when": "16/12/2026",
+          "where_or_test": "MEDICINE OPD WITH REPEAT URINE ROUTINE AND FBS"
+        }
+      ],
+      "edge_cases_present": [
+        "in_hospital_only",
+        "prn",
+        "missing_duration",
+        "insulin_units",
+        "syrup_ml",
+        "negated_instruction",
+        "comparison_values",
+        "fixed_date_follow_up"
+      ]
+    }
+  },
+  {
+    "id": "FAKE0003",
+    "domain": "diabetes",
+    "summary_text": "FAKE - SYNTHETIC TEST DATA - NOT A REAL PATIENT\nPATIENT NAME : FAKE0003\nAGE / SEX : 64 YRS / MALE\nADMISSION DATE : 18/11/2026\nDISCHARGE DATE : 23/11/2026\nDEPARTMENT : SURGERY & DIABETOLOGY\nICD CODE : E11.621\n\nFINAL DIAGNOSIS :\nTYPE 2 DIABETES MELLITUS WITH RIGHT FOOT DIABETIC ULCER (WAGNER GRADE 2), PERIPHERAL NEUROPATHY\n\nCHIEF COMPLAINTS & REASON FOR ADMISSION :\nC\\O NON-HEALING ULCER OVER RIGHT PLANTAR ASPECT SINCE 3 WEEKS WITH PURULENT DISCHARGE AND FEVER SINCE 2 DAYS.\n\nHISTORY :\nK\\C\\O TYPE 2 DM SINCE 15 YEARS, IRREGULAR ON MEDICATION. SMOKER FOR 30 YEARS.\n\nLOCAL EXAMINATION :\nPR: 90/MIN, BP: 138\\86MMHG, TEMP: 100.4 F. LOCAL: 3 X 2 CM ULCER OVER RIGHT FIRST METATARSAL HEAD WITH SURROUNDING ERYTHEMA AND MILD SLOUGH. DORSALIS PEDIS PULSATIONS FEEBLE.\n\nHOSPITAL COURSE & TREATMENT GIVEN :\nWOUND SWAB SENT, STARTED ON INJ. PIPERACILLIN-TAZOBACTAM 4.5 GM I\\V TDS AND INJ. METRONIDAZOLE 500 MG I\\V TDS FOR 5 DAYS. SURGICAL DEBRIDEMENT DONE ON 19/11/2026. HOLD TAB. METFORMIN 1000 MG ON ADMISSION DUE TO SEPSIS AND CONTRAST STUDY, RESTARTED AT LOWER DOSE AT DISCHARGE.\n\nSURGERY DETAILS :\nPROCEDURE: WOUND DEBRIDEMENT OF RIGHT DIABETIC FOOT ULCER UNDER ANKLE BLOCK ON 19/11/2026. NECROTIC TISSUE EXCISED, THOROUGH SALINE WASH GIVEN.\n\nCONDITION AT DISCHARGE :\nAFEBRILE, ULCER CLEAN WITH HEALTHY GRANULATION TISSUE, SUGARS STABILIZED.\n\nADVISE ON DISCHARGE :\n- STRICT OFF-LOADING OF RIGHT FOOT; USE MCR FOOTWEAR.\n- DAILY STERILE DRESSING WITH BETADINE SOLUTION.\n- AVOID WALKING BAREFOOT INDOORS OR OUTDOORS.\n- COMPLETE CESSATION OF SMOKING.\n\nFOLLOW UP DETAIL :\nREVIEW AFTER 5 DAYS IN DIABETIC FOOT CLINIC FOR WOUND INSPECTION.\n\nWHEN AND HOW TO OBTAIN EMERGENCY CARE :\n- INCREASED REDNESS, SWELLING OR FOUL SMELLING DISCHARGE FROM FOOT\n- BLACKENING OF TOES OR FOOT\n- HIGH GRADE FEVER WITH CHILLS\n\nINVESTIGATION :\n18/11/2026: FBS: 260 MG/DL, HBA1C: 9.8%, TLC: 15,200 /CUMM, SERUM CREATININE: 1.1 MG/DL\n22/11/2026: FBS: 118 MG/DL, TLC: 8,900 /CUMM\n\nADVICE ON DISCHARGE MEDICINE :\nS.NO | MEDICINE | DOSE | FREQUENCY | MORNING | NOON | EVENING | NIGHT | DAYS\n1 | TAB. AUGMENTIN 625 DUO (AMOXICILLIN + CLAVULANIC ACID) | 1 TAB | TDS (AFTER FOOD) | YES | YES | YES | NO | 7\n2 | TAB. GLYCOMET SR 500 (METFORMIN) | 1 TAB | BD (AFTER FOOD) | YES | NO | NO | YES | 30\n3 | CAP. PREGABALIN 75 MG | 1 CAP | HS | NO | NO | NO | YES | 30\n4 | TAB. ZERODOL-SP (ACECLOFENAC + PARACETAMOL + SERRATIOPEPTIDASE) | 1 TAB | SOS (IF PAIN) | NO | NO | NO | NO | 5\n5 | TAB. ECOSPRIN 75 (ASPIRIN) | 1 TAB | OD (AFTER LUNCH) | NO | YES | NO | NO | 30",
+    "answer_key": {
+      "discharge_medicines": [
+        {
+          "name_as_written": "TAB. AUGMENTIN 625 DUO (AMOXICILLIN + CLAVULANIC ACID)",
+          "generic_ingredients": [
+            {
+              "generic": "amoxicillin",
+              "strength": "500 mg"
+            },
+            {
+              "generic": "clavulanic acid",
+              "strength": "125 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 tablet",
+          "frequency_as_written": "TDS",
+          "timing": "AFTER FOOD",
+          "duration_days": 7,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. GLYCOMET SR 500 (METFORMIN)",
+          "generic_ingredients": [
+            {
+              "generic": "metformin",
+              "strength": "500 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 tablet",
+          "frequency_as_written": "BD",
+          "timing": "AFTER FOOD",
+          "duration_days": 30,
+          "action": "CONTINUE",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "CAP. PREGABALIN 75 MG",
+          "generic_ingredients": [
+            {
+              "generic": "pregabalin",
+              "strength": "75 mg"
+            }
+          ],
+          "dose_form": "capsule",
+          "dose_quantity": "1 capsule",
+          "frequency_as_written": "HS",
+          "timing": null,
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. ZERODOL-SP (ACECLOFENAC + PARACETAMOL + SERRATIOPEPTIDASE)",
+          "generic_ingredients": [
+            {
+              "generic": "aceclofenac",
+              "strength": "100 mg"
+            },
+            {
+              "generic": "paracetamol",
+              "strength": "325 mg"
+            },
+            {
+              "generic": "serratiopeptidase",
+              "strength": "15 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 tablet",
+          "frequency_as_written": "SOS",
+          "timing": null,
+          "duration_days": 5,
+          "action": "PRN_SOS",
+          "condition_if_prn": "IF PAIN",
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. ECOSPRIN 75 (ASPIRIN)",
+          "generic_ingredients": [
+            {
+              "generic": "aspirin",
+              "strength": "75 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 tablet",
+          "frequency_as_written": "OD",
+          "timing": "AFTER LUNCH",
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        }
+      ],
+      "in_hospital_only_medicines": [
+        "INJ. PIPERACILLIN-TAZOBACTAM 4.5 GM I\\V TDS",
+        "INJ. METRONIDAZOLE 500 MG I\\V TDS"
+      ],
+      "warning_signs": [
+        "INCREASED REDNESS, SWELLING OR FOUL SMELLING DISCHARGE FROM FOOT",
+        "BLACKENING OF TOES OR FOOT",
+        "HIGH GRADE FEVER WITH CHILLS"
+      ],
+      "diet_activity": [
+        {
+          "instruction": "STRICT OFF-LOADING OF RIGHT FOOT; USE MCR FOOTWEAR",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "DAILY STERILE DRESSING WITH BETADINE SOLUTION",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "AVOID WALKING BAREFOOT INDOORS OR OUTDOORS",
+          "polarity": "AVOID"
+        },
+        {
+          "instruction": "COMPLETE CESSATION OF SMOKING",
+          "polarity": "AVOID"
+        }
+      ],
+      "follow_ups": [
+        {
+          "when": "AFTER 5 DAYS",
+          "where_or_test": "DIABETIC FOOT CLINIC FOR WOUND INSPECTION"
+        }
+      ],
+      "edge_cases_present": [
+        "held_med",
+        "in_hospital_only",
+        "prn",
+        "combination_tablet",
+        "negated_instruction",
+        "relative_follow_up"
+      ]
+    }
+  },
+  {
+    "id": "FAKE0004",
+    "domain": "diabetes",
+    "summary_text": "FAKE - SYNTHETIC TEST DATA - NOT A REAL PATIENT\nPATIENT NAME : FAKE0004\nAGE / SEX : 52 YRS / FEMALE\nADMISSION DATE : 01/12/2026\nDISCHARGE DATE : 04/12/2026\nDEPARTMENT : ENDOCRINOLOGY\nICD CODE : E11.21\n\nFINAL DIAGNOSIS :\nTYPE 2 DIABETES MELLITUS WITH DIABETIC NEPHROPATHY (STAGE 3 CKD), HYPERTENSION, DYSLIPIDEMIA\n\nCHIEF COMPLAINTS & REASON FOR ADMISSION :\nC\\O PEDAL EDEMA AND FROTHY URINE SINCE 2 WEEKS, RECURRENT EPISODES OF LOW BLOOD SUGAR AT HOME.\n\nHISTORY :\nK\\C\\O TYPE 2 DM FOR 12 YEARS ON TAB. METFORMIN 1000 MG BD AND TAB. GLIMEPIRIDE 4 MG OD. K\\C\\O HTN FOR 8 YEARS.\n\nLOCAL EXAMINATION :\nPALLOR PRESENT, B\\L PITTING PEDAL EDEMA PRESENT. PR: 76/MIN, BP: 146\\90MMHG, SPO2: 99% ON ROOM AIR.\n\nHOSPITAL COURSE & TREATMENT GIVEN :\nEVALUATED FOR RENAL DYSFUNCTION AND RECURRENT HYPOGLYCEMIA. SERUM CREATININE FOUND ELEVATED AT 2.3 MG/DL. STOP TAB. METFORMIN 1000 MG AND STOP TAB. GLIMEPIRIDE 4 MG IN VIEW OF RENAL IMPAIRMENT AND HYPOGLYCEMIA. STARTED ON RENAL-SAFE DPP4 INHIBITOR AND SGLT2 INHIBITOR. TREATED WITH INJ. FUROSEMIDE 20 MG I\\V BD FOR 2 DAYS TO REDUCE FLUID OVERLOAD.\n\nCONDITION AT DISCHARGE :\nEDEMA REDUCED, NO FURTHER HYPOGLYCEMIC EPISODES, VITALS STABLE.\n\nADVISE ON DISCHARGE :\n- LOW SALT, LOW POTASSIUM DIABETIC DIET.\n- RESTRICT FLUID INTAKE TO 1.5 LITRES PER DAY.\n- AVOID NSAIDS / OVER-THE-COUNTER PAINKILLERS.\n- MONITOR DAILY WEIGHT AND URINE OUTPUT.\n\nFOLLOW UP DETAIL :\nREVIEW ON 18/12/2026 AT NEPHROLOGY & DIABETES CLINIC WITH SERUM CREATININE, ELECTROLYTES AND FBS.\n\nWHEN AND HOW TO OBTAIN EMERGENCY CARE :\n- DECREASED URINE OUTPUT OR RAPID WEIGHT GAIN\n- SHORTNESS OF BREATH ON LYING FLAT\n- RBS < 70 MG/DL\n\nINVESTIGATION :\n01/12/2026: SERUM CREATININE: 2.3 MG/DL, EGFR: 28 ML/MIN, URINE ACR: 420 MG/G, HB: 9.8 G/DL, HBA1C: 7.6%\n03/12/2026: FBS: 112 MG/DL, SERUM POTASSIUM: 4.5 MEQ/L\n\nADVICE ON DISCHARGE MEDICINE :\nS.NO | MEDICINE | DOSE | FREQUENCY | MORNING | NOON | EVENING | NIGHT | DAYS\n1 | TAB. TRAJENTA (LINAGLIPTIN) | 5 MG | OD | YES | NO | NO | NO | 30\n2 | TAB. FORXIGA (DAPAGLIFLOZIN) | 10 MG | OD | YES | NO | NO | NO | 30\n3 | TAB. LASIX (FUROSEMIDE) | 40 MG | OD | YES | NO | NO | NO | 15\n4 | TAB. ATORVA 20 (ATORVASTATIN) | 1 TAB | HS | NO | NO | NO | YES | 30\n5 | TAB. SHELCAL 500 (CALCIUM + VITAMIN D3) | 1 TAB | OD (AFTER LUNCH) | NO | YES | NO | NO | 30",
+    "answer_key": {
+      "discharge_medicines": [
+        {
+          "name_as_written": "TAB. METFORMIN 1000 MG",
+          "generic_ingredients": [
+            {
+              "generic": "metformin",
+              "strength": "1000 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": null,
+          "frequency_as_written": null,
+          "timing": null,
+          "duration_days": null,
+          "action": "STOP",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. GLIMEPIRIDE 4 MG",
+          "generic_ingredients": [
+            {
+              "generic": "glimepiride",
+              "strength": "4 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": null,
+          "frequency_as_written": null,
+          "timing": null,
+          "duration_days": null,
+          "action": "STOP",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. TRAJENTA (LINAGLIPTIN)",
+          "generic_ingredients": [
+            {
+              "generic": "linagliptin",
+              "strength": "5 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "5 mg",
+          "frequency_as_written": "OD",
+          "timing": null,
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. FORXIGA (DAPAGLIFLOZIN)",
+          "generic_ingredients": [
+            {
+              "generic": "dapagliflozin",
+              "strength": "10 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "10 mg",
+          "frequency_as_written": "OD",
+          "timing": null,
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. LASIX (FUROSEMIDE)",
+          "generic_ingredients": [
+            {
+              "generic": "furosemide",
+              "strength": "40 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "40 mg",
+          "frequency_as_written": "OD",
+          "timing": null,
+          "duration_days": 15,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. ATORVA 20 (ATORVASTATIN)",
+          "generic_ingredients": [
+            {
+              "generic": "atorvastatin",
+              "strength": "20 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 tablet",
+          "frequency_as_written": "HS",
+          "timing": null,
+          "duration_days": 30,
+          "action": "CONTINUE",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. SHELCAL 500 (CALCIUM + VITAMIN D3)",
+          "generic_ingredients": [
+            {
+              "generic": "calcium",
+              "strength": "500 mg"
+            },
+            {
+              "generic": "vitamin d3",
+              "strength": null
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 tablet",
+          "frequency_as_written": "OD",
+          "timing": "AFTER LUNCH",
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        }
+      ],
+      "in_hospital_only_medicines": [
+        "INJ. FUROSEMIDE 20 MG I\\V BD"
+      ],
+      "warning_signs": [
+        "DECREASED URINE OUTPUT OR RAPID WEIGHT GAIN",
+        "SHORTNESS OF BREATH ON LYING FLAT",
+        "RBS < 70 MG/DL"
+      ],
+      "diet_activity": [
+        {
+          "instruction": "LOW SALT, LOW POTASSIUM DIABETIC DIET",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "RESTRICT FLUID INTAKE TO 1.5 LITRES PER DAY",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "AVOID NSAIDS / OVER-THE-COUNTER PAINKILLERS",
+          "polarity": "AVOID"
+        },
+        {
+          "instruction": "MONITOR DAILY WEIGHT AND URINE OUTPUT",
+          "polarity": "DO"
+        }
+      ],
+      "follow_ups": [
+        {
+          "when": "18/12/2026",
+          "where_or_test": "NEPHROLOGY & DIABETES CLINIC WITH SERUM CREATININE, ELECTROLYTES AND FBS"
+        }
+      ],
+      "edge_cases_present": [
+        "stopped_med",
+        "in_hospital_only",
+        "combination_tablet",
+        "negated_instruction",
+        "comparison_values",
+        "fixed_date_follow_up"
+      ]
+    }
+  },
+  {
+    "id": "FAKE0005",
+    "domain": "diabetes",
+    "summary_text": "FAKE - SYNTHETIC TEST DATA - NOT A REAL PATIENT\nPATIENT NAME : FAKE0005\nAGE / SEX : 39 YRS / MALE\nADMISSION DATE : 05/12/2026\nDISCHARGE DATE : 09/12/2026\nDEPARTMENT : ENDOCRINOLOGY\nICD CODE : E10.65\n\nFINAL DIAGNOSIS :\nTYPE 1 DIABETES MELLITUS WITH RECURRENT HYPOGLYCEMIA AND LIPOHYPERTROPHY\n\nCHIEF COMPLAINTS & REASON FOR ADMISSION :\nC\\O MULTIPLE EPISODES OF UNEXPLAINED HYPOGLYCEMIA (RBS 45-55 MG/DL) OVER PAST 1 WEEK.\n\nHISTORY :\nK\\C\\O TYPE 1 DM SINCE AGE 14 ON BASAL BOLUS INSULIN REGIMEN. INJECTING INSULIN REPEATEDLY AT SAME ABDOMINAL SITE.\n\nLOCAL EXAMINATION :\nPR: 78/MIN, BP: 118\\76MMHG, TEMP: 98.6 F. LOCAL ABDOMINAL EXAM: FIRM RUBBERY SWELLINGS NOTED OVER PERIUMBILICAL AREA B\\L.\n\nHOSPITAL COURSE & TREATMENT GIVEN :\nSTABILIZED IN WARD WITH 25% DEXTROSE I\\V BOLUS ON ADMISSION FOR RBS 48 MG/DL. INSULIN DOSES RE-TITRATED DOWNWARD AFTER ROTATING INJECTION SITES TO THIGHS AND ARMS. PATIENT EDUCATED ON CARB COUNTING AND SITE ROTATION.\n\nCONDITION AT DISCHARGE :\nSTABLE, NORMOGLYCEMIC, EDUCATED ON INSULIN TECHNIQUE.\n\nADVISE ON DISCHARGE :\n- ROTATE INSULIN INJECTION SITES SYSTEMATICALLY (ABDOMEN, THIGHS, UPPER ARMS).\n- AVOID INJECTING INTO LUMPY OR HARDENED AREAS.\n- ALWAYS CARRY GLUCOSE TABLETS OR SUGAR SACHETS.\n- FOLLOW CONSISTENT CARBOHYDRATE MEAL PLAN.\n\nFOLLOW UP DETAIL :\nREVIEW AFTER 10 DAYS WITH 7-POINT BLOOD SUGAR CHART.\n\nWHEN AND HOW TO OBTAIN EMERGENCY CARE :\n- IF RBS < 70 MG/DL NOT IMPROVING AFTER 15 GM ORAL GLUCOSE\n- LOSS OF CONSCIOUSNESS OR SEIZURES\n- IF RBS > 350 MG/DL WITH VOMITING\n\nINVESTIGATION :\n05/12/2026: RBS: 48 MG/DL, HBA1C: 8.1%, TSH: 2.4 MIU/L\n08/12/2026: FBS: 108 MG/DL, PPBS: 146 MG/DL\n\nADVICE ON DISCHARGE MEDICINE :\nS.NO | MEDICINE | DOSE | FREQUENCY | MORNING | NOON | EVENING | NIGHT | DAYS\n1 | INJ. INSULIN DEGLUDEC (TRESIBA) | 18 UNITS | OD | YES | NO | NO | NO | 30\n2 | INJ. INSULIN ASPART (NOVORAPID) | 6 UNITS | TDS (BEFORE MEALS) | YES | YES | YES | NO | 30\n3 | TAB. GLUCAGON / GLUCOSE D POWDER | | SOS (IF RBS < 70 MG/DL) | NO | NO | NO | NO | ",
+    "answer_key": {
+      "discharge_medicines": [
+        {
+          "name_as_written": "INJ. INSULIN DEGLUDEC (TRESIBA)",
+          "generic_ingredients": [
+            {
+              "generic": "insulin degludec",
+              "strength": "18 units"
+            }
+          ],
+          "dose_form": "injection",
+          "dose_quantity": "18 units",
+          "frequency_as_written": "OD",
+          "timing": null,
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "INJ. INSULIN ASPART (NOVORAPID)",
+          "generic_ingredients": [
+            {
+              "generic": "insulin aspart",
+              "strength": "6 units"
+            }
+          ],
+          "dose_form": "injection",
+          "dose_quantity": "6 units",
+          "frequency_as_written": "TDS",
+          "timing": "BEFORE MEALS",
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. GLUCAGON / GLUCOSE D POWDER",
+          "generic_ingredients": [
+            {
+              "generic": "glucose",
+              "strength": null
+            }
+          ],
+          "dose_form": "powder",
+          "dose_quantity": null,
+          "frequency_as_written": "SOS",
+          "timing": null,
+          "duration_days": null,
+          "action": "PRN_SOS",
+          "condition_if_prn": "IF RBS < 70 MG/DL",
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        }
+      ],
+      "in_hospital_only_medicines": [
+        "25% DEXTROSE I\\V BOLUS"
+      ],
+      "warning_signs": [
+        "IF RBS < 70 MG/DL NOT IMPROVING AFTER 15 GM ORAL GLUCOSE",
+        "LOSS OF CONSCIOUSNESS OR SEIZURES",
+        "IF RBS > 350 MG/DL WITH VOMITING"
+      ],
+      "diet_activity": [
+        {
+          "instruction": "ROTATE INSULIN INJECTION SITES SYSTEMATICALLY (ABDOMEN, THIGHS, UPPER ARMS)",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "AVOID INJECTING INTO LUMPY OR HARDENED AREAS",
+          "polarity": "AVOID"
+        },
+        {
+          "instruction": "ALWAYS CARRY GLUCOSE TABLETS OR SUGAR SACHETS",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "FOLLOW CONSISTENT CARBOHYDRATE MEAL PLAN",
+          "polarity": "DO"
+        }
+      ],
+      "follow_ups": [
+        {
+          "when": "AFTER 10 DAYS",
+          "where_or_test": "7-POINT BLOOD SUGAR CHART"
+        }
+      ],
+      "edge_cases_present": [
+        "in_hospital_only",
+        "prn",
+        "missing_dose",
+        "missing_duration",
+        "insulin_units",
+        "negated_instruction",
+        "comparison_values",
+        "relative_follow_up"
+      ]
+    }
+  },
+  {
+    "id": "FAKE0006",
+    "domain": "diabetes",
+    "summary_text": "FAKE - SYNTHETIC TEST DATA - NOT A REAL PATIENT\nPATIENT NAME : FAKE0006\nAGE / SEX : 61 YRS / MALE\nADMISSION DATE : 20/11/2026\nDISCHARGE DATE : 25/11/2026\nDEPARTMENT : GENERAL MEDICINE & PULMONOLOGY\nICD CODE : E11.65\n\nFINAL DIAGNOSIS :\nTYPE 2 DIABETES MELLITUS WITH STEROID-INDUCED HYPERGLYCEMIA, ACUTE EXACERBATION OF COPD\n\nCHIEF COMPLAINTS & REASON FOR ADMISSION :\nC\\O BREATHLESSNESS AND COUGH WITH EXPECTORATION SINCE 4 DAYS. HIGH BLOOD SUGARS AFTER STARTING ORAL STEROIDS OUTSIDE.\n\nHISTORY :\nK\\C\\O TYPE 2 DM SINCE 10 YEARS, K\\C\\O COPD SINCE 6 YEARS.\n\nLOCAL EXAMINATION :\nPR: 96/MIN, BP: 132\\82MMHG, RR: 24/MIN, SPO2: 91% ON ROOM AIR. RS: B\\L DIFFUSE EXPIRATORY WHEEZE.\n\nHOSPITAL COURSE & TREATMENT GIVEN :\nTREATED WITH NEBULIZATION (DUOLIN + BUDECORT), INJ. HYDROCORTISONE 100 MG I\\V TDS FOR 2 DAYS THEN SHIFTED TO TAPERING ORAL PREDNISOLONE. BLOOD SUGARS MANAGED WITH SHORT-ACTING INSULIN BEFORE MEALS.\n\nCONDITION AT DISCHARGE :\nCHEST CLEAR, SPO2 96% ON ROOM AIR, SUGARS STABLE.\n\nADVISE ON DISCHARGE :\n- RINSE MOUTH WITH WATER AFTER USING INHALER.\n- MONITOR BLOOD SUGAR TWICE DAILY WHILE ON TAPERING STEROID.\n- AVOID DUST, SMOKE AND COLD EXPOSURE.\n\nFOLLOW UP DETAIL :\nREVIEW AFTER 7 DAYS IN MEDICINE OPD.\n\nWHEN AND HOW TO OBTAIN EMERGENCY CARE :\n- IF SPO2 < 90% OR SEVERE BREATHLESSNESS\n- IF RBS > 300 MG/DL\n- HIGH FEVER WITH YELLOWISH SPUTUM\n\nINVESTIGATION :\n20/11/2026: RBS: 342 MG/DL, HBA1C: 8.4%, TLC: 13,800 /CUMM\n24/11/2026: FBS: 138 MG/DL, PPBS: 182 MG/DL\n\nADVICE ON DISCHARGE MEDICINE :\nS.NO | MEDICINE | DOSE | FREQUENCY | MORNING | NOON | EVENING | NIGHT | DAYS\n1 | TAB. WYSOLONE (PREDNISOLONE) | 30 MG X 3 DAYS, THEN 20 MG X 3 DAYS, THEN 10 MG X 3 DAYS | OD (AFTER BREAKFAST) | YES | NO | NO | NO | 9\n2 | INJ. HUMAN ACTRAPID | 8 UNITS | TDS (BEFORE MEALS) | YES | YES | YES | NO | 9\n3 | TAB. JANUMET 50/500 (SITAGLIPTIN + METFORMIN) | 1 TAB | BD (AFTER FOOD) | YES | NO | NO | YES | 30\n4 | INH. FORACORT 200 (FORMOTEROL + BUDESONIDE) | 2 PUFFS | BD | YES | NO | NO | YES | 30",
+    "answer_key": {
+      "discharge_medicines": [
+        {
+          "name_as_written": "TAB. WYSOLONE (PREDNISOLONE)",
+          "generic_ingredients": [
+            {
+              "generic": "prednisolone",
+              "strength": null
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "30 mg x 3 days, then 20 mg x 3 days, then 10 mg x 3 days",
+          "frequency_as_written": "OD",
+          "timing": "AFTER BREAKFAST",
+          "duration_days": 9,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [
+            {
+              "dose": "30 mg",
+              "days": 3
+            },
+            {
+              "dose": "20 mg",
+              "days": 3
+            },
+            {
+              "dose": "10 mg",
+              "days": 3
+            }
+          ],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "INJ. HUMAN ACTRAPID",
+          "generic_ingredients": [
+            {
+              "generic": "regular insulin",
+              "strength": "8 units"
+            }
+          ],
+          "dose_form": "injection",
+          "dose_quantity": "8 units",
+          "frequency_as_written": "TDS",
+          "timing": "BEFORE MEALS",
+          "duration_days": 9,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. JANUMET 50/500 (SITAGLIPTIN + METFORMIN)",
+          "generic_ingredients": [
+            {
+              "generic": "sitagliptin",
+              "strength": "50 mg"
+            },
+            {
+              "generic": "metformin",
+              "strength": "500 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 tablet",
+          "frequency_as_written": "BD",
+          "timing": "AFTER FOOD",
+          "duration_days": 30,
+          "action": "CONTINUE",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "INH. FORACORT 200 (FORMOTEROL + BUDESONIDE)",
+          "generic_ingredients": [
+            {
+              "generic": "formoterol",
+              "strength": "6 mcg"
+            },
+            {
+              "generic": "budesonide",
+              "strength": "200 mcg"
+            }
+          ],
+          "dose_form": "inhaler",
+          "dose_quantity": "2 puffs",
+          "frequency_as_written": "BD",
+          "timing": null,
+          "duration_days": 30,
+          "action": "CONTINUE",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        }
+      ],
+      "in_hospital_only_medicines": [
+        "NEBULIZATION (DUOLIN + BUDECORT)",
+        "INJ. HYDROCORTISONE 100 MG I\\V TDS"
+      ],
+      "warning_signs": [
+        "IF SPO2 < 90% OR SEVERE BREATHLESSNESS",
+        "IF RBS > 300 MG/DL",
+        "HIGH FEVER WITH YELLOWISH SPUTUM"
+      ],
+      "diet_activity": [
+        {
+          "instruction": "RINSE MOUTH WITH WATER AFTER USING INHALER",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "MONITOR BLOOD SUGAR TWICE DAILY WHILE ON TAPERING STEROID",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "AVOID DUST, SMOKE AND COLD EXPOSURE",
+          "polarity": "AVOID"
+        }
+      ],
+      "follow_ups": [
+        {
+          "when": "AFTER 7 DAYS",
+          "where_or_test": "MEDICINE OPD"
+        }
+      ],
+      "edge_cases_present": [
+        "in_hospital_only",
+        "taper",
+        "combination_tablet",
+        "inhaler_puffs",
+        "insulin_units",
+        "negated_instruction",
+        "comparison_values",
+        "relative_follow_up"
+      ]
+    }
+  },
+  {
+    "id": "FAKE0007",
+    "domain": "diabetes",
+    "summary_text": "FAKE - SYNTHETIC TEST DATA - NOT A REAL PATIENT\nPATIENT NAME : FAKE0007\nAGE / SEX : 55 YRS / FEMALE\nADMISSION DATE : 11/12/2026\nDISCHARGE DATE : 13/12/2026\nDEPARTMENT : ENDOCRINOLOGY\nICD CODE : E11.8\n\nFINAL DIAGNOSIS :\nTYPE 2 DIABETES MELLITUS WITH SUBCLINICAL HYPOTHYROIDISM AND VITAMIN B12 DEFICIENCY\n\nCHIEF COMPLAINTS & REASON FOR ADMISSION :\nC\\O TINGLING AND NUMBNESS IN BOTH FEET, FATIGUE AND UNCONTROLLED SUGARS SINCE 1 MONTH.\n\nHISTORY :\nK\\C\\O TYPE 2 DM SINCE 7 YEARS, HYPOTHYROIDISM SINCE 4 YEARS.\n\nLOCAL EXAMINATION :\nPR: 72/MIN, BP: 124\\78MMHG, TEMP: 98.4 F. CNS: DIMINISHED ANKLE JERKS AND VIBRATION SENSE IN B\\L LOWER LIMBS.\n\nHOSPITAL COURSE & TREATMENT GIVEN :\nEVALUATED FOR NEUROPATHIC SYMPTOMS AND GLYCEMIC CONTROL. GIVEN INJ. OPTINEURON 1 AMP I\\V IN 100 ML NS OD FOR 2 DAYS. ORAL ANTIDIABETIC REGIMEN OPTIMIZED.\n\nCONDITION AT DISCHARGE :\nSTABLE, SYMPTOMATICALLY BETTER.\n\nADVISE ON DISCHARGE :\n- TAKE THYROID TABLET EMPTY STOMACH EARLY MORNING; MAINTAIN 45 MINS GAP BEFORE TEA OR BREAKFAST.\n- AVOID DIRECT HEAT OR HOT WATER BAGS ON FEET.\n- INSPECT FEET DAILY FOR CUTS OR BLISTERS.\n\nFOLLOW UP DETAIL :\nREVIEW AFTER 15 DAYS IN ENDOCRINOLOGY OPD.\n\nWHEN AND HOW TO OBTAIN EMERGENCY CARE :\n- NEW FOOT ULCER OR SWELLING\n- IF RBS > 300 MG/DL\n- CHEST DISCOMFORT OR GIDDINESS\n\nINVESTIGATION :\n11/12/2026: FBS: 210 MG/DL, PPBS: 298 MG/DL, HBA1C: 8.9%, VITAMIN B12: 148 PG/ML, TSH: 6.8 MIU/L\n\nADVICE ON DISCHARGE MEDICINE :\nS.NO | MEDICINE | DOSE | FREQUENCY | MORNING | NOON | EVENING | NIGHT | DAYS\n1 | TAB. THYRONORM 75 MCG (LEVOTHYROXINE) | 1 TAB | OD (EMPTY STOMACH) | YES | NO | NO | NO | 60\n2 | TAB. ISTAMET 50/1000 (SITAGLIPTIN + METFORMIN) | 1 TAB | BD (AFTER FOOD) | YES | NO | NO | YES | 30\n3 | TAB. JARDIANCE 10 (EMPAGLIFLOZIN) | 1 TAB | OD (AFTER BREAKFAST) | YES | NO | NO | NO | 30\n4 | CAP. NEUROBION FORTE | 1 CAP | OD | NO | YES | NO | NO | 30\n5 | TAB. GABAPENTIN NT (GABAPENTIN + NORTRIPTYLINE) | 1 TAB | HS | NO | NO | NO | YES | 30",
+    "answer_key": {
+      "discharge_medicines": [
+        {
+          "name_as_written": "TAB. THYRONORM 75 MCG (LEVOTHYROXINE)",
+          "generic_ingredients": [
+            {
+              "generic": "levothyroxine",
+              "strength": "75 mcg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 tablet",
+          "frequency_as_written": "OD",
+          "timing": "EMPTY STOMACH",
+          "duration_days": 60,
+          "action": "CONTINUE",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. ISTAMET 50/1000 (SITAGLIPTIN + METFORMIN)",
+          "generic_ingredients": [
+            {
+              "generic": "sitagliptin",
+              "strength": "50 mg"
+            },
+            {
+              "generic": "metformin",
+              "strength": "1000 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 tablet",
+          "frequency_as_written": "BD",
+          "timing": "AFTER FOOD",
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. JARDIANCE 10 (EMPAGLIFLOZIN)",
+          "generic_ingredients": [
+            {
+              "generic": "empagliflozin",
+              "strength": "10 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 tablet",
+          "frequency_as_written": "OD",
+          "timing": "AFTER BREAKFAST",
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "CAP. NEUROBION FORTE",
+          "generic_ingredients": [
+            {
+              "generic": "vitamin b complex",
+              "strength": null
+            }
+          ],
+          "dose_form": "capsule",
+          "dose_quantity": "1 capsule",
+          "frequency_as_written": "OD",
+          "timing": null,
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. GABAPENTIN NT (GABAPENTIN + NORTRIPTYLINE)",
+          "generic_ingredients": [
+            {
+              "generic": "gabapentin",
+              "strength": "400 mg"
+            },
+            {
+              "generic": "nortriptyline",
+              "strength": "10 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 tablet",
+          "frequency_as_written": "HS",
+          "timing": null,
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        }
+      ],
+      "in_hospital_only_medicines": [
+        "INJ. OPTINEURON 1 AMP I\\V IN 100 ML NS OD"
+      ],
+      "warning_signs": [
+        "NEW FOOT ULCER OR SWELLING",
+        "IF RBS > 300 MG/DL",
+        "CHEST DISCOMFORT OR GIDDINESS"
+      ],
+      "diet_activity": [
+        {
+          "instruction": "TAKE THYROID TABLET EMPTY STOMACH EARLY MORNING; MAINTAIN 45 MINS GAP BEFORE TEA OR BREAKFAST",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "AVOID DIRECT HEAT OR HOT WATER BAGS ON FEET",
+          "polarity": "AVOID"
+        },
+        {
+          "instruction": "INSPECT FEET DAILY FOR CUTS OR BLISTERS",
+          "polarity": "DO"
+        }
+      ],
+      "follow_ups": [
+        {
+          "when": "AFTER 15 DAYS",
+          "where_or_test": "ENDOCRINOLOGY OPD"
+        }
+      ],
+      "edge_cases_present": [
+        "in_hospital_only",
+        "combination_tablet",
+        "negated_instruction",
+        "comparison_values",
+        "relative_follow_up"
+      ]
+    }
+  },
+  {
+    "id": "FAKE0008",
+    "domain": "diabetes",
+    "summary_text": "FAKE - SYNTHETIC TEST DATA - NOT A REAL PATIENT\nPATIENT NAME : FAKE0008\nAGE / SEX : 68 YRS / MALE\nADMISSION DATE : 01/12/2026\nDISCHARGE DATE : 05/12/2026\nDEPARTMENT : GENERAL MEDICINE\nICD CODE : E11.42\n\nFINAL DIAGNOSIS :\nTYPE 2 DIABETES MELLITUS WITH DIABETIC GASTROPARESIS AND ACUTE GASTROENTERITIS\n\nCHIEF COMPLAINTS & REASON FOR ADMISSION :\nC\\O MULTIPLE EPISODES OF VOMITING, LOOSE STOOLS AND UPPER ABDOMINAL BLOATING SINCE 2 DAYS.\n\nHISTORY :\nK\\C\\O TYPE 2 DM SINCE 18 YEARS ON INSULIN AND ORAL AGENTS.\n\nLOCAL EXAMINATION :\nTONGUE DRY. PR: 98/MIN, BP: 104\\68MMHG, TEMP: 99.0 F. P\\A: SOFT, MILD EPIGASTRIC TENDERNESS, BOWEL SOUNDS SLUGGISH.\n\nHOSPITAL COURSE & TREATMENT GIVEN :\nMANAGED WITH I\\V FLUIDS (RINGER LACTATE), INJ. ONDANSETRON 4 MG I\\V TDS, INJ. PANTOPRAZOLE 40 MG I\\V BD AND INJ. CIPROFLOXACIN 200 MG I\\V BD FOR 3 DAYS. STOP TAB. VOGLIBOSE 0.3 MG AS IT AGGRAVATES BLOATING AND FLATULENCE. VOMITING SUBSIDED AND ORAL SOFT DIET STARTED.\n\nCONDITION AT DISCHARGE :\nHYDRATED, TOLERATING SMALL SOFT MEALS, VOMITING STOPPED.\n\nADVISE ON DISCHARGE :\n- EAT 5 TO 6 SMALL, LOW-FIBER, LOW-FAT MEALS DAILY.\n- AVOID HEAVY, OILY, SPICY FOODS AND CARBONATED DRINKS.\n- REMAIN UPRIGHT FOR AT LEAST 45 MINUTES AFTER MEALS.\n\nFOLLOW UP DETAIL :\nREVIEW ON 12/12/2026 IN MEDICINE OPD.\n\nWHEN AND HOW TO OBTAIN EMERGENCY CARE :\n- PERSISTENT VOMITING PREVENTING MEDICINE INTAKE\n- IF RBS < 70 MG/DL OR RBS > 300 MG/DL\n- SEVERE ABDOMINAL PAIN OR BLACK STOOLS\n\nINVESTIGATION :\n01/12/2026: RBS: 245 MG/DL, SERUM SODIUM: 131 MEQ/L, SERUM POTASSIUM: 3.4 MEQ/L, CREATININE: 1.3 MG/DL\n04/12/2026: FBS: 132 MG/DL, SERUM SODIUM: 137 MEQ/L, SERUM POTASSIUM: 4.1 MEQ/L\n\nADVICE ON DISCHARGE MEDICINE :\nS.NO | MEDICINE | DOSE | FREQUENCY | MORNING | NOON | EVENING | NIGHT | DAYS\n1 | TAB. LESURIDE 25 (LEVOSULPIRIDE) | 1 TAB | TDS (15 MINS BEFORE FOOD) | YES | YES | YES | NO | 14\n2 | CAP. PAN-D (PANTOPRAZOLE + DOMPERIDONE) | 1 CAP | OD (BEFORE BREAKFAST) | YES | NO | NO | NO | 14\n3 | TAB. EMSET 4 (ONDANSETRON) | 1 TAB | SOS (IF NAUSEA OR VOMITING) | NO | NO | NO | NO | \n4 | INJ. INSULIN GLARGINE | 20 UNITS | HS | NO | NO | NO | YES | 30\n5 | TAB. TENELIGLIPTIN 20 MG | 1 TAB | OD | YES | NO | NO | NO | 30",
+    "answer_key": {
+      "discharge_medicines": [
+        {
+          "name_as_written": "TAB. VOGLIBOSE 0.3 MG",
+          "generic_ingredients": [
+            {
+              "generic": "voglibose",
+              "strength": "0.3 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": null,
+          "frequency_as_written": null,
+          "timing": null,
+          "duration_days": null,
+          "action": "STOP",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. LESURIDE 25 (LEVOSULPIRIDE)",
+          "generic_ingredients": [
+            {
+              "generic": "levosulpiride",
+              "strength": "25 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 tablet",
+          "frequency_as_written": "TDS",
+          "timing": "15 MINS BEFORE FOOD",
+          "duration_days": 14,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "CAP. PAN-D (PANTOPRAZOLE + DOMPERIDONE)",
+          "generic_ingredients": [
+            {
+              "generic": "pantoprazole",
+              "strength": "40 mg"
+            },
+            {
+              "generic": "domperidone",
+              "strength": "30 mg"
+            }
+          ],
+          "dose_form": "capsule",
+          "dose_quantity": "1 capsule",
+          "frequency_as_written": "OD",
+          "timing": "BEFORE BREAKFAST",
+          "duration_days": 14,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. EMSET 4 (ONDANSETRON)",
+          "generic_ingredients": [
+            {
+              "generic": "ondansetron",
+              "strength": "4 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 tablet",
+          "frequency_as_written": "SOS",
+          "timing": null,
+          "duration_days": null,
+          "action": "PRN_SOS",
+          "condition_if_prn": "IF NAUSEA OR VOMITING",
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "INJ. INSULIN GLARGINE",
+          "generic_ingredients": [
+            {
+              "generic": "insulin glargine",
+              "strength": "20 units"
+            }
+          ],
+          "dose_form": "injection",
+          "dose_quantity": "20 units",
+          "frequency_as_written": "HS",
+          "timing": null,
+          "duration_days": 30,
+          "action": "CONTINUE",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. TENELIGLIPTIN 20 MG",
+          "generic_ingredients": [
+            {
+              "generic": "teneligliptin",
+              "strength": "20 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 tablet",
+          "frequency_as_written": "OD",
+          "timing": null,
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        }
+      ],
+      "in_hospital_only_medicines": [
+        "I\\V FLUIDS (RINGER LACTATE)",
+        "INJ. ONDANSETRON 4 MG I\\V TDS",
+        "INJ. PANTOPRAZOLE 40 MG I\\V BD",
+        "INJ. CIPROFLOXACIN 200 MG I\\V BD"
+      ],
+      "warning_signs": [
+        "PERSISTENT VOMITING PREVENTING MEDICINE INTAKE",
+        "IF RBS < 70 MG/DL OR RBS > 300 MG/DL",
+        "SEVERE ABDOMINAL PAIN OR BLACK STOOLS"
+      ],
+      "diet_activity": [
+        {
+          "instruction": "EAT 5 TO 6 SMALL, LOW-FIBER, LOW-FAT MEALS DAILY",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "AVOID HEAVY, OILY, SPICY FOODS AND CARBONATED DRINKS",
+          "polarity": "AVOID"
+        },
+        {
+          "instruction": "REMAIN UPRIGHT FOR AT LEAST 45 MINUTES AFTER MEALS",
+          "polarity": "DO"
+        }
+      ],
+      "follow_ups": [
+        {
+          "when": "12/12/2026",
+          "where_or_test": "MEDICINE OPD"
+        }
+      ],
+      "edge_cases_present": [
+        "stopped_med",
+        "in_hospital_only",
+        "prn",
+        "missing_duration",
+        "combination_tablet",
+        "insulin_units",
+        "negated_instruction",
+        "comparison_values",
+        "fixed_date_follow_up"
+      ]
+    }
+  },
+  {
+    "id": "FAKE0009",
+    "domain": "diabetes",
+    "summary_text": "FAKE - SYNTHETIC TEST DATA - NOT A REAL PATIENT\nPATIENT NAME : FAKE0009\nAGE / SEX : 49 YRS / MALE\nADMISSION DATE : 27/11/2026\nDISCHARGE DATE : 30/11/2026\nDEPARTMENT : ENDOCRINOLOGY\nICD CODE : E11.9\n\nFINAL DIAGNOSIS :\nTYPE 2 DIABETES MELLITUS (UNCONTROLLED), HYPERTRIGLYCERIDEMIA, FATTY LIVER GRADE 2\n\nCHIEF COMPLAINTS & REASON FOR ADMISSION :\nC\\O POLYURIA, WEIGHT LOSS OF 5 KG IN 2 MONTHS AND BLURRING OF VISION.\n\nHISTORY :\nK\\C\\O TYPE 2 DM DETECTED 1 YEAR BACK, NOT TAKING REGULAR TREATMENT. OCCASIONAL ALCOHOL INTAKE.\n\nLOCAL EXAMINATION :\nBMI: 29.4 KG/M2. PR: 80/MIN, BP: 128\\84MMHG, TEMP: 98.6 F. P\\A: SOFT, MILD HEPATOMEGALY.\n\nHOSPITAL COURSE & TREATMENT GIVEN :\nADMITTED FOR GLYCEMIC STABILIZATION AND LIPID EVALUATION. STARTED ON BASAL INSULIN AND TRIPLE ORAL THERAPY. OPHTHALMOLOGY CONSULTATION DONE - MILD NON-PROLIFERATIVE DIABETIC RETINOPATHY NOTED.\n\nCONDITION AT DISCHARGE :\nSTABLE, SUGARS IMPROVING, EDUCATED ON DIET AND LIFESTYLE.\n\nADVISE ON DISCHARGE :\n- STRICTLY AVOID ALCOHOL AND SUGARY BEVERAGES.\n- HIGH FIBER DIET WITH WHOLE GRAINS AND GREEN LEAFY VEGETABLES.\n- DAILY 40 MINUTES AEROBIC EXERCISE.\n- DO NOT SKIP REGULAR EYE CHECKUPS.\n\nFOLLOW UP DETAIL :\nREVIEW AFTER 14 DAYS IN ENDOCRINOLOGY OPD AND AFTER 3 MONTHS IN OPHTHALMOLOGY OPD.\n\nWHEN AND HOW TO OBTAIN EMERGENCY CARE :\n- SUDDEN LOSS OF VISION OR FLOATERS\n- IF RBS > 300 MG/DL OR < 70 MG/DL\n- EXCESSIVE DROWSINESS OR CONFUSION\n\nINVESTIGATION :\n27/11/2026: FBS: 276 MG/DL, PPBS: 368 MG/DL, HBA1C: 11.2%, SERUM TRIGLYCERIDES: 485 MG/DL, SGPT: 64 U/L\n30/11/2026: FBS: 140 MG/DL, PPBS: 186 MG/DL\n\nADVICE ON DISCHARGE MEDICINE :\nS.NO | MEDICINE | DOSE | FREQUENCY | MORNING | NOON | EVENING | NIGHT | DAYS\n1 | TAB. GLUCONORM-PG 2 (GLIMEPIRIDE + METFORMIN + PIOGLITAZONE) | 1 TAB | OD (BEFORE BREAKFAST) | YES | NO | NO | NO | 30\n2 | TAB. VILDAGLIPTIN 50 MG | 1 TAB | BD | YES | NO | NO | YES | 30\n3 | TAB. LIPAGLYN (SAROGLITAZAR) | 4 MG | OD (BEFORE BREAKFAST) | YES | NO | NO | NO | 30\n4 | INJ. INSULIN GLARGINE | 12 UNITS | HS | NO | NO | NO | YES | 30\n5 | EYE DROPS REFRESH TEARS (CARBOXYMETHYLCELLULOSE) | 2 DROPS BOTH EYES | | YES | NO | YES | NO | ",
+    "answer_key": {
+      "discharge_medicines": [
+        {
+          "name_as_written": "TAB. GLUCONORM-PG 2 (GLIMEPIRIDE + METFORMIN + PIOGLITAZONE)",
+          "generic_ingredients": [
+            {
+              "generic": "glimepiride",
+              "strength": "2 mg"
+            },
+            {
+              "generic": "metformin",
+              "strength": "500 mg"
+            },
+            {
+              "generic": "pioglitazone",
+              "strength": "15 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 tablet",
+          "frequency_as_written": "OD",
+          "timing": "BEFORE BREAKFAST",
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. VILDAGLIPTIN 50 MG",
+          "generic_ingredients": [
+            {
+              "generic": "vildagliptin",
+              "strength": "50 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 tablet",
+          "frequency_as_written": "BD",
+          "timing": null,
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. LIPAGLYN (SAROGLITAZAR)",
+          "generic_ingredients": [
+            {
+              "generic": "saroglitazar",
+              "strength": "4 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "4 mg",
+          "frequency_as_written": "OD",
+          "timing": "BEFORE BREAKFAST",
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "INJ. INSULIN GLARGINE",
+          "generic_ingredients": [
+            {
+              "generic": "insulin glargine",
+              "strength": "12 units"
+            }
+          ],
+          "dose_form": "injection",
+          "dose_quantity": "12 units",
+          "frequency_as_written": "HS",
+          "timing": null,
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "EYE DROPS REFRESH TEARS (CARBOXYMETHYLCELLULOSE)",
+          "generic_ingredients": [
+            {
+              "generic": "carboxymethylcellulose",
+              "strength": null
+            }
+          ],
+          "dose_form": "drops",
+          "dose_quantity": "2 drops both eyes",
+          "frequency_as_written": null,
+          "timing": null,
+          "duration_days": null,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        }
+      ],
+      "in_hospital_only_medicines": [],
+      "warning_signs": [
+        "SUDDEN LOSS OF VISION OR FLOATERS",
+        "IF RBS > 300 MG/DL OR < 70 MG/DL",
+        "EXCESSIVE DROWSINESS OR CONFUSION"
+      ],
+      "diet_activity": [
+        {
+          "instruction": "STRICTLY AVOID ALCOHOL AND SUGARY BEVERAGES",
+          "polarity": "AVOID"
+        },
+        {
+          "instruction": "HIGH FIBER DIET WITH WHOLE GRAINS AND GREEN LEAFY VEGETABLES",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "DAILY 40 MINUTES AEROBIC EXERCISE",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "DO NOT SKIP REGULAR EYE CHECKUPS",
+          "polarity": "AVOID"
+        }
+      ],
+      "follow_ups": [
+        {
+          "when": "AFTER 14 DAYS",
+          "where_or_test": "ENDOCRINOLOGY OPD"
+        },
+        {
+          "when": "AFTER 3 MONTHS",
+          "where_or_test": "OPHTHALMOLOGY OPD"
+        }
+      ],
+      "edge_cases_present": [
+        "missing_frequency",
+        "missing_duration",
+        "combination_tablet",
+        "insulin_units",
+        "drops",
+        "negated_instruction",
+        "comparison_values",
+        "relative_follow_up"
+      ]
+    }
+  },
+  {
+    "id": "FAKE0010",
+    "domain": "diabetes",
+    "summary_text": "FAKE - SYNTHETIC TEST DATA - NOT A REAL PATIENT\nPATIENT NAME : FAKE0010\nAGE / SEX : 71 YRS / FEMALE\nADMISSION DATE : 07/12/2026\nDISCHARGE DATE : 11/12/2026\nDEPARTMENT : GENERAL MEDICINE\nICD CODE : E11.65\n\nFINAL DIAGNOSIS :\nTYPE 2 DIABETES MELLITUS WITH HYPEROSMOLAR HYPERGLYCEMIC STATE (RESOLVED), ESSENTIAL HYPERTENSION\n\nCHIEF COMPLAINTS & REASON FOR ADMISSION :\nC\\O ALTERED SENSORIUM, EXTREME WEAKNESS AND DECREASED ORAL INTAKE SINCE 2 DAYS.\n\nHISTORY :\nK\\C\\O TYPE 2 DM SINCE 20 YEARS, HTN SINCE 15 YEARS. LIVES ALONE, MISSED MEDICATIONS AND FLUIDS DURING RECENT VIRAL ILLNESS.\n\nLOCAL EXAMINATION :\nLETHARGIC, SKIN TURGOR POOR. PR: 106/MIN, BP: 96\\60MMHG, TEMP: 98.8 F, SPO2: 96% ON ROOM AIR.\n\nHOSPITAL COURSE & TREATMENT GIVEN :\nMANAGED IN HDU WITH AGGRESSIVE I\\V NORMAL SALINE HYDRATION AND INJ. REGULAR INSULIN INFUSION. SENSORIUM IMPROVED WITHIN 36 HOURS. TRANSITIONED TO SUBCUTANEOUS BASAL INSULIN AND SIMPLE ONCE-DAILY ORAL REGIMEN FOR BETTER COMPLIANCE. HOLD TAB. HYDROCHLOROTHIAZIDE 12.5 MG DUE TO SEVERE DEHYDRATION AND HYPEROSMOLARITY.\n\nCONDITION AT DISCHARGE :\nALERT, ORIENTED, HYDRATED, VITALS AND SUGARS STABLE.\n\nADVISE ON DISCHARGE :\n- ENSURE ADEQUATE DAILY WATER INTAKE (AT LEAST 2 LITRES).\n- DO NOT TAKE DIURETICS / WATER PILLS WITHOUT DOCTOR ADVICE.\n- SUPERVISED MEDICATION ADMINISTRATION BY FAMILY MEMBER.\n- AVOID FASTING OR SKIPPING MEALS.\n\nFOLLOW UP DETAIL :\nFOLLOW UP ON 21/12/2026 IN MEDICINE OPD WITH FBS, PPBS AND SERUM ELECTROLYTES.\n\nWHEN AND HOW TO OBTAIN EMERGENCY CARE :\n- DROWSINESS, CONFUSION OR SLURRED SPEECH\n- IF RBS > 300 MG/DL OR RBS < 70 MG/DL\n- PERSISTENT FEVER OR POOR ORAL INTAKE\n\nINVESTIGATION :\n07/12/2026: RBS: 612 MG/DL, SERUM OSMOLALITY: 334 MOSM/KG, SERUM SODIUM: 151 MEQ/L, URINE KETONES: TRACE\n10/12/2026: FBS: 136 MG/DL, SERUM SODIUM: 140 MEQ/L, SERUM CREATININE: 1.1 MG/DL\n\nADVICE ON DISCHARGE MEDICINE :\nS.NO | MEDICINE | DOSE | FREQUENCY | MORNING | NOON | EVENING | NIGHT | DAYS\n1 | INJ. INSULIN GLARGINE | 15 UNITS | OD (MORNING) | YES | NO | NO | NO | 30\n2 | TAB. TRAJENTA DUO 2.5/500 (LINAGLIPTIN + METFORMIN) | 1 TAB | BD (AFTER FOOD) | YES | NO | NO | YES | 30\n3 | TAB. AMLODIPINE 5 MG | 1 TAB | OD | YES | NO | NO | NO | 30",
+    "answer_key": {
+      "discharge_medicines": [
+        {
+          "name_as_written": "TAB. HYDROCHLOROTHIAZIDE 12.5 MG",
+          "generic_ingredients": [
+            {
+              "generic": "hydrochlorothiazide",
+              "strength": "12.5 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": null,
+          "frequency_as_written": null,
+          "timing": null,
+          "duration_days": null,
+          "action": "HOLD",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "INJ. INSULIN GLARGINE",
+          "generic_ingredients": [
+            {
+              "generic": "insulin glargine",
+              "strength": "15 units"
+            }
+          ],
+          "dose_form": "injection",
+          "dose_quantity": "15 units",
+          "frequency_as_written": "OD",
+          "timing": "MORNING",
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. TRAJENTA DUO 2.5/500 (LINAGLIPTIN + METFORMIN)",
+          "generic_ingredients": [
+            {
+              "generic": "linagliptin",
+              "strength": "2.5 mg"
+            },
+            {
+              "generic": "metformin",
+              "strength": "500 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 tablet",
+          "frequency_as_written": "BD",
+          "timing": "AFTER FOOD",
+          "duration_days": 30,
+          "action": "START",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        },
+        {
+          "name_as_written": "TAB. AMLODIPINE 5 MG",
+          "generic_ingredients": [
+            {
+              "generic": "amlodipine",
+              "strength": "5 mg"
+            }
+          ],
+          "dose_form": "tablet",
+          "dose_quantity": "1 tablet",
+          "frequency_as_written": "OD",
+          "timing": null,
+          "duration_days": 30,
+          "action": "CONTINUE",
+          "condition_if_prn": null,
+          "taper_phases": [],
+          "for_whom": "PATIENT"
+        }
+      ],
+      "in_hospital_only_medicines": [
+        "I\\V NORMAL SALINE HYDRATION",
+        "INJ. REGULAR INSULIN INFUSION"
+      ],
+      "warning_signs": [
+        "DROWSINESS, CONFUSION OR SLURRED SPEECH",
+        "IF RBS > 300 MG/DL OR RBS < 70 MG/DL",
+        "PERSISTENT FEVER OR POOR ORAL INTAKE"
+      ],
+      "diet_activity": [
+        {
+          "instruction": "ENSURE ADEQUATE DAILY WATER INTAKE (AT LEAST 2 LITRES)",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "DO NOT TAKE DIURETICS / WATER PILLS WITHOUT DOCTOR ADVICE",
+          "polarity": "AVOID"
+        },
+        {
+          "instruction": "SUPERVISED MEDICATION ADMINISTRATION BY FAMILY MEMBER",
+          "polarity": "DO"
+        },
+        {
+          "instruction": "AVOID FASTING OR SKIPPING MEALS",
+          "polarity": "AVOID"
+        }
+      ],
+      "follow_ups": [
+        {
+          "when": "21/12/2026",
+          "where_or_test": "MEDICINE OPD WITH FBS, PPBS AND SERUM ELECTROLYTES"
+        }
+      ],
+      "edge_cases_present": [
+        "held_med",
+        "in_hospital_only",
+        "combination_tablet",
+        "insulin_units",
+        "negated_instruction",
+        "comparison_values",
+        "fixed_date_follow_up"
+      ]
+    }
+  }
+]
