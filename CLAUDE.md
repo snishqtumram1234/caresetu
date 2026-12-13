@@ -164,4 +164,10 @@ Stretch: audio, 7-day tick-box timetable, QR share link.
   free tier allows only 20 requests a day per model. Scores: `docs/scores.md`.
 - Exact output format / string matching evaluate.py expects: pending: evaluate.py not released.
 - Is readability scored inside evaluate.py? pending: evaluate.py not released.
+- Supabase (Chunk 11): no Docker, ever: no local stack. Migrations go straight to
+  the hosted project with `npx supabase db push --remote` (the folder is linked;
+  without `--remote` the CLI targets the local stack). New tables get NO rights for
+  the API roles by default, so service_role needs explicit GRANTs. RLS tests:
+  `pytest -m supabase` against the hosted project (keys from `.env` and
+  `frontend/.env.local`). `SUPABASE_URL` in `.env` ends in `/rest/v1/`: strip it.
 - Gold split: pending: gold examples not released; `data/gold_split.json` not created.
