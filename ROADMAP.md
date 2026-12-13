@@ -233,7 +233,7 @@ bank must be checked by a native speaker on the team.
 **Not in this chunk:** timetable, audio, QR.
 **Done when:** all checks pass; download works in the browser.
 
-### [ ] Chunk 15 — Page 3: Score & Demo Lab
+### [x] Chunk 15 — Page 3: Score & Demo Lab
 **Goal:** show baseline vs after, and let judges break things live.
 **Before coding:** add the mutate endpoint (reuses Chunk 8 mutations, no new logic).
 **Done when:** all checks pass; each of the 6 buttons shows the right catch.
