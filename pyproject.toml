@@ -4,12 +4,14 @@ version = "0.1.0"
 requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.115",
+    "weasyprint>=66",
 ]
 
 [project.optional-dependencies]
 dev = [
     "httpx2>=2.18",
     "mypy>=1.11",
+    "pypdf>=5",
     "pytest>=8.3",
     "ruff>=0.6",
 ]
@@ -35,3 +37,7 @@ python_version = "3.11"
 strict = true
 mypy_path = "backend"
 explicit_package_bases = true
+
+[[tool.mypy.overrides]]
+module = ["weasyprint", "weasyprint.*"]
+ignore_missing_imports = true

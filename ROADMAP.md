@@ -21,6 +21,9 @@ doesn't depend on the data format:
   keys in `.env`. Don't write table migrations yet.
 - **Chunk 10 prep** — prove WeasyPrint renders Hindi correctly with a hard-coded
   sample (one throwaway test page). No real template yet.
+  ✅ Done: `backend/tests/test_pdf_hindi_smoke.py`, vendored Noto Sans Devanagari.
+  Shaping is correct by eye, but Hindi text *extracted* from the PDF is garbled
+  ("बंद"→"बिंद"), so Chunk 10 must not test Hindi PDF content by extraction.
 - Hand-written test fixtures (2–3 fake summaries modelled on the spec examples)
   go in `backend/tests/fixtures/`, clearly marked FAKE — never in `data/`.
 Do NOT build Chunks 2–9 yet: the schema, output format and string rules all
