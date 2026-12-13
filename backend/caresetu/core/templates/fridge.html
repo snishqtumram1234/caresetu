@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<title>{{ t.title }}</title>
+<style>
+@font-face { font-family: "Noto Sans Devanagari"; src: url("{{ font_regular }}"); font-weight: 400; }
+@font-face { font-family: "Noto Sans Devanagari"; src: url("{{ font_bold }}"); font-weight: 700; }
+@page {
+  size: A4;
+  margin: 12mm 12mm 16mm 12mm;
+  @bottom-center { content: "{{ t.page }} " counter(page) " {{ t.of }} " counter(pages); font-family: "Noto Sans Devanagari", sans-serif; font-size: 11pt; }
+}
+/* No-drop rule: nothing below 11pt; a long plan spills onto page 2. */
+body { font-family: "Noto Sans Devanagari", sans-serif; font-size: 12pt; line-height: 1.35; color: #000; }
+h1 { font-size: 18pt; margin: 0 0 4mm 0; }
+h2 { font-size: 14pt; margin: 4mm 0 2mm 0; }
+.draft { border: 2pt solid #000; background: #fff3b0; padding: 2mm 3mm; font-weight: 700; font-size: 12pt; margin-bottom: 3mm; }
+.warn { border: 3pt solid #a30015; background: #fde8ea; padding: 2mm 4mm; }
+.warn h2 { color: #a30015; margin-top: 1mm; }
+ul { margin: 0; padding-left: 6mm; }
+li { margin: 1mm 0; page-break-inside: avoid; }
+table { width: 100%; border-collapse: collapse; font-size: 11pt; }
+th, td { border: 1pt solid #444; padding: 1.5mm 2mm; text-align: left; vertical-align: top; }
+th { background: #e6e6e6; }
+tr { page-break-inside: avoid; }
+.action { font-weight: 700; }
+.cols { display: flex; gap: 4mm; }
+.cols > div { flex: 1; border: 1pt solid #444; padding: 1mm 3mm 2mm 3mm; }
+.box { border: 2pt solid #000; padding: 1mm 4mm 2mm 4mm; margin-top: 4mm; page-break-inside: avoid; }
+</style>
+</head>
+<body>
+{% if draft %}<div class="draft">{{ t.draft }}</div>{% endif %}
+<h1>{{ t.title }}</h1>
+
+{% if warnings %}
+<div class="warn">
+  <h2>{{ t.warnings }}</h2>
+  <ul>{% for w in warnings %}<li>{{ w }}</li>{% endfor %}</ul>
+</div>
+{% endif %}
+
+<h2>{{ t.medicines }}</h2>
+{% if medicines %}
+<table>
+  <colgroup><col style="width:27%"><col style="width:21%"><col style="width:24%"><col style="width:12%"><col style="width:16%"></colgroup>
+  <thead><tr><th>{{ t.medicine }}</th><th>{{ t.how_much }}</th><th>{{ t.when }}</th><th>{{ t.how_long }}</th><th>{{ t.note }}</th></tr></thead>
+  <tbody>
+  {% for m in medicines %}
+  <tr>
+    <td><span class="action">{{ m.action }}</span><br>{{ m.what }}</td>
+    <td>{{ m.how_much }}</td>
+    <td>{{ m.when }}</td>
+    <td>{{ m.how_long }}</td>
+    <td>{{ m.note }}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}<p>{{ t.none }}</p>{% endif %}
+
+{% if do or dont %}
+<h2>{{ t.diet }}</h2>
+<div class="cols">
+  <div><h2>{{ t.do }}</h2><ul>{% for d in do %}<li>{{ d }}</li>{% endfor %}</ul></div>
+  <div><h2>{{ t.dont }}</h2><ul>{% for d in dont %}<li>{{ d }}</li>{% endfor %}</ul></div>
+</div>
+{% endif %}
+
+<div class="box">
+  <h2>{{ t.follow_up }}</h2>
+  {% if follow_ups %}<ul>{% for f in follow_ups %}<li>{{ f }}</li>{% endfor %}</ul>{% else %}<p>{{ t.none }}</p>{% endif %}
+</div>
+</body>
+</html>
