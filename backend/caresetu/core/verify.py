@@ -31,7 +31,14 @@ from caresetu.core.rules import (
     table_medicines,
     warning_signs,
 )
-from caresetu.core.schema import CarePlan, MedAction, Medicine
+from caresetu.core.schema import (
+    CarePlan,
+    DietActivity,
+    FollowUp,
+    MedAction,
+    Medicine,
+    WarningSign,
+)
 from caresetu.core.simplify import NUMBER
 
 # ASSUMPTION: evaluate.py is not released; these names are ours.
@@ -62,20 +69,35 @@ def _norm(text: str) -> str:
 def _grounding(doc: Document, plan: CarePlan) -> list[Issue]:
     blocks = {b.clause_id: b for b in doc.blocks}
     out = []
-    items = [*plan.medicines, *plan.warning_signs, *plan.diet_activity, *plan.follow_ups]
+    items: list[Medicine | WarningSign | DietActivity | FollowUp] = [
+        *plan.medicines,
+        *plan.warning_signs,
+        *plan.diet_activity,
+        *plan.follow_ups,
+    ]
     for item in items:
         block = blocks.get(item.clause_id)
         if block is None:
-            out.append(Issue(NOT_GROUNDED, item.clause_id, "clause_id not in the summary"))
+            out.append(
+                Issue(NOT_GROUNDED, item.clause_id, "clause_id not in the summary")
+            )
         elif _norm(item.raw_quote) not in _norm(block.raw_text):
             out.append(
-                Issue(NOT_GROUNDED, item.clause_id, f"quote not in its block: {item.raw_quote}")
+                Issue(
+                    NOT_GROUNDED,
+                    item.clause_id,
+                    f"quote not in its block: {item.raw_quote}",
+                )
             )
     text = _norm(doc.text)
     for m in plan.medicines:
         if m.conditional_note and _norm(m.conditional_note) not in text:
             out.append(
-                Issue(NOT_GROUNDED, m.clause_id, f"note not in the summary: {m.conditional_note}")
+                Issue(
+                    NOT_GROUNDED,
+                    m.clause_id,
+                    f"note not in the summary: {m.conditional_note}",
+                )
             )
     return out
 
@@ -100,20 +122,38 @@ def _omission(
     for row in table_medicines(doc)[0]:
         m = planned.get(row.clause_id)
         if m is None:
-            out.append(Issue(MISSING, row.clause_id, f"{row.drug_name_source}: not in the plan"))
+            out.append(
+                Issue(
+                    MISSING, row.clause_id, f"{row.drug_name_source}: not in the plan"
+                )
+            )
         elif m.med_action == MedAction.IN_HOSPITAL_ONLY:
             out.append(
-                Issue(MISSING, row.clause_id, f"{row.drug_name_source}: discharge row marked in-hospital only")
+                Issue(
+                    MISSING,
+                    row.clause_id,
+                    f"{row.drug_name_source}: discharge row marked in-hospital only",
+                )
             )
     for w in warning_signs(doc):
         if not any(
             p.clause_id == w.clause_id and p.trigger_condition == w.trigger_condition
             for p in plan.warning_signs
         ):
-            out.append(Issue(MISSING, w.clause_id, f"warning sign missing or changed: {w.raw_quote}"))
+            out.append(
+                Issue(
+                    MISSING,
+                    w.clause_id,
+                    f"warning sign missing or changed: {w.raw_quote}",
+                )
+            )
     for f in follow_ups(doc):
         if f not in plan.follow_ups:
-            out.append(Issue(MISSING, f.clause_id, f"follow-up missing or changed: {f.raw_quote}"))
+            out.append(
+                Issue(
+                    MISSING, f.clause_id, f"follow-up missing or changed: {f.raw_quote}"
+                )
+            )
     home = [m for m in plan.medicines if m.med_action != MedAction.IN_HOSPITAL_ONLY]
     _count(out, "English medicines", len(en_medicines), len(home))
     _count(out, "Hindi medicines", len(hi_medicines), len(home))
@@ -128,6 +168,18 @@ def _written_in(value: str, text: str) -> bool:
     return re.search(pattern, _norm(text)) is not None
 
 
+# Fields the rules copy from a table row, and the issue when one differs.
+TABLE_FIELDS = (
+    ("drug_name_source", MISSING),
+    ("dose_quantity", DOSE_CHANGED),
+    ("frequency_code", FREQUENCY_CHANGED),
+    ("frequency_text", FREQUENCY_CHANGED),
+    ("timing", INVENTED),
+    ("duration_days", DURATION_CHANGED),
+    ("duration_text", DURATION_CHANGED),
+)
+
+
 def _medicine_facts(doc: Document, plan: CarePlan) -> list[Issue]:
     """Dose, frequency and duration: a table row must hold what the rules copy
     from it; any other medicine's values must be written in its block."""
@@ -137,20 +189,12 @@ def _medicine_facts(doc: Document, plan: CarePlan) -> list[Issue]:
     for m in plan.medicines:
         cid, row = m.clause_id, rows.get(m.clause_id)
         if row is not None:
-            if m.drug_name_source != row.drug_name_source:
-                out.append(Issue(MISSING, cid, f"name {m.drug_name_source!r}, table says {row.drug_name_source!r}"))
-            if m.dose_quantity != row.dose_quantity:
-                out.append(Issue(DOSE_CHANGED, cid, f"dose {m.dose_quantity!r}, table says {row.dose_quantity!r}"))
-            if (m.frequency_code, m.frequency_text) != (row.frequency_code, row.frequency_text):
-                out.append(
-                    Issue(FREQUENCY_CHANGED, cid, f"frequency {m.frequency_text!r}, table says {row.frequency_text!r}")
-                )
-            if m.timing != row.timing:
-                out.append(Issue(INVENTED, cid, f"timing {m.timing!r}, table says {row.timing!r}"))
-            if (m.duration_days, m.duration_text) != (row.duration_days, row.duration_text):
-                out.append(
-                    Issue(DURATION_CHANGED, cid, f"days {m.duration_text!r}, table says {row.duration_text!r}")
-                )
+            for field, kind in TABLE_FIELDS:
+                have, want = getattr(m, field), getattr(row, field)
+                if have != want:
+                    out.append(
+                        Issue(kind, cid, f"{field} {have!r}, table says {want!r}")
+                    )
         else:
             block = blocks.get(cid, "")
             for value, kind in (
@@ -162,22 +206,47 @@ def _medicine_facts(doc: Document, plan: CarePlan) -> list[Issue]:
             ):
                 if value and not _written_in(value, block):
                     out.append(Issue(kind, cid, f"{value!r} not written in its block"))
-            if m.frequency_code and m.frequency_code != parse_frequency(m.frequency_text).code:
-                out.append(Issue(FREQUENCY_CHANGED, cid, f"code {m.frequency_code} for {m.frequency_text!r}"))
+            if (
+                m.frequency_code
+                and m.frequency_code != parse_frequency(m.frequency_text).code
+            ):
+                out.append(
+                    Issue(
+                        FREQUENCY_CHANGED,
+                        cid,
+                        f"code {m.frequency_code} for {m.frequency_text!r}",
+                    )
+                )
         for t in m.taper_phases:
             if not _written_in(t.dose, doc.text):
-                out.append(Issue(DOSE_CHANGED, cid, f"taper dose {t.dose!r} not in the summary"))
+                out.append(
+                    Issue(
+                        DOSE_CHANGED, cid, f"taper dose {t.dose!r} not in the summary"
+                    )
+                )
             for n in NUMBER.findall(t.days):
                 if not _written_in(n, doc.text):
-                    out.append(Issue(DURATION_CHANGED, cid, f"taper days {t.days!r} not in the summary"))
+                    out.append(
+                        Issue(
+                            DURATION_CHANGED,
+                            cid,
+                            f"taper days {t.days!r} not in the summary",
+                        )
+                    )
     return out
 
 
 # A line field that differs from the rebuilt line, by what that field says.
-FIELD_KIND = {"how_much": DOSE_CHANGED, "when": FREQUENCY_CHANGED, "how_long": DURATION_CHANGED}
+FIELD_KIND = {
+    "how_much": DOSE_CHANGED,
+    "when": FREQUENCY_CHANGED,
+    "how_long": DURATION_CHANGED,
+}
 
 
-def _compare(out: list[Issue], cid: str, lang: str, want: dict[str, str], got: dict[str, str]) -> None:
+def _compare(
+    out: list[Issue], cid: str, lang: str, want: dict[str, str], got: dict[str, str]
+) -> None:
     for key in sorted(want.keys() | got.keys()):
         w, g = want.get(key), got.get(key)
         if w == g:
@@ -200,7 +269,9 @@ def _lines(
     compared only when their counts match (a count mismatch is reported apart)."""
     out: list[Issue] = []
     simple_hi = {source: pair[1] for source, pair in simple.items()}
-    home: list[Medicine] = [m for m in plan.medicines if m.med_action != MedAction.IN_HOSPITAL_ONLY]
+    home: list[Medicine] = [
+        m for m in plan.medicines if m.med_action != MedAction.IN_HOSPITAL_ONLY
+    ]
     if len(en_medicines) == len(home):
         for m, en in zip(home, en_medicines, strict=True):
             _compare(out, m.clause_id, "English", medicine_lines(m), en)
@@ -212,10 +283,22 @@ def _lines(
             _compare(out, m.clause_id, "Hindi audio", spoken, hi.get("tts", {}))
     if len(en_follow_ups) == len(plan.follow_ups):
         for f, line in zip(plan.follow_ups, en_follow_ups, strict=True):
-            _compare(out, f.clause_id, "English", {"follow_up": follow_up_line(f)}, {"follow_up": line})
+            _compare(
+                out,
+                f.clause_id,
+                "English",
+                {"follow_up": follow_up_line(f)},
+                {"follow_up": line},
+            )
     if len(hi_follow_ups) == len(plan.follow_ups):
         for f, line in zip(plan.follow_ups, hi_follow_ups, strict=True):
-            _compare(out, f.clause_id, "Hindi", {"follow_up": follow_up_line_hi(f, [])}, {"follow_up": line})
+            _compare(
+                out,
+                f.clause_id,
+                "Hindi",
+                {"follow_up": follow_up_line_hi(f, [])},
+                {"follow_up": line},
+            )
     return out
 
 
@@ -258,7 +341,7 @@ NEGATION_HI_WORDS = re.compile(
     "नहीं|बच(?:ें|े|ना)|परहेज|बिना|बंद|(?<![\u0900-\u097f])(?:न|मत)(?![\u0900-\u097f])"
 )
 STOPWORDS = frozenset(
-    "A AN THE AND OR TO OF IN ON AT FOR WITH BY FROM AS SO IF THEN THAN YOU YOUR "
+    "A AN THE AND OR TO OF IN ON AT FOR WITH BY FROM AS SO IF THEN THAN YOU YOUR "  # noqa: SIM905
     "IT ITS IS ARE BE BEEN WAS WERE THIS THAT THESE THOSE ANY ALL EVERY EACH DO "
     "DOES DON CAN T S PLEASE VERY ALSO THING THINGS".split()
 )
@@ -332,11 +415,17 @@ def _new_words(text: str, source: str) -> list[str]:
     return list(dict.fromkeys(new))
 
 
-def _concept_diff(out: list[Issue], cid: str, lang: str, got: set[str], source: set[str]) -> None:
+def _concept_diff(
+    out: list[Issue], cid: str, lang: str, got: set[str], source: set[str]
+) -> None:
     if got - source:
-        out.append(Issue(INVENTED, cid, f"{lang} adds {', '.join(sorted(got - source))}"))
+        out.append(
+            Issue(INVENTED, cid, f"{lang} adds {', '.join(sorted(got - source))}")
+        )
     if source - got:
-        out.append(Issue(MISSING, cid, f"{lang} drops {', '.join(sorted(source - got))}"))
+        out.append(
+            Issue(MISSING, cid, f"{lang} drops {', '.join(sorted(source - got))}")
+        )
 
 
 def _negation(out: list[Issue], cid: str, kind: str, got: int, source: int) -> None:
@@ -352,18 +441,80 @@ def free_text_issues(
     out: list[Issue] = []
     src, en_up = _norm(source), _norm(en)
     if _facts(en_up) != _facts(src):
-        out.append(Issue(NUMBER_CHANGED, clause_id, f"English numbers or < > differ: {en}"))
+        out.append(
+            Issue(NUMBER_CHANGED, clause_id, f"English numbers or < > differ: {en}")
+        )
     src_concepts = _concepts(src, EN_CONCEPTS)
-    _concept_diff(out, clause_id, "English", _concepts(en_up, EN_CONCEPTS), src_concepts)
+    _concept_diff(
+        out, clause_id, "English", _concepts(en_up, EN_CONCEPTS), src_concepts
+    )
     new = _new_words(en_up, src)
     if new:
-        out.append(Issue(INVENTED, clause_id, f"English words not in the source: {', '.join(new)}"))
+        out.append(
+            Issue(
+                INVENTED,
+                clause_id,
+                f"English words not in the source: {', '.join(new)}",
+            )
+        )
     src_negatives = len(NEGATION_EN_WORDS.findall(src))
-    _negation(out, clause_id, NEGATION_EN, len(NEGATION_EN_WORDS.findall(en_up)), src_negatives)
+    _negation(
+        out,
+        clause_id,
+        NEGATION_EN,
+        len(NEGATION_EN_WORDS.findall(en_up)),
+        src_negatives,
+    )
     if hi is not None:
         hi = _hindi(hi)
         _concept_diff(out, clause_id, "Hindi", _concepts(hi, HI_CONCEPTS), src_concepts)
-        _negation(out, clause_id, NEGATION_HI, len(NEGATION_HI_WORDS.findall(hi)), src_negatives)
+        hi_negatives = len(NEGATION_HI_WORDS.findall(hi))
+        _negation(out, clause_id, NEGATION_HI, hi_negatives, src_negatives)
+        en_negatives = len(NEGATION_EN_WORDS.findall(en_up))
+        if (
+            _facts(hi) != _facts(en_up)
+            or _concepts(hi, HI_CONCEPTS) != _concepts(en_up, EN_CONCEPTS)
+            or (hi_negatives > 0) != (en_negatives > 0)
+        ):
+            out.append(
+                Issue(HINDI_MISMATCH, clause_id, f"Hindi does not match English: {hi}")
+            )
+    return out
+
+
+def _parity(
+    en_medicines: list[dict[str, str]],
+    en_follow_ups: list[str],
+    hi_medicines: list[dict[str, dict[str, str]]],
+    hi_follow_ups: list[str],
+) -> list[Issue]:
+    """Hindi lines hold the same numbers as the English lines, field by field."""
+    out = []
+    if len(hi_medicines) != len(en_medicines) or len(hi_follow_ups) != len(
+        en_follow_ups
+    ):
+        out.append(
+            Issue(
+                HINDI_MISMATCH, "", "Hindi and English have a different number of lines"
+            )
+        )
+        return out
+    for en, hi in zip(en_medicines, hi_medicines, strict=True):
+        display = hi.get("display", {})
+        for key, text in en.items():
+            if _facts(text) != _facts(display.get(key, "")):
+                out.append(
+                    Issue(
+                        HINDI_MISMATCH,
+                        "",
+                        f"{en.get('what')} {key}: {text!r} vs {display.get(key)!r}",
+                    )
+                )
+    for en_line, hi_line in zip(en_follow_ups, hi_follow_ups, strict=True):
+        if _facts(en_line) != _facts(hi_line):
+            out.append(
+                Issue(HINDI_MISMATCH, "", f"follow-up: {en_line!r} vs {hi_line!r}")
+            )
     return out
 
 
@@ -378,7 +529,11 @@ def _free_text(plan: CarePlan, simple: dict[str, tuple[str, str]]) -> list[Issue
     for cid, quote, parts in [
         *((d.clause_id, d.raw_quote, [d.instruction]) for d in plan.diet_activity),
         *(
-            (w.clause_id, w.raw_quote, [w.trigger_condition, *([w.action] if w.action else [])])
+            (
+                w.clause_id,
+                w.raw_quote,
+                [w.trigger_condition, *([w.action] if w.action else [])],
+            )
             for w in plan.warning_signs
         ),
     ]:
@@ -392,11 +547,15 @@ def _free_text(plan: CarePlan, simple: dict[str, tuple[str, str]]) -> list[Issue
         if m.conditional_note:
             sources.setdefault(m.conditional_note, m.clause_id)
     for source, (en, hi) in simple.items():
-        cid = sources.get(source)
-        if cid is None:
-            out.append(Issue(INVENTED, "", f"simplified text has no source in the plan: {source}"))
+        where = sources.get(source)
+        if where is None:
+            out.append(
+                Issue(
+                    INVENTED, "", f"simplified text has no source in the plan: {source}"
+                )
+            )
         else:
-            out += free_text_issues(cid, source, en, hi)
+            out += free_text_issues(where, source, en, hi)
     return out
 
 
@@ -416,4 +575,5 @@ def check(
         *_medicine_facts(doc, plan),
         *_lines(plan, simple, en_medicines, en_follow_ups, hi_medicines, hi_follow_ups),
         *_free_text(plan, simple),
+        *_parity(en_medicines, en_follow_ups, hi_medicines, hi_follow_ups),
     ]

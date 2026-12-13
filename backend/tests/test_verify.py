@@ -17,7 +17,14 @@ from caresetu.core.english import english_plan
 from caresetu.core.hindi import hindi_plan
 from caresetu.core.hybrid import hybrid
 from caresetu.core.ingest import Document, ingest_file
-from caresetu.core.schema import CarePlan, Category, DietActivity, Medicine, Polarity
+from caresetu.core.schema import (
+    CarePlan,
+    Category,
+    DietActivity,
+    Frequency,
+    Medicine,
+    Polarity,
+)
 from caresetu.core.simplify import free_texts, simplify
 from caresetu.core.verify import (
     DOSE_CHANGED,
@@ -189,7 +196,7 @@ def test_m3_dose_and_frequency_changed_in_plan() -> None:
     case = fake0001()
     m = med(case, "GLYCOMET")
     assert (m.dose_quantity, m.frequency_code) == ("1 TAB", "BD")
-    m.dose_quantity, m.frequency_code, m.frequency_text = "2 TAB", "OD", "OD"
+    m.dose_quantity, m.frequency_code, m.frequency_text = "2 TAB", Frequency.OD, "OD"
     case = build(case.doc, case.plan, case.simple)
     assert {DOSE_CHANGED, FREQUENCY_CHANGED} <= kinds(case)
 
@@ -310,7 +317,9 @@ def test_no_false_alarms_on_dev_rules_only() -> None:
         assert issues == [], doc_id
 
 
-def _args(case: Case) -> tuple[
+def _args(
+    case: Case,
+) -> tuple[
     Document,
     CarePlan,
     dict[str, tuple[str, str]],
