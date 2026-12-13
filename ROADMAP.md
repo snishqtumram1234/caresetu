@@ -107,7 +107,7 @@ open questions listed for the team (not guessed).
 
 ## Phase B — Core engine (CLI only, no website)
 
-### [ ] Chunk 4 — Feature 1: LLM extraction
+### [x] Chunk 4 — Feature 1: LLM extraction
 **Goal:** blocks → valid CarePlan JSON, nothing invented.
 **Before coding:** confirm LLM provider/model and that the key is in `.env`.
 **Not in this chunk:** templates, Hindi, verification.
