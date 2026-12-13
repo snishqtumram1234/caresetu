@@ -136,7 +136,7 @@ by code. Scores in `docs/scores.md`.*
 2. Run evaluate.py on the full set (or agreed subset) → verify: score produced.
 **Done when:** baseline recorded in `docs/scores.md` with date + commit hash.
 
-### [ ] Chunk 6 — Feature 2a: English templates
+### [x] Chunk 6 — Feature 2a: English templates
 **Goal:** JSON → plain English medicine/follow-up lines, deterministic.
 **Before coding:** wording rules from evaluate.py ("once daily" vs "OD").
 **Not in this chunk:** Hindi, LLM, narrative text.
