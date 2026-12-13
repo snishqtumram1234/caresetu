@@ -146,7 +146,7 @@ by code. Scores in `docs/scores.md`.*
 2. Template functions → verify: pass.
 **Done when:** all checks pass. Plain functions + a dict, no template engine classes.
 
-### [ ] Chunk 7 — Feature 2b: Hindi + LLM simplification
+### [x] Chunk 7 — Feature 2b: Hindi + LLM simplification
 **Goal:** Hindi output with identical facts; LLM touches only free-text advice.
 **Before coding:** confirm Hindi script rule for drug names (Chunk 0). Phrase
 bank must be checked by a native speaker on the team.
