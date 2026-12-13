@@ -200,3 +200,13 @@ def test_live_gemini_on_real_samples(name: str) -> None:
         | {f.clause_id for f in plan.follow_ups}
     )
     assert cited <= ids
+    # a dose cell is copied exactly (rows whose readings agree on the dose)
+    for row in rows:
+        assert row.row_cells is not None
+        dose = row.row_cells["dose"]
+        if dose in (None, "0") or (
+            row.row_cells_shifted and row.row_cells_shifted["dose"] != dose
+        ):
+            continue
+        meds = [m for m in plan.medicines if m.clause_id == row.clause_id]
+        assert [m.dose_quantity for m in meds] == [dose], row.row_cells["name"]

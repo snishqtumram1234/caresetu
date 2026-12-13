@@ -16,7 +16,7 @@ from caresetu.core.ingest import CELL_KEYS, LAYOUT_UNCERTAIN, Cells, Document
 from caresetu.core.schema import CarePlan, DietActivity, FollowUp, Medicine, WarningSign
 
 # Change this whenever the prompt text changes: it is part of the cache key.
-PROMPT_VERSION = "extract-v1"
+PROMPT_VERSION = "extract-v2"
 
 LLM = Callable[[str], str]
 
@@ -46,7 +46,10 @@ Rules:
    - drug_name_source: the name as written.
    - ingredients: only generics and strengths written in the summary itself
      (e.g. "(GLIMEPIRIDE 2MG + METFORMIN 500MG)"). Never infer them from a brand.
-   - dose_quantity: as written. An empty dose cell or a dose of "0" -> null.
+   - dose_quantity: the dose cell copied character for character, with every
+     number, unit and form word (e.g. "1 TAB" stays "1 TAB", "1 CAP" stays
+     "1 CAP", "HALF TAB" stays "HALF TAB"). Never shorten, convert or correct
+     it. An empty dose cell or a dose of "0" -> null.
    - dose_form: from the written form only (TAB -> tablet, CAP -> capsule,
      SYP -> syrup, INJ -> injection, INH -> inhaler, DROPS -> drops); else null.
    - frequency_text: the frequency exactly as written; null if none.
