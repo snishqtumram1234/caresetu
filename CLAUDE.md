@@ -145,7 +145,11 @@ Stretch: audio, 7-day tick-box timetable, QR share link.
 ---
 
 ## Learned facts (fill in as we go)
-- Input format of the summaries:
-- Exact output format / string matching evaluate.py expects:
-- Is readability scored inside evaluate.py?
-- Gold split: see `data/gold_split.json`
+- Input format of the summaries: 10 samples only (`data/Discharge Summary Sample/`
+  PA01–PA10): digital text PDFs, 2–4 pages, no scans, one fixed ALL-CAPS template,
+  medicine table on the last page. Plain-text extraction scrambles the table and
+  the PDF layout itself shifts rows after a wrapped cell — see `docs/phase0.md` §5.
+  Format of the full 2,000: pending, not released.
+- Exact output format / string matching evaluate.py expects: pending: evaluate.py not released.
+- Is readability scored inside evaluate.py? pending: evaluate.py not released.
+- Gold split: pending: gold examples not released; `data/gold_split.json` not created.
