@@ -187,7 +187,7 @@ bank must be checked by a native speaker on the team.
 
 ## Phase C — Website
 
-### [ ] Chunk 10 — Fridge sheet PDF
+### [x] Chunk 10 — Fridge sheet PDF
 **Goal:** one printable A4 page per language, nothing dropped.
 **Before coding:** confirm WeasyPrint + a Devanagari font install cleanly.
 **Not in this chunk:** QR, timetable, audio.
