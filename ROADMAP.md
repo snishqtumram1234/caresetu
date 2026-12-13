@@ -218,7 +218,7 @@ bank must be checked by a native speaker on the team.
    publish, fridge-sheet.pdf → verify: pass.
 **Done when:** all checks pass; no secret ever returned in a response.
 
-### [ ] Chunk 13 — Page 1: Upload & Review
+### [x] Chunk 13 — Page 1: Upload & Review
 **Goal:** upload → see progress → review flagged lines → publish.
 **Before coding:** confirm layout with the team (sketch is enough).
 **Not in this chunk:** pages 2–3, styling polish.
