@@ -11,7 +11,7 @@ import re
 from pydantic import BaseModel, ConfigDict, ValidationError
 
 from caresetu.core.extract import LLM
-from caresetu.core.schema import CarePlan
+from caresetu.core.schema import CarePlan, DietActivity, Polarity
 
 PROMPT_RULES = """You simplify hospital discharge instructions for a patient who reads at Class 8 level.
 For each item give:
@@ -30,6 +30,8 @@ ITEMS:
 
 NUMBER = re.compile(r"[0-9]+(?:\.[0-9]+)?")
 DEVANAGARI = re.compile("[ऀ-ॿ]")
+# A plain prohibition (not just "stop" or "without").
+PROHIBITION = re.compile(r"\b(?:NOT|NO|NEVER|AVOID\w*|DON'?T|CANNOT|CAN'?T)\b")
 
 
 class Item(BaseModel):
@@ -46,9 +48,19 @@ class Reply(BaseModel):
     items: list[Item]
 
 
+def as_read(d: DietActivity) -> str:
+    """The instruction as the patient must follow it. The plan keeps "avoid" in
+    polarity, and the instruction text may have lost it ("AVOID X" -> "X")."""
+    plain = " ".join(d.instruction.upper().split())
+    if d.polarity == Polarity.AVOID and not PROHIBITION.search(plain):
+        return "AVOID " + d.instruction
+    return d.instruction
+
+
 def free_texts(plan: CarePlan) -> list[str]:
-    """Advice, warning signs and medicine conditions, each once, in plan order."""
-    texts = [d.instruction for d in plan.diet_activity]
+    """Advice (read with its polarity), warning signs and medicine conditions,
+    each once, in plan order."""
+    texts = [as_read(d) for d in plan.diet_activity]
     for w in plan.warning_signs:
         texts += [w.trigger_condition, *([w.action] if w.action else [])]
     texts += [m.conditional_note for m in plan.medicines if m.conditional_note]

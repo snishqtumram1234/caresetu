@@ -144,3 +144,18 @@ def test_live_groq_simplifies_one_dev_summary() -> None:
     texts = free_texts(plan)
     done, review = simplify(texts, llm)
     assert len(done) >= len(texts) // 2, review
+
+
+def test_avoid_kept_only_in_polarity_is_sent_with_the_text() -> None:
+    lost = DietActivity(
+        clause_id="CL011",
+        raw_quote="DO NOT STOP INSULIN WITHOUT CONSULTING DOCTOR",
+        category=Category.OTHER,
+        polarity=Polarity.AVOID,
+        instruction="STOP INSULIN WITHOUT CONSULTING DOCTOR",
+    )
+    kept = lost.model_copy(update={"instruction": "DO NOT SKIP MEALS"})
+    plan = PLAN.model_copy(update={"diet_activity": [lost, kept]})
+    texts = free_texts(plan)
+    assert texts[0] == "AVOID STOP INSULIN WITHOUT CONSULTING DOCTOR"
+    assert texts[1] == "DO NOT SKIP MEALS"
