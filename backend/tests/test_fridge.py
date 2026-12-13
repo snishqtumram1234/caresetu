@@ -9,6 +9,7 @@ import dataclasses
 import io
 import re
 from pathlib import Path
+from typing import cast
 
 import pytest
 from pypdf import PdfReader
@@ -16,10 +17,10 @@ from pypdf import PdfReader
 from caresetu.core.hybrid import hybrid
 from caresetu.core.ingest import ingest_file
 from caresetu.core.repair import Result, finish
-from caresetu.core.schema import MedAction, WarningSign
+from caresetu.core.schema import Frequency, MedAction, WarningSign
 
 try:
-    from caresetu.core.fridge import TEMPLATE, sheet_html, sheet_pdf
+    from caresetu.core.fridge import PREFIX, TEMPLATE, sheet_html, sheet_pdf
 except OSError as exc:  # Pango/HarfBuzz native libraries not installed
     pytest.skip(f"WeasyPrint native libraries missing: {exc}", allow_module_level=True)
 
@@ -51,8 +52,9 @@ def test_every_medicine_name_is_on_the_sheet(lang: str) -> None:
     pages, text = pdf_text(sheet_pdf(res, lang))
     assert pages == 1
     flat = " ".join(text.split())
-    for m in res.plan.medicines:
-        assert " ".join(m.drug_name_source.split()) in flat, m.drug_name_source
+    for m in res.plan.medicines:  # "TAB." becomes the form word under the name
+        for word in PREFIX.sub("", m.drug_name_source).split():
+            assert word in flat, m.drug_name_source
 
 
 def test_comparison_signs_are_escaped() -> None:
@@ -67,8 +69,8 @@ def test_hindi_sheet_has_hindi_lines_and_headings() -> None:
     res = result()
     html = sheet_html(res, "hi")
     assert "दवाइयाँ" in html
-    assert "इनमें से कुछ भी दिखे तो तुरंत अस्पताल जाएं" in html
-    hi_line = res.hindi["medicines"][0]["display"]["when"]  # type: ignore[index]
+    assert "तुरंत अस्पताल जाएँ अगर" in html
+    hi_line = res.hindi["medicines"][0]["display"]["how_long"]  # type: ignore[index]
     assert hi_line in html
 
 
@@ -119,26 +121,72 @@ def test_free_text_is_shown_as_written_when_not_simplified() -> None:
         assert w.trigger_condition.replace("<", "&lt;") in html
 
 
-def test_time_of_day_boxes_follow_the_table() -> None:
-    res = result()
-    timing = res.plan.medicines[0].timing or ""
-    given = {p.strip() for p in timing.split(",")}
-    first = sheet_html(res, "hi").split('class="slots"')[1].split("</div>")[0]
-    for slot, label in (
-        ("Morning", "सुबह"),
-        ("Noon", "दोपहर"),
-        ("Evening", "शाम"),
-        ("Night", "रात"),
-    ):
-        on = slot in given
-        assert (f'class="slot on">{label}<' in first) is on, slot
-        assert (f'class="slot">{label}<' in first) is not on, slot
-    assert given & {"Morning", "Noon", "Evening", "Night"}
+def rows(html: str) -> list[str]:
+    return html.split("<tbody>")[1].split("</tbody>")[0].split("<tr>")[1:]
 
 
-def test_only_when_needed_medicine_gets_no_boxes() -> None:
+def test_ticks_follow_the_table() -> None:
     res = result()
-    sos = [m for m in res.plan.medicines if m.med_action == MedAction.PRN_SOS]
-    assert sos and not sos[0].timing
+    for m, row in zip(res.plan.medicines, rows(sheet_html(res, "hi")), strict=True):
+        given = {p.strip() for p in (m.timing or "").split(",")}
+        ticks = re.findall(r'<td class="tick"[^>]*>(✓)?</td>', row)
+        if given & {"Morning", "Noon", "Evening", "Night"}:
+            on = [
+                "Morning" in given,
+                "Noon" in given,
+                "Evening" in given,
+                "Night" in given,
+            ]
+            assert [t == "✓" for t in ticks] == on, m.drug_name_source
+        else:  # no time of day given: one merged cell with the words, no ticks
+            assert ticks == [] and 'colspan="4"' in row, m.drug_name_source
+
+
+def test_only_when_needed_says_so_instead_of_ticks() -> None:
+    res = result()
     html = sheet_html(res, "en")
-    assert html.count('class="slots"') == sum(1 for m in res.plan.medicines if m.timing)
+    sos = [r for r in rows(html) if "Take only when needed" in r]
+    assert len(sos) == 1 and "✓" not in sos[0]
+
+
+def test_every_line_of_every_medicine_is_on_the_sheet() -> None:
+    res = result()
+    for lang in ("en", "hi"):
+        html = sheet_html(res, lang)
+        if lang == "en":
+            lines = cast(list[dict[str, str]], res.english["medicines"])
+        else:
+            hindi = cast(list[dict[str, dict[str, str]]], res.hindi["medicines"])
+            lines = [m["display"] for m in hindi]
+        for line in lines:
+            for key in ("how_much", "how_long", "note"):
+                for part in line[key].split(" ("):  # the mg note is on its own line
+                    assert part.replace("<", "&lt;") in html, (lang, key, line[key])
+
+
+def test_frequency_is_written_when_ticks_do_not_say_it() -> None:
+    res = result()
+    m = res.plan.medicines[0]
+    m.frequency_code, m.timing = Frequency.BD, "Morning"  # twice a day, one tick
+    row = rows(sheet_html(res, "en"))[0]
+    assert "twice daily" in row
+
+
+def test_frequency_is_not_repeated_when_ticks_say_it() -> None:
+    res = result()
+    m = res.plan.medicines[0]
+    m.frequency_code, m.timing = Frequency.BD, "Morning, Night"
+    row = rows(sheet_html(res, "en"))[0]
+    assert "twice daily" not in row and row.count("✓") == 2
+
+
+def test_stop_medicine_goes_in_the_stop_list() -> None:
+    doc = ingest_file(FIXTURES / "FAKE01_cardiac_diabetes.txt")
+    plan, review = hybrid(doc, None)
+    name = plan.medicines[0].drug_name_source
+    plan.medicines[0].med_action = MedAction.STOP
+    res = finish(doc, plan, review, None)
+    html = sheet_html(res, "en")
+    stop = html.split('<div class="stop">')[1].split("</div>")[0]
+    assert "Stop taking this medicine" in stop and name in stop
+    assert all(name not in r for r in rows(html))
