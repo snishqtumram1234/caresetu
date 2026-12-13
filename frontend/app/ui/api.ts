@@ -1,0 +1,97 @@
+// Calls to the CareSetu API (backend/caresetu/api.py). The browser never talks
+// to Supabase: it holds no key at all, only this API's address.
+
+export const API = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+
+export type Lang = "en" | "hi";
+export type Fields = Record<string, string | null>;
+
+export type Line = {
+  line_id: string;
+  clause_id: string;
+  kind: "medicine" | "follow_up" | "free_text";
+  en: Fields;
+  hi: Fields;
+  source: { start: number; end: number } | null;
+  source_text?: string;
+  flags: string[];
+};
+
+export type Plan = {
+  id: string;
+  document_id: string;
+  version: number;
+  status: "draft" | "needs_review" | "published";
+  needs_human_review: boolean;
+  review: string[];
+  general_flags: string[];
+  lines: Line[];
+  document: { filename: string; text: string };
+};
+
+export type Job = {
+  job_id: string;
+  stage: "queued" | "extracting" | "verifying" | "ready" | "failed";
+  progress_pct: number;
+  error_msg: string | null;
+  care_plan_id: string | null;
+};
+
+async function call<T>(path: string, init?: RequestInit): Promise<T> {
+  const r = await fetch(`${API}${path}`, init);
+  if (!r.ok) {
+    const body = await r.json().catch(() => null);
+    const detail = body?.detail;
+    throw new Error(typeof detail === "string" ? detail : `Request failed (${r.status})`);
+  }
+  return (await r.json()) as T;
+}
+
+function json(method: string, body: unknown): RequestInit {
+  return {
+    method,
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  };
+}
+
+export function processFile(file: File): Promise<{ job_id: string; document_id: string }> {
+  const form = new FormData();
+  form.append("file", file);
+  return call("/api/documents/process", { method: "POST", body: form });
+}
+
+export function getJob(jobId: string): Promise<Job> {
+  return call(`/api/jobs/${jobId}`);
+}
+
+export function getPlan(planId: string): Promise<Plan> {
+  return call(`/api/care-plans/${planId}`);
+}
+
+export type Edit = {
+  lang: Lang;
+  field: string;
+  text: string;
+  reviewer_name: string;
+  reason: string;
+};
+
+export function editLine(planId: string, lineId: string, edit: Edit): Promise<Line> {
+  return call(`/api/care-plans/${planId}/clause/${lineId}`, json("PATCH", edit));
+}
+
+export function publish(
+  planId: string,
+  reviewerName: string,
+  acknowledgeFlags: boolean,
+): Promise<{ id: string; status: string }> {
+  return call(
+    `/api/care-plans/${planId}/publish`,
+    json("POST", { reviewer_name: reviewerName, acknowledge_flags: acknowledgeFlags }),
+  );
+}
+
+export function sheetUrl(planId: string, lang: Lang): string {
+  return `${API}/api/care-plans/${planId}/fridge-sheet.pdf?lang=${lang}`;
+}

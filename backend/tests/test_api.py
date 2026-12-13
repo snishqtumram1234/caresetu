@@ -188,6 +188,43 @@ def test_unknown_ids_are_404(api: TestClient, path: str) -> None:
     assert api.get(path).status_code == 404
 
 
+def test_flags_are_attached_to_their_lines(api: TestClient, store: MemoryStore) -> None:
+    plan = processed(api)
+    medicine, free = first(plan, "medicine"), first(plan, "free_text")
+    [run] = store.select("verification_runs", care_plan_id=plan["id"])
+    results = run["layer_results_json"]
+    results["issues"] = [
+        {
+            "kind": "DOSE_CHANGED",
+            "clause_id": medicine["clause_id"],
+            "detail": "75 vs 150",
+        }
+    ]
+    results["review"] = [
+        f"not simplified (number changed), kept as written: {free['source_text']}",
+        "not read (no LLM): STOP/HOLD medicines in text",
+    ]
+    again = api.get(f"/api/care-plans/{plan['id']}").json()
+    by_id = {ln["line_id"]: ln for ln in again["lines"]}
+    assert by_id[medicine["line_id"]]["flags"] == ["DOSE_CHANGED: 75 vs 150"]
+    assert by_id[free["line_id"]]["flags"] == [results["review"][0]]
+    assert again["general_flags"] == [results["review"][1]]
+    assert all("flags" in ln for ln in again["lines"])
+
+
+def test_note_naming_a_clause_flags_that_line(
+    api: TestClient, store: MemoryStore
+) -> None:
+    plan = processed(api)
+    medicine = first(plan, "medicine")
+    [run] = store.select("verification_runs", care_plan_id=plan["id"])
+    note = f"{medicine['clause_id']} X: unknown frequency 'BEFORE BKF'"
+    run["layer_results_json"]["review"] = [note]
+    again = api.get(f"/api/care-plans/{plan['id']}").json()
+    flagged = [ln["line_id"] for ln in again["lines"] if note in ln["flags"]]
+    assert flagged == [medicine["line_id"]] and again["general_flags"] == []
+
+
 # --- edit a line --------------------------------------------------------------
 
 
@@ -421,3 +458,12 @@ def test_round_trip_on_the_real_project() -> None:
         assert "Take 2 tablets" in pdf_text(sheet.content)
     finally:
         app.dependency_overrides.clear()
+
+
+def test_no_llm_switch_gives_rules_only(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("CARESETU_NO_LLM", "1")
+    get_llm.cache_clear()
+    try:
+        assert get_llm() is None
+    finally:
+        get_llm.cache_clear()

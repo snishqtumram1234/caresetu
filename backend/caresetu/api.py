@@ -9,6 +9,8 @@ Logins are out of scope; only the local website may call it (CORS).
 
 import hashlib
 import logging
+import os
+import re
 import tempfile
 import uuid
 from collections import Counter
@@ -54,8 +56,12 @@ def get_store() -> Store:
 
 @lru_cache
 def get_llm() -> LLM | None:
-    """Groq with the disk cache, or None (rules only, plan flagged) without a key."""
+    """Groq with the disk cache, or None (rules only, plan flagged) without a key
+    or with CARESETU_NO_LLM=1 (the browser test uses that: no tokens)."""
     from caresetu.core.llm import cached, groq_from_env
+
+    if os.environ.get("CARESETU_NO_LLM") == "1":
+        return None
 
     try:
         groq, model_id = groq_from_env()
@@ -249,24 +255,54 @@ def _lines(plan: CarePlan, blocks: list[Row], en_out: Row, hi_out: Row) -> list[
     return lines
 
 
+def _flag(lines: list[Row], results: Row) -> list[str]:
+    """Give each line the checker issues for its clause and the review notes
+    that name its clause id or quote its source text. Returns what fits no line."""
+    general: list[str] = []
+    for line in lines:
+        line["flags"] = []
+    for issue in results.get("issues", []):
+        hit = [ln for ln in lines if ln["clause_id"] == issue["clause_id"]]
+        text = f"{issue['kind']}: {issue['detail']}"
+        for ln in hit:
+            ln["flags"].append(text)
+        if not hit:
+            general.append(text)
+    for note in results.get("review", []):
+        hit = [
+            ln
+            for ln in lines
+            if re.search(rf"\b{re.escape(ln['clause_id'])}\b", note)
+            or (ln.get("source_text") and ln["source_text"] in note)
+        ]
+        for ln in hit:
+            ln["flags"].append(note)
+        if not hit:
+            general.append(note)
+    return general
+
+
 def _plan_view(store: Store, row: Row) -> Row:
     document = store.select("documents", id=row["document_id"])[0]
     runs = store.select("verification_runs", care_plan_id=row["id"])
-    review = runs[-1]["layer_results_json"]["review"] if runs else []
+    results = runs[-1]["layer_results_json"] if runs else {}
     plan = CarePlan.model_validate(row["canonical_json"])
+    lines = _lines(
+        plan,
+        document["offset_ledger_json"] or [],
+        row["en_output_json"],
+        row["hi_output_json"],
+    )
+    general = _flag(lines, results)
     return {
         "id": row["id"],
         "document_id": row["document_id"],
         "version": row["version"],
         "status": row["status"],
         "needs_human_review": row["status"] == "needs_review",
-        "review": review,
-        "lines": _lines(
-            plan,
-            document["offset_ledger_json"] or [],
-            row["en_output_json"],
-            row["hi_output_json"],
-        ),
+        "review": results.get("review", []),
+        "general_flags": general,
+        "lines": lines,
         "document": {"filename": document["filename"], "text": document["raw_text"]},
     }
 

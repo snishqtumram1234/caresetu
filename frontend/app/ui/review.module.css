@@ -1,0 +1,126 @@
+/* Plain and readable; styling polish is not in Chunk 13. */
+.upload,
+.toolbar,
+.publish {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 0;
+}
+
+.upload label,
+.toolbar label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.progress {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.langs button[aria-pressed="true"] {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.review h2 {
+  font-size: 1.05rem;
+  margin: 16px 0 8px;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+}
+
+.source pre {
+  white-space: pre-wrap;
+  font-size: 0.85rem;
+  border: 1px solid #ccc;
+  padding: 12px;
+  max-height: 70vh;
+  overflow: auto;
+  position: sticky;
+  top: 12px;
+}
+
+.source mark {
+  background: #ffe066;
+}
+
+.card,
+.cardSelected {
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+
+.cardSelected {
+  border: 2px solid #1c7ed6;
+}
+
+.cardTitle {
+  font-weight: 700;
+  font-size: 1rem;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+}
+
+.flag {
+  color: #a30015;
+  margin: 4px 0;
+}
+
+.fields {
+  margin: 6px 0 0;
+}
+
+.field {
+  display: grid;
+  grid-template-columns: 90px 1fr auto;
+  gap: 8px;
+  padding: 2px 0;
+}
+
+.field dt {
+  color: #555;
+}
+
+.field dd {
+  margin: 0;
+}
+
+.editor {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.editor label {
+  display: flex;
+  flex-direction: column;
+}
+
+.hint {
+  color: #555;
+  margin: 0;
+}
+
+.error {
+  color: #a30015;
+}
+
+.publish {
+  border-top: 1px solid #ccc;
+  margin-top: 16px;
+}
