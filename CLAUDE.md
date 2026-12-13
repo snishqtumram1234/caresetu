@@ -5,9 +5,10 @@ Hackathon: Zenith 2K26, Healthcare track, problem HC-02. Team: TEAM BHEEM.
 - Full spec: `docs/spec.pdf`
 - Build plan + progress: `ROADMAP.md` — always check which chunk is next before starting.
 - Hackathon files (evaluate.py, summaries, glossary, drug table, gold examples): `data/`
-  **If `data/` is empty, the data hasn't been released yet.** Do not invent its
-  format, field names or evaluate.py rules — follow "Before the hackathon data
-  arrives" in ROADMAP.md.
+  **Official data is not released until hackathon day** (`data/` holds only 10
+  sample PDFs). We build on synthetic data with our own scorer: follow "Building
+  before the official data" in ROADMAP.md. Mark every assumption about the
+  official format or `evaluate.py` as an assumption; never present it as fact.
 
 ---
 

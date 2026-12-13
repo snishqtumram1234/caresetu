@@ -13,24 +13,40 @@ and a "Done when" you can run. Tick the box only when the PR is merged.
 5. Review `git diff` → branch `chunk-NN-name` → commit → PR → merge → tick box.
 6. New fact learned? Add it to "Learned facts" in CLAUDE.md. Fresh session next.
 
-## Before the hackathon data arrives
-`data/` is empty until organisers release it. Until then, ONLY do work that
-doesn't depend on the data format:
-- **Chunk 1** — repo skeleton (fully data-independent).
-- **Chunk 11 prep** — create the Supabase project, install + link the CLI, put
-  keys in `.env`. Don't write table migrations yet.
-- **Chunk 10 prep** — prove WeasyPrint renders Hindi correctly with a hard-coded
-  sample (one throwaway test page). No real template yet.
-  ✅ Done: `backend/tests/test_pdf_hindi_smoke.py`, vendored Noto Sans Devanagari.
-  Shaping is correct by eye, but Hindi text *extracted* from the PDF is garbled
-  ("बंद"→"बिंद"), so Chunk 10 must not test Hindi PDF content by extraction.
-- Hand-written test fixtures (2–3 fake summaries modelled on the spec examples)
-  go in `backend/tests/fixtures/`, clearly marked FAKE — never in `data/`.
-Do NOT build Chunks 2–9 yet: the schema, output format and string rules all
-depend on what Chunk 0 finds in `evaluate.py`. When the data arrives, do Chunk 0
-first, then continue in order.
-First check: confirm with organisers whether pre-built code is allowed before
-the hackathon starts. If not, keep pre-data work to setup only.
+## Building before the official data (team decision, 2026-12-13)
+The organisers release the dataset and `evaluate.py` on hackathon day. We build
+all chunks now on our own synthetic data and swap in the official files then.
+
+**Data we build on**
+- `synthetic/batch_*.json`: Gemini-generated FAKE summaries with answer keys,
+  10 per domain (diabetes, post-op, cardiac, respiratory, maternity). Every
+  batch must pass `python synthetic/check.py <file>`.
+- `backend/tests/fixtures/`: hand-written FAKE fixtures.
+- The 10 real samples in `data/`: the reality check for PDF reading. Synthetic
+  text is much cleaner than they are.
+
+**Wherever a chunk below says...**
+- "`evaluate.py`" → our own scorer, built in Chunk 5: missing medicine, wrong
+  dose, wrong frequency, wrong duration, invented instruction.
+- "gold-dev" / "holdout" → a dev/holdout split of the synthetic summaries, made
+  in Chunk 4 before any prompt work and saved as `synthetic/split.json`.
+- "format/wording learned in Chunk 0" → our own assumption. Keep the input
+  format, output format, frequency wording, drug table and glossary each in one
+  place, so only that place changes on hackathon day.
+
+A score from our scorer is NOT the official score. Unclear clinical meaning is
+still `null` / "Not specified" / FLAG.
+
+**Order:** 2–5, then 6–10, then 12–15. Chunks 16–18 only if time is left.
+
+**Still open:** ask the organisers whether pre-built code is allowed.
+
+**On hackathon day:** finish Chunk 0 on the official files, swap the formats,
+drug table and glossary, run `evaluate.py`, then fix what it reports.
+
+Already done: Chunk 10 prep and Chunk 11 prep. Note from Chunk 10 prep: Hindi
+text *extracted* from a WeasyPrint PDF is garbled ("बंद"→"बिंद"), so Chunk 10
+must not test Hindi PDF content by extraction.
 
 Standard checks (referred to below as **all checks**):
 - Backend: `pytest` · `ruff check .` · `mypy backend/`
