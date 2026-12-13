@@ -21,7 +21,8 @@ What it can and cannot see:
 from dataclasses import dataclass
 
 from caresetu.core.ingest import Document
-from caresetu.core.schema import CarePlan
+from caresetu.core.rules import follow_ups, table_medicines, warning_signs
+from caresetu.core.schema import CarePlan, MedAction
 
 # ASSUMPTION: evaluate.py is not released; these names are ours.
 NOT_GROUNDED = "NOT_GROUNDED"
@@ -69,6 +70,48 @@ def _grounding(doc: Document, plan: CarePlan) -> list[Issue]:
     return out
 
 
+def _count(out: list[Issue], what: str, have: int, want: int) -> None:
+    if have < want:
+        out.append(Issue(MISSING, "", f"{what}: {have} lines for {want} in the plan"))
+    elif have > want:
+        out.append(Issue(INVENTED, "", f"{what}: {have} lines for {want} in the plan"))
+
+
+def _omission(
+    doc: Document,
+    plan: CarePlan,
+    en_medicines: list[dict[str, str]],
+    en_follow_ups: list[str],
+    hi_medicines: list[dict[str, dict[str, str]]],
+    hi_follow_ups: list[str],
+) -> list[Issue]:
+    out = []
+    planned = {m.clause_id: m for m in plan.medicines}
+    for row in table_medicines(doc)[0]:
+        m = planned.get(row.clause_id)
+        if m is None:
+            out.append(Issue(MISSING, row.clause_id, f"{row.drug_name_source}: not in the plan"))
+        elif m.med_action == MedAction.IN_HOSPITAL_ONLY:
+            out.append(
+                Issue(MISSING, row.clause_id, f"{row.drug_name_source}: discharge row marked in-hospital only")
+            )
+    for w in warning_signs(doc):
+        if not any(
+            p.clause_id == w.clause_id and p.trigger_condition == w.trigger_condition
+            for p in plan.warning_signs
+        ):
+            out.append(Issue(MISSING, w.clause_id, f"warning sign missing or changed: {w.raw_quote}"))
+    for f in follow_ups(doc):
+        if f not in plan.follow_ups:
+            out.append(Issue(MISSING, f.clause_id, f"follow-up missing or changed: {f.raw_quote}"))
+    home = [m for m in plan.medicines if m.med_action != MedAction.IN_HOSPITAL_ONLY]
+    _count(out, "English medicines", len(en_medicines), len(home))
+    _count(out, "Hindi medicines", len(hi_medicines), len(home))
+    _count(out, "English follow-ups", len(en_follow_ups), len(plan.follow_ups))
+    _count(out, "Hindi follow-ups", len(hi_follow_ups), len(plan.follow_ups))
+    return out
+
+
 def free_text_issues(
     clause_id: str, source: str, en: str, hi: str | None
 ) -> list[Issue]:
@@ -85,4 +128,7 @@ def check(
     hi_follow_ups: list[str],
 ) -> list[Issue]:
     """Every problem found; [] means the plan and its lines passed."""
-    return _grounding(doc, plan)
+    return [
+        *_grounding(doc, plan),
+        *_omission(doc, plan, en_medicines, en_follow_ups, hi_medicines, hi_follow_ups),
+    ]
