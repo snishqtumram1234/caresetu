@@ -253,6 +253,10 @@ HI_CONCEPTS = {
 NEGATION_EN_WORDS = re.compile(
     r"\b(?:NOT|NO|NEVER|AVOID\w*|DON'?T|CANNOT|CAN'?T|STOP\w*|WITHOUT|RESTRICT\w*|LIMIT\w*)\b"
 )
+# The same in Hindi: न and मत only as whole words (मत is also in मतलब).
+NEGATION_HI_WORDS = re.compile(
+    "नहीं|बच(?:ें|े|ना)|परहेज|बिना|बंद|(?<![\u0900-\u097f])(?:न|मत)(?![\u0900-\u097f])"
+)
 STOPWORDS = frozenset(
     "A AN THE AND OR TO OF IN ON AT FOR WITH BY FROM AS SO IF THEN THAN YOU YOUR "
     "IT ITS IS ARE BE BEEN WAS WERE THIS THAT THESE THOSE ANY ALL EVERY EACH DO "
@@ -357,7 +361,9 @@ def free_text_issues(
     src_negatives = len(NEGATION_EN_WORDS.findall(src))
     _negation(out, clause_id, NEGATION_EN, len(NEGATION_EN_WORDS.findall(en_up)), src_negatives)
     if hi is not None:
-        _concept_diff(out, clause_id, "Hindi", _concepts(_hindi(hi), HI_CONCEPTS), src_concepts)
+        hi = _hindi(hi)
+        _concept_diff(out, clause_id, "Hindi", _concepts(hi, HI_CONCEPTS), src_concepts)
+        _negation(out, clause_id, NEGATION_HI, len(NEGATION_HI_WORDS.findall(hi)), src_negatives)
     return out
 
 
