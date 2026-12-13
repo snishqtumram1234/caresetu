@@ -16,8 +16,9 @@ from typing import cast
 from jinja2 import Environment, FileSystemLoader
 from weasyprint import HTML
 
+from caresetu.core.hindi_phrases import SLOT
 from caresetu.core.repair import Result
-from caresetu.core.schema import Polarity
+from caresetu.core.schema import MedAction, Medicine, Polarity
 from caresetu.core.simplify import as_read
 
 HERE = Path(__file__).resolve().parent
@@ -65,6 +66,18 @@ LABELS = {
 }
 
 
+def _slots(m: Medicine, lang: str) -> list[dict[str, object]]:
+    """Morning / noon / evening / night boxes, filled where the table says YES.
+    None at all when the plan gives no time of day (e.g. only when needed)."""
+    given = {p.strip() for p in (m.timing or "").split(",")}
+    if not given & SLOT.keys():
+        return []
+    return [
+        {"label": slot if lang == "en" else SLOT[slot], "on": slot in given}
+        for slot in SLOT
+    ]
+
+
 def sheet_html(result: Result, lang: str) -> str:
     def free(text: str) -> str:
         en, hi = result.simple.get(text, (text, None))
@@ -77,6 +90,13 @@ def sheet_html(result: Result, lang: str) -> str:
         hindi = cast(list[dict[str, dict[str, str]]], result.hindi["medicines"])
         medicines = [m["display"] for m in hindi]
         follow_ups = cast(list[str], result.hindi["follow_ups"])
+    home = [
+        m for m in result.plan.medicines if m.med_action != MedAction.IN_HOSPITAL_ONLY
+    ]
+    rows = [
+        {**line, "slots": _slots(m, lang)}
+        for m, line in zip(home, medicines, strict=True)
+    ]
     warnings = [
         " — ".join(free(t) for t in (w.trigger_condition, w.action) if t)
         for w in result.plan.warning_signs
@@ -89,7 +109,7 @@ def sheet_html(result: Result, lang: str) -> str:
         font_regular=(FONTS / "NotoSansDevanagari-Regular.ttf").as_uri(),
         font_bold=(FONTS / "NotoSansDevanagari-Bold.ttf").as_uri(),
         warnings=warnings,
-        medicines=medicines,
+        medicines=rows,
         do=[free(as_read(d)) for d in advice if d.polarity == Polarity.DO],
         dont=[free(as_read(d)) for d in advice if d.polarity == Polarity.AVOID],
         follow_ups=follow_ups,

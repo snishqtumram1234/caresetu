@@ -8,26 +8,30 @@
 @font-face { font-family: "Noto Sans Devanagari"; src: url("{{ font_bold }}"); font-weight: 700; }
 @page {
   size: A4;
-  margin: 12mm 12mm 16mm 12mm;
+  margin: 10mm 10mm 14mm 10mm;
   @bottom-center { content: "{{ t.page }} " counter(page) " {{ t.of }} " counter(pages); font-family: "Noto Sans Devanagari", sans-serif; font-size: 11pt; }
 }
 /* No-drop rule: nothing below 11pt; a long plan spills onto page 2. */
-body { font-family: "Noto Sans Devanagari", sans-serif; font-size: 12pt; line-height: 1.35; color: #000; }
+body { font-family: "Noto Sans Devanagari", sans-serif; font-size: 12pt; line-height: 1.25; color: #000; }
 h1 { font-size: 18pt; margin: 0 0 4mm 0; }
-h2 { font-size: 14pt; margin: 4mm 0 2mm 0; }
+h2 { font-size: 14pt; margin: 3mm 0 1.5mm 0; }
 .draft { border: 2pt solid #000; background: #fff3b0; padding: 2mm 3mm; font-weight: 700; font-size: 12pt; margin-bottom: 3mm; }
 .warn { border: 3pt solid #a30015; background: #fde8ea; padding: 2mm 4mm; }
 .warn h2 { color: #a30015; margin-top: 1mm; }
 ul { margin: 0; padding-left: 6mm; }
 li { margin: 1mm 0; page-break-inside: avoid; }
 table { width: 100%; border-collapse: collapse; font-size: 11pt; }
-th, td { border: 1pt solid #444; padding: 1.5mm 2mm; text-align: left; vertical-align: top; }
+th, td { border: 1pt solid #444; padding: 1mm 1.5mm; text-align: left; vertical-align: top; }
 th { background: #e6e6e6; }
 tr { page-break-inside: avoid; }
 .action { font-weight: 700; }
+/* Time-of-day boxes: filled = take it then. */
+.slots { margin-top: 0.5mm; white-space: nowrap; }
+.slot { display: inline-block; border: 1pt solid #888; color: #666; padding: 0 0.8mm; margin: 0 0.5mm 0 0; line-height: 1.2; font-size: 11pt; }
+.slot.on { background: #000; border-color: #000; color: #fff; }
 .cols { display: flex; gap: 4mm; }
 .cols > div { flex: 1; border: 1pt solid #444; padding: 1mm 3mm 2mm 3mm; }
-.box { border: 2pt solid #000; padding: 1mm 4mm 2mm 4mm; margin-top: 4mm; page-break-inside: avoid; }
+.box { border: 2pt solid #000; padding: 0 4mm 1mm 4mm; margin-top: 3mm; page-break-inside: avoid; }
 </style>
 </head>
 <body>
@@ -44,14 +48,14 @@ tr { page-break-inside: avoid; }
 <h2>{{ t.medicines }}</h2>
 {% if medicines %}
 <table>
-  <colgroup><col style="width:27%"><col style="width:21%"><col style="width:24%"><col style="width:12%"><col style="width:16%"></colgroup>
+  <colgroup><col style="width:21%"><col style="width:23%"><col style="width:36%"><col style="width:11%"><col style="width:9%"></colgroup>
   <thead><tr><th>{{ t.medicine }}</th><th>{{ t.how_much }}</th><th>{{ t.when }}</th><th>{{ t.how_long }}</th><th>{{ t.note }}</th></tr></thead>
   <tbody>
   {% for m in medicines %}
   <tr>
     <td><span class="action">{{ m.action }}</span><br>{{ m.what }}</td>
     <td>{{ m.how_much }}</td>
-    <td>{{ m.when }}</td>
+    <td>{{ m.when }}{% if m.slots %}<div class="slots">{% for s in m.slots %}<span class="slot{% if s.on %} on{% endif %}">{{ s.label }}</span>{% endfor %}</div>{% endif %}</td>
     <td>{{ m.how_long }}</td>
     <td>{{ m.note }}</td>
   </tr>

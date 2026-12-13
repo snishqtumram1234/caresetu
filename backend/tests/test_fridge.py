@@ -117,3 +117,28 @@ def test_free_text_is_shown_as_written_when_not_simplified() -> None:
     html = sheet_html(res, "en")
     for w in res.plan.warning_signs:
         assert w.trigger_condition.replace("<", "&lt;") in html
+
+
+def test_time_of_day_boxes_follow_the_table() -> None:
+    res = result()
+    timing = res.plan.medicines[0].timing or ""
+    given = {p.strip() for p in timing.split(",")}
+    first = sheet_html(res, "hi").split('class="slots"')[1].split("</div>")[0]
+    for slot, label in (
+        ("Morning", "सुबह"),
+        ("Noon", "दोपहर"),
+        ("Evening", "शाम"),
+        ("Night", "रात"),
+    ):
+        on = slot in given
+        assert (f'class="slot on">{label}<' in first) is on, slot
+        assert (f'class="slot">{label}<' in first) is not on, slot
+    assert given & {"Morning", "Noon", "Evening", "Night"}
+
+
+def test_only_when_needed_medicine_gets_no_boxes() -> None:
+    res = result()
+    sos = [m for m in res.plan.medicines if m.med_action == MedAction.PRN_SOS]
+    assert sos and not sos[0].timing
+    html = sheet_html(res, "en")
+    assert html.count('class="slots"') == sum(1 for m in res.plan.medicines if m.timing)
