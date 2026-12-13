@@ -228,7 +228,7 @@ bank must be checked by a native speaker on the team.
 3. Publish → verify: Playwright e2e upload → publish.
 **Done when:** all checks + e2e test pass.
 
-### [ ] Chunk 14 — Page 2: Patient Sheet
+### [x] Chunk 14 — Page 2: Patient Sheet
 **Goal:** EN/HI toggle, PDF preview + download.
 **Not in this chunk:** timetable, audio, QR.
 **Done when:** all checks pass; download works in the browser.
