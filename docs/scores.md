@@ -67,3 +67,23 @@ Groq's daily limit allowed the model on only 4 of 35 (FAKE0001–0004), giving
 Seen in those 4: on FAKE0001 the model reported the STOP medicine as a table
 note instead of `other_medicines`, so it was missed (the plan was marked for
 review). The prompt needs fixing before the next run.
+
+## Chunk 9: auto-repair + readability (2026-12-13)
+
+- Code: branch `chunk-09-auto-repair` (`28d44c6`), dev 35.
+- **Rules only (`--no-llm`):** 151/163 (92.6%), unchanged; the checker finds 0
+  problems on all 35 (no false alarms). Every plan is marked for review: the
+  leftovers are unread and conditions like "IF PAIN" stay in English in Hindi.
+- **With Groq: cut off by the daily quota again.** Only FAKE0001–0004 got the
+  model; the other 31 hit RateLimitError and fell back safely (source text,
+  marked for review). Medicine score 153/163 (93.9%), but this is not a fair
+  hybrid measurement.
+- Repair on the 4 that got the model (29 free-text items): 17 passed first try,
+  5 repaired by a retry, 3 still failing after 2 retries (kept as written, sent
+  to a human), 3 too-hard rewrites rolled back. Readability: 21/24 simplified
+  lines at Class 8 or below (whole run).
+- The checker caught one plan-level problem the repair loop cannot fix:
+  FAKE0002 advice lost "2.5 TO 3 LITRES" in the step-1 reply (NUMBER_CHANGED),
+  so that plan is marked for review.
+- To do when the quota is back: rerun the 35 and re-review the Chunk 8 live
+  findings list (the prompts changed in chunk-08b).
