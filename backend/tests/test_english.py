@@ -1,0 +1,203 @@
+"""Chunk 6: English lines are built by code from the care plan, never by an LLM."""
+
+import pytest
+
+from caresetu.core.english import (
+    NOT_SPECIFIED,
+    english_plan,
+    follow_up_line,
+    medicine_lines,
+)
+from caresetu.core.schema import (
+    CarePlan,
+    FollowUp,
+    Frequency,
+    MedAction,
+    Medicine,
+    Subject,
+    TaperPhase,
+)
+
+
+def med(**fields: object) -> Medicine:
+    base: dict[str, object] = {
+        "clause_id": "CL001",
+        "raw_quote": "TAB. X",
+        "drug_name_source": "TAB. PANTOCID 40 MG",
+        "dose_quantity": "1 TAB",
+        "dose_form": "tablet",
+        "frequency_code": "OD",
+        "frequency_text": "OD",
+        "timing": None,
+        "duration_days": 5,
+        "duration_text": "5",
+        "med_action": "START",
+        "patient_subject": "PATIENT",
+    }
+    base.update(fields)
+    return Medicine.model_validate(base)
+
+
+@pytest.mark.parametrize(
+    ("code", "words"),
+    [
+        (Frequency.OD, "once daily"),
+        (Frequency.BD, "twice daily"),
+        (Frequency.TDS, "three times daily"),
+        (Frequency.QID, "four times daily"),
+        (Frequency.HS, "at bedtime"),
+        (Frequency.SOS, "only when needed"),
+    ],
+)
+def test_every_frequency_code_has_words(code: Frequency, words: str) -> None:
+    assert medicine_lines(med(frequency_code=code))["when"] == words
+
+
+@pytest.mark.parametrize(
+    ("action", "words"),
+    [
+        (MedAction.START, "Start taking"),
+        (MedAction.CONTINUE, "Keep taking"),
+        (MedAction.STOP, "Stop taking this medicine"),
+        (MedAction.HOLD, "Do not take this medicine for now"),
+        (MedAction.PRN_SOS, "Take only when needed"),
+    ],
+)
+def test_every_action_has_words(action: MedAction, words: str) -> None:
+    assert medicine_lines(med(med_action=action))["action"] == words
+
+
+def test_in_hospital_only_gets_no_line() -> None:
+    plan = CarePlan(
+        medicines=[med(med_action="IN_HOSPITAL_ONLY"), med()],
+        warning_signs=[],
+        diet_activity=[],
+        follow_ups=[],
+    )
+    assert len(english_plan(plan)["medicines"]) == 1
+
+
+def test_line_has_what_how_much_when_how_long() -> None:
+    lines = medicine_lines(
+        med(frequency_code="BD", timing="AFTER FOOD, Morning, Night", duration_days=30)
+    )
+    assert lines == {
+        "action": "Start taking",
+        "what": "TAB. PANTOCID 40 MG",
+        "how_much": "Take 1 TAB",
+        "when": "twice daily, after food (morning, night)",
+        "how_long": "for 30 days",
+        "note": "",
+    }
+
+
+@pytest.mark.parametrize(
+    ("form", "verb"),
+    [
+        ("tablet", "Take"),
+        ("capsule", "Take"),
+        ("syrup", "Drink"),
+        ("drops", "Put"),
+        ("inhaler", "Inhale"),
+        ("cream", "Apply"),
+        ("injection", "Inject"),
+    ],
+)
+def test_verb_follows_dose_form(form: str, verb: str) -> None:
+    lines = medicine_lines(med(dose_form=form, dose_quantity="2 PUFFS"))
+    assert lines["how_much"] == f"{verb} 2 PUFFS"
+
+
+def test_unknown_form_gets_no_verb_and_no_unit_is_added() -> None:
+    assert medicine_lines(med(dose_form=None, dose_quantity="2"))["how_much"] == "2"
+    assert medicine_lines(med(dose_form="inhaler", dose_quantity="2"))["how_much"] == (
+        "Inhale 2"
+    )
+
+
+def test_dose_is_copied_exactly() -> None:
+    taper = "30 MG X 3 DAYS, THEN 20 MG X 3 DAYS, THEN 10 MG X 3 DAYS"
+    assert medicine_lines(med(dose_quantity=taper))["how_much"] == f"Take {taper}"
+    split = "14 UNITS - 0 - 10 UNITS"
+    lines = medicine_lines(med(dose_form="injection", dose_quantity=split))
+    assert lines["how_much"] == f"Inject {split}"
+
+
+def test_unstated_fields_say_not_specified() -> None:
+    lines = medicine_lines(
+        med(
+            dose_quantity=None,
+            frequency_code=None,
+            frequency_text=None,
+            timing=None,
+            duration_days=None,
+            duration_text=None,
+        )
+    )
+    assert lines["how_much"] == NOT_SPECIFIED
+    assert lines["when"] == NOT_SPECIFIED
+    assert lines["how_long"] == NOT_SPECIFIED
+    assert NOT_SPECIFIED == "Not specified in discharge summary"
+
+
+def test_unknown_frequency_text_is_copied_not_guessed() -> None:
+    lines = medicine_lines(med(frequency_code=None, frequency_text="ALTERNATE DAY"))
+    assert lines["when"] == "ALTERNATE DAY"
+
+
+def test_days_written_as_zero_is_not_hidden_or_guessed() -> None:
+    lines = medicine_lines(med(duration_days=None, duration_text="0"))
+    assert lines["how_long"] == "Not clear in discharge summary (written as 0)"
+
+
+def test_duration_text_without_days_is_copied() -> None:
+    lines = medicine_lines(med(duration_days=None, duration_text="TILL NEXT REVIEW"))
+    assert lines["how_long"] == "TILL NEXT REVIEW"
+
+
+def test_condition_and_taper_go_in_the_note() -> None:
+    lines = medicine_lines(
+        med(
+            med_action="PRN_SOS",
+            frequency_code="SOS",
+            conditional_note="IF FEVER > 100 F",
+            taper_phases=[
+                TaperPhase(days="1-3", dose="30 MG", frequency_code=Frequency.OD),
+                TaperPhase(days="4-6", dose="20 MG"),
+            ],
+        )
+    )
+    assert lines["note"] == (
+        "IF FEVER > 100 F; Days 1-3: 30 MG, once daily; Days 4-6: 20 MG"
+    )
+
+
+@pytest.mark.parametrize(
+    ("subject", "prefix"),
+    [(Subject.BABY, "For baby: "), (Subject.MOTHER, "For mother: ")],
+)
+def test_baby_and_mother_are_named(subject: Subject, prefix: str) -> None:
+    assert medicine_lines(med(patient_subject=subject))["what"] == (
+        prefix + "TAB. PANTOCID 40 MG"
+    )
+
+
+def test_follow_up_line() -> None:
+    fu = FollowUp(
+        clause_id="CL025",
+        raw_quote="REVIEW AFTER 7 DAYS",
+        when_text="AFTER 7 DAYS",
+        calendar_date="12/01/27",
+        department_or_test="MEDICINE OPD",
+    )
+    assert follow_up_line(fu) == "See the doctor: AFTER 7 DAYS (12/01/27), MEDICINE OPD"
+
+
+def test_follow_up_with_nothing_stated() -> None:
+    fu = FollowUp(clause_id="CL025", raw_quote="REVIEW")
+    assert follow_up_line(fu) == f"See the doctor: {NOT_SPECIFIED}"
+
+
+def test_follow_up_with_only_a_date() -> None:
+    fu = FollowUp(clause_id="CL025", raw_quote="R", calendar_date="12/01/27")
+    assert follow_up_line(fu) == "See the doctor: 12/01/27"
