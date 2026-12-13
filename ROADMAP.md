@@ -83,7 +83,7 @@ open questions listed for the team (not guessed).
 4. GitHub Actions running all checks → verify: CI green on the PR.
 **Done when:** all checks pass locally and in CI.
 
-### [ ] Chunk 2 — Care plan schema
+### [x] Chunk 2 — Care plan schema
 **Goal:** one Pydantic schema that every later chunk uses.
 **Before coding:** field names/values must match what Chunk 0 learned about evaluate.py.
 **Not in this chunk:** LLM calls, parsing, rendering.
