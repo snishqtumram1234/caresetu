@@ -143,7 +143,8 @@ def hybrid(doc: Document, llm: LLM | None) -> tuple[CarePlan, list[str]]:
     try:
         found = _ask(doc, llm)
     except Exception as err:  # noqa: BLE001 - quota or bad reply: keep the rules' plan
-        return plan, [*review, f"{unread} [{type(err).__name__}: {str(err)[:200]}]"]
+        # Error type only: a provider's message can quote the request or key.
+        return plan, [*review, f"{unread} [{type(err).__name__}]"]
     _merge(plan, found, review)
     return plan, review
 
