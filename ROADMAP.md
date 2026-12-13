@@ -94,7 +94,7 @@ open questions listed for the team (not guessed).
    med_action and frequency → verify: tests pass.
 **Done when:** all checks pass. No helper classes beyond the models.
 
-### [ ] Chunk 3 — Ingestion + numbered lines
+### [x] Chunk 3 — Ingestion + numbered lines
 **Goal:** any summary → numbered blocks (CL001…) with section tag + exact offsets.
 **Before coding:** input formats from Chunk 0. Only build OCR if scans actually exist.
 **Not in this chunk:** LLM, schema filling.
