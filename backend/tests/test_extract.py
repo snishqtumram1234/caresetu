@@ -175,16 +175,16 @@ def test_holdout_ids_are_never_referenced_in_code() -> None:
     assert not [i for i in split["holdout"] if i in code]
 
 
-# --- live: real Gemini call, skipped unless `pytest -m live` ------------------
+# --- live: real Groq call, skipped unless `pytest -m live` ------------------
 
 
 @pytest.mark.live
 @pytest.mark.parametrize("name", ["PA01", "PA03", "PA09"])
-def test_live_gemini_on_real_samples(name: str) -> None:
-    from caresetu.core.llm import gemini_from_env
+def test_live_groq_on_real_samples(name: str) -> None:
+    from caresetu.core.llm import groq_from_env
 
     doc = ingest_file(SAMPLES / f"{name}.pdf")
-    llm, model_id = gemini_from_env()
+    llm, model_id = groq_from_env()
     plan = extract(doc, cached(llm, model_id, ROOT / ".cache" / "llm"))
     ids = {b.clause_id for b in doc.blocks}
     rows = [b for b in doc.blocks if b.row_cells and b.row_cells.get("sr_no")]
