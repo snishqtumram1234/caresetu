@@ -71,7 +71,8 @@ AFTER_UNIT = {
     "MONTH": "महीने",
     "MONTHS": "महीने",
 }
-# Spoken units for tts_text only; the display text keeps the dose as written.
+# Hindi unit words: used for the displayed dose ("1 TAB" -> "1 (एक) गोली") and
+# for tts_text. The number itself never changes.
 TTS_UNIT = {
     "TAB": "गोली",
     "TABS": "गोली",
@@ -88,4 +89,25 @@ TTS_UNIT = {
     "PUFFS": "पफ",
     "DROP": "बूंद",
     "DROPS": "बूंद",
+    "SPRAY": "स्प्रे",
+    "SPRAYS": "स्प्रे",
+}
+# Added 2026-12-13, checked by a team member the same day: number words shown beside the
+# digit in a dose ("2 (दो) गोली"), and the note for a tablet dose given only in
+# mg (never turned into a count of tablets).
+NUMBER_WORD = {
+    "1": "एक",
+    "2": "दो",
+    "3": "तीन",
+    "4": "चार",
+    "5": "पाँच",
+    "6": "छह",
+    "7": "सात",
+    "8": "आठ",
+    "9": "नौ",
+    "10": "दस",
+}
+MG_ONLY_HI = {
+    "tablet": "(कितनी गोली, यह नहीं लिखा)",
+    "capsule": "(कितने कैप्सूल, यह नहीं लिखा)",
 }

@@ -184,8 +184,8 @@ def test_m2_dose_changed_in_plan() -> None:
 def test_m2_dose_changed_in_english_line() -> None:
     case = fake01()
     line = case.en_medicines[1]
-    assert line["how_much"] == "Take 75MG"
-    line["how_much"] = "Take 150MG"
+    assert line["how_much"].startswith("Take 75 mg")
+    line["how_much"] = line["how_much"].replace("75 mg", "150 mg")
     assert DOSE_CHANGED in kinds(case)
 
 

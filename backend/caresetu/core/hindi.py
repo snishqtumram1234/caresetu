@@ -9,12 +9,15 @@ from simplify.py when given.
 
 import re
 
+from caresetu.core.english import DOSE_UNIT, TAPER_DAYS, THEN, mg_only
 from caresetu.core.hindi_phrases import (
     ACTION,
     AFTER_UNIT,
     FOLLOW_UP_HI,
     FREQUENCY,
+    MG_ONLY_HI,
     NOT_SPECIFIED_HI,
+    NUMBER_WORD,
     SLOT,
     SUBJECT,
     TIMING,
@@ -26,6 +29,21 @@ from caresetu.core.schema import CarePlan, FollowUp, MedAction, Medicine
 
 AFTER_N = re.compile(r"AFTER ([0-9]+) ([A-Z]+)")
 UNIT_WORD = re.compile(r"\b[A-Z]+\b")
+SAID_TWICE = re.compile(r"(?<=[0-9]) \([\u0900-\u097f]+\)")
+
+
+def dose_hi(dose: str) -> str:
+    """Unit words in Hindi, with the number in words for 1-10 ("2 (दो) गोली")."""
+
+    def plain(found: re.Match[str]) -> str:
+        number, unit = found[1], TTS_UNIT[found[2]]
+        if number is None:
+            return unit
+        word = NUMBER_WORD.get(number)
+        return f"{number} ({word}) {unit}" if word else f"{number} {unit}"
+
+    dose = TAPER_DAYS.sub(lambda f: f" {f[1]} दिन तक", dose)
+    return THEN.sub(", फिर", DOSE_UNIT.sub(plain, dose))
 
 
 def _copy(text: str, review: list[str]) -> str:
@@ -65,7 +83,8 @@ def _note(m: Medicine, simple_hi: dict[str, str], review: list[str]) -> str:
         parts.append(simple_hi.get(note) or _copy(note, review))
     for t in m.taper_phases:
         freq = FREQUENCY[t.frequency_code] if t.frequency_code else ""
-        parts.append(", ".join(filter(None, [f"दिन {t.days}: {t.dose}", freq])))
+        dose = dose_hi(t.dose)
+        parts.append(", ".join(filter(None, [f"दिन {t.days}: {dose}", freq])))
     return "; ".join(parts)
 
 
@@ -76,7 +95,10 @@ def medicine_lines_hi(
     if m.dose_quantity is None:
         how_much = NOT_SPECIFIED_HI
     else:
-        how_much = f"{m.dose_quantity} {verb}" if verb else m.dose_quantity
+        dose = dose_hi(m.dose_quantity)
+        how_much = f"{dose} {verb}" if verb else dose
+        if mg_only(m):
+            how_much += " " + MG_ONLY_HI[m.dose_form or ""]
     return {
         "action": ACTION[m.med_action],
         "what": SUBJECT[m.patient_subject] + m.drug_name_source,
@@ -103,6 +125,7 @@ def follow_up_line_hi(f: FollowUp, review: list[str]) -> str:
 
 def tts(text: str) -> str:
     """The spoken form: known units become Hindi words, all else stays."""
+    text = SAID_TWICE.sub("", text)  # "1 (एक) गोली" is said "1 गोली"
     return UNIT_WORD.sub(lambda w: TTS_UNIT.get(w[0], w[0]), text)
 
 

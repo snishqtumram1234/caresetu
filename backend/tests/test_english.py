@@ -84,7 +84,7 @@ def test_line_has_what_how_much_when_how_long() -> None:
     assert lines == {
         "action": "Start taking",
         "what": "TAB. PANTOCID 40 MG",
-        "how_much": "Take 1 TAB",
+        "how_much": "Take 1 tablet",
         "when": "twice daily, after food (morning, night)",
         "how_long": "for 30 days",
         "note": "",
@@ -105,7 +105,7 @@ def test_line_has_what_how_much_when_how_long() -> None:
 )
 def test_verb_follows_dose_form(form: str, verb: str) -> None:
     lines = medicine_lines(med(dose_form=form, dose_quantity="2 PUFFS"))
-    assert lines["how_much"] == f"{verb} 2 PUFFS"
+    assert lines["how_much"] == f"{verb} 2 puffs"
 
 
 def test_unknown_form_gets_no_verb_and_no_unit_is_added() -> None:
@@ -115,12 +115,38 @@ def test_unknown_form_gets_no_verb_and_no_unit_is_added() -> None:
     )
 
 
-def test_dose_is_copied_exactly() -> None:
-    taper = "30 MG X 3 DAYS, THEN 20 MG X 3 DAYS, THEN 10 MG X 3 DAYS"
-    assert medicine_lines(med(dose_quantity=taper))["how_much"] == f"Take {taper}"
-    split = "14 UNITS - 0 - 10 UNITS"
-    lines = medicine_lines(med(dose_form="injection", dose_quantity=split))
-    assert lines["how_much"] == f"Inject {split}"
+@pytest.mark.parametrize(
+    ("dose", "words"),
+    [
+        ("1 TAB", "1 tablet"),
+        ("2 TAB", "2 tablets"),
+        ("1/2 TAB", "1/2 tablet"),
+        ("1 CAP", "1 capsule"),
+        ("2 PUFFS", "2 puffs"),
+        ("8 UNITS", "8 units"),
+        ("14 UNITS - 0 - 10 UNITS", "14 units - 0 - 10 units"),
+        ("5 ML", "5 ml"),
+        ("2 SPRAYS EACH NOSTRIL", "2 sprays EACH NOSTRIL"),
+    ],
+)
+def test_dose_units_in_words_numbers_unchanged(dose: str, words: str) -> None:
+    assert medicine_lines(med(dose_form=None, dose_quantity=dose))["how_much"] == words
+
+
+def test_mg_only_tablet_dose_is_never_turned_into_a_count() -> None:
+    lines = medicine_lines(med(dose_quantity="40 MG"))
+    assert lines["how_much"] == ("Take 40 mg (number of tablets not written)")
+    taper = "30 MG X 3 DAYS, THEN 20 MG X 3 DAYS"
+    assert medicine_lines(med(dose_quantity=taper))["how_much"] == (
+        "Take 30 mg for 3 days, then 20 mg for 3 days (number of tablets not written)"
+    )
+    caps = medicine_lines(med(dose_form="capsule", dose_quantity="100 MG"))
+    assert caps["how_much"].endswith("(number of capsules not written)")
+
+
+def test_mg_in_a_syrup_gets_no_tablet_note() -> None:
+    lines = medicine_lines(med(dose_form="syrup", dose_quantity="250 MG"))
+    assert lines["how_much"] == "Drink 250 mg"
 
 
 def test_unstated_fields_say_not_specified() -> None:
@@ -168,7 +194,7 @@ def test_condition_and_taper_go_in_the_note() -> None:
         )
     )
     assert lines["note"] == (
-        "IF FEVER > 100 F; Days 1-3: 30 MG, once daily; Days 4-6: 20 MG"
+        "IF FEVER > 100 F; Days 1-3: 30 mg, once daily; Days 4-6: 20 mg"
     )
 
 
@@ -212,3 +238,10 @@ def test_frequency_cell_that_only_repeats_the_timing_is_not_repeated() -> None:
         )
     )
     assert lines["when"] == "before breakfast (morning)"
+
+
+def test_taper_words_are_plain() -> None:
+    lines = medicine_lines(
+        med(dose_form=None, dose_quantity="40 MG X 1 DAY, THEN 20 MG X 2 DAYS")
+    )
+    assert lines["how_much"] == "40 mg for 1 day, then 20 mg for 2 days"

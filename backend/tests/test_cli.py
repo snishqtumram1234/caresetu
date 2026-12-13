@@ -114,6 +114,17 @@ def test_run_writes_the_checked_lines(
     lines = json.loads((out / "one.out.json").read_text(encoding="utf-8"))
     assert lines["needs_human_review"] is False
     assert lines["issues"] == []
-    assert lines["english"]["medicines"][0]["how_much"] == "Take 500 MG"
+    assert lines["english"]["medicines"][0]["how_much"] == (
+        "Take 500 mg (number of tablets not written)"
+    )
     assert lines["hindi"]["medicines"][0]["display"]["when"].startswith("दिन में दो बार")
     assert "repair:" in capsys.readouterr().out
+
+
+def test_run_pdf_writes_both_fridge_sheets(tmp_path: Path) -> None:
+    (tmp_path / "one.txt").write_text(SUMMARY, encoding="utf-8")
+    out = tmp_path / "out"
+    args = ["run", "--input", str(tmp_path / "one.txt"), "--out", str(out)]
+    assert main([*args, "--no-llm", "--pdf"]) == 0
+    for lang in ("en", "hi"):
+        assert (out / f"one.{lang}.pdf").read_bytes().startswith(b"%PDF")
