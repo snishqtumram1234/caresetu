@@ -53,7 +53,7 @@ Standard checks (referred to below as **all checks**):
 **Done when:** `docs/phase0.md` written, "Learned facts" in CLAUDE.md filled,
 open questions listed for the team (not guessed).
 
-### [ ] Chunk 1 — Repo skeleton
+### [x] Chunk 1 — Repo skeleton
 **Goal:** an empty project where all checks run and CI is green.
 **Before coding:** confirm Python + Node versions, package managers (pip/uv, npm/pnpm).
 **Not in this chunk:** any feature code, Supabase, Docker, extra tooling.
