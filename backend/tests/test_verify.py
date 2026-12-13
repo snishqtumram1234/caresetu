@@ -6,23 +6,17 @@ pipeline) and must produce its own issue kind.
 
 import json
 from collections.abc import Callable
-from dataclasses import dataclass
 from pathlib import Path
 from typing import cast
 
 import pytest
 
 from caresetu.cli import CACHE, load_inputs, split_ids
-from caresetu.core.english import english_plan
-from caresetu.core.hindi import hindi_plan
 from caresetu.core.hybrid import hybrid
-from caresetu.core.ingest import Document, ingest_file
+from caresetu.core.ingest import Document
 from caresetu.core.schema import (
     CarePlan,
-    Category,
-    DietActivity,
     Frequency,
-    Medicine,
     Polarity,
 )
 from caresetu.core.simplify import free_texts, simplify
@@ -38,85 +32,23 @@ from caresetu.core.verify import (
     check,
     free_text_issues,
 )
+from caresetu.demo import (
+    DO_NOT_STOP,
+    SWEETS,
+    Case,
+    build,
+    fake0001,
+    fake01,
+    med,
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 FIXTURES = Path(__file__).parent / "fixtures"
 PAIRS = json.loads((FIXTURES / "simplified_pairs.json").read_text(encoding="utf-8"))
 
-DO_NOT_STOP = "DO NOT STOP TAB. CLOPIDOGREL AND ECOSPRIN AV WITHOUT ASKING CARDIOLOGIST"
-SWEETS = "AVOID SWEETS AND SUGAR"
-# Hand-written good simplifications (test data only, not shown to patients).
-SIMPLE = {
-    DO_NOT_STOP: (
-        "Do not stop Clopidogrel and Ecosprin AV tablets without asking the heart doctor (cardiologist).",
-        "हृदय रोग विशेषज्ञ (cardiologist) से पूछे बिना Clopidogrel और Ecosprin AV की गोलियाँ बंद न करें।",
-    ),
-    SWEETS: ("Avoid sweets and sugar.", "मिठाई और चीनी न खाएं।"),
-}
-
-
-@dataclass
-class Case:
-    doc: Document
-    plan: CarePlan
-    simple: dict[str, tuple[str, str]]
-    en_medicines: list[dict[str, str]]
-    en_follow_ups: list[str]
-    hi_medicines: list[dict[str, dict[str, str]]]
-    hi_follow_ups: list[str]
-
-
-def build(doc: Document, plan: CarePlan, simple: dict[str, tuple[str, str]]) -> Case:
-    """The lines the pipeline makes from this plan."""
-    en = english_plan(plan)
-    hi_medicines, hi_follow_ups, _ = hindi_plan(
-        plan, {source: pair[1] for source, pair in simple.items()}
-    )
-    return Case(
-        doc,
-        plan,
-        simple,
-        cast(list[dict[str, str]], en["medicines"]),
-        cast(list[str], en["follow_ups"]),
-        hi_medicines,
-        hi_follow_ups,
-    )
-
 
 def kinds(case: Case) -> set[str]:
     return {i.kind for i in check(*_args(case))}
-
-
-def block_id(doc: Document, text: str) -> str:
-    return next(b.clause_id for b in doc.blocks if b.raw_text == text)
-
-
-def fake01() -> Case:
-    """FAKE01 fixture, rules plan plus two advice lines and their simplification."""
-    doc = ingest_file(FIXTURES / "FAKE01_cardiac_diabetes.txt")
-    plan, _ = hybrid(doc, None)
-    plan.diet_activity = [
-        DietActivity(
-            clause_id=block_id(doc, text),
-            raw_quote=text,
-            category=category,
-            polarity=Polarity.AVOID,
-            instruction=text,
-        )
-        for text, category in ((DO_NOT_STOP, Category.OTHER), (SWEETS, Category.DIET))
-    ]
-    return build(doc, plan, dict(SIMPLE))
-
-
-def fake0001() -> Case:
-    """Synthetic FAKE0001 (dev split), rules plan."""
-    doc = dict(load_inputs(ROOT / "synthetic" / "batch_001.json"))["FAKE0001"]
-    plan, _ = hybrid(doc, None)
-    return build(doc, plan, {})
-
-
-def med(case: Case, name: str) -> Medicine:
-    return next(m for m in case.plan.medicines if name in m.drug_name_source)
 
 
 # --- the clean cases ---------------------------------------------------------

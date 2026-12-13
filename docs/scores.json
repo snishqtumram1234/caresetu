@@ -1,0 +1,41 @@
+{
+  "note": "Our own scorer on 35 synthetic dev summaries. Not the official evaluate.py, which is not released yet. Details: docs/scores.md.",
+  "runs": [
+    {
+      "name": "Baseline: LLM reads everything",
+      "date": "2026-12-13",
+      "commit": "c285cee",
+      "correct": 132,
+      "total": 163,
+      "errors": {
+        "missing_medicine": 14,
+        "wrong_action": 14,
+        "missing_advice": 8,
+        "missing_warning": 6,
+        "wrong_frequency": 3,
+        "invented_medicine": 2,
+        "missing_follow_up": 2,
+        "wrong_dose": 2,
+        "wrong_duration": 0
+      }
+    },
+    {
+      "name": "Python rules only (no LLM)",
+      "date": "2026-12-13",
+      "commit": "a9b0220",
+      "correct": 151,
+      "total": 163,
+      "errors": {
+        "missing_medicine": 11,
+        "wrong_action": 0,
+        "missing_advice": 142,
+        "missing_warning": 0,
+        "wrong_frequency": 0,
+        "invented_medicine": 0,
+        "missing_follow_up": 0,
+        "wrong_dose": 1,
+        "wrong_duration": 0
+      }
+    }
+  ]
+}
