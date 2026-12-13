@@ -95,3 +95,33 @@ export function publish(
 export function sheetUrl(planId: string, lang: Lang): string {
   return `${API}/api/care-plans/${planId}/fridge-sheet.pdf?lang=${lang}`;
 }
+
+export type Run = {
+  name: string;
+  date: string;
+  commit: string;
+  correct: number;
+  total: number;
+  errors: Record<string, number>;
+};
+
+export type Scores = { note: string; runs: Run[] };
+
+export type Issue = { kind: string; clause_id: string; detail: string };
+
+export type MutationResult = {
+  name: string;
+  before: string;
+  after: string;
+  next_step: string;
+  clean_issues: Issue[];
+  issues: Issue[];
+};
+
+export function getScores(): Promise<Scores> {
+  return call("/api/scores");
+}
+
+export function mutate(name: string): Promise<MutationResult> {
+  return call(`/api/demo/mutate/${name}`, { method: "POST" });
+}
