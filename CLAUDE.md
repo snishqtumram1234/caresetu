@@ -175,4 +175,8 @@ Stretch: audio, 7-day tick-box timetable, QR share link.
   Supabase key). E2E: `cd frontend; npx playwright test` starts the API
   (`CARESETU_NO_LLM=1`, rules only) and `next dev`, and adds rows to the hosted
   Supabase project. Postgres jsonb reorders keys: never rely on JSON key order.
+- OCR (Chunk 33): Tesseract 5.4 (English) installed at
+  `C:\Program Files\Tesseract-OCR`, not on PATH; `ingest.tesseract()` finds it.
+  Without it a scanned page stays unread ("no medicine table found"). `--psm 6`
+  (one block): `--psm 4` silently skipped a line on a tilted scan.
 - Gold split: pending: gold examples not released; `data/gold_split.json` not created.

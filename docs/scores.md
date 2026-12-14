@@ -486,3 +486,26 @@ layouts: unchanged.
 Narrative: 45/45 dev, 48/48 holdout found. Frequency left empty (flagged,
 not guessed) rose by 6 on dev, all in narrative medicines now read
 ("1-0-1 after food", tapers). What is still missing: scanned PDFs only.
+
+### Chunk 33: scanned PDFs (OCR) (2026-12-14)
+
+A PDF page with no text and an image is rendered at 300 dpi and read by
+Tesseract 5.4 (`--psm 6`, TSV with word confidence); its lines are read like a
+text file's. Every medicine read from a scan gets a "check against the scan"
+note (naming when a word scored under 85); the document gets one "read from a
+scanned page" note; a gap in a medicine list's numbers ("2)" with no "1)") is
+named for every layout. `--psm 4` silently lost a line on a tilted scan
+(CS-0158); `--psm 6` reads it. Template, sample PDFs and fixtures: unchanged
+(no OCR on a page with text, no gap notes).
+
+| Half | Found | Fully correct | Hard | Dose wrong | Invented | Stop/hold shown as take | Silent |
+|---|---|---|---|---|---|---|---|
+| dev | 608/611 (was 561) | 565/611 (was 524) | 8 | 4 | 1 | 0 | 0 |
+| holdout | 587/589 (was 543) | 533/589 (was 495) | 12 | 7 | 3 | 0 | 2 |
+
+Scanned: dev 47/50, holdout 44/46 found. What OCR gets wrong (dev): "ml"
+read as "mI"/"mi" (dose left empty, flagged), "INJ" as "IN)" (the medicine is
+shown with that name and flagged, so the scorer counts it as dropped plus
+invented), a wrapped taper line unread (flagged). Holdout: 2 medicines missed
+with no drug-by-drug note (the document's scan note still applies); holdout
+details were not read, so they are not tuned for.

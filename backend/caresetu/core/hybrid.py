@@ -13,7 +13,14 @@ from pydantic import BaseModel, ConfigDict
 
 from caresetu.core.drug_names import table_names, unplanned_drugs
 from caresetu.core.extract import LLM
-from caresetu.core.ingest import NOT_READ, UNKNOWN_HEADING, Document
+from caresetu.core.ingest import (
+    NOT_READ,
+    OCR,
+    UNKNOWN_HEADING,
+    Document,
+    SectionTag,
+    match_heading,
+)
 from caresetu.core.rules import follow_ups, table_medicines, warning_signs
 from caresetu.core.schema import (
     CarePlan,
@@ -157,6 +164,11 @@ UNREAD = "not read (no LLM)"
 # Starts the review note when the code found no medicine table: the model is
 # told the table is copied by code, so the plan may have no medicines at all.
 NO_TABLE = "no medicine table found"
+# Starts the note for a gap in a medicine list's numbers ("2)" with no "1)"):
+# OCR, or a cut page, can lose a whole line (Chunk 33).
+NUMBER_GAP = "medicine list skips number"
+SCANNED = "read from a scanned page"
+_ITEM_NUMBER = re.compile(r"(\d{1,2})[.)]\s")
 
 
 def hybrid(doc: Document, llm: LLM | None) -> tuple[CarePlan, list[str]]:
@@ -172,6 +184,12 @@ def hybrid(doc: Document, llm: LLM | None) -> tuple[CarePlan, list[str]]:
         for b in doc.blocks
         if NOT_READ in b.flags
     ]
+    review += _number_gaps(doc)
+    if any(OCR in b.flags for b in doc.blocks):
+        review.append(
+            f"{SCANNED}: OCR can lose or misread a line; compare the whole "
+            "medicine list with the scan"
+        )
     if not medicines:
         review.append(
             f"{NO_TABLE}: the medicines were not read; this plan may be missing "
@@ -194,6 +212,31 @@ def hybrid(doc: Document, llm: LLM | None) -> tuple[CarePlan, list[str]]:
         return plan, [*review, *_unplanned(doc, plan), unread]
     _merge(plan, found, review)
     return plan, [*review, *_unplanned(doc, plan)]
+
+
+def _number_gaps(doc: Document) -> list[str]:
+    """Under each medicine heading, numbered lines must run 1, 2, 3 ..."""
+    groups: list[tuple[str, list[int]]] = []
+    for block in doc.blocks:
+        if block.section_tag != SectionTag.DISCHARGE_MEDS:
+            continue
+        if match_heading(block.raw_text) is not None:
+            groups.append((block.raw_text, []))
+        elif groups:
+            sr_no = (block.row_cells or {}).get("sr_no") or ""
+            if m := _ITEM_NUMBER.match(block.raw_text):
+                groups[-1][1].append(int(m[1]))
+            elif sr_no.isdigit():
+                groups[-1][1].append(int(sr_no))
+    notes = []
+    for heading, numbers in groups:
+        missing = [n for n in range(1, max(numbers, default=0)) if n not in numbers]
+        if missing:
+            notes.append(
+                f"{NUMBER_GAP} {', '.join(map(str, missing))} under {heading!r}: "
+                "a medicine may be missing, check the summary"
+            )
+    return notes
 
 
 def _unplanned(doc: Document, plan: CarePlan) -> list[str]:

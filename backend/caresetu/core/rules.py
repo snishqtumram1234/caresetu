@@ -13,6 +13,8 @@ from dataclasses import dataclass
 from caresetu.core.ingest import (
     BABY_MEDS_HEADING,
     LAYOUT_UNCERTAIN,
+    OCR,
+    OCR_UNSURE,
     STATUS,
     STOPPED_HEADING,
     UNKNOWN_HEADING,
@@ -277,6 +279,12 @@ def table_medicines(doc: Document) -> tuple[list[Medicine], list[str]]:
         written_days = " ".join((days or "").upper().split())
         length = SEVENTHS.fullmatch(written_days) or DAY_COUNT.fullmatch(written_days)
         count = length[1] if length else days
+        if OCR in block.flags:
+            unsure = " (OCR was unsure of a word)" if OCR_UNSURE in block.flags else ""
+            review.append(
+                f"{block.clause_id} {name}: read from a scan by OCR{unsure}; check "
+                "name, dose and frequency against the scan"
+            )
         if LAYOUT_UNCERTAIN in block.flags:
             review.append(
                 f"{block.clause_id} {name}: table may be shifted, check the row"
