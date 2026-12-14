@@ -24,6 +24,14 @@ ADDENDUM_NOTE = (
 _ADDENDUM = re.compile(
     r"\b(?:ADDENDUM|CORRIGENDUM|CORRECTION|AMENDMENT)\b", re.IGNORECASE
 )
+STOPPED_NOTE = (
+    "a line says stop or hold, but no medicine from it is in the list; check it"
+)
+_STOP_WORDS = re.compile(
+    r"\b(?:STOP(?:PED)?|ON HOLD|HOLD|HELD|DISCONTINUED|WITHHOLD|DO NOT RESTART)\b",
+    re.IGNORECASE,
+)
+_FORM_PREFIX = {"tab", "tab.", "cap", "cap.", "syp", "syp.", "inj", "inj."}
 # A quote may skip what a wrapped table cell puts between its words: its words
 # must be in the summary in order, within this many extra words.
 WRAP_SLACK = 12
@@ -96,6 +104,23 @@ def _in_order(quote: str, source: list[str]) -> bool:
     return False
 
 
+def _first_word(name: str) -> str:
+    """The brand word of a medicine name: "Tab. Dytor 10" -> "dytor"."""
+    words = [w for w in _plain(name).split() if w not in _FORM_PREFIX]
+    return words[0] if words else ""
+
+
+def _stopped_left_out(summary: str, meds: list[AiMedicine]) -> list[str]:
+    """Every line that says stop or hold but names none of the listed medicines."""
+    names = {_first_word(m.name) for m in meds} - {""}
+    return [
+        f"{STOPPED_NOTE}: {line.strip()}"
+        for line in summary.splitlines()
+        if _STOP_WORDS.search(line)
+        and not names & set(re.findall(r"[\w-]+", line.casefold()))
+    ]
+
+
 def _parse(reply: str) -> list[AiMedicine]:
     text = reply.strip().removeprefix("```json").removeprefix("```").removesuffix("```")
     return _Reply.model_validate(json.loads(text)).medicines
@@ -136,6 +161,7 @@ def read_medicines(summary: str, llm: LLM) -> tuple[list[AiMedicine], list[str]]
             )
             med = med.model_copy(update={"how_much": None})
         meds.append(med)
+    notes += _stopped_left_out(summary, meds)
     if _ADDENDUM.search(summary):
         notes.append(ADDENDUM_NOTE)
     return meds, notes

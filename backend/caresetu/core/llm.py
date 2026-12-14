@@ -35,6 +35,7 @@ from caresetu.core.extract import LLM, PROMPT_VERSION
 
 log = logging.getLogger(__name__)
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/openai"
+MISTRAL_URL = "https://api.mistral.ai/v1"
 OLLAMA_URL = "http://localhost:11434"
 # A summary prompt is about 6,500 tokens and the reply up to a few thousand.
 OLLAMA_CONTEXT = 16384
@@ -44,6 +45,8 @@ ENV_KEYS = [
     "GROQ_API_KEY",
     "GROQ_MODEL",
     "GROQ_FALLBACK_MODEL",
+    "MISTRAL_API_KEY",
+    "MISTRAL_MODEL",
     "GEMINI_API_KEY",
     "GEMINI_MODEL",
     "OLLAMA_URL",
@@ -191,6 +194,11 @@ def models_from_env() -> list[tuple[str, LLM]]:
         names = [env["GROQ_MODEL"], *env["GROQ_FALLBACK_MODEL"].split(",")]
         for model in dict.fromkeys(m.strip() for m in names if m.strip()):
             models.append((f"groq/{model}", _caller(env["GROQ_API_KEY"], model)))
+    if env["MISTRAL_API_KEY"] and env["MISTRAL_MODEL"]:
+        mistral = _openai_caller(
+            MISTRAL_URL, env["MISTRAL_API_KEY"], env["MISTRAL_MODEL"]
+        )
+        models.append((f"mistral/{env['MISTRAL_MODEL']}", mistral))
     if env["GEMINI_API_KEY"] and env["GEMINI_MODEL"]:
         gemini = _openai_caller(GEMINI_URL, env["GEMINI_API_KEY"], env["GEMINI_MODEL"])
         models.append((f"gemini/{env['GEMINI_MODEL']}", gemini))

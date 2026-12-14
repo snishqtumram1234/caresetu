@@ -7,16 +7,21 @@ from collections.abc import Mapping
 
 import pytest
 
-from caresetu.core.ai_medicines import ADDENDUM_NOTE, NOT_IN_SOURCE, read_medicines
+from caresetu.core.ai_medicines import (
+    ADDENDUM_NOTE,
+    NOT_IN_SOURCE,
+    STOPPED_NOTE,
+    read_medicines,
+)
 
 SUMMARY = """Her medicines from today:
 
   a) Tab. Dytor 10 (torsemide) — one tablet at 8 o'clock in the morning,
      every day, until the Nephrology visit.*
   b) Tab. Ecosprin 75 — one at night after dinner, continue as before.
-
-  │ Amlodac 5 (amlodipine)│ STOPPED                  │ leg swelling            │
+  - ALLERGY: sulfa drugs (rash in 2019). Do not give Septran / Bactrim.
 """
+STOPPED_LINE = "  │ Amlodac 5 (amlodipine)│ STOPPED                  │ leg swelling │\n"
 
 
 def _reply(*meds: Mapping[str, str | None]) -> str:
@@ -41,7 +46,9 @@ AMLODAC: dict[str, str | None] = {
 
 
 def test_values_copied_from_the_summary_are_kept() -> None:
-    meds, notes = read_medicines(SUMMARY, lambda _: _reply(DYTOR, AMLODAC))
+    meds, notes = read_medicines(
+        SUMMARY + STOPPED_LINE, lambda _: _reply(DYTOR, AMLODAC)
+    )
     assert [(m.name, m.how_much, m.status) for m in meds] == [
         ("Tab. Dytor 10 (torsemide)", "one tablet", "TAKE"),
         ("Amlodac 5 (amlodipine)", None, "STOP"),
@@ -109,3 +116,10 @@ def test_an_addendum_is_named_for_the_doctor() -> None:
     )
     _, notes = read_medicines(text, lambda _: _reply(DYTOR))
     assert notes == [ADDENDUM_NOTE]
+
+
+def test_a_stopped_line_the_ai_left_out_is_named_for_the_doctor() -> None:
+    """The backup model skipped every stopped and held medicine of a letter;
+    checking values cannot catch a medicine that is not there at all."""
+    _, notes = read_medicines(SUMMARY + STOPPED_LINE, lambda _: _reply(DYTOR))
+    assert notes == [f"{STOPPED_NOTE}: {STOPPED_LINE.strip()}"]

@@ -125,6 +125,8 @@ def test_models_from_env_in_order(monkeypatch: pytest.MonkeyPatch) -> None:
         "GROQ_API_KEY": "k",
         "GROQ_MODEL": "openai/gpt-oss-120b",
         "GROQ_FALLBACK_MODEL": "openai/gpt-oss-20b, llama-3.3-70b-versatile",
+        "MISTRAL_API_KEY": "m",
+        "MISTRAL_MODEL": "mistral-large-latest",
         "GEMINI_API_KEY": "g",
         "GEMINI_MODEL": "gemini-x",
         "OLLAMA_MODEL": "qwen2.5:7b",
@@ -135,6 +137,7 @@ def test_models_from_env_in_order(monkeypatch: pytest.MonkeyPatch) -> None:
         "groq/openai/gpt-oss-120b",
         "groq/openai/gpt-oss-20b",
         "groq/llama-3.3-70b-versatile",
+        "mistral/mistral-large-latest",
         "gemini/gemini-x",
         "ollama/qwen2.5:7b",
     ]
@@ -143,8 +146,8 @@ def test_models_from_env_in_order(monkeypatch: pytest.MonkeyPatch) -> None:
 def test_models_from_env_skips_what_is_not_set(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    for key in ["GROQ_API_KEY", "GROQ_MODEL", "GROQ_FALLBACK_MODEL", "GEMINI_API_KEY",
-                "GEMINI_MODEL"]:  # fmt: skip
+    for key in ["GROQ_API_KEY", "GROQ_MODEL", "GROQ_FALLBACK_MODEL", "MISTRAL_API_KEY",
+                "MISTRAL_MODEL", "GEMINI_API_KEY", "GEMINI_MODEL"]:  # fmt: skip
         monkeypatch.setenv(key, "")
     monkeypatch.setenv("OLLAMA_MODEL", "qwen2.5:7b")
     assert [name for name, _ in models_from_env()] == ["ollama/qwen2.5:7b"]
