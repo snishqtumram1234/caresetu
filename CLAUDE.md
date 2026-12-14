@@ -175,6 +175,13 @@ Stretch: audio, 7-day tick-box timetable, QR share link.
   Supabase key). E2E: `cd frontend; npx playwright test` starts the API
   (`CARESETU_NO_LLM=1`, rules only) and `next dev`, and adds rows to the hosted
   Supabase project. Postgres jsonb reorders keys: never rely on JSON key order.
+- LLM chain (Chunk 34, `core/llm.py` `llm_from_env`): Groq main -> Groq
+  backups (`GROQ_FALLBACK_MODEL`, comma list) -> Gemini (OpenAI-style API,
+  free tier ~20 requests a day) -> Ollama on this laptop (no quota; RTX 3050
+  laptop GPU, 15 GB RAM: small models only; context set to 16k, the default
+  would cut a summary). Out of quota / down / rejected reply -> next model; a
+  wrong key is raised. No LiteLLM: its PyPI package was hijacked twice in 2026.
+  Groq replies are cached under the bare model id.
 - OCR (Chunk 33): Tesseract 5.4 (English) installed at
   `C:\Program Files\Tesseract-OCR`, not on PATH; `ingest.tesseract()` finds it.
   Without it a scanned page stays unread ("no medicine table found"). `--psm 6`
