@@ -1,0 +1,52 @@
+Sevashram General Hospital, Patna
+DISCHARGE SUMMARY
+
+[PATIENT DETAILS]
+Name: Vikram Patel
+Age/Sex: 64/M
+UHID: IP623956
+Ward: Private Room 374
+Date of admission: 09/05/2026
+Date of discharge: 18/05/2026
+Consultant: Dr. Ritu Malhotra (DM Cardiology)
+
+[DIAGNOSIS]
+Acute anterior wall STEMI, s/p PTCA to LAD
+
+[Brief clinical summary]
+Patient presented with chest pain of 9 hours duration. ECG showed ST changes. Treated with
+Inj. Lasix 40 mg IV BD, Inj. Tenecteplase 40 mg IV. Coronary angiography was done and the
+patient remained haemodynamically stable post procedure.
+
+[DISCHARGE MEDICATIONS]
+Rx 1: Tab. Pan 40 1 tab once daily on empty stomach x 1 month
+Rx 2: Tab. Met XL 25 ½ tab once daily to continue
+Rx 3: Tab. Brilinta 90 1 tab twice daily x 1 year
+Rx 4: Tab. Rosuvas 20 1 tab at bedtime to continue
+Rx 5: Tab. Sorbitrate 5 1 tab if needed (for chest pain; keep under the tongue; may repeat after 5 minutes, max 3 tablets; if pain continues go to emergency)
+Rx 6: Tab. Cardace 2.5 1 tab once daily to continue
+Rx 7: Tab. Ecosprin 75 1 tab once daily PC to continue
+
+[Stop the following]
+Rx 1: STOP Tab. Voveran 50
+
+[WARNING SIGNS]
+Contact the hospital immediately if any of the following:
+1. breathlessness at rest or while lying flat
+2. fainting or giddiness
+3. swelling of feet or weight gain of more than 2 kg in 3 days
+4. bleeding from gums, black stools or blood in urine
+5. chest pain lasting more than 10 minutes
+
+[General advice]
+Activity: Stop smoking completely
+Activity: No driving for 2 weeks
+Activity: Avoid lifting weights more than 5 kg for 6 weeks
+Diet: Restrict salt to less than 5 g per day
+
+[FOLLOW UP]
+Revisit after 7 days - Anticoagulation clinic with PT-INR.
+Follow up on 25/05/2026 in Cardiology OPD with ECG, 2D Echo.
+
+(Sd/-) Treating doctor
+Dr. Ritu Malhotra (DM Cardiology)

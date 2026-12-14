@@ -1,0 +1,39 @@
+{
+    "document_type": "IPD_DISCHARGE",
+    "facility": "Kaveri Valley Hospital, Mysuru",
+    "demographics": {
+        "name": "Bhavna Sharma",
+        "age": 32,
+        "sex": "F",
+        "uhid": "MRD155846",
+        "ward": "Medical Ward B",
+        "admitted_on": "03.07.26",
+        "discharged_on": "05.07.26",
+        "consultant": "Dr. Sunil Chandra (MD Medicine)"
+    },
+    "dx": "T2DM with hypoglycaemic episode",
+    "course": "Patient was admitted with high blood sugars (RBS 436 mg/dl) and polyuria. Managed with IV fluids NS 100 ml/hr, Inj. Human Actrapid infusion as per sliding scale. Sugars gradually came under control and oral agents were optimised.",
+    "medications": [
+        "Inj. Human Actrapid (Regular insulin) 8 U TDS AC x 2 weeks",
+        "Tab. Telma 40 (Telmisartan) 1 tab OD long term",
+        "Hold Tab. Galvus 50 (Vildagliptin) until next review",
+        "Tab. Janumet 50/500 (Sitagliptin + Metformin) 1 tab BD PC x 30 days",
+        "Tab. Amaryl 2 (Glimepiride): stopped"
+    ],
+    "return_if": {
+        "action": "Come to casualty immediately",
+        "signs": [
+            "blood sugar above 300 mg/dl on two readings",
+            "drowsiness or unconsciousness",
+            "blood sugar below 70 mg/dl or sweating, shaking, confusion"
+        ]
+    },
+    "diet_activity": [
+        "Limit rice to 1 small bowl per meal",
+        "Check feet daily for cuts or wounds"
+    ],
+    "review": [
+        "Diabetology clinic with HbA1c on 12.07.26",
+        "Podiatry / dressing clinic on 12.07.26"
+    ]
+}

@@ -1,0 +1,47 @@
+SHREE NARAYAN MULTISPECIALITY HOSPITAL, INDORE
+DISCHARGE SUMMARY
+
+PATIENT INFORMATION
+===================
+Name: Komal Reddy
+Age/Sex: 70/F
+UHID: REG565588
+Ward: Medical Ward B
+Date of admission: February 09, 2026
+Date of discharge: February 12, 2026
+Consultant: Dr. Kavya Shetty (DM Endocrinology)
+
+DX
+==
+Type 2 DM with diabetic ketoacidosis (resolved)
+
+COURSE IN HOSPITAL
+==================
+Patient was admitted with high blood sugars (RBS 398 mg/dl) and polyuria. Managed with Inj.
+Ceftriaxone 1 g IV BD, IV fluids NS 100 ml/hr. Sugars gradually came under control and oral
+agents were optimised.
+
+TAKE-HOME MEDICINES
+===================
+1. Tab. Jardiance 10 1 tab q.d. for 3 months
+2. Tab. Glycomet-GP 1 1 tab q.d. AC for 1 month
+3. Inj. Human Mixtard 30/70 18 units before breakfast and 12 units before dinner b.i.d. AC till further advice
+
+WARNING SIGNS
+=============
+* Fever, redness or pus from the foot wound - contact the hospital immediately
+* Drowsiness or unconsciousness - contact the hospital immediately
+* Blood sugar below 70 mg/dl or sweating, shaking, confusion - contact the hospital immediately
+
+DIET / ACTIVITY
+===============
+- Check feet daily for cuts or wounds
+- Avoid sugar, sweets, jaggery and fruit juices
+
+FOLLOW UP
+=========
+Review in Diabetology clinic with HbA1c after 5 days.
+Visit Podiatry / dressing clinic after 15 days.
+
+Doctor's signature & seal
+Dr. Kavya Shetty (DM Endocrinology)

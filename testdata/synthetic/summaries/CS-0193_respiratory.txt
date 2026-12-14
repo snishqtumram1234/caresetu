@@ -1,0 +1,43 @@
+Aastha Women & Child Hospital, Bhopal
+DISCHARGE SUMMARY
+
+[Demographics]
+Name: Farhan Agarwal
+Age/Sex: 58/M
+UHID: MRD204800
+Ward: Chest Ward
+Date of admission: 25.06.26
+Date of discharge: 27.06.26
+Consultant: Dr. Anjali Deshpande (MD Respiratory Medicine)
+
+[Diagnosis at discharge]
+Acute exacerbation of bronchial asthma with LRTI
+
+[Brief clinical summary]
+Patient came with breathlessness and cough with expectoration for 4 days. SpO2 at admission
+was 83% on room air. Treated with Inj. Piperacillin-Tazobactam 4.5 g IV Q8H, Inj.
+Methylprednisolone 40 mg IV BD, O2 via nasal prongs at 2 L/min. Symptoms improved and
+patient was weaned off oxygen.
+
+[DISCHARGE MEDICATIONS]
+Rx 1: Inh. Asthalin 2 puffs SOS (for breathlessness; max 8 puffs in a day)
+Rx 2: Tab. Doxolin 400 1 tab BD after food continue
+Rx 3: Tab. Azee 500 1 tab OD for 3 days
+Rx 4: Tab. Wysolone 10mg - 3 tablets OD x 5 days, then 2 tablets OD x 5 days, then 1 tablet OD x 5 days, then stop
+Rx 5: Inh. Foracort 200 2 puffs BD continue
+
+[RED FLAGS]
+* Lips or fingertips turning blue - return to hospital immediately
+* Breathlessness not relieved by the inhaler - return to hospital immediately
+* Fever above 101 F for more than 2 days - return to hospital immediately
+
+[Lifestyle advice]
+Activity: Do breathing exercises 3 times a day
+Diet: Drink warm fluids
+
+[Follow-up appointment]
+Revisit on 02.07.26 - Pulmonology OPD.
+Revisit after 30 days - Pulmonology OPD with PFT.
+
+(Sd/-) Treating doctor
+Dr. Anjali Deshpande (MD Respiratory Medicine)

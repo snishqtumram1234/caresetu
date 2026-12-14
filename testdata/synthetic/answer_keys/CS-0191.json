@@ -1,0 +1,184 @@
+{
+  "doc_id": "CS-0191",
+  "file": "CS-0191_diabetes.txt",
+  "domain": "diabetes",
+  "format": "txt",
+  "layout": "loose",
+  "patient": {
+    "name": "Shabnam Chauhan",
+    "age": 37,
+    "sex": "F",
+    "uhid": "REG739731",
+    "hospital": "Aastha Women & Child Hospital, Bhopal",
+    "doctor": "Dr. A. K. Saxena (MD Medicine)",
+    "adm": "03 Feb 2026",
+    "dis": "07 Feb 2026",
+    "dx": "Type 2 diabetes mellitus with diabetic foot ulcer (left great toe)"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Telma 40",
+      "ingredients": [
+        {
+          "generic": "Telmisartan",
+          "strength": "40 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Telma 40 (Telmisartan) 1 tab once daily continue"
+    },
+    {
+      "drug_name_source": "Lantus",
+      "ingredients": [
+        {
+          "generic": "Insulin glargine",
+          "strength": "100 IU/ml"
+        }
+      ],
+      "dose_form": "Injection",
+      "route": "Subcutaneous",
+      "dose_quantity": "12 units",
+      "slot_doses": null,
+      "frequency_code": "HS",
+      "frequency_expanded": "at bedtime",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Inj. Lantus (Insulin glargine) 12 U at bedtime continue"
+    },
+    {
+      "drug_name_source": "Glycomet-GP 1",
+      "ingredients": [
+        {
+          "generic": "Metformin",
+          "strength": "500 mg"
+        },
+        {
+          "generic": "Glimepiride",
+          "strength": "1 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "AC",
+      "duration": null,
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Glycomet-GP 1 (Metformin + Glimepiride) 1 tab once daily before meals"
+    },
+    {
+      "drug_name_source": "Galvus 50",
+      "ingredients": [
+        {
+          "generic": "Vildagliptin",
+          "strength": "50 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": null,
+      "slot_doses": null,
+      "frequency_code": null,
+      "frequency_expanded": null,
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "HOLD",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": "until next review",
+      "patient_subject": "PATIENT",
+      "source_line": "Hold Tab. Galvus 50 (Vildagliptin) until next review"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "IV fluids NS 100 ml/hr",
+    "Inj. Human Actrapid infusion as per sliding scale",
+    "Inj. Pantoprazole 40 mg IV OD"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "blood sugar below 70 mg/dl or sweating, shaking, confusion",
+      "action": "Come to casualty immediately",
+      "source_line": "Come to casualty immediately if you have: blood sugar below 70 mg/dl or sweating, shaking, confusion; drowsiness or unconsciousness; blood sugar above 300 mg/dl on two readings."
+    },
+    {
+      "trigger_condition": "drowsiness or unconsciousness",
+      "action": "Come to casualty immediately",
+      "source_line": "Come to casualty immediately if you have: blood sugar below 70 mg/dl or sweating, shaking, confusion; drowsiness or unconsciousness; blood sugar above 300 mg/dl on two readings."
+    },
+    {
+      "trigger_condition": "blood sugar above 300 mg/dl on two readings",
+      "action": "Come to casualty immediately",
+      "source_line": "Come to casualty immediately if you have: blood sugar below 70 mg/dl or sweating, shaking, confusion; drowsiness or unconsciousness; blood sugar above 300 mg/dl on two readings."
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Walk for 30 minutes daily",
+      "numeric_limit": "30 minutes/day",
+      "source_line": "- Walk for 30 minutes daily"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Check feet daily for cuts or wounds",
+      "numeric_limit": null,
+      "source_line": "- Check feet daily for cuts or wounds"
+    },
+    {
+      "category": "DIET",
+      "polarity": "DO",
+      "instruction": "Eat small meals at regular times",
+      "numeric_limit": null,
+      "source_line": "- Eat small meals at regular times"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "on 12 Feb 2026",
+      "calendar_date": "2026-02-12",
+      "department_or_test": "Podiatry / dressing clinic",
+      "source_line": "Visit Podiatry / dressing clinic on 12 Feb 2026."
+    },
+    {
+      "when_text": "after 15 days",
+      "calendar_date": null,
+      "department_or_test": "Endocrinology OPD with FBS, PPBS",
+      "source_line": "Visit Endocrinology OPD with FBS, PPBS after 15 days."
+    }
+  ],
+  "notation": {
+    "freq_notation": "words",
+    "caps": false,
+    "show_generic": true
+  }
+}

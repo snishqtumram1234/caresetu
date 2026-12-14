@@ -1,0 +1,286 @@
+{
+  "doc_id": "CS-0068",
+  "file": "CS-0068_respiratory.txt",
+  "domain": "respiratory",
+  "format": "txt",
+  "layout": "plain",
+  "patient": {
+    "name": "Parvati Chauhan",
+    "age": 39,
+    "sex": "F",
+    "uhid": "REG556329",
+    "hospital": "Sevashram General Hospital, Patna",
+    "doctor": "Dr. Sunil Chandra (MD Medicine)",
+    "adm": "09/02/2026",
+    "dis": "18/02/2026",
+    "dx": "Acute severe asthma"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Asthalin",
+      "ingredients": [
+        {
+          "generic": "Salbutamol",
+          "strength": "100 mcg"
+        }
+      ],
+      "dose_form": "Inhaler",
+      "route": "Inhalation",
+      "dose_quantity": "2 puffs",
+      "slot_doses": null,
+      "frequency_code": "SOS",
+      "frequency_expanded": "if needed",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "PRN_SOS",
+      "taper_phases": null,
+      "conditional_note": "for breathlessness; max 8 puffs in a day",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Inh. Asthalin 2 puffs p.r.n. (for breathlessness; max 8 puffs in a day)"
+    },
+    {
+      "drug_name_source": "Pan 40",
+      "ingredients": [
+        {
+          "generic": "Pantoprazole",
+          "strength": "40 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "EMPTY_STOMACH",
+      "duration": {
+        "value": 2,
+        "unit": "weeks"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Pan 40 1 tab q.d. on empty stomach x 2 weeks"
+    },
+    {
+      "drug_name_source": "Foracort 200",
+      "ingredients": [
+        {
+          "generic": "Formoterol",
+          "strength": "6 mcg"
+        },
+        {
+          "generic": "Budesonide",
+          "strength": "200 mcg"
+        }
+      ],
+      "dose_form": "Inhaler",
+      "route": "Inhalation",
+      "dose_quantity": "2 puffs",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Inh. Foracort 200 2 puffs b.i.d. long term"
+    },
+    {
+      "drug_name_source": "Human Actrapid",
+      "ingredients": [
+        {
+          "generic": "Regular insulin",
+          "strength": "40 IU/ml"
+        }
+      ],
+      "dose_form": "Injection",
+      "route": "Subcutaneous",
+      "dose_quantity": "6 units",
+      "slot_doses": null,
+      "frequency_code": "TDS",
+      "frequency_expanded": "three times daily",
+      "time_slots_stated": null,
+      "timing": "AC",
+      "duration": null,
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": "only if blood sugar above 200 mg/dl while on steroids",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Inj. Human Actrapid 6 U t.i.d. ½ hr before food (only if blood sugar above 200 mg/dl while on steroids)"
+    },
+    {
+      "drug_name_source": "Augmentin 625",
+      "ingredients": [
+        {
+          "generic": "Amoxicillin",
+          "strength": "500 mg"
+        },
+        {
+          "generic": "Clavulanic acid",
+          "strength": "125 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Augmentin 625 1 tab b.i.d. after food x 5 days"
+    },
+    {
+      "drug_name_source": "Wysolone",
+      "ingredients": [
+        {
+          "generic": "Prednisolone",
+          "strength": "10 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": null,
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 15,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": [
+        {
+          "days": "1-5",
+          "dose": "20 mg",
+          "frequency": "OD"
+        },
+        {
+          "days": "6-10",
+          "dose": "10 mg",
+          "frequency": "OD"
+        },
+        {
+          "days": "11-15",
+          "dose": "5 mg",
+          "frequency": "OD"
+        }
+      ],
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Wysolone 10 mg - 20 mg OD x 5 days, then 10 mg OD x 5 days, then 5 mg OD x 5 days after food, then stop"
+    },
+    {
+      "drug_name_source": "Doxolin 400",
+      "ingredients": [
+        {
+          "generic": "Doxofylline",
+          "strength": "400 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Doxolin 400 1 tab b.i.d. after food long term"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Nebulisation with Duolin Q6H",
+    "O2 via nasal prongs at 2 L/min",
+    "Inj. Piperacillin-Tazobactam 4.5 g IV Q8H"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "fever above 101 F for more than 2 days",
+      "action": "Come to casualty immediately",
+      "source_line": "1. fever above 101 F for more than 2 days"
+    },
+    {
+      "trigger_condition": "breathlessness not relieved by the inhaler",
+      "action": "Come to casualty immediately",
+      "source_line": "2. breathlessness not relieved by the inhaler"
+    },
+    {
+      "trigger_condition": "coughing out blood",
+      "action": "Come to casualty immediately",
+      "source_line": "3. coughing out blood"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Rinse mouth with water after using the inhaler",
+      "numeric_limit": null,
+      "source_line": "- Rinse mouth with water after using the inhaler"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Do breathing exercises 3 times a day",
+      "numeric_limit": "3 times/day",
+      "source_line": "- Do breathing exercises 3 times a day"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "Avoid smoke, dust and cold air",
+      "numeric_limit": null,
+      "source_line": "- Avoid smoke, dust and cold air"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "Stop smoking completely",
+      "numeric_limit": null,
+      "source_line": "- Stop smoking completely"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "after 15 days",
+      "calendar_date": null,
+      "department_or_test": "Pulmonology OPD with PFT",
+      "source_line": "Follow up after 15 days in Pulmonology OPD with PFT."
+    }
+  ],
+  "notation": {
+    "freq_notation": "latin",
+    "caps": false,
+    "show_generic": false
+  }
+}

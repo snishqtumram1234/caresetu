@@ -1,0 +1,52 @@
+{
+    "document_type": "DischargeSummary",
+    "facility": "Vatsalya Hospital, Raipur",
+    "patientDetails": {
+        "name": "Devendra Yadav",
+        "age": 80,
+        "sex": "M",
+        "uhid": "IP441847",
+        "ward": "Medical Ward B",
+        "admitted_on": "18-Jul-2026",
+        "discharged_on": "21-Jul-2026",
+        "consultant": "Dr. Sunil Chandra (MD Medicine)"
+    },
+    "finalDiagnosis": "Type 2 DM with diabetic ketoacidosis (resolved)",
+    "clinicalSummary": "Patient was admitted with high blood sugars (RBS 419 mg/dl) and polyuria. Managed with Inj. Ceftriaxone 1 g IV BD, Inj. Human Actrapid infusion as per sliding scale, Inj. Pantoprazole 40 mg IV OD. Sugars gradually came under control and oral agents were optimised.",
+    "rxOnDischarge": [
+        {
+            "name": "Tab. Glycomet-GP 1",
+            "dose": "1 tablet",
+            "frequency": "OD",
+            "timing": "before food",
+            "duration": "-",
+            "remarks": "-"
+        },
+        {
+            "name": "Inj. Lantus",
+            "dose": "16 units",
+            "frequency": "HS",
+            "timing": "-",
+            "duration": "to continue",
+            "remarks": "-"
+        }
+    ],
+    "redFlags": {
+        "action": "Contact the hospital immediately",
+        "signs": [
+            "blood sugar below 70 mg/dl or sweating, shaking, confusion",
+            "fever, redness or pus from the foot wound",
+            "blood sugar above 300 mg/dl on two readings"
+        ]
+    },
+    "advice": [
+        "Limit rice to 1 small bowl per meal",
+        "Eat small meals at regular times",
+        "Check feet daily for cuts or wounds",
+        "Avoid sugar, sweets, jaggery and fruit juices"
+    ],
+    "nextVisit": [
+        "Endocrinology OPD with FBS, PPBS after 2 weeks",
+        "Diabetology clinic with HbA1c on 04-Aug-2026"
+    ]
+}

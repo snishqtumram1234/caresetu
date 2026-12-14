@@ -1,0 +1,334 @@
+{
+  "doc_id": "CS-0129",
+  "file": "CS-0129_post_op.pdf",
+  "domain": "post_op",
+  "format": "pdf",
+  "layout": "pdf_table",
+  "patient": {
+    "name": "Rekha D'Souza",
+    "age": 52,
+    "sex": "F",
+    "uhid": "MRD994640",
+    "hospital": "Arogya Sadan Hospital, Lucknow",
+    "doctor": "Dr. Vivek Arora (MS, MCh Surgical Gastro)",
+    "adm": "10-Mar-2026",
+    "dis": "15-Mar-2026",
+    "dx": "Lap. inguinal hernia repair (TEP) - left side"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Taxim-O 200",
+      "ingredients": [
+        {
+          "generic": "Cefixime",
+          "strength": "200 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": [
+        "morning",
+        "night"
+      ],
+      "timing": "PC",
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Taxim-O 200 (Cefixime) | 1 tablet | 1-0-1 | after food | x 5D | -"
+    },
+    {
+      "drug_name_source": "Shelcal 500",
+      "ingredients": [
+        {
+          "generic": "Calcium carbonate",
+          "strength": "1250 mg"
+        },
+        {
+          "generic": "Vitamin D3",
+          "strength": "250 IU"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": [
+        "morning"
+      ],
+      "timing": "PC",
+      "duration": {
+        "value": 3,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Shelcal 500 (Calcium carbonate + Vitamin D3) | 1 tablet | 1-0-0 | after food | for 3 months | -"
+    },
+    {
+      "drug_name_source": "Dolo 650",
+      "ingredients": [
+        {
+          "generic": "Paracetamol",
+          "strength": "650 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "SOS",
+      "frequency_expanded": "if needed",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "PRN_SOS",
+      "taper_phases": null,
+      "conditional_note": "for pain or fever; minimum 6 hours gap; max 3 tablets in 24 hours",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Dolo 650 (Paracetamol) | 1 tablet | SOS | - | - | for pain or fever; minimum 6 hours gap; max 3 tablets in 24 hours"
+    },
+    {
+      "drug_name_source": "Wysolone",
+      "ingredients": [
+        {
+          "generic": "Prednisolone",
+          "strength": "10 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": null,
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 19,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": [
+        {
+          "days": "1-7",
+          "dose": "20 mg",
+          "frequency": "OD"
+        },
+        {
+          "days": "8-14",
+          "dose": "10 mg",
+          "frequency": "OD"
+        },
+        {
+          "days": "15-19",
+          "dose": "5 mg",
+          "frequency": "OD"
+        }
+      ],
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Wysolone 10mg (Prednisolone) | Day 1-7: 20 mg; Day 8-14: 10 mg; Day 15-19: 5 mg | OD | after food | 19 days | tapering dose, then stop"
+    },
+    {
+      "drug_name_source": "Duphalac",
+      "ingredients": [
+        {
+          "generic": "Lactulose",
+          "strength": "10 g/15 ml"
+        }
+      ],
+      "dose_form": "Syrup",
+      "route": "Oral",
+      "dose_quantity": "15 ml",
+      "slot_doses": null,
+      "frequency_code": "HS",
+      "frequency_expanded": "at bedtime",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": "for constipation",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Syp. Duphalac (Lactulose) | 15 ml | HS | - | x 5D | for constipation"
+    },
+    {
+      "drug_name_source": "Ultracet",
+      "ingredients": [
+        {
+          "generic": "Tramadol",
+          "strength": "37.5 mg"
+        },
+        {
+          "generic": "Paracetamol",
+          "strength": "325 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": [
+        "morning",
+        "night"
+      ],
+      "timing": "PC",
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Ultracet (Tramadol + Paracetamol) | 1 tablet | 1-0-1 | after food | x 5D | -"
+    },
+    {
+      "drug_name_source": "Pan 40",
+      "ingredients": [
+        {
+          "generic": "Pantoprazole",
+          "strength": "40 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": [
+        "morning"
+      ],
+      "timing": "EMPTY_STOMACH",
+      "duration": {
+        "value": 7,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Pan 40 (Pantoprazole) | 1 tablet | 1-0-0 | on empty stomach | x 7D | -"
+    },
+    {
+      "drug_name_source": "Voveran 50",
+      "ingredients": [
+        {
+          "generic": "Diclofenac",
+          "strength": "50 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": null,
+      "slot_doses": null,
+      "frequency_code": null,
+      "frequency_expanded": null,
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "STOP",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Voveran 50 (Diclofenac) | - | - | - | - | STOPPED"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Cefuroxime 1.5 g IV BD",
+    "Inj. Paracetamol 1 g IV Q8H"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "pain or swelling in the calf",
+      "action": "Come to casualty immediately",
+      "source_line": "pain or swelling in the calf"
+    },
+    {
+      "trigger_condition": "redness, swelling or discharge from the wound",
+      "action": "Come to casualty immediately",
+      "source_line": "redness, swelling or discharge from the wound"
+    },
+    {
+      "trigger_condition": "fever above 100.4 F",
+      "action": "Come to casualty immediately",
+      "source_line": "fever above 100.4 F"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Walk inside the house every 2 hours",
+      "numeric_limit": null,
+      "source_line": "Walk inside the house every 2 hours"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "Do not take bath until stitches are removed",
+      "numeric_limit": null,
+      "source_line": "Do not take bath until stitches are removed"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "No heavy lifting (more than 5 kg) for 6 weeks",
+      "numeric_limit": "5 kg / 6 weeks",
+      "source_line": "No heavy lifting (more than 5 kg) for 6 weeks"
+    },
+    {
+      "category": "DIET",
+      "polarity": "DO",
+      "instruction": "Soft diet for 3 days, then normal diet",
+      "numeric_limit": "3 days",
+      "source_line": "Soft diet for 3 days, then normal diet"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "on 20-Mar-2026",
+      "calendar_date": "2026-03-20",
+      "department_or_test": "Orthopaedics OPD with X-ray",
+      "source_line": "Orthopaedics OPD with X-ray on 20-Mar-2026"
+    },
+    {
+      "when_text": "on 22-Mar-2026",
+      "calendar_date": "2026-03-22",
+      "department_or_test": "Surgery OPD with wound check",
+      "source_line": "Surgery OPD with wound check on 22-Mar-2026"
+    }
+  ],
+  "notation": {
+    "freq_notation": "dash",
+    "caps": false,
+    "show_generic": true
+  }
+}

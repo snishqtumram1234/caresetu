@@ -1,0 +1,149 @@
+{
+  "doc_id": "CS-0071",
+  "file": "CS-0071_diabetes.pdf",
+  "domain": "diabetes",
+  "format": "pdf",
+  "layout": "pdf_table",
+  "patient": {
+    "name": "Ganesh Joshi",
+    "age": 61,
+    "sex": "M",
+    "uhid": "REG310416",
+    "hospital": "Vatsalya Hospital, Raipur",
+    "doctor": "Dr. Meera Kapoor (MD, DM Endocrinology)",
+    "adm": "June 22, 2026",
+    "dis": "June 26, 2026",
+    "dx": "Type 2 DM with diabetic ketoacidosis (resolved)"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Human Actrapid",
+      "ingredients": [
+        {
+          "generic": "Regular insulin",
+          "strength": "40 IU/ml"
+        }
+      ],
+      "dose_form": "Injection",
+      "route": "Subcutaneous",
+      "dose_quantity": "8 units",
+      "slot_doses": null,
+      "frequency_code": "TDS",
+      "frequency_expanded": "three times daily",
+      "time_slots_stated": null,
+      "timing": "AC",
+      "duration": {
+        "value": 2,
+        "unit": "weeks"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Inj. Human Actrapid (Regular insulin) | 8 U | t.i.d. | before food | x 2 weeks | -"
+    },
+    {
+      "drug_name_source": "Glycomet",
+      "ingredients": [
+        {
+          "generic": "Metformin",
+          "strength": "500 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 1,
+        "unit": "month"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Glycomet 500mg (Metformin) | 1 tab | b.i.d. | after food | x 1 month | -"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Human Actrapid infusion as per sliding scale",
+    "IV fluids NS 100 ml/hr"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "blood sugar below 70 mg/dl or sweating, shaking, confusion",
+      "action": "Report to the emergency department at once",
+      "source_line": "blood sugar below 70 mg/dl or sweating, shaking, confusion"
+    },
+    {
+      "trigger_condition": "fever, redness or pus from the foot wound",
+      "action": "Report to the emergency department at once",
+      "source_line": "fever, redness or pus from the foot wound"
+    },
+    {
+      "trigger_condition": "blood sugar above 300 mg/dl on two readings",
+      "action": "Report to the emergency department at once",
+      "source_line": "blood sugar above 300 mg/dl on two readings"
+    },
+    {
+      "trigger_condition": "vomiting, abdominal pain or fast breathing",
+      "action": "Report to the emergency department at once",
+      "source_line": "vomiting, abdominal pain or fast breathing"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Walk for 30 minutes daily",
+      "numeric_limit": "30 minutes/day",
+      "source_line": "Walk for 30 minutes daily"
+    },
+    {
+      "category": "DIET",
+      "polarity": "LIMIT",
+      "instruction": "Limit rice to 1 small bowl per meal",
+      "numeric_limit": "1 bowl/meal",
+      "source_line": "Limit rice to 1 small bowl per meal"
+    },
+    {
+      "category": "DIET",
+      "polarity": "AVOID",
+      "instruction": "Avoid sugar, sweets, jaggery and fruit juices",
+      "numeric_limit": null,
+      "source_line": "Avoid sugar, sweets, jaggery and fruit juices"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Check feet daily for cuts or wounds",
+      "numeric_limit": null,
+      "source_line": "Check feet daily for cuts or wounds"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "after 5 days",
+      "calendar_date": null,
+      "department_or_test": "Endocrinology OPD with FBS, PPBS",
+      "source_line": "Endocrinology OPD with FBS, PPBS after 5 days"
+    },
+    {
+      "when_text": "on July 06, 2026",
+      "calendar_date": "2026-07-06",
+      "department_or_test": "Diabetology clinic with HbA1c",
+      "source_line": "Diabetology clinic with HbA1c on July 06, 2026"
+    }
+  ],
+  "notation": {
+    "freq_notation": "latin",
+    "caps": false,
+    "show_generic": true
+  }
+}

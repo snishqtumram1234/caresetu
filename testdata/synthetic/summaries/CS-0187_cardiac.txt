@@ -1,0 +1,54 @@
+AASTHA WOMEN & CHILD HOSPITAL, BHOPAL
+DISCHARGE SUMMARY
+
+IDENTIFICATION
+==============
+Name: Dinesh Ansari
+Age/Sex: 67/M
+UHID: UH628168
+Ward: Cardiac Ward 2
+Date of admission: April 11, 2026
+Date of discharge: April 16, 2026
+Consultant: Dr. Ritu Malhotra (DM Cardiology)
+
+DIAGNOSIS AT DISCHARGE
+======================
+Heart failure with reduced ejection fraction (EF 30%)
+
+HOSPITAL COURSE
+===============
+Patient presented with breathlessness and swelling of both legs. 2D Echo showed reduced EF.
+Treated with Inj. Heparin 5000 IU IV bolus, Inj. Morphine 2 mg IV stat, Inj. Tenecteplase 40
+mg IV. Diuresed well and was shifted to oral medicines.
+
+ADVICE ON DISCHARGE - MEDICINES
+===============================
+1. Tab. Atorva 40 (Atorvastatin) 1 tab HS long term
+2. Tab. Met XL 25 (Metoprolol succinate) 1 tab OD long term
+3. Tab. Ecosprin 75 (Aspirin) 1 tab OD after meals long term
+4. Tab. Cardace 2.5 (Ramipril) 1 tab OD long term
+5. Tab. Sorbitrate 5 (Isosorbide dinitrate) 1 tab SOS (for chest pain; keep under the tongue; may repeat after 5 minutes, max 3 tablets; if pain continues go to emergency)
+6. Tab. Clopilet 75 (Clopidogrel) 1 tab OD after meals x 1 year
+7. Tab. Lasix 40 (Furosemide) 1 tab OD x 7 days (morning dose; skip if feeling dizzy)
+8. Tab. Pan 40 (Pantoprazole) 1 tab OD on empty stomach x 1 month
+
+STOP THE FOLLOWING
+==================
+1. Hold Tab. Acitrom 2 (Acenocoumarol) until INR report is reviewed
+
+DANGER SIGNS - REPORT TO EMERGENCY
+==================================
+Contact the hospital immediately if you have: fainting or giddiness; breathlessness at rest or while lying flat; chest pain lasting more than 10 minutes.
+
+DO'S AND DON'TS
+===============
+- Stop smoking completely
+- No driving for 2 weeks
+- Fluid restriction 1.5 litres per day
+
+REVIEW
+======
+Review in Cardiology OPD with Lipid profile on April 23, 2026.
+
+Doctor's signature & seal
+Dr. Ritu Malhotra (DM Cardiology)

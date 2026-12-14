@@ -1,0 +1,49 @@
+Kaveri Valley Hospital, Mysuru
+DISCHARGE SUMMARY
+
+PATIENT DETAILS:
+Name: Mohan Iyer
+Age/Sex: 29/M
+UHID: UH404824
+Ward: Private Room 340
+Date of admission: 11 Feb 2026
+Date of discharge: 20 Feb 2026
+Consultant: Dr. Kavya Shetty (DM Endocrinology)
+
+Dx:
+Type 2 diabetes mellitus with diabetic foot ulcer (left great toe)
+
+Brief clinical summary:
+Patient was admitted with a non-healing ulcer over the left great toe and high sugars (RBS
+525 mg/dl). Wound debridement was done. Received Inj. Human Actrapid infusion as per sliding
+scale, Inj. Ceftriaxone 1 g IV BD. Wound is healthy at discharge.
+
+Medications on discharge:
+1. Tab. Jardiance 10 1 tab OD for 3 months
+2. Inj. Human Mixtard 30/70 16 units before breakfast and 8 units before dinner BID ½ hr before food till further advice
+3. Tab. Taxim-O 200 1 tab BID after food x 7D
+4. Tab. Glycomet 500 mg 1 tab BID after food till further advice
+
+Discontinued medications:
+1. Do not take Tab. Amaryl 2 anymore
+2. Hold Tab. Galvus 50 until next review
+
+When to come back urgently:
+Report to the emergency department at once if any of the following:
+1. blood sugar above 300 mg/dl on two readings
+2. fever, redness or pus from the foot wound
+3. drowsiness or unconsciousness
+4. vomiting, abdominal pain or fast breathing
+5. blood sugar below 70 mg/dl or sweating, shaking, confusion
+
+Lifestyle advice:
+- Limit rice to 1 small bowl per meal
+- Check feet daily for cuts or wounds
+- Avoid sugar, sweets, jaggery and fruit juices
+
+Revisit:
+Review in Diabetology clinic with HbA1c after 14 days.
+Review in Endocrinology OPD with FBS, PPBS after 10 days.
+
+Signature of consultant
+Dr. Kavya Shetty (DM Endocrinology)

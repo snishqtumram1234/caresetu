@@ -1,0 +1,48 @@
+Aastha Women & Child Hospital, Bhopal
+DISCHARGE SUMMARY
+
+[Pt. details]
+Name: Shabnam Naidu
+Age/Sex: 52/F
+UHID: MRD210553
+Ward: Private Room 190
+Date of admission: 2026-02-24
+Date of discharge: 2026-03-05
+Consultant: Dr. Faisal Ahmed (MD Pulmonary Medicine)
+
+[DIAGNOSIS]
+Acute exacerbation of bronchial asthma with LRTI
+
+[HOSPITAL COURSE]
+Patient came with breathlessness and cough with expectoration for 5 days. SpO2 at admission
+was 91% on room air. Treated with Inj. Hydrocortisone 100 mg IV Q8H, Inj. Methylprednisolone
+40 mg IV BD, Inj. Piperacillin-Tazobactam 4.5 g IV Q8H. Symptoms improved and patient was
+weaned off oxygen.
+
+[TREATMENT ADVISED]
+Rx 1: Inh. Foracort 200 (Formoterol + Budesonide) 2 puffs twice daily to continue (rinse mouth after use)
+Rx 2: Tab. Montair LC (Montelukast + Levocetirizine) 1 tab at bedtime x 30 days
+Rx 3: Tab. Doxolin 400 (Doxofylline) 1 tab twice daily PC to continue
+Rx 4: Tab. Wysolone 10mg (Prednisolone) - 3 tablets OD x 3 days, then 2 tablets OD x 5 days, then 1 tablet OD x 5 days, then stop
+Rx 5: Inh. Asthalin (Salbutamol) 2 puffs if needed (for breathlessness; max 8 puffs in a day)
+Rx 6: Tab. Pan 40 (Pantoprazole) 1 tab once daily on empty stomach x 2 weeks
+Rx 7: Tab. Azee 500 (Azithromycin) 1 tab once daily x 3 days
+Rx 8: Neb. Duolin Respules (Levosalbutamol + Ipratropium) 1 respule four times daily x 5 days (via nebuliser)
+
+[WARNING SIGNS]
+Contact the hospital immediately if any of the following:
+1. fever above 101 F for more than 2 days
+2. drowsiness or confusion
+3. coughing out blood
+4. lips or fingertips turning blue
+5. breathlessness not relieved by the inhaler
+
+[DIET AND ACTIVITY]
+Activity: Avoid smoke, dust and cold air
+Activity: Stop smoking completely
+
+[Follow-up appointment]
+Review in Pulmonology OPD with PFT on 2026-03-19.
+
+(Sd/-) Treating doctor
+Dr. Faisal Ahmed (MD Pulmonary Medicine)

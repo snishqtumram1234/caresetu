@@ -1,0 +1,48 @@
+Arogya Sadan Hospital, Lucknow
+DISCHARGE SUMMARY
+
+Patient Information:
+Name: Manoj Parmar
+Age/Sex: 46/M
+UHID: IP163821
+Ward: Chest Ward
+Date of admission: 16 Jul 2026
+Date of discharge: 22 Jul 2026
+Consultant: Dr. Faisal Ahmed (MD Pulmonary Medicine)
+
+Provisional / Final Diagnosis:
+Acute exacerbation of COPD
+
+Treatment given:
+Patient came with breathlessness and cough with expectoration for 4 days. SpO2 at admission
+was 87% on room air. Treated with Inj. Piperacillin-Tazobactam 4.5 g IV Q8H, Nebulisation
+with Duolin Q6H. Symptoms improved and patient was weaned off oxygen.
+
+Advice on discharge - medicines:
++-----------------------------------------------------------+----------------------------------------------------------------------------------+-----------+------------------+-------------+------------------------------------------+
+| Medicine                                                  | Dose                                                                             | Frequency | Timing           | Duration    | Remarks                                  |
++-----------------------------------------------------------+----------------------------------------------------------------------------------+-----------+------------------+-------------+------------------------------------------+
+| Tab. Montair LC (Montelukast + Levocetirizine)            | 1 tab                                                                            | HS        | -                | for 14 days | -                                        |
+| Inh. Foracort 200 (Formoterol + Budesonide)               | 2 puffs                                                                          | BD        | -                | continue    | rinse mouth after use                    |
+| Syp. Ascoril LS (Ambroxol + Levosalbutamol + Guaifenesin) | 10 ml                                                                            | TDS       | -                | for 5 days  | -                                        |
+| Tab. Azee 500 (Azithromycin)                              | 1 tab                                                                            | OD        | -                | for 3 days  | -                                        |
+| Tab. Wysolone 10mg (Prednisolone)                         | Day 1-5: 4 tablets; Day 6-8: 3 tablets; Day 9-13: 2 tablets; Day 14-18: 1 tablet | OD        | -                | 18 days     | tapering dose, then stop                 |
+| Tab. Pan 40 (Pantoprazole)                                | 1 tab                                                                            | OD        | on empty stomach | for 2 weeks | -                                        |
+| Neb. Duolin Respules (Levosalbutamol + Ipratropium)       | 1 respule                                                                        | TDS       | -                | for 5 days  | via nebuliser                            |
+| Inh. Asthalin (Salbutamol)                                | 2 puffs                                                                          | SOS       | -                | -           | for breathlessness; max 8 puffs in a day |
++-----------------------------------------------------------+----------------------------------------------------------------------------------+-----------+------------------+-------------+------------------------------------------+
+
+RED FLAGS:
+Report to the emergency department at once if you have: coughing out blood; lips or fingertips turning blue; breathlessness not relieved by the inhaler.
+
+DIET AND ACTIVITY:
+- Stop smoking completely
+- Rinse mouth with water after using the inhaler
+- Avoid smoke, dust and cold air
+
+Next visit:
+Follow up on 01 Aug 2026 in Pulmonology OPD with PFT.
+Revisit on 27 Jul 2026 - Pulmonology OPD.
+
+Signature of consultant
+Dr. Faisal Ahmed (MD Pulmonary Medicine)

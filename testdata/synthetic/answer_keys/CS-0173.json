@@ -1,0 +1,268 @@
+{
+  "doc_id": "CS-0173",
+  "file": "CS-0173_respiratory.txt",
+  "domain": "respiratory",
+  "format": "txt",
+  "layout": "loose",
+  "patient": {
+    "name": "Manoj Das",
+    "age": 36,
+    "sex": "M",
+    "uhid": "IP621282",
+    "hospital": "Nirmal Hospital & Research Centre, Surat",
+    "doctor": "Dr. Anjali Deshpande (MD Respiratory Medicine)",
+    "adm": "July 20, 2026",
+    "dis": "July 22, 2026",
+    "dx": "Acute severe asthma"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Doxolin 400",
+      "ingredients": [
+        {
+          "generic": "Doxofylline",
+          "strength": "400 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Doxolin 400 1 tab BD after food to continue"
+    },
+    {
+      "drug_name_source": "Montair LC",
+      "ingredients": [
+        {
+          "generic": "Montelukast",
+          "strength": "10 mg"
+        },
+        {
+          "generic": "Levocetirizine",
+          "strength": "5 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "HS",
+      "frequency_expanded": "at bedtime",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 30,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Montair LC 1 tab HS x 30 days"
+    },
+    {
+      "drug_name_source": "Wysolone",
+      "ingredients": [
+        {
+          "generic": "Prednisolone",
+          "strength": "10 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": null,
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 20,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": [
+        {
+          "days": "1-3",
+          "dose": "40 mg",
+          "frequency": "OD"
+        },
+        {
+          "days": "4-10",
+          "dose": "30 mg",
+          "frequency": "OD"
+        },
+        {
+          "days": "11-15",
+          "dose": "20 mg",
+          "frequency": "OD"
+        },
+        {
+          "days": "16-20",
+          "dose": "10 mg",
+          "frequency": "OD"
+        }
+      ],
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Wysolone 10 mg - 40 mg OD x 3 days, then 30 mg OD x 7 days, then 20 mg OD x 5 days, then 10 mg OD x 5 days, then stop"
+    },
+    {
+      "drug_name_source": "Augmentin 625",
+      "ingredients": [
+        {
+          "generic": "Amoxicillin",
+          "strength": "500 mg"
+        },
+        {
+          "generic": "Clavulanic acid",
+          "strength": "125 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Augmentin 625 1 tab BD after food x 5 days"
+    },
+    {
+      "drug_name_source": "Foracort 200",
+      "ingredients": [
+        {
+          "generic": "Formoterol",
+          "strength": "6 mcg"
+        },
+        {
+          "generic": "Budesonide",
+          "strength": "200 mcg"
+        }
+      ],
+      "dose_form": "Inhaler",
+      "route": "Inhalation",
+      "dose_quantity": "2 puffs",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Inh. Foracort 200 2 puffs BD to continue"
+    },
+    {
+      "drug_name_source": "Asthalin",
+      "ingredients": [
+        {
+          "generic": "Salbutamol",
+          "strength": "100 mcg"
+        }
+      ],
+      "dose_form": "Inhaler",
+      "route": "Inhalation",
+      "dose_quantity": "2 puffs",
+      "slot_doses": null,
+      "frequency_code": "SOS",
+      "frequency_expanded": "if needed",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "PRN_SOS",
+      "taper_phases": null,
+      "conditional_note": "for breathlessness; max 8 puffs in a day",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Inh. Asthalin 2 puffs SOS (for breathlessness; max 8 puffs in a day)"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Piperacillin-Tazobactam 4.5 g IV Q8H",
+    "Inj. Methylprednisolone 40 mg IV BD"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "breathlessness not relieved by the inhaler",
+      "action": "Report to the emergency department at once",
+      "source_line": "* Breathlessness not relieved by the inhaler - report to the emergency department at once"
+    },
+    {
+      "trigger_condition": "lips or fingertips turning blue",
+      "action": "Report to the emergency department at once",
+      "source_line": "* Lips or fingertips turning blue - report to the emergency department at once"
+    },
+    {
+      "trigger_condition": "fever above 101 F for more than 2 days",
+      "action": "Report to the emergency department at once",
+      "source_line": "* Fever above 101 F for more than 2 days - report to the emergency department at once"
+    },
+    {
+      "trigger_condition": "coughing out blood",
+      "action": "Report to the emergency department at once",
+      "source_line": "* Coughing out blood - report to the emergency department at once"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "DIET",
+      "polarity": "DO",
+      "instruction": "Drink warm fluids",
+      "numeric_limit": null,
+      "source_line": "- Drink warm fluids"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "Stop smoking completely",
+      "numeric_limit": null,
+      "source_line": "- Stop smoking completely"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Do breathing exercises 3 times a day",
+      "numeric_limit": "3 times/day",
+      "source_line": "- Do breathing exercises 3 times a day"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "on August 05, 2026",
+      "calendar_date": "2026-08-05",
+      "department_or_test": "Chest medicine OPD with Chest X-ray",
+      "source_line": "Visit Chest medicine OPD with Chest X-ray on August 05, 2026."
+    }
+  ],
+  "notation": {
+    "freq_notation": "code",
+    "caps": false,
+    "show_generic": false
+  }
+}

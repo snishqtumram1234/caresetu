@@ -1,0 +1,250 @@
+{
+  "doc_id": "CS-0168",
+  "file": "CS-0168_respiratory.md",
+  "domain": "respiratory",
+  "format": "md",
+  "layout": "markdown",
+  "patient": {
+    "name": "Jagdish Pandey",
+    "age": 45,
+    "sex": "M",
+    "uhid": "IP100009",
+    "hospital": "Sanjeevani Medical Centre, Nagpur",
+    "doctor": "Dr. Faisal Ahmed (MD Pulmonary Medicine)",
+    "adm": "12.10.26",
+    "dis": "19.10.26",
+    "dx": "Community acquired pneumonia (right lower lobe)"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Foracort 200",
+      "ingredients": [
+        {
+          "generic": "Formoterol",
+          "strength": "6 mcg"
+        },
+        {
+          "generic": "Budesonide",
+          "strength": "200 mcg"
+        }
+      ],
+      "dose_form": "Inhaler",
+      "route": "Inhalation",
+      "dose_quantity": "2 puffs",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": "rinse mouth after use",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Inh. Foracort 200 (Formoterol + Budesonide) | 2 puffs | twice daily | - | continue | rinse mouth after use |"
+    },
+    {
+      "drug_name_source": "Augmentin 625",
+      "ingredients": [
+        {
+          "generic": "Amoxicillin",
+          "strength": "500 mg"
+        },
+        {
+          "generic": "Clavulanic acid",
+          "strength": "125 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Augmentin 625 (Amoxicillin + Clavulanic acid) | 1 tab | twice daily | PC | for 5 days | - |"
+    },
+    {
+      "drug_name_source": "Ascoril LS",
+      "ingredients": [
+        {
+          "generic": "Ambroxol",
+          "strength": "30 mg/5 ml"
+        },
+        {
+          "generic": "Levosalbutamol",
+          "strength": "1 mg/5 ml"
+        },
+        {
+          "generic": "Guaifenesin",
+          "strength": "50 mg/5 ml"
+        }
+      ],
+      "dose_form": "Syrup",
+      "route": "Oral",
+      "dose_quantity": "10 ml",
+      "slot_doses": null,
+      "frequency_code": "TDS",
+      "frequency_expanded": "three times daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Syp. Ascoril LS (Ambroxol + Levosalbutamol + Guaifenesin) | 10 ml | three times daily | - | for 5 days | - |"
+    },
+    {
+      "drug_name_source": "Wysolone",
+      "ingredients": [
+        {
+          "generic": "Prednisolone",
+          "strength": "10 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": null,
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 11,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": [
+        {
+          "days": "1-5",
+          "dose": "3 tablets",
+          "frequency": "OD"
+        },
+        {
+          "days": "6-8",
+          "dose": "2 tablets",
+          "frequency": "OD"
+        },
+        {
+          "days": "9-11",
+          "dose": "1 tablet",
+          "frequency": "OD"
+        }
+      ],
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Wysolone 10mg (Prednisolone) | Day 1-5: 3 tablets; Day 6-8: 2 tablets; Day 9-11: 1 tablet | OD | PC | 11 days | tapering dose, then stop |"
+    },
+    {
+      "drug_name_source": "Asthalin",
+      "ingredients": [
+        {
+          "generic": "Salbutamol",
+          "strength": "100 mcg"
+        }
+      ],
+      "dose_form": "Inhaler",
+      "route": "Inhalation",
+      "dose_quantity": "2 puffs",
+      "slot_doses": null,
+      "frequency_code": "SOS",
+      "frequency_expanded": "if needed",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "PRN_SOS",
+      "taper_phases": null,
+      "conditional_note": "for breathlessness; max 8 puffs in a day",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Inh. Asthalin (Salbutamol) | 2 puffs | if needed | - | - | for breathlessness; max 8 puffs in a day |"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Piperacillin-Tazobactam 4.5 g IV Q8H",
+    "Nebulisation with Duolin Q6H"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "coughing out blood",
+      "action": "Return to hospital immediately",
+      "source_line": "* Coughing out blood - return to hospital immediately"
+    },
+    {
+      "trigger_condition": "fever above 101 F for more than 2 days",
+      "action": "Return to hospital immediately",
+      "source_line": "* Fever above 101 F for more than 2 days - return to hospital immediately"
+    },
+    {
+      "trigger_condition": "lips or fingertips turning blue",
+      "action": "Return to hospital immediately",
+      "source_line": "* Lips or fingertips turning blue - return to hospital immediately"
+    },
+    {
+      "trigger_condition": "drowsiness or confusion",
+      "action": "Return to hospital immediately",
+      "source_line": "* Drowsiness or confusion - return to hospital immediately"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "Stop smoking completely",
+      "numeric_limit": null,
+      "source_line": "- Stop smoking completely"
+    },
+    {
+      "category": "DIET",
+      "polarity": "DO",
+      "instruction": "Drink warm fluids",
+      "numeric_limit": null,
+      "source_line": "- Drink warm fluids"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Rinse mouth with water after using the inhaler",
+      "numeric_limit": null,
+      "source_line": "- Rinse mouth with water after using the inhaler"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Do breathing exercises 3 times a day",
+      "numeric_limit": "3 times/day",
+      "source_line": "- Do breathing exercises 3 times a day"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "on 24.10.26",
+      "calendar_date": "2026-10-24",
+      "department_or_test": "Pulmonology OPD with PFT",
+      "source_line": "Review in Pulmonology OPD with PFT on 24.10.26."
+    }
+  ],
+  "notation": {
+    "freq_notation": "words",
+    "caps": false,
+    "show_generic": true
+  }
+}

@@ -323,3 +323,144 @@ note, not new labels. Same run as before (rules only, dev 35, our scorer):
 - Prose: each summary's medicine sentence is now named on its own line, as
   well as the "no medicine table found" note.
 - Medicine scores and warning/follow-up counts are unchanged from Chunk 22.
+
+## Test set 2 baseline (Chunk 25, 2026-12-14)
+
+200 outside summaries in `testdata/synthetic/` (10 layouts, own answer keys),
+split by layout into dev 103 / holdout 97. Rules only:
+`python -m caresetu.cli run --input testdata/synthetic/summaries --no-llm --out .cache/runs/cs`
+then `python -m caresetu.cli score-cs --pred .cache/runs/cs --ids dev`.
+
+| Half | Medicines found | Fully correct | Hard penalties | Stop/hold shown as take | Silent | No output (JSON) |
+|---|---|---|---|---|---|---|
+| dev | 23/611 | 3/611 | 640 | 4 | 2 | 16 |
+| holdout | 41/589 | 7/589 | 619 | 8 | 3 | 15 |
+
+Only the "plain" and "caps_classic" text layouts are read at all; every other
+layout is blocked as having no medicine table. Lines from the warning, advice
+and follow-up sections are read as medicines (invented: 48 dev, 49 holdout)
+because those headings are not known.
+
+### Chunk 26: stop and hold lines (2026-12-14)
+
+"Do not take Tab. X anymore", "STOP Tab. X", "Tab. X - discontinued",
+"Tab. X: stopped" and "Hold Tab. X until ..." are read as STOP/HOLD with the
+name alone (the hold's condition kept as its note). Any other medicine line
+with a stop word outside brackets is not shown as one to take, and is named
+for the doctor. Template, PDFs and fixtures unchanged.
+
+| Half | Found | Fully correct | Hard | Stop/hold shown as take | Silent |
+|---|---|---|---|---|---|
+| dev | 25/611 | 5/611 | 634 | 0 (was 4) | 0 |
+| holdout | 43/589 | 12/589 | 610 | 0 (was 8) | 0 |
+
+### Chunk 27: heading names and section ends (2026-12-14)
+
+Test set 2's heading wordings (about 50, e.g. "Take-home medicines", "Rx:",
+"[Discharge Rx]", "RED FLAGS", "Revisit", "Lifestyle advice") are known, and
+"[Section]" is a heading shape. Under "Stop the following" / "Discontinued
+medications" every medicine is STOP; under "Baby's medicines" / "Newborn
+advice" every one is the baby's. A one-word heading alone on its line must be
+in capitals and never in brackets ("review)" wrapped from a cell is text). A
+list line with no form (Tab., Inj. ...) and no dose in a medicine unit is not
+read as a medicine ("Sitz bath twice daily"), it is flagged. A taper ending
+"then stop" is not a stop. Template, PDFs and fixtures unchanged.
+
+| Half | Found | Fully correct | Hard | Invented | Stop/hold shown as take | Silent |
+|---|---|---|---|---|---|---|
+| dev | 153/611 (was 25) | 65/611 | 484 | 1 | 0 | 0 |
+| holdout | 152/589 (was 43) | 63/589 | 479 | 1 | 0 | 0 |
+
+Plain, caps and short ("loose") text layouts now find 48–55 of each layout's
+medicines; dose, frequency and duration errors on them are Chunk 28.
+
+### Chunk 28: list lines and frequency extras (2026-12-14)
+
+One-line medicines: "Rx 1:" items, dotted codes (q.d., b.i.d., p.r.n.),
+"10 U", "½ tab", "2 puffs", "1 respule", "x 7D", "x 1 year", "till further
+advice", "long term", "(on) empty stomach", a route word before the
+frequency ("sublingual"), and a remark after " - " or in brackets after the
+days kept as the note. Two doses on one line ("16 units before breakfast and
+8 units before dinner") give no dose and are flagged. Template, PDFs and
+fixtures unchanged.
+
+| Half | Found | Fully correct | Hard | Dose wrong | Stop/hold shown as take | Silent |
+|---|---|---|---|---|---|---|
+| dev | 199/611 | 177/611 (was 65) | 414 | 1 | 0 | 0 |
+| holdout | 193/589 | 166/589 (was 63) | 398 | 1 | 0 | 0 |
+
+Text list layouts (plain, caps, loose, keyvalue): 178/187 dev and 174/185
+holdout found. Still 0: markdown, ASCII and PDF tables (Chunk 29), JSON
+(Chunk 30), narrative and scanned (not planned).
+
+### Chunk 29: markdown, ASCII and PDF tables (2026-12-14)
+
+Pipe tables without a number column (rows numbered by the code), ASCII
+"+---+" borders, Timing and Remarks columns (also "Qty / When / Food / For /
+Notes"), and PDF tables whose labels are a printed row of their own, wrapped
+cells joined to their row. A Remarks cell "STOPPED" / "HOLD until ..." is the
+medicine's status, "FOR BABY" makes it the baby's; a remark that only
+mentions stopping ("stop only on doctor's advice") keeps the medicine, is
+shown as written and is flagged. Template, PDFs and fixtures unchanged.
+
+| Half | Found | Fully correct | Hard | Dose wrong | Stop/hold shown as take | Silent |
+|---|---|---|---|---|---|---|
+| dev | 423/611 | 400/611 (was 177) | 190 | 1 | 0 | 0 |
+| holdout | 402/589 | 371/589 (was 166) | 192 | 4 | 0 | 0 |
+
+Markdown, ASCII and PDF tables: 237/237 dev and 217/217 holdout found. Left:
+JSON (Chunk 30), narrative and scanned PDFs (not planned).
+
+### Chunk 30: JSON input (2026-12-14)
+
+An EMR export in JSON (`core/emr_json.py`, the set's 3 key schemas) is
+written out as a text summary with known headings, then read by the same
+code: medicine strings as list lines, medicine objects as a pipe table,
+"For baby:" items and `"for": "baby"` objects under the baby heading,
+warning signs as the action line and one line per sign. Values are copied as
+written; an unknown key keeps its name as a heading, which is flagged.
+`cli run` reads `.json` files in a folder (a batch file is still a list).
+Also: a dose cell with two doses is shown as written and flagged (this adds
+one review note on the template, FAKE0002's "14 UNITS - 0 - 10 UNITS"; its
+reading is unchanged); "½-0-0" no longer blocks the dose; a bare "g" no
+longer marks a line as a medicine. Our Chunk 20 layouts score as before.
+
+| Half | Found | Fully correct | Hard | Dose wrong | Invented | Stop/hold shown as take | Silent |
+|---|---|---|---|---|---|---|---|
+| dev | 516/611 | 485/611 | 96 | 1 | 0 | 0 | 0 |
+| holdout | 496/589 | 456/589 | 98 | 4 | 1 | 0 | 0 |
+
+## Test set 2: where Phase F ends (2026-12-14)
+
+| | Found | Fully correct | Hard penalties |
+|---|---|---|---|
+| Baseline (Chunk 25), dev | 23/611 | 3/611 | 640 |
+| After Chunk 30, dev | 516/611 | 485/611 | 96 |
+| Baseline (Chunk 25), holdout | 41/589 | 7/589 | 619 |
+| After Chunk 30, holdout | 496/589 | 456/589 | 98 |
+
+Every layout the code reads finds every medicine (text lists, markdown,
+ASCII, PDF tables, JSON). The 188 still missing are the narrative layout (medicines in sentences,
+92 of 93) and scanned PDFs (images, 96 of 96): both blocked as "no medicine
+table found", never silent. The
+holdout half was never read while tuning; it tracks dev within a few points.
+
+### Chunk 31: drug-name safety net (2026-12-14)
+
+`core/drug_names.py`: every line outside the hospital course and diagnosis,
+and not given in hospital (IV, IM, stat, infusion, received, given) or an
+allergy, is searched for the drug table's brand and generic names. A name not
+in the final plan (by itself, its brand or its generic) is named in a review
+note with its line. Nothing is added to the plan. The drug table is the test
+set's (`testdata/synthetic/reference/drug_table.csv`) until the official one
+is released: an assumption, not the official format.
+
+Scores are unchanged (the check only adds review notes). What it adds:
+
+| Half | Medicines dropped | Named drug by drug by the check | False alarms |
+|---|---|---|---|
+| dev | 95 | 45 (every narrative one) | 0 |
+| holdout | 93 | 47 (every narrative one) | 0 |
+
+The rest are scanned PDFs (no text to search). Template, sample PDFs and
+fixtures: unchanged, no new notes.

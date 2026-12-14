@@ -1,0 +1,58 @@
+{
+  "document_type": "discharge_summary",
+  "facility": "Lotus Superspeciality Hospital, Jaipur",
+  "patient": {
+    "name": "Farida Menon",
+    "age": 34,
+    "sex": "F",
+    "uhid": "REG111230",
+    "ward": "MICU",
+    "admitted_on": "21 Mar 2026",
+    "discharged_on": "29 Mar 2026",
+    "consultant": "Dr. Kavya Shetty (DM Endocrinology)"
+  },
+  "diagnosis": "Newly detected Type 2 DM with hypertension",
+  "hospital_course": "Patient was admitted with high blood sugars (RBS 422 mg/dl) and polyuria. Managed with Inj. Ceftriaxone 1 g IV BD, Inj. Human Actrapid infusion as per sliding scale, IV fluids NS 100 ml/hr. Sugars gradually came under control and oral agents were optimised.",
+  "discharge_medications": [
+    {
+      "name": "Inj. Human Mixtard 30/70",
+      "dose": "16 units before breakfast and 10 units before dinner",
+      "frequency": "b.i.d.",
+      "timing": "before meals",
+      "duration": "long term",
+      "remarks": "-"
+    },
+    {
+      "name": "Tab. Glycomet 500 mg",
+      "dose": "1 tablet",
+      "frequency": "b.i.d.",
+      "timing": "after meals",
+      "duration": "x 1 month",
+      "remarks": "-"
+    },
+    {
+      "name": "Tab. Jardiance 10",
+      "dose": "1 tablet",
+      "frequency": "q.d.",
+      "timing": "-",
+      "duration": "x 3 months",
+      "remarks": "-"
+    }
+  ],
+  "warning_signs": {
+    "action": "Return to hospital immediately",
+    "signs": [
+      "fever, redness or pus from the foot wound",
+      "drowsiness or unconsciousness",
+      "blood sugar below 70 mg/dl or sweating, shaking, confusion"
+    ]
+  },
+  "lifestyle": [
+    "Walk for 30 minutes daily",
+    "Eat small meals at regular times"
+  ],
+  "follow_up": [
+    "Endocrinology OPD with FBS, PPBS on 12 Apr 2026",
+    "Podiatry / dressing clinic on 08 Apr 2026"
+  ]
+}

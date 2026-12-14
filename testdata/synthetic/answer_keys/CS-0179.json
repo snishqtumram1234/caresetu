@@ -1,0 +1,247 @@
+{
+  "doc_id": "CS-0179",
+  "file": "CS-0179_post_op.md",
+  "domain": "post_op",
+  "format": "md",
+  "layout": "markdown",
+  "patient": {
+    "name": "Pawan Ansari",
+    "age": 45,
+    "sex": "M",
+    "uhid": "UH932138",
+    "hospital": "Prakash Nursing Home, Kanpur",
+    "doctor": "Dr. P. K. Bose (MS Ortho)",
+    "adm": "2026-06-18",
+    "dis": "2026-06-24",
+    "dx": "Laparoscopic cholecystectomy for symptomatic cholelithiasis"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Dolo 650",
+      "ingredients": [
+        {
+          "generic": "Paracetamol",
+          "strength": "650 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "SOS",
+      "frequency_expanded": "if needed",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "PRN_SOS",
+      "taper_phases": null,
+      "conditional_note": "for pain or fever; minimum 6 hours gap; max 3 tablets in 24 hours",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Dolo 650 | 1 tab | PRN | - | - | for pain or fever; minimum 6 hours gap; max 3 tablets in 24 hours |"
+    },
+    {
+      "drug_name_source": "Ultracet",
+      "ingredients": [
+        {
+          "generic": "Tramadol",
+          "strength": "37.5 mg"
+        },
+        {
+          "generic": "Paracetamol",
+          "strength": "325 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Ultracet | 1 tab | BID | after food | x 5 days | - |"
+    },
+    {
+      "drug_name_source": "Taxim-O 200",
+      "ingredients": [
+        {
+          "generic": "Cefixime",
+          "strength": "200 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Taxim-O 200 | 1 tab | BID | after food | x 5 days | - |"
+    },
+    {
+      "drug_name_source": "Pan 40",
+      "ingredients": [
+        {
+          "generic": "Pantoprazole",
+          "strength": "40 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "EMPTY_STOMACH",
+      "duration": {
+        "value": 7,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Pan 40 | 1 tab | OD | on empty stomach | x 7 days | - |"
+    },
+    {
+      "drug_name_source": "T-Bact",
+      "ingredients": [
+        {
+          "generic": "Mupirocin",
+          "strength": "2% w/w"
+        }
+      ],
+      "dose_form": "Ointment",
+      "route": "Topical",
+      "dose_quantity": null,
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": "apply on the wound edges",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Oint. T-Bact | - | BID | - | x 5 days | apply on the wound edges |"
+    },
+    {
+      "drug_name_source": "Voveran 50",
+      "ingredients": [
+        {
+          "generic": "Diclofenac",
+          "strength": "50 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": null,
+      "slot_doses": null,
+      "frequency_code": null,
+      "frequency_expanded": null,
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "STOP",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Do not take Tab. Voveran 50 anymore"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Tramadol 50 mg IV TDS",
+    "Inj. Paracetamol 1 g IV Q8H",
+    "Inj. Metronidazole 500 mg IV TDS"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "redness, swelling or discharge from the wound",
+      "action": "Report to the emergency department at once",
+      "source_line": "Report to the emergency department at once if you have: redness, swelling or discharge from the wound; pain or swelling in the calf; bleeding that soaks the dressing; fever above 100.4 F; severe abdominal pain or vomiting."
+    },
+    {
+      "trigger_condition": "pain or swelling in the calf",
+      "action": "Report to the emergency department at once",
+      "source_line": "Report to the emergency department at once if you have: redness, swelling or discharge from the wound; pain or swelling in the calf; bleeding that soaks the dressing; fever above 100.4 F; severe abdominal pain or vomiting."
+    },
+    {
+      "trigger_condition": "bleeding that soaks the dressing",
+      "action": "Report to the emergency department at once",
+      "source_line": "Report to the emergency department at once if you have: redness, swelling or discharge from the wound; pain or swelling in the calf; bleeding that soaks the dressing; fever above 100.4 F; severe abdominal pain or vomiting."
+    },
+    {
+      "trigger_condition": "fever above 100.4 F",
+      "action": "Report to the emergency department at once",
+      "source_line": "Report to the emergency department at once if you have: redness, swelling or discharge from the wound; pain or swelling in the calf; bleeding that soaks the dressing; fever above 100.4 F; severe abdominal pain or vomiting."
+    },
+    {
+      "trigger_condition": "severe abdominal pain or vomiting",
+      "action": "Report to the emergency department at once",
+      "source_line": "Report to the emergency department at once if you have: redness, swelling or discharge from the wound; pain or swelling in the calf; bleeding that soaks the dressing; fever above 100.4 F; severe abdominal pain or vomiting."
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Walk inside the house every 2 hours",
+      "numeric_limit": null,
+      "source_line": "- Walk inside the house every 2 hours"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Keep the wound clean and dry",
+      "numeric_limit": null,
+      "source_line": "- Keep the wound clean and dry"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "on 2026-06-29",
+      "calendar_date": "2026-06-29",
+      "department_or_test": "Surgery OPD with suture removal",
+      "source_line": "Visit Surgery OPD with suture removal on 2026-06-29."
+    },
+    {
+      "when_text": "after 5 days",
+      "calendar_date": null,
+      "department_or_test": "Orthopaedics OPD with X-ray",
+      "source_line": "Visit Orthopaedics OPD with X-ray after 5 days."
+    }
+  ],
+  "notation": {
+    "freq_notation": "altcode",
+    "caps": false,
+    "show_generic": false
+  }
+}

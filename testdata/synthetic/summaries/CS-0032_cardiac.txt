@@ -1,0 +1,42 @@
+Aastha Women & Child Hospital, Bhopal
+DISCHARGE SUMMARY
+
+PATIENT DETAILS:
+Name: Jagdish Nair
+Age/Sex: 78/M
+UHID: UH148174
+Ward: Private Room 151
+Date of admission: 16/04/2026
+Date of discharge: 21/04/2026
+Consultant: Dr. Ashwin Kulkarni (DM Cardiology)
+
+DIAGNOSIS:
+Acute anterior wall STEMI, s/p PTCA to LAD
+
+Course in hospital:
+Patient presented with chest pain of 10 hours duration. ECG showed ST changes. Treated with
+Inj. Morphine 2 mg IV stat, Inj. Heparin 5000 IU IV bolus, Inj. Lasix 40 mg IV BD. Coronary
+angiography was done and the patient remained haemodynamically stable post procedure.
+
+Advice on discharge - medicines:
+Tab. Rosuvas 20 (Rosuvastatin) 1 tablet h.s. long term. To take Tab. Clopilet 75 (Clopidogrel) 1 tablet q.d. after meals x 1 year. Tab. Ecosprin 75 (Aspirin) 1 tablet q.d. after meals long term. Advised Tab. Aldactone 25 (Spironolactone) 1 tablet q.d. long term. Tab. Sorbitrate 5 (Isosorbide dinitrate) 1 tablet sublingual p.r.n. (for chest pain; keep under the tongue; may repeat after 5 minutes, max 3 tablets; if pain continues go to emergency). Tab. Pan 40 (Pantoprazole) 1 tablet q.d. on empty stomach x 1 month. Advised Tab. Met XL 25 (Metoprolol succinate) 1 tablet q.d. long term. Hold Tab. Acitrom 2 (Acenocoumarol) until INR report is reviewed.
+
+Danger signs - report to emergency:
+* Chest pain lasting more than 10 minutes - contact the hospital immediately
+* Swelling of feet or weight gain of more than 2 kg in 3 days - contact the hospital immediately
+* Fainting or giddiness - contact the hospital immediately
+* Breathlessness at rest or while lying flat - contact the hospital immediately
+* Bleeding from gums, black stools or blood in urine - contact the hospital immediately
+
+Lifestyle advice:
+- Avoid lifting weights more than 5 kg for 6 weeks
+- Fluid restriction 1.5 litres per day
+- Stop smoking completely
+- Restrict salt to less than 5 g per day
+
+Review:
+Follow up on 01/05/2026 in Cardiology OPD with Lipid profile.
+Review in Anticoagulation clinic with PT-INR on 28/04/2026.
+
+Discharged in stable condition.
+Dr. Ashwin Kulkarni (DM Cardiology)

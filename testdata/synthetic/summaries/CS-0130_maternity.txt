@@ -1,0 +1,56 @@
+Arogya Sadan Hospital, Lucknow
+DISCHARGE SUMMARY
+
+PATIENT DETAILS:
+Name: Radha Joshi
+Age/Sex: 31/F
+UHID: UH338158
+Ward: Labour Ward
+Date of admission: 31-Jan-2026
+Date of discharge: 04-Feb-2026
+Consultant: Dr. Sheela George (MD OBG)
+
+Final Diagnosis:
+Normal vaginal delivery - live female baby, GDM on diet
+
+HOSPITAL COURSE:
+Patient was admitted in labour at 40+0 weeks of gestation. Received Inj. Magnesium sulphate
+4 g IV loading, Inj. Diclofenac 75 mg IM SOS. Post-partum period was uneventful. Baby is
+healthy, breastfeeding well, birth weight 2.8 kg.
+
+DISCHARGE MEDICATIONS:
++---------------------------------------------------+-----------+-----------+-------------+------------+---------------------------------+
+| Medicine                                          | Dose      | Frequency | Timing      | Duration   | Remarks                         |
++---------------------------------------------------+-----------+-----------+-------------+------------+---------------------------------+
+| Cap. Droxyl 500 (Cefadroxil)                      | 1 capsule | b.i.d.    | after meals | x 5 days   | -                               |
+| Tab. Shelcal 500 (Calcium carbonate + Vitamin D3) | 1 tablet  | q.d.      | after meals | x 3 months | -                               |
+| Tab. Dolo 650 (Paracetamol)                       | 1 tablet  | p.r.n.    | -           | -          | for pain or fever               |
+| Sol. Betadine Sitz Bath (Povidone iodine)         | -         | b.i.d.    | -           | x 7 days   | add to warm water for sitz bath |
+| Tab. Orofer XT (Ferrous ascorbate + Folic acid)   | 1 tablet  | q.d.      | after meals | x 3 months | -                               |
++---------------------------------------------------+-----------+-----------+-------------+------------+---------------------------------+
+
+ADVICE FOR BABY:
++--------------+------+-----------+--------+-------------+---------+
+| Medicine     | Dose | Frequency | Timing | Duration    | Remarks |
++--------------+------+-----------+--------+-------------+---------+
+| D-Vion Drops | 1 ml | q.d.      | -      | x 12 months | -       |
++--------------+------+-----------+--------+-------------+---------+
+
+Danger signs - report to emergency:
+* Pain, redness or pus from the stitches - report to the emergency department at once
+* Heavy vaginal bleeding (soaking more than 1 pad per hour) - report to the emergency department at once
+* Fever or foul-smelling discharge - report to the emergency department at once
+* Severe headache, blurred vision or fits - report to the emergency department at once
+* Baby not feeding, yellow skin or fever in the baby - report to the emergency department at once
+
+Lifestyle advice:
+- Sitz bath twice daily
+- High protein diet with green leafy vegetables
+- Exclusive breastfeeding for 6 months
+
+Next visit:
+Follow up after 10 days in Obstetrics OPD with suture check.
+Visit Paediatrics OPD with baby vaccination (BCG, OPV, Hep B) on 11-Feb-2026.
+
+(Sd/-) Treating doctor
+Dr. Sheela George (MD OBG)

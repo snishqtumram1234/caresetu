@@ -1,0 +1,316 @@
+{
+  "doc_id": "CS-0128",
+  "file": "CS-0128_respiratory.txt",
+  "domain": "respiratory",
+  "format": "txt",
+  "layout": "keyvalue",
+  "patient": {
+    "name": "Shabnam Naidu",
+    "age": 52,
+    "sex": "F",
+    "uhid": "MRD210553",
+    "hospital": "Aastha Women & Child Hospital, Bhopal",
+    "doctor": "Dr. Faisal Ahmed (MD Pulmonary Medicine)",
+    "adm": "2026-02-24",
+    "dis": "2026-03-05",
+    "dx": "Acute exacerbation of bronchial asthma with LRTI"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Foracort 200",
+      "ingredients": [
+        {
+          "generic": "Formoterol",
+          "strength": "6 mcg"
+        },
+        {
+          "generic": "Budesonide",
+          "strength": "200 mcg"
+        }
+      ],
+      "dose_form": "Inhaler",
+      "route": "Inhalation",
+      "dose_quantity": "2 puffs",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": "rinse mouth after use",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Inh. Foracort 200 (Formoterol + Budesonide) 2 puffs twice daily to continue (rinse mouth after use)"
+    },
+    {
+      "drug_name_source": "Montair LC",
+      "ingredients": [
+        {
+          "generic": "Montelukast",
+          "strength": "10 mg"
+        },
+        {
+          "generic": "Levocetirizine",
+          "strength": "5 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "HS",
+      "frequency_expanded": "at bedtime",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 30,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Montair LC (Montelukast + Levocetirizine) 1 tab at bedtime x 30 days"
+    },
+    {
+      "drug_name_source": "Doxolin 400",
+      "ingredients": [
+        {
+          "generic": "Doxofylline",
+          "strength": "400 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Doxolin 400 (Doxofylline) 1 tab twice daily PC to continue"
+    },
+    {
+      "drug_name_source": "Wysolone",
+      "ingredients": [
+        {
+          "generic": "Prednisolone",
+          "strength": "10 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": null,
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 13,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": [
+        {
+          "days": "1-3",
+          "dose": "3 tablets",
+          "frequency": "OD"
+        },
+        {
+          "days": "4-8",
+          "dose": "2 tablets",
+          "frequency": "OD"
+        },
+        {
+          "days": "9-13",
+          "dose": "1 tablet",
+          "frequency": "OD"
+        }
+      ],
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Wysolone 10mg (Prednisolone) - 3 tablets OD x 3 days, then 2 tablets OD x 5 days, then 1 tablet OD x 5 days, then stop"
+    },
+    {
+      "drug_name_source": "Asthalin",
+      "ingredients": [
+        {
+          "generic": "Salbutamol",
+          "strength": "100 mcg"
+        }
+      ],
+      "dose_form": "Inhaler",
+      "route": "Inhalation",
+      "dose_quantity": "2 puffs",
+      "slot_doses": null,
+      "frequency_code": "SOS",
+      "frequency_expanded": "if needed",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "PRN_SOS",
+      "taper_phases": null,
+      "conditional_note": "for breathlessness; max 8 puffs in a day",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Inh. Asthalin (Salbutamol) 2 puffs if needed (for breathlessness; max 8 puffs in a day)"
+    },
+    {
+      "drug_name_source": "Pan 40",
+      "ingredients": [
+        {
+          "generic": "Pantoprazole",
+          "strength": "40 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "EMPTY_STOMACH",
+      "duration": {
+        "value": 2,
+        "unit": "weeks"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Pan 40 (Pantoprazole) 1 tab once daily on empty stomach x 2 weeks"
+    },
+    {
+      "drug_name_source": "Azee 500",
+      "ingredients": [
+        {
+          "generic": "Azithromycin",
+          "strength": "500 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 3,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Azee 500 (Azithromycin) 1 tab once daily x 3 days"
+    },
+    {
+      "drug_name_source": "Duolin Respules",
+      "ingredients": [
+        {
+          "generic": "Levosalbutamol",
+          "strength": "1.25 mg"
+        },
+        {
+          "generic": "Ipratropium",
+          "strength": "500 mcg"
+        }
+      ],
+      "dose_form": "Nebulisation",
+      "route": "Inhalation",
+      "dose_quantity": "1 respule",
+      "slot_doses": null,
+      "frequency_code": "QID",
+      "frequency_expanded": "four times daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": "via nebuliser",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Neb. Duolin Respules (Levosalbutamol + Ipratropium) 1 respule four times daily x 5 days (via nebuliser)"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Hydrocortisone 100 mg IV Q8H",
+    "Inj. Methylprednisolone 40 mg IV BD",
+    "Inj. Piperacillin-Tazobactam 4.5 g IV Q8H"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "fever above 101 F for more than 2 days",
+      "action": "Contact the hospital immediately",
+      "source_line": "1. fever above 101 F for more than 2 days"
+    },
+    {
+      "trigger_condition": "drowsiness or confusion",
+      "action": "Contact the hospital immediately",
+      "source_line": "2. drowsiness or confusion"
+    },
+    {
+      "trigger_condition": "coughing out blood",
+      "action": "Contact the hospital immediately",
+      "source_line": "3. coughing out blood"
+    },
+    {
+      "trigger_condition": "lips or fingertips turning blue",
+      "action": "Contact the hospital immediately",
+      "source_line": "4. lips or fingertips turning blue"
+    },
+    {
+      "trigger_condition": "breathlessness not relieved by the inhaler",
+      "action": "Contact the hospital immediately",
+      "source_line": "5. breathlessness not relieved by the inhaler"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "Avoid smoke, dust and cold air",
+      "numeric_limit": null,
+      "source_line": "Activity: Avoid smoke, dust and cold air"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "Stop smoking completely",
+      "numeric_limit": null,
+      "source_line": "Activity: Stop smoking completely"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "on 2026-03-19",
+      "calendar_date": "2026-03-19",
+      "department_or_test": "Pulmonology OPD with PFT",
+      "source_line": "Review in Pulmonology OPD with PFT on 2026-03-19."
+    }
+  ],
+  "notation": {
+    "freq_notation": "words",
+    "caps": false,
+    "show_generic": true
+  }
+}

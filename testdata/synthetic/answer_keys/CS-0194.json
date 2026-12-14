@@ -1,0 +1,317 @@
+{
+  "doc_id": "CS-0194",
+  "file": "CS-0194_post_op.pdf",
+  "domain": "post_op",
+  "format": "pdf",
+  "layout": "pdf_table",
+  "patient": {
+    "name": "Ajay Mishra",
+    "age": 46,
+    "sex": "M",
+    "uhid": "MRD283630",
+    "hospital": "Deccan Heart & General Hospital, Hyderabad",
+    "doctor": "Dr. Vivek Arora (MS, MCh Surgical Gastro)",
+    "adm": "21-Jan-2026",
+    "dis": "24-Jan-2026",
+    "dx": "ORIF of left distal radius fracture"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Ultracet",
+      "ingredients": [
+        {
+          "generic": "Tramadol",
+          "strength": "37.5 mg"
+        },
+        {
+          "generic": "Paracetamol",
+          "strength": "325 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": [
+        "morning",
+        "night"
+      ],
+      "timing": "PC",
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Ultracet (Tramadol + Paracetamol) | 1 tab | 1-0-1 | after food | x 5D | -"
+    },
+    {
+      "drug_name_source": "Wysolone",
+      "ingredients": [
+        {
+          "generic": "Prednisolone",
+          "strength": "10 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": null,
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 19,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": [
+        {
+          "days": "1-5",
+          "dose": "20 mg",
+          "frequency": "OD"
+        },
+        {
+          "days": "6-12",
+          "dose": "10 mg",
+          "frequency": "OD"
+        },
+        {
+          "days": "13-19",
+          "dose": "5 mg",
+          "frequency": "OD"
+        }
+      ],
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Wysolone 10 mg (Prednisolone) | Day 1-5: 20 mg; Day 6-12: 10 mg; Day 13-19: 5 mg | OD | after food | 19 days | tapering dose, then stop"
+    },
+    {
+      "drug_name_source": "Pan 40",
+      "ingredients": [
+        {
+          "generic": "Pantoprazole",
+          "strength": "40 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": [
+        "morning"
+      ],
+      "timing": "EMPTY_STOMACH",
+      "duration": {
+        "value": 7,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Pan 40 (Pantoprazole) | 1 tab | 1-0-0 | on empty stomach | x 7D | -"
+    },
+    {
+      "drug_name_source": "Shelcal 500",
+      "ingredients": [
+        {
+          "generic": "Calcium carbonate",
+          "strength": "1250 mg"
+        },
+        {
+          "generic": "Vitamin D3",
+          "strength": "250 IU"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": [
+        "morning"
+      ],
+      "timing": "PC",
+      "duration": {
+        "value": 3,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Shelcal 500 (Calcium carbonate + Vitamin D3) | 1 tab | 1-0-0 | after food | for 3 months | -"
+    },
+    {
+      "drug_name_source": "Dolo 650",
+      "ingredients": [
+        {
+          "generic": "Paracetamol",
+          "strength": "650 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "SOS",
+      "frequency_expanded": "if needed",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "PRN_SOS",
+      "taper_phases": null,
+      "conditional_note": "for pain or fever; minimum 6 hours gap; max 3 tablets in 24 hours",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Dolo 650 (Paracetamol) | 1 tab | SOS | - | - | for pain or fever; minimum 6 hours gap; max 3 tablets in 24 hours"
+    },
+    {
+      "drug_name_source": "Ceftum 500",
+      "ingredients": [
+        {
+          "generic": "Cefuroxime",
+          "strength": "500 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": [
+        "morning",
+        "night"
+      ],
+      "timing": "PC",
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Ceftum 500 (Cefuroxime) | 1 tab | 1-0-1 | after food | x 5D | -"
+    },
+    {
+      "drug_name_source": "T-Bact",
+      "ingredients": [
+        {
+          "generic": "Mupirocin",
+          "strength": "2% w/w"
+        }
+      ],
+      "dose_form": "Ointment",
+      "route": "Topical",
+      "dose_quantity": null,
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": [
+        "morning",
+        "night"
+      ],
+      "timing": null,
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": "apply on the wound edges",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Oint. T-Bact (Mupirocin) | - | 1-0-1 | - | x 5D | apply on the wound edges"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Paracetamol 1 g IV Q8H",
+    "Inj. Ondansetron 4 mg IV SOS"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "severe abdominal pain or vomiting",
+      "action": "Return to hospital immediately",
+      "source_line": "severe abdominal pain or vomiting"
+    },
+    {
+      "trigger_condition": "pain or swelling in the calf",
+      "action": "Return to hospital immediately",
+      "source_line": "pain or swelling in the calf"
+    },
+    {
+      "trigger_condition": "fever above 100.4 F",
+      "action": "Return to hospital immediately",
+      "source_line": "fever above 100.4 F"
+    },
+    {
+      "trigger_condition": "redness, swelling or discharge from the wound",
+      "action": "Return to hospital immediately",
+      "source_line": "redness, swelling or discharge from the wound"
+    },
+    {
+      "trigger_condition": "bleeding that soaks the dressing",
+      "action": "Return to hospital immediately",
+      "source_line": "bleeding that soaks the dressing"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "Do not take bath until stitches are removed",
+      "numeric_limit": null,
+      "source_line": "Do not take bath until stitches are removed"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Walk inside the house every 2 hours",
+      "numeric_limit": null,
+      "source_line": "Walk inside the house every 2 hours"
+    },
+    {
+      "category": "DIET",
+      "polarity": "DO",
+      "instruction": "Soft diet for 3 days, then normal diet",
+      "numeric_limit": "3 days",
+      "source_line": "Soft diet for 3 days, then normal diet"
+    },
+    {
+      "category": "DIET",
+      "polarity": "AVOID",
+      "instruction": "Avoid fatty foods for 4 weeks",
+      "numeric_limit": "4 weeks",
+      "source_line": "Avoid fatty foods for 4 weeks"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "after 5 days",
+      "calendar_date": null,
+      "department_or_test": "Surgery OPD with suture removal",
+      "source_line": "Surgery OPD with suture removal after 5 days"
+    }
+  ],
+  "notation": {
+    "freq_notation": "dash",
+    "caps": false,
+    "show_generic": true
+  }
+}

@@ -1,0 +1,276 @@
+{
+  "doc_id": "CS-0080",
+  "file": "CS-0080_maternity.json",
+  "domain": "maternity",
+  "format": "json",
+  "layout": "json",
+  "patient": {
+    "name": "Simran Sharma",
+    "age": 36,
+    "sex": "F",
+    "uhid": "MRD407823",
+    "hospital": "Sunrise Institute of Medical Sciences, Kochi",
+    "doctor": "Dr. Harpreet Kaur (DNB OBG)",
+    "adm": "2026-02-23",
+    "dis": "2026-03-03",
+    "dx": "Normal vaginal delivery - live female baby, GDM on diet"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Orofer XT",
+      "ingredients": [
+        {
+          "generic": "Ferrous ascorbate",
+          "strength": "100 mg"
+        },
+        {
+          "generic": "Folic acid",
+          "strength": "1.5 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 3,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Orofer XT (Ferrous ascorbate + Folic acid) 1 tablet q.d. after food x 3 months"
+    },
+    {
+      "drug_name_source": "Shelcal 500",
+      "ingredients": [
+        {
+          "generic": "Calcium carbonate",
+          "strength": "1250 mg"
+        },
+        {
+          "generic": "Vitamin D3",
+          "strength": "250 IU"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 3,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Shelcal 500 (Calcium carbonate + Vitamin D3) 1 tablet q.d. after food x 3 months"
+    },
+    {
+      "drug_name_source": "Dolo 650",
+      "ingredients": [
+        {
+          "generic": "Paracetamol",
+          "strength": "650 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "SOS",
+      "frequency_expanded": "if needed",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "PRN_SOS",
+      "taper_phases": null,
+      "conditional_note": "for pain or fever",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Dolo 650 (Paracetamol) 1 tablet p.r.n. (for pain or fever)"
+    },
+    {
+      "drug_name_source": "D-Vion Drops",
+      "ingredients": [
+        {
+          "generic": "Cholecalciferol",
+          "strength": "400 IU/ml"
+        }
+      ],
+      "dose_form": "Drops",
+      "route": "Oral",
+      "dose_quantity": "1 ml",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 12,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "NEWBORN",
+      "source_line": "For baby: D-Vion Drops 1 ml q.d. x 12 months"
+    },
+    {
+      "drug_name_source": "Duphalac",
+      "ingredients": [
+        {
+          "generic": "Lactulose",
+          "strength": "10 g/15 ml"
+        }
+      ],
+      "dose_form": "Syrup",
+      "route": "Oral",
+      "dose_quantity": "10 ml",
+      "slot_doses": null,
+      "frequency_code": "HS",
+      "frequency_expanded": "at bedtime",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 7,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Syp. Duphalac (Lactulose) 10 ml h.s. x 7 days"
+    },
+    {
+      "drug_name_source": "Droxyl 500",
+      "ingredients": [
+        {
+          "generic": "Cefadroxil",
+          "strength": "500 mg"
+        }
+      ],
+      "dose_form": "Capsule",
+      "route": "Oral",
+      "dose_quantity": "1 capsule",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Cap. Droxyl 500 (Cefadroxil) 1 capsule b.i.d. after food x 5 days"
+    },
+    {
+      "drug_name_source": "Human Mixtard 30/70",
+      "ingredients": [
+        {
+          "generic": "Biphasic isophane insulin",
+          "strength": "40 IU/ml"
+        }
+      ],
+      "dose_form": "Injection",
+      "route": "Subcutaneous",
+      "dose_quantity": null,
+      "slot_doses": null,
+      "frequency_code": null,
+      "frequency_expanded": null,
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "STOP",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Inj. Human Mixtard 30/70 (Biphasic isophane insulin) - discontinued"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Diclofenac 75 mg IM SOS",
+    "Inj. Magnesium sulphate 4 g IV loading",
+    "Inj. Oxytocin 10 IU IM"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "heavy vaginal bleeding (soaking more than 1 pad per hour)",
+      "action": "Return to hospital immediately",
+      "source_line": "heavy vaginal bleeding (soaking more than 1 pad per hour)"
+    },
+    {
+      "trigger_condition": "baby not feeding, yellow skin or fever in the baby",
+      "action": "Return to hospital immediately",
+      "source_line": "baby not feeding, yellow skin or fever in the baby"
+    },
+    {
+      "trigger_condition": "fever or foul-smelling discharge",
+      "action": "Return to hospital immediately",
+      "source_line": "fever or foul-smelling discharge"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "DIET",
+      "polarity": "DO",
+      "instruction": "Exclusive breastfeeding for 6 months",
+      "numeric_limit": "6 months",
+      "source_line": "Exclusive breastfeeding for 6 months"
+    },
+    {
+      "category": "DIET",
+      "polarity": "DO",
+      "instruction": "High protein diet with green leafy vegetables",
+      "numeric_limit": null,
+      "source_line": "High protein diet with green leafy vegetables"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Sitz bath twice daily",
+      "numeric_limit": "2 times/day",
+      "source_line": "Sitz bath twice daily"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "Avoid lifting heavy weights for 6 weeks",
+      "numeric_limit": "6 weeks",
+      "source_line": "Avoid lifting heavy weights for 6 weeks"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "on 2026-03-08",
+      "calendar_date": "2026-03-08",
+      "department_or_test": "Paediatrics OPD with baby vaccination (BCG, OPV, Hep B)",
+      "source_line": "Paediatrics OPD with baby vaccination (BCG, OPV, Hep B) on 2026-03-08"
+    }
+  ],
+  "notation": {
+    "freq_notation": "latin",
+    "caps": false,
+    "show_generic": true
+  }
+}

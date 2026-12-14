@@ -1,0 +1,299 @@
+{
+  "doc_id": "CS-0032",
+  "file": "CS-0032_cardiac.txt",
+  "domain": "cardiac",
+  "format": "txt",
+  "layout": "narrative",
+  "patient": {
+    "name": "Jagdish Nair",
+    "age": 78,
+    "sex": "M",
+    "uhid": "UH148174",
+    "hospital": "Aastha Women & Child Hospital, Bhopal",
+    "doctor": "Dr. Ashwin Kulkarni (DM Cardiology)",
+    "adm": "16/04/2026",
+    "dis": "21/04/2026",
+    "dx": "Acute anterior wall STEMI, s/p PTCA to LAD"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Rosuvas 20",
+      "ingredients": [
+        {
+          "generic": "Rosuvastatin",
+          "strength": "20 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "HS",
+      "frequency_expanded": "at bedtime",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Rosuvas 20 (Rosuvastatin) 1 tablet h.s. long term."
+    },
+    {
+      "drug_name_source": "Clopilet 75",
+      "ingredients": [
+        {
+          "generic": "Clopidogrel",
+          "strength": "75 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 1,
+        "unit": "year"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "To take Tab. Clopilet 75 (Clopidogrel) 1 tablet q.d. after meals x 1 year."
+    },
+    {
+      "drug_name_source": "Ecosprin 75",
+      "ingredients": [
+        {
+          "generic": "Aspirin",
+          "strength": "75 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Ecosprin 75 (Aspirin) 1 tablet q.d. after meals long term."
+    },
+    {
+      "drug_name_source": "Aldactone 25",
+      "ingredients": [
+        {
+          "generic": "Spironolactone",
+          "strength": "25 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Advised Tab. Aldactone 25 (Spironolactone) 1 tablet q.d. long term."
+    },
+    {
+      "drug_name_source": "Sorbitrate 5",
+      "ingredients": [
+        {
+          "generic": "Isosorbide dinitrate",
+          "strength": "5 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Sublingual",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "SOS",
+      "frequency_expanded": "if needed",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "PRN_SOS",
+      "taper_phases": null,
+      "conditional_note": "for chest pain; keep under the tongue; may repeat after 5 minutes, max 3 tablets; if pain continues go to emergency",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Sorbitrate 5 (Isosorbide dinitrate) 1 tablet sublingual p.r.n. (for chest pain; keep under the tongue; may repeat after 5 minutes, max 3 tablets; if pain continues go to emergency)."
+    },
+    {
+      "drug_name_source": "Pan 40",
+      "ingredients": [
+        {
+          "generic": "Pantoprazole",
+          "strength": "40 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "EMPTY_STOMACH",
+      "duration": {
+        "value": 1,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Pan 40 (Pantoprazole) 1 tablet q.d. on empty stomach x 1 month."
+    },
+    {
+      "drug_name_source": "Met XL 25",
+      "ingredients": [
+        {
+          "generic": "Metoprolol succinate",
+          "strength": "25 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Advised Tab. Met XL 25 (Metoprolol succinate) 1 tablet q.d. long term."
+    },
+    {
+      "drug_name_source": "Acitrom 2",
+      "ingredients": [
+        {
+          "generic": "Acenocoumarol",
+          "strength": "2 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": null,
+      "slot_doses": null,
+      "frequency_code": null,
+      "frequency_expanded": null,
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "HOLD",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": "until INR report is reviewed",
+      "patient_subject": "PATIENT",
+      "source_line": "Hold Tab. Acitrom 2 (Acenocoumarol) until INR report is reviewed."
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Morphine 2 mg IV stat",
+    "Inj. Heparin 5000 IU IV bolus",
+    "Inj. Lasix 40 mg IV BD"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "chest pain lasting more than 10 minutes",
+      "action": "Contact the hospital immediately",
+      "source_line": "* Chest pain lasting more than 10 minutes - contact the hospital immediately"
+    },
+    {
+      "trigger_condition": "swelling of feet or weight gain of more than 2 kg in 3 days",
+      "action": "Contact the hospital immediately",
+      "source_line": "* Swelling of feet or weight gain of more than 2 kg in 3 days - contact the hospital immediately"
+    },
+    {
+      "trigger_condition": "fainting or giddiness",
+      "action": "Contact the hospital immediately",
+      "source_line": "* Fainting or giddiness - contact the hospital immediately"
+    },
+    {
+      "trigger_condition": "breathlessness at rest or while lying flat",
+      "action": "Contact the hospital immediately",
+      "source_line": "* Breathlessness at rest or while lying flat - contact the hospital immediately"
+    },
+    {
+      "trigger_condition": "bleeding from gums, black stools or blood in urine",
+      "action": "Contact the hospital immediately",
+      "source_line": "* Bleeding from gums, black stools or blood in urine - contact the hospital immediately"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "Avoid lifting weights more than 5 kg for 6 weeks",
+      "numeric_limit": "5 kg / 6 weeks",
+      "source_line": "- Avoid lifting weights more than 5 kg for 6 weeks"
+    },
+    {
+      "category": "DIET",
+      "polarity": "LIMIT",
+      "instruction": "Fluid restriction 1.5 litres per day",
+      "numeric_limit": "1.5 L/day",
+      "source_line": "- Fluid restriction 1.5 litres per day"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "Stop smoking completely",
+      "numeric_limit": null,
+      "source_line": "- Stop smoking completely"
+    },
+    {
+      "category": "DIET",
+      "polarity": "LIMIT",
+      "instruction": "Restrict salt to less than 5 g per day",
+      "numeric_limit": "<5 g/day",
+      "source_line": "- Restrict salt to less than 5 g per day"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "on 01/05/2026",
+      "calendar_date": "2026-05-01",
+      "department_or_test": "Cardiology OPD with Lipid profile",
+      "source_line": "Follow up on 01/05/2026 in Cardiology OPD with Lipid profile."
+    },
+    {
+      "when_text": "on 28/04/2026",
+      "calendar_date": "2026-04-28",
+      "department_or_test": "Anticoagulation clinic with PT-INR",
+      "source_line": "Review in Anticoagulation clinic with PT-INR on 28/04/2026."
+    }
+  ],
+  "notation": {
+    "freq_notation": "latin",
+    "caps": false,
+    "show_generic": true
+  }
+}

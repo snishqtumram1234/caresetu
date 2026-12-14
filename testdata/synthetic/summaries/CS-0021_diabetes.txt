@@ -1,0 +1,45 @@
+Lotus Superspeciality Hospital, Jaipur
+DISCHARGE SUMMARY
+
+PATIENT DETAILS:
+Name: Yogesh Khan
+Age/Sex: 65/M
+UHID: REG622987
+Ward: Private Room 258
+Date of admission: 25-Oct-2026
+Date of discharge: 29-Oct-2026
+Consultant: Dr. Kavya Shetty (DM Endocrinology)
+
+DIAGNOSIS:
+T2DM with hypoglycaemic episode
+
+Summary of stay:
+Patient was admitted with high blood sugars (RBS 451 mg/dl) and polyuria. Managed with IV
+fluids NS 100 ml/hr, Inj. Ceftriaxone 1 g IV BD, Inj. Human Actrapid infusion as per sliding
+scale. Sugars gradually came under control and oral agents were optimised.
+
+TREATMENT ADVISED:
+1. Tab. Jardiance 10 (Empagliflozin) 1 tablet OD x 3 months
+2. Inj. Human Mixtard 30/70 (Biphasic isophane insulin) 16 units before breakfast and 8 units before dinner BID before meals to continue
+3. Tab. Janumet 50/500 (Sitagliptin + Metformin) 1 tablet BID after meals to continue
+
+Changes to old medicines:
+1. Hold Tab. Galvus 50 (Vildagliptin) until next review
+2. STOP Tab. Amaryl 2 (Glimepiride)
+
+Return immediately if:
+* Blood sugar above 300 mg/dl on two readings - report to the emergency department at once
+* Drowsiness or unconsciousness - report to the emergency department at once
+* Blood sugar below 70 mg/dl or sweating, shaking, confusion - report to the emergency department at once
+* Vomiting, abdominal pain or fast breathing - report to the emergency department at once
+
+Do's and Don'ts:
+- Check feet daily for cuts or wounds
+- Limit rice to 1 small bowl per meal
+- Avoid sugar, sweets, jaggery and fruit juices
+
+Next visit:
+Revisit on 08-Nov-2026 - Diabetology clinic with HbA1c.
+
+Discharged in stable condition.
+Dr. Kavya Shetty (DM Endocrinology)

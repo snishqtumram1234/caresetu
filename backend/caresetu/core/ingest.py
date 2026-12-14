@@ -13,6 +13,7 @@ table columns below come from the 10 sample PDFs, the FAKE fixtures and the
 synthetic batches only.
 """
 
+import json
 import re
 from dataclasses import dataclass, field
 from enum import StrEnum
@@ -20,6 +21,8 @@ from pathlib import Path
 
 import pymupdf
 from pydantic import BaseModel, ConfigDict
+
+from caresetu.core.emr_json import json_to_text
 
 
 class SectionTag(StrEnum):
@@ -42,6 +45,10 @@ UNKNOWN_HEADING = "UNKNOWN_HEADING"
 NOT_READ = "NOT_READ"
 
 MEDS_HEADING = "ADVICE ON DISCHARGE MEDICINE"
+# Medicine lists whose heading says what they are (Chunk 27): every medicine
+# under the first is stopped, every one under the second is the baby's.
+STOPPED_HEADING = "STOPPED MEDICINES"
+BABY_MEDS_HEADING = "BABY'S MEDICINES"
 
 # The one place that maps headings to tags. Headings outside the spec's tags are
 # listed so their text is kept in Block.heading; they tag as UNCLASSIFIED.
@@ -60,6 +67,8 @@ HEADINGS: dict[str, SectionTag] = {
     "WHEN AND HOW TO OBTAIN EMERGENCY CARE": SectionTag.WARNING_SIGNS,
     "INVESTIGATION": SectionTag.UNCLASSIFIED,
     MEDS_HEADING: SectionTag.DISCHARGE_MEDS,
+    STOPPED_HEADING: SectionTag.DISCHARGE_MEDS,
+    BABY_MEDS_HEADING: SectionTag.DISCHARGE_MEDS,
     # Not in our template; they end the section before them.
     "PATIENT INFORMATION": SectionTag.UNCLASSIFIED,
     "DISCHARGE SUMMARY": SectionTag.UNCLASSIFIED,
@@ -74,7 +83,15 @@ HEADINGS: dict[str, SectionTag] = {
 # ASSUMPTION: common English heading names, not taken from the official data.
 SYNONYMS: dict[str, str] = {
     **dict.fromkeys(
-        ["DIAGNOSIS", "DIAGNOSES", "DISCHARGE DIAGNOSIS", "DISCHARGE DIAGNOSES"],
+        [
+            "DIAGNOSIS",
+            "DIAGNOSES",
+            "DISCHARGE DIAGNOSIS",
+            "DISCHARGE DIAGNOSES",
+            "DIAGNOSIS AT DISCHARGE",
+            "PROVISIONAL FINAL DIAGNOSIS",
+            "DX",
+        ],
         "FINAL DIAGNOSIS",
     ),
     **dict.fromkeys(
@@ -117,6 +134,9 @@ SYNONYMS: dict[str, str] = {
             "COURSE IN THE HOSPITAL",
             "TREATMENT GIVEN",
             "HOSPITAL COURSE AND TREATMENT",
+            "SUMMARY OF STAY",
+            "BRIEF CLINICAL SUMMARY",
+            "CLINICAL SUMMARY",
         ],
         "HOSPITAL COURSE & TREATMENT GIVEN",
     ),
@@ -137,6 +157,10 @@ SYNONYMS: dict[str, str] = {
             "DIET",
             "ACTIVITY",
             "DIET AND ACTIVITY",
+            "DIET ACTIVITY",
+            "LIFESTYLE ADVICE",
+            "GENERAL ADVICE",
+            "DO S AND DON TS",
         ],
         "ADVISE ON DISCHARGE",
     ),
@@ -149,6 +173,10 @@ SYNONYMS: dict[str, str] = {
             "FOLLOW UP PLAN",
             "FOLLOW UP APPOINTMENTS",
             "NEXT REVIEW",
+            "REVIEW",
+            "NEXT VISIT",
+            "REVISIT",
+            "FOLLOW UP APPOINTMENT",
         ],
         "FOLLOW UP DETAIL",
     ),
@@ -160,6 +188,10 @@ SYNONYMS: dict[str, str] = {
             "RED FLAG SIGNS",
             "WHEN TO SEEK EMERGENCY CARE",
             "SEEK MEDICAL ATTENTION IF",
+            "RED FLAGS",
+            "RETURN IMMEDIATELY IF",
+            "DANGER SIGNS REPORT TO EMERGENCY",
+            "WHEN TO COME BACK URGENTLY",
         ],
         "WHEN AND HOW TO OBTAIN EMERGENCY CARE",
     ),
@@ -183,8 +215,52 @@ SYNONYMS: dict[str, str] = {
             "MEDICINES ON DISCHARGE",
             "MEDICATIONS AT DISCHARGE",
             "DISCHARGE PRESCRIPTION",
+            # Test set 2 (Chunk 27).
+            "TAKE HOME MEDICINES",
+            "DISCHARGE RX",
+            "RX AT DISCHARGE",
+            "RX",
+            "TT",
+            "TREATMENT ADVISED",
+            "ADVICE ON DISCHARGE MEDICINES",
+            "CHANGES TO OLD MEDICINES",
+            # "Adv:" heads the medicines in test set 2's short layout. A line
+            # under it with no form or dose is not read as one (_list_cells).
+            "ADV",
         ],
         MEDS_HEADING,
+    ),
+    **dict.fromkeys(
+        [
+            "DISCONTINUED MEDICATIONS",
+            "DISCONTINUED MEDICINES",
+            "STOP THE FOLLOWING",
+            "MEDICINES STOPPED",
+            "MEDICATIONS STOPPED",
+        ],
+        STOPPED_HEADING,
+    ),
+    **dict.fromkeys(
+        [
+            "BABY",
+            "BABY MEDICINES",
+            "NEWBORN MEDICINES",
+            "NEWBORN ADVICE",
+            "ADVICE FOR BABY",
+        ],
+        BABY_MEDS_HEADING,
+    ),
+    **dict.fromkeys(
+        [
+            "DEMOGRAPHICS",
+            "PATIENT DETAILS",
+            "PT DETAILS",
+            "IDENTIFICATION",
+        ],
+        "PATIENT INFORMATION",
+    ),
+    **dict.fromkeys(
+        ["DISCHARGE CARD", "DISCHARGE SUMMARY DISCHARGE CARD"], "DISCHARGE SUMMARY"
     ),
     **dict.fromkeys(["SIGNATURE", "SIGNED BY"], "PREPARED BY"),
 }
@@ -215,6 +291,14 @@ COLUMNS: dict[str, str] = {
     "ROUTE": "route",
     "DURATION": "days",
     "STATUS": "status",
+    # Test set 2 (Chunk 29).
+    "TIMING": "timing",
+    "REMARKS": "remarks",
+    "QTY": "dose",
+    "WHEN": "frequency",
+    "FOOD": "timing",
+    "FOR": "days",
+    "NOTES": "remarks",
 }
 CELL_KEYS = [
     "sr_no",
@@ -282,7 +366,10 @@ def ingest_file(path: Path) -> Document:
     suffix = path.suffix.lower()
     if suffix == ".pdf":
         return ingest_pdf(path)
-    if suffix == ".txt":
+    if suffix == ".json":  # an EMR export (Chunk 30)
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return ingest_text(json_to_text(data))
+    if suffix in (".txt", ".md"):
         return ingest_text(path.read_text(encoding="utf-8"))
     raise ValueError(f"unsupported input type: {path.name}")
 
@@ -349,6 +436,8 @@ def _parse_heading(text: str) -> _Heading | None:
     if _BULLET.match(line):
         return None
     strong = False
+    if bracketed := re.fullmatch(r"\[([^\]]+)\]", line):  # "[Discharge Rx]"
+        line, strong = bracketed[1], True
     if m := _MARKDOWN.match(line):
         line, strong = line[m.end() :], True
     if line.startswith(("**", "__")):
@@ -358,6 +447,13 @@ def _parse_heading(text: str) -> _Heading | None:
         line = line[numbered.end() :]
     name, colon, rest = line.partition(":")
     known = _NAMES.get(_name_key(name))
+    bare = not (strong or colon or numbered)
+    if (
+        known is not None
+        and bare
+        and ("(" in name or ")" in name or (" " not in name and name != name.upper()))
+    ):
+        known = None  # "review)" or "Baby" wrapped from a cell, not a heading
     if known is not None:
         return _Heading(known, rest.strip(), strong or bool(colon))
     if (strong or colon) and not rest.strip() and not numbered:
@@ -450,10 +546,18 @@ def _build(text: str, lines: list[_Line], parse_tables: bool) -> Document:
                 header = None if values else _header_columns(line.text)
                 if values and all(_PIPE_RULE.fullmatch(v) for v in values):
                     read = True  # markdown's "|---|---|" under the labels
+                elif re.fullmatch(r"\+[-=+]+\+", content):
+                    read = True  # an ASCII table's "+----+----+" border
                 elif values and not values[0].isdigit():
                     keys = [_column_key(v) for v in values]
                     if "name" in keys:  # else a note, not the labels
-                        pipe_keys, read = keys, True
+                        pipe_keys, read, rows_seen = keys, True, 0
+                    elif pipe_keys is not None and "sr_no" not in pipe_keys:
+                        # A table with no number column: rows are numbered here.
+                        cells = _pipe_cells(content, pipe_keys)
+                        if cells is not None:
+                            rows_seen += 1
+                            cells["sr_no"] = str(rows_seen)
                 elif header is not None:
                     columns, last_row, rows_seen, centred = header, None, 0, False
                     read = True
@@ -490,7 +594,17 @@ def _build(text: str, lines: list[_Line], parse_tables: bool) -> Document:
                 and tag == SectionTag.DISCHARGE_MEDS
                 and cells is None
                 and not read
+                and UNKNOWN_HEADING not in flags
+                and (stop := _stop_cells(content))
+            ):
+                cells = {"sr_no": "-", **stop}  # unnumbered, like a "-" bullet
+            if (
+                found is None
+                and tag == SectionTag.DISCHARGE_MEDS
+                and cells is None
+                and not read
                 and not _is_rule(content)
+                and not _labels_only(content)  # a table's own label row
                 and UNKNOWN_HEADING not in flags  # named as a heading already
             ):
                 flags = [*flags, NOT_READ]
@@ -662,20 +776,26 @@ def _aligned_cells(line: str, columns: list[tuple[str, float]]) -> tuple[Cells, 
 
 # --- one medicine per line ----------------------------------------------------
 
-_LIST_ITEM = re.compile(r"(?:(\d{1,2})[.)]|([-\u2022*\u2013]))\s+(\S.*)")
+_LIST_ITEM = re.compile(
+    r"(?:(\d{1,2})[.)]|([-\u2022*\u2013])|RX\s*(\d{1,2})\s*:)\s+(\S.*)", re.IGNORECASE
+)
 # Words that start a frequency or timing ("1 tablet three times a day").
 _FREQ_START = re.compile(
-    r"\b(?:OD|BD|BID|TDS|TID|QID|HS|SOS|PRN|ONCE|TWICE|THRICE|THREE TIMES"
+    r"(?<![\w.])(?:Q\.D\.|B\.I\.D\.|T\.I\.D\.|Q\.I\.D\.|H\.S\.|P\.R\.N\.)"
+    r"|\b(?:OD|QD|BD|BID|TDS|TID|QID|HS|SOS|PRN|ONCE|TWICE|THRICE|THREE TIMES"
     r"|FOUR TIMES|EVERY|Q\d{1,2}H|AT BED ?TIME|AT NIGHT|IN THE MORNING|AS NEEDED"
     r"|IF NEEDED|IF REQUIRED|WHEN NEEDED|WHEN REQUIRED|BEFORE|AFTER|WITH|DAILY"
-    r"|WEEKLY|ALTERNATE|[01]-[01]-[01](?:-[01])?)\b",
+    r"|WEEKLY|ALTERNATE|[01\u00bd]-[01\u00bd]-[01\u00bd](?:-[01\u00bd])?)\b",
     re.IGNORECASE,
 )
-_DAYS_AT_END = re.compile(
-    r"(?:^|\s)((?:FOR\s+|X\s*)?\d+\s*(?:DAYS?|WEEKS?|MONTHS?))$", re.IGNORECASE
+_DAYS = (
+    r"(?:FOR\s+|X\s*)?\d+\s*(?:DAYS?|D|WEEKS?|MONTHS?|YEARS?)\b"
+    r"|ONGOING|TO CONTINUE|CONTINUE|LONG TERM|TILL FURTHER ADVICE|LIFE ?LONG"
 )
-_DAYS_FIELD = re.compile(
-    r"(?:FOR\s+|X\s*)?\d+\s*(?:DAYS?|WEEKS?|MONTHS?)|ONGOING|TO CONTINUE|LONG TERM",
+_DAYS_AT_END = re.compile(rf"(?:^|\s)({_DAYS})$", re.IGNORECASE)
+_DAYS_FIELD = re.compile(_DAYS, re.IGNORECASE)
+_ROUTE_AT_END = re.compile(
+    r"\s(ORAL|PO|SUBLINGUAL|S/?L|S/?C|SUBCUT(?:ANEOUS)?|INHALED|TOPICAL)$",
     re.IGNORECASE,
 )
 _ROUTE_FIELD = re.compile(
@@ -683,11 +803,12 @@ _ROUTE_FIELD = re.compile(
     re.IGNORECASE,
 )
 # Only a count is read as the dose at the end of a name: "5 mg" stays in it.
-_COUNT_AT_END = re.compile(
-    r"(?:^|\s)((?:\d+(?:\.\d+)?|\d+/\d+)\s*(?:TABS?|TABLETS?|CAPS?|CAPSULES?|ML"
-    r"|UNITS?|IU|PUFFS?|DROPS?|SPRAYS?|SACHETS?|TSP)\.?)$",
-    re.IGNORECASE,
+_COUNT = (
+    r"(?:\d+(?:\.\d+)?|\d+/\d+|[\u00bd\u00bc\u00be])\s*(?:TABS?|TABLETS?|CAPS?|"
+    r"CAPSULES?|ML|UNITS?|U|IU|PUFFS?|DROPS?|SPRAYS?|SACHETS?|RESPULES?|TSP)\b\.?"
 )
+_COUNT_AT_END = re.compile(rf"(?:^|\s)({_COUNT})$", re.IGNORECASE)
+_COUNT_ANY = re.compile(rf"(?<![\w/]){_COUNT}", re.IGNORECASE)
 
 
 def _split_top(text: str, seps: tuple[str, ...]) -> list[str]:
@@ -708,31 +829,90 @@ def _split_top(text: str, seps: tuple[str, ...]) -> list[str]:
     return [p.strip() for p in parts if p.strip()]
 
 
-def _peel(
-    text: str, name_first: bool
-) -> tuple[str, str | None, str | None, str | None]:
-    """(rest, dose, frequency, days) of one field.
+def _mask(text: str) -> str:
+    return re.sub(r"\(.*?\)", lambda m: " " * len(m[0]), text)
+
+
+def _peel(text: str, name_first: bool) -> tuple[str, list[tuple[str, str | None]]]:
+    """(rest, [(cell key, value)]) of one field.
 
     The frequency starts at its first timing word (outside brackets) and the
-    days end it. With name_first the rest is the name and only a count at its
-    end is the dose; otherwise a rest starting with a number is the dose.
-    A taper ("30 MG X 3 DAYS, THEN 20 MG") keeps its days in the dose.
+    days end it; a bracket after the days is a remark. With name_first the
+    rest is the name, a route word at its end is the route and only a count
+    at its end is the dose; otherwise a rest starting with a number is the
+    dose. A taper ("30 MG X 3 DAYS, THEN 20 MG") keeps its days in the dose.
+    A second count in the frequency ("16 units before breakfast and 8 units
+    before dinner") means no one dose: none is read and the line is flagged.
     """
     rest = text.strip().rstrip(".,")
-    masked = re.sub(r"\(.*?\)", lambda m: " " * len(m[0]), rest)
-    dose = freq = days = None
-    if found := _FREQ_START.search(masked):
+    dose = freq = days = route = note = None
+    read: list[tuple[str, str | None]] = []
+    if found := _FREQ_START.search(_mask(rest)):
         freq, rest = rest[found.start() :].strip(), rest[: found.start()].rstrip(" ,")
+        tail = re.search(r"\s*\(([^()]*)\)$", freq)
+        if tail and _DAYS_AT_END.search(freq[: tail.start()]):
+            note, freq = tail[1], freq[: tail.start()]  # "TDS x 5D (via nebuliser)"
         if (end := _DAYS_AT_END.search(freq)) and "THEN" not in freq.upper():
             days, freq = end[1], freq[: end.start(1)].rstrip(" ,") or None
     elif (end := _DAYS_AT_END.search(rest)) and "THEN" not in rest.upper():
         days, rest = end[1], rest[: end.start(1)].rstrip(" ,")
+    split = bool(freq and "THEN" not in freq.upper() and _COUNT_ANY.search(_mask(freq)))
     if name_first:
+        if (at_end := _ROUTE_AT_END.search(rest)) and freq:
+            route, rest = at_end[1], rest[: at_end.start()].rstrip(" ,")
         if count := _COUNT_AT_END.search(rest):
             dose, rest = count[1], rest[: count.start(1)].rstrip(" ,")
     elif rest[:1].isdigit():
         dose, rest = rest, ""
-    return rest.strip(), dose, freq, days
+    if split:
+        read.append(("unread", f"{dose} {freq}" if dose else freq))
+        dose = None
+    read += [("dose", dose), ("frequency", freq), ("days", days), ("route", route)]
+    return rest.strip(), [*read, ("remarks", note)]
+
+
+# A stopped or held medicine written as a sentence (Chunk 26). The name must
+# start with its form ("Tab.", "INJ"), so "Stop smoking" is never a medicine.
+_FORM = (
+    r"(?:TAB|CAP|INJ|INH|SYP|SYR|NEB|OINT|SOL|DROPS?|SUSP|GEL|CREAM|LOTION|SACHET|"
+    r"PATCH|SUPP|(?:NASAL |EYE |EAR )?SPRAY|EYE DROPS|EAR DROPS)\b\.?\s+\S.*?"
+)
+_STOP_LINES = [
+    re.compile(
+        rf"(?:DO NOT|DON'T) TAKE\s+(?P<name>{_FORM})(?:\s+ANY ?MORE)?", re.IGNORECASE
+    ),
+    re.compile(rf"(?:STOP|DISCONTINUE)\s+(?P<name>{_FORM})", re.IGNORECASE),
+    re.compile(
+        rf"(?P<name>{_FORM})\s*[-:\u2013]\s*(?:STOPPED|DISCONTINUED)", re.IGNORECASE
+    ),
+]
+_HOLD_LINE = re.compile(
+    rf"(?:HOLD|WITHHOLD)\s+(?P<name>{_FORM})(?:\s+(?P<note>(?:UNTIL|TILL)\s.+))?",
+    re.IGNORECASE,
+)
+
+
+# A list line is a medicine only with a form ("Tab.") or a dose in a medicine
+# unit (Chunk 27): "Sitz bath twice daily" under "Adv:" is advice, not a drug.
+_MEDICINE_HINT = re.compile(
+    rf"^{_FORM}|\b\d+(?:\.\d+)?\s*(?:MG|MCG|ML|IU|UNITS?|U|TABS?|TABLETS?|CAPS?|"
+    r"CAPSULES?|PUFFS?|DROPS?|RESPULES?|SPRAYS?|SACHETS?|PATCH(?:ES)?)\b",
+    re.IGNORECASE,
+)
+
+
+def _stop_cells(text: str) -> Cells | None:
+    """ "Do not take Tab. X anymore", "Hold Tab. X until review" -> name + status."""
+    text = text.strip().rstrip(".").strip()
+    for pattern in _STOP_LINES:
+        if m := pattern.fullmatch(text):
+            return {"name": m["name"], "status": "STOPPED"}
+    if m := _HOLD_LINE.fullmatch(text):
+        return {
+            "name": m["name"],
+            "status": f"ON HOLD ({m['note']})" if m["note"] else "ON HOLD",
+        }
+    return None
 
 
 def _list_cells(content: str) -> Cells | None:
@@ -745,36 +925,44 @@ def _list_cells(content: str) -> Cells | None:
     item = _LIST_ITEM.fullmatch(content)
     if item is None:
         return None
-    fields = _split_top(item[3], (" - ", " \u2013 ", " \u2014 ", "; "))
+    number, text = item[1] or item[2] or item[3], item[4]
+    if stop := _stop_cells(text):
+        return {"sr_no": number, **stop}
+    if not _MEDICINE_HINT.search(text):
+        return None
+    fields = _split_top(text, (" - ", " \u2013 ", " \u2014 ", "; "))
     if len(fields) == 1:
-        fields = _split_top(item[3], (", ",))
+        fields = _split_top(text, (", ",))
     found: dict[str, list[str]] = {}
-    if len(fields) == 1:
-        name, dose, freq, days = _peel(fields[0], name_first=True)
-        read = [("dose", dose), ("frequency", freq), ("days", days)]
+    whole = len(fields) == 1 or bool(_FREQ_START.search(_mask(fields[0])))
+    if whole:  # name, dose and frequency in the first field; the rest remarks
+        name, read = _peel(fields[0], name_first=True)
     else:
         name, read = fields[0], []
-        for part in fields[1:]:
-            upper = " ".join(part.upper().rstrip(".").split())
-            if STATUS.fullmatch(upper):
-                read.append(("status", part))
-            elif _DAYS_FIELD.fullmatch(upper):
-                read.append(("days", part))
-            elif _ROUTE_FIELD.fullmatch(upper):
-                read.append(("route", part))
-            else:
-                rest, dose, freq, days = _peel(part, name_first=False)
-                read += [("dose", dose), ("frequency", freq), ("days", days)]
-                read.append(("unread", rest))
+    for part in fields[1:]:
+        upper = " ".join(part.upper().rstrip(".").split())
+        if STATUS.fullmatch(upper):
+            read.append(("status", part))
+        elif _DAYS_FIELD.fullmatch(upper):
+            read.append(("days", part))
+        elif _ROUTE_FIELD.fullmatch(upper):
+            read.append(("route", part))
+        elif whole:
+            read.append(("remarks", part))
+        else:
+            rest, more = _peel(part, name_first=False)
+            read += [*more, ("unread", rest)]
     for key, value in read:
         if value:
             found.setdefault(key, []).append(value)
     if not name:
         return None
-    cells: Cells = {"sr_no": item[1] or item[2], "name": name}
+    cells: Cells = {"sr_no": number, "name": name}
     unread = found.pop("unread", [])
     for key, values in found.items():
-        if key == "frequency" or len(values) == 1:
+        if key == "remarks":
+            cells[key] = "; ".join(values)
+        elif key == "frequency" or len(values) == 1:
             cells[key] = " ".join(values)
         else:
             unread += values
@@ -811,16 +999,66 @@ def _pdf_page_lines(page: pymupdf.Page, page_no: int) -> list[_Line]:
     table: list[_Line] = []
     if header is not None:
         table, used = _pdf_table(pieces, header, page_no)
-        pieces = [p for p in pieces if id(p) not in used]
+        at = header[1]
+    else:
+        table, used, at = _pdf_label_table(pieces, page_no)
+    pieces = [p for p in pieces if id(p) not in used]
 
     rows = _group_rows(pieces)
     lines = [_Line(0, _join([p[3] for p in sorted(r)]).rstrip(), page_no) for r in rows]
-    if header is None:
+    if not table:
         return lines
     # table lines replace the header's printed line at its position
-    before = [ln for ln, r in zip(lines, rows, strict=True) if r[0][1] < header[1]]
-    after = [ln for ln, r in zip(lines, rows, strict=True) if r[0][1] >= header[1]]
+    before = [ln for ln, r in zip(lines, rows, strict=True) if r[0][1] < at]
+    after = [ln for ln, r in zip(lines, rows, strict=True) if r[0][1] >= at]
     return before + table + after
+
+
+def _pdf_label_table(
+    pieces: list[_Piece], page_no: int
+) -> tuple[list[_Line], set[int], float]:
+    """A table whose labels are a printed row of their own ("Medicine Dose
+    Frequency ...", test set 2, Chunk 29) and whose rows have no number.
+
+    A row starts where its frequency cell is printed; a line printed below it
+    in a column (a wrapped cell) joins that row's cell. The table ends at the
+    first line printed left of its first column (the next heading).
+    """
+    for row in _group_rows(pieces):
+        labels = sorted(row)
+        keys = [_LABELS.get(_label_key(p[3].strip())) for p in labels]
+        if len(labels) >= 3 and None not in keys and "name" in keys:
+            break
+    else:
+        return [], set(), 0.0
+    columns = [(str(k), p[0]) for k, p in zip(keys, labels, strict=True)]
+    first_x, top = columns[0][1], max(p[2] for p in labels)
+    body: list[_Piece] = []
+    for p in sorted((p for p in pieces if p[1] >= top - 1 and p not in labels),
+                    key=lambda p: p[1]):  # fmt: skip
+        if p[0] < first_x - COLUMN_TOLERANCE:
+            break
+        body.append(p)
+    starter = dict(columns).get("frequency", columns[1][1])
+    starts = sorted(
+        {round(p[1], 1) for p in body if abs(p[0] - starter) <= COLUMN_TOLERANCE}
+    )
+    texts: list[dict[str, list[str]]] = [{} for _ in starts]
+    for p in body:
+        row_at = [i for i, y in enumerate(starts) if y <= p[1] + 1]
+        if not row_at:
+            continue
+        key = _column_at(p[0], columns)
+        texts[row_at[-1]].setdefault(key, []).append(p[3].strip())
+    header_line = _join([p[3] for p in labels]).rstrip()
+    out = [_Line(0, header_line, page_no)]
+    for i, cells_text in enumerate(texts):
+        cells: Cells = dict.fromkeys(CELL_KEYS)
+        cells |= {k: " ".join(v) or None for k, v in cells_text.items()}
+        cells["sr_no"] = str(i + 1)
+        text = " | ".join(cells.get(k) or "" for k, _ in columns)
+        out.append(_Line(0, text, page_no, cells))
+    return out, {id(p) for p in [*labels, *body]}, labels[0][1]
 
 
 def _group_rows(pieces: list[_Piece]) -> list[list[_Piece]]:

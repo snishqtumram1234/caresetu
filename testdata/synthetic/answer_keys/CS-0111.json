@@ -1,0 +1,198 @@
+{
+  "doc_id": "CS-0111",
+  "file": "CS-0111_diabetes.pdf",
+  "domain": "diabetes",
+  "format": "pdf",
+  "layout": "scanned",
+  "patient": {
+    "name": "Rahul Yadav",
+    "age": 52,
+    "sex": "M",
+    "uhid": "UH673129",
+    "hospital": "Vatsalya Hospital, Raipur",
+    "doctor": "Dr. Meera Kapoor (MD, DM Endocrinology)",
+    "adm": "28 Jul 2026",
+    "dis": "03 Aug 2026",
+    "dx": "T2DM with hypoglycaemic episode"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Telma 40",
+      "ingredients": [
+        {
+          "generic": "Telmisartan",
+          "strength": "40 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "TAB TELMA 40 (TELMISARTAN) 1 tab OD continue"
+    },
+    {
+      "drug_name_source": "Taxim-O 200",
+      "ingredients": [
+        {
+          "generic": "Cefixime",
+          "strength": "200 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 7,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "TAB TAXIM-O 200 (CEFIXIME) 1 tab BID PC for 7 days"
+    },
+    {
+      "drug_name_source": "Human Actrapid",
+      "ingredients": [
+        {
+          "generic": "Regular insulin",
+          "strength": "40 IU/ml"
+        }
+      ],
+      "dose_form": "Injection",
+      "route": "Subcutaneous",
+      "dose_quantity": "8 units",
+      "slot_doses": null,
+      "frequency_code": "TDS",
+      "frequency_expanded": "three times daily",
+      "time_slots_stated": null,
+      "timing": "AC",
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "INJ HUMAN ACTRAPID (REGULAR INSULIN) 8 U TID AC continue"
+    },
+    {
+      "drug_name_source": "Glycomet-GP 1",
+      "ingredients": [
+        {
+          "generic": "Metformin",
+          "strength": "500 mg"
+        },
+        {
+          "generic": "Glimepiride",
+          "strength": "1 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "AC",
+      "duration": null,
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "TAB GLYCOMET-GP 1 (METFORMIN + GLIMEPIRIDE) 1 tab OD AC"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Pantoprazole 40 mg IV OD",
+    "Inj. Ceftriaxone 1 g IV BD",
+    "IV fluids NS 100 ml/hr"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "drowsiness or unconsciousness",
+      "action": "Report to the emergency department at once",
+      "source_line": "* Drowsiness or unconsciousness - report to the emergency department at once"
+    },
+    {
+      "trigger_condition": "vomiting, abdominal pain or fast breathing",
+      "action": "Report to the emergency department at once",
+      "source_line": "* Vomiting, abdominal pain or fast breathing - report to the emergency department at once"
+    },
+    {
+      "trigger_condition": "blood sugar below 70 mg/dl or sweating, shaking, confusion",
+      "action": "Report to the emergency department at once",
+      "source_line": "* Blood sugar below 70 mg/dl or sweating, shaking, confusion - report to the emergency department at once"
+    },
+    {
+      "trigger_condition": "blood sugar above 300 mg/dl on two readings",
+      "action": "Report to the emergency department at once",
+      "source_line": "* Blood sugar above 300 mg/dl on two readings - report to the emergency department at once"
+    },
+    {
+      "trigger_condition": "fever, redness or pus from the foot wound",
+      "action": "Report to the emergency department at once",
+      "source_line": "* Fever, redness or pus from the foot wound - report to the emergency department at once"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Check feet daily for cuts or wounds",
+      "numeric_limit": null,
+      "source_line": "- Check feet daily for cuts or wounds"
+    },
+    {
+      "category": "DIET",
+      "polarity": "AVOID",
+      "instruction": "Avoid sugar, sweets, jaggery and fruit juices",
+      "numeric_limit": null,
+      "source_line": "- Avoid sugar, sweets, jaggery and fruit juices"
+    },
+    {
+      "category": "DIET",
+      "polarity": "LIMIT",
+      "instruction": "Limit rice to 1 small bowl per meal",
+      "numeric_limit": "1 bowl/meal",
+      "source_line": "- Limit rice to 1 small bowl per meal"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Walk for 30 minutes daily",
+      "numeric_limit": "30 minutes/day",
+      "source_line": "- Walk for 30 minutes daily"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "on 10 Aug 2026",
+      "calendar_date": "2026-08-10",
+      "department_or_test": "Endocrinology OPD with FBS, PPBS",
+      "source_line": "Visit Endocrinology OPD with FBS, PPBS on 10 Aug 2026."
+    }
+  ],
+  "notation": {
+    "freq_notation": "altcode",
+    "caps": true,
+    "show_generic": true
+  }
+}

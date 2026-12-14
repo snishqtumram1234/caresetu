@@ -1,0 +1,47 @@
+Vatsalya Hospital, Raipur
+DISCHARGE SUMMARY
+
+Patient Information:
+Name: Bhavna Fernandes
+Age/Sex: 75/F
+UHID: MRD227352
+Ward: General Ward 5
+Date of admission: 13.02.26
+Date of discharge: 16.02.26
+Consultant: Dr. Meera Kapoor (MD, DM Endocrinology)
+
+Final Diagnosis:
+Type 2 diabetes mellitus with uncontrolled hyperglycaemia
+
+Course in hospital:
+Patient was admitted with high blood sugars (RBS 360 mg/dl) and polyuria. Managed with Inj.
+Pantoprazole 40 mg IV OD, Inj. Ceftriaxone 1 g IV BD, Inj. Human Actrapid infusion as per
+sliding scale. Sugars gradually came under control and oral agents were optimised.
+
+Discharge Rx:
++-----------------------------------------------+----------+-----------+------------------+-------------+---------+
+| Medicine                                      | Dose     | Frequency | Timing           | Duration    | Remarks |
++-----------------------------------------------+----------+-----------+------------------+-------------+---------+
+| Inj. Human Actrapid (Regular insulin)         | 8 units  | TDS       | ½ hr before food | to continue | -       |
+| Tab. Telma 40 (Telmisartan)                   | 1 tablet | OD        | -                | to continue | -       |
+| Tab. Janumet 50/500 (Sitagliptin + Metformin) | 1 tablet | BD        | after food       | to continue | -       |
++-----------------------------------------------+----------+-----------+------------------+-------------+---------+
+
+Changes to old medicines:
+- Hold Tab. Galvus 50 (Vildagliptin) until next review
+- STOP Tab. Amaryl 2 (Glimepiride)
+
+WARNING SIGNS:
+Return to hospital immediately if you have: blood sugar above 300 mg/dl on two readings; vomiting, abdominal pain or fast breathing; drowsiness or unconsciousness.
+
+Do's and Don'ts:
+- Avoid sugar, sweets, jaggery and fruit juices
+- Walk for 30 minutes daily
+- Eat small meals at regular times
+- Limit rice to 1 small bowl per meal
+
+Revisit:
+Review in Diabetology clinic with HbA1c on 23.02.26.
+
+Signature of consultant
+Dr. Meera Kapoor (MD, DM Endocrinology)

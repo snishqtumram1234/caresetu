@@ -1,0 +1,43 @@
+{
+    "document_type": "IPD_DISCHARGE",
+    "facility": "Sanjeevani Medical Centre, Nagpur",
+    "patientDetails": {
+        "name": "Reena Yadav",
+        "age": 38,
+        "sex": "F",
+        "uhid": "UH385320",
+        "ward": "Private Room 327",
+        "admitted_on": "15 Oct 2026",
+        "discharged_on": "22 Oct 2026",
+        "consultant": "Dr. Sheela George (MD OBG)"
+    },
+    "finalDiagnosis": "LSCS for pre-eclampsia - live male baby",
+    "clinicalSummary": "Patient was admitted in labour at 40+0 weeks of gestation. Received Inj. Cefazolin 2 g IV stat, Inj. Magnesium sulphate 4 g IV loading. Post-partum period was uneventful. Baby is healthy, breastfeeding well, birth weight 2.8 kg.",
+    "rxOnDischarge": [
+        "For baby: D-Vion Drops 1 ml OD x 12 months",
+        "Sol. Betadine Sitz Bath BD x 7 days (add to warm water for sitz bath)",
+        "Cap. Droxyl 500 1 capsule BD after food x 5 days",
+        "Tab. Orofer XT 1 tablet OD after food x 3 months",
+        "Tab. Meftal Spas 1 tablet SOS (for abdominal pain; max 3 tablets in a day)",
+        "Tab. Shelcal 500 1 tablet BD after food x 3 months",
+        "Tab. Labebet 100 1 tablet BD long term (check BP daily; stop only on doctor's advice)"
+    ],
+    "redFlags": {
+        "action": "Report to the emergency department at once",
+        "signs": [
+            "heavy vaginal bleeding (soaking more than 1 pad per hour)",
+            "baby not feeding, yellow skin or fever in the baby",
+            "severe headache, blurred vision or fits"
+        ]
+    },
+    "advice": [
+        "High protein diet with green leafy vegetables",
+        "Sitz bath twice daily",
+        "Avoid intercourse for 6 weeks",
+        "Avoid lifting heavy weights for 6 weeks"
+    ],
+    "nextVisit": [
+        "Obstetrics OPD with suture check after 10 days",
+        "Paediatrics OPD with baby vaccination (BCG, OPV, Hep B) on 29 Oct 2026"
+    ]
+}

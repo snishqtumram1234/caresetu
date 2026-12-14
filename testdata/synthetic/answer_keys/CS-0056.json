@@ -1,0 +1,222 @@
+{
+  "doc_id": "CS-0056",
+  "file": "CS-0056_diabetes.md",
+  "domain": "diabetes",
+  "format": "md",
+  "layout": "markdown",
+  "patient": {
+    "name": "Neha Sandhu",
+    "age": 68,
+    "sex": "F",
+    "uhid": "UH308855",
+    "hospital": "Vatsalya Hospital, Raipur",
+    "doctor": "Dr. A. K. Saxena (MD Medicine)",
+    "adm": "May 03, 2026",
+    "dis": "May 09, 2026",
+    "dx": "Type 2 diabetes mellitus with diabetic foot ulcer (left great toe)"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Telma 40",
+      "ingredients": [
+        {
+          "generic": "Telmisartan",
+          "strength": "40 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Telma 40 | 1 tab | OD | - | till further advice | - |"
+    },
+    {
+      "drug_name_source": "Human Actrapid",
+      "ingredients": [
+        {
+          "generic": "Regular insulin",
+          "strength": "40 IU/ml"
+        }
+      ],
+      "dose_form": "Injection",
+      "route": "Subcutaneous",
+      "dose_quantity": "8 units",
+      "slot_doses": null,
+      "frequency_code": "TDS",
+      "frequency_expanded": "three times daily",
+      "time_slots_stated": null,
+      "timing": "AC",
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Inj. Human Actrapid | 8 U | TID | before meals | till further advice | - |"
+    },
+    {
+      "drug_name_source": "Glycomet-GP 1",
+      "ingredients": [
+        {
+          "generic": "Metformin",
+          "strength": "500 mg"
+        },
+        {
+          "generic": "Glimepiride",
+          "strength": "1 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "AC",
+      "duration": null,
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Glycomet-GP 1 | 1 tab | OD | before meals | - | - |"
+    },
+    {
+      "drug_name_source": "Taxim-O 200",
+      "ingredients": [
+        {
+          "generic": "Cefixime",
+          "strength": "200 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 7,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Taxim-O 200 | 1 tab | BID | after meals | x 7D | - |"
+    },
+    {
+      "drug_name_source": "Amaryl 2",
+      "ingredients": [
+        {
+          "generic": "Glimepiride",
+          "strength": "2 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": null,
+      "slot_doses": null,
+      "frequency_code": null,
+      "frequency_expanded": null,
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "STOP",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Amaryl 2 - discontinued"
+    },
+    {
+      "drug_name_source": "Galvus 50",
+      "ingredients": [
+        {
+          "generic": "Vildagliptin",
+          "strength": "50 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": null,
+      "slot_doses": null,
+      "frequency_code": null,
+      "frequency_expanded": null,
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "HOLD",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": "until next review",
+      "patient_subject": "PATIENT",
+      "source_line": "Hold Tab. Galvus 50 until next review"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "IV fluids NS 100 ml/hr",
+    "Inj. Ceftriaxone 1 g IV BD",
+    "Inj. Pantoprazole 40 mg IV OD"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "drowsiness or unconsciousness",
+      "action": "Contact the hospital immediately",
+      "source_line": "* Drowsiness or unconsciousness - contact the hospital immediately"
+    },
+    {
+      "trigger_condition": "fever, redness or pus from the foot wound",
+      "action": "Contact the hospital immediately",
+      "source_line": "* Fever, redness or pus from the foot wound - contact the hospital immediately"
+    },
+    {
+      "trigger_condition": "blood sugar below 70 mg/dl or sweating, shaking, confusion",
+      "action": "Contact the hospital immediately",
+      "source_line": "* Blood sugar below 70 mg/dl or sweating, shaking, confusion - contact the hospital immediately"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Walk for 30 minutes daily",
+      "numeric_limit": "30 minutes/day",
+      "source_line": "- Walk for 30 minutes daily"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Check feet daily for cuts or wounds",
+      "numeric_limit": null,
+      "source_line": "- Check feet daily for cuts or wounds"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "on May 16, 2026",
+      "calendar_date": "2026-05-16",
+      "department_or_test": "Endocrinology OPD with FBS, PPBS",
+      "source_line": "Revisit on May 16, 2026 - Endocrinology OPD with FBS, PPBS."
+    }
+  ],
+  "notation": {
+    "freq_notation": "altcode",
+    "caps": false,
+    "show_generic": false
+  }
+}

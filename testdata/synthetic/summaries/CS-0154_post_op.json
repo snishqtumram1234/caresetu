@@ -1,0 +1,39 @@
+{
+    "document_type": "IPD_DISCHARGE",
+    "facility": "Shree Narayan Multispeciality Hospital, Indore",
+    "patientDetails": {
+        "name": "Anil Khan",
+        "age": 68,
+        "sex": "M",
+        "uhid": "UH645909",
+        "ward": "Private Room 260",
+        "admitted_on": "26.04.26",
+        "discharged_on": "30.04.26",
+        "consultant": "Dr. Vivek Arora (MS, MCh Surgical Gastro)"
+    },
+    "finalDiagnosis": "Open appendicectomy for acute appendicitis",
+    "clinicalSummary": "Patient underwent the procedure under general anaesthesia. Post-operative period was uneventful. Received Inj. Tramadol 50 mg IV TDS, Inj. Metronidazole 500 mg IV TDS, Inj. Paracetamol 1 g IV Q8H. Drain was removed on POD 1 and patient was mobilised.",
+    "rxOnDischarge": [
+        "Tab. Zerodol-SP (Aceclofenac + Paracetamol + Serratiopeptidase) 1 tablet b.i.d. after food for 7 days",
+        "Tab. Dolo 650 (Paracetamol) 1 tablet p.r.n. (for pain or fever; minimum 6 hours gap; max 3 tablets in 24 hours)",
+        "Tab. Xarelto 10 (Rivaroxaban) 1 tablet q.d. for 14 days",
+        "Tab. Pan 40 (Pantoprazole) 1 tablet q.d. on empty stomach for 7 days",
+        "Tab. Shelcal 500 (Calcium carbonate + Vitamin D3) 1 tablet q.d. after food for 3 months",
+        "Tab. Ceftum 500 (Cefuroxime) 1 tablet b.i.d. after food for 5 days"
+    ],
+    "redFlags": {
+        "action": "Come to casualty immediately",
+        "signs": [
+            "severe abdominal pain or vomiting",
+            "redness, swelling or discharge from the wound",
+            "pain or swelling in the calf"
+        ]
+    },
+    "advice": [
+        "Avoid fatty foods for 4 weeks",
+        "Walk inside the house every 2 hours"
+    ],
+    "nextVisit": [
+        "Surgery OPD with suture removal after 30 days"
+    ]
+}

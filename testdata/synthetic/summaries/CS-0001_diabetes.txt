@@ -1,0 +1,56 @@
+NIRMAL HOSPITAL & RESEARCH CENTRE, SURAT
+DISCHARGE SUMMARY
+
+DEMOGRAPHICS
+============
+Name: Suresh Tiwari
+Age/Sex: 43/M
+UHID: REG497887
+Ward: Medical Ward B
+Date of admission: 25 Apr 2026
+Date of discharge: 29 Apr 2026
+Consultant: Dr. A. K. Saxena (MD Medicine)
+
+DIAGNOSIS
+=========
+Newly detected Type 2 DM with hypertension
+
+COURSE IN HOSPITAL
+==================
+Patient was admitted with high blood sugars (RBS 395 mg/dl) and polyuria. Managed with Inj.
+Human Actrapid infusion as per sliding scale, Inj. Ceftriaxone 1 g IV BD, Inj. Pantoprazole
+40 mg IV OD. Sugars gradually came under control and oral agents were optimised.
+
+DISCHARGE RX
+============
+1. TAB TAXIM-O 200 (CEFIXIME) 1 tab BD AFTER FOOD x 7D
+2. INJ LANTUS (INSULIN GLARGINE) 10 U HS till further advice
+3. TAB TELMA 40 (TELMISARTAN) 1 tab OD till further advice
+4. TAB JANUMET 50/500 (SITAGLIPTIN + METFORMIN) 1 tab BD AFTER FOOD till further advice
+
+MEDICINES STOPPED
+=================
+1. STOP TAB AMARYL 2 (GLIMEPIRIDE)
+
+DANGER SIGNS - REPORT TO EMERGENCY
+==================================
+Report to the emergency department at once if any of the following:
+1. blood sugar above 300 mg/dl on two readings
+2. vomiting, abdominal pain or fast breathing
+3. blood sugar below 70 mg/dl or sweating, shaking, confusion
+4. fever, redness or pus from the foot wound
+5. drowsiness or unconsciousness
+
+DIET / ACTIVITY
+===============
+- Walk for 30 minutes daily
+- Check feet daily for cuts or wounds
+- Limit rice to 1 small bowl per meal
+
+FOLLOW UP
+=========
+Visit Endocrinology OPD with FBS, PPBS after 30 days.
+Follow up on 04 May 2026 in Diabetology clinic with HbA1c.
+
+Discharged in stable condition.
+Dr. A. K. Saxena (MD Medicine)

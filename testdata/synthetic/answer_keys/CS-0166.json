@@ -1,0 +1,163 @@
+{
+  "doc_id": "CS-0166",
+  "file": "CS-0166_diabetes.txt",
+  "domain": "diabetes",
+  "format": "txt",
+  "layout": "ascii_table",
+  "patient": {
+    "name": "Fatima Tiwari",
+    "age": 49,
+    "sex": "F",
+    "uhid": "IP832251",
+    "hospital": "Sahyadri Life Hospital, Nashik",
+    "doctor": "Dr. Sunil Chandra (MD Medicine)",
+    "adm": "2026-04-12",
+    "dis": "2026-04-14",
+    "dx": "Newly detected Type 2 DM with hypertension"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Lantus",
+      "ingredients": [
+        {
+          "generic": "Insulin glargine",
+          "strength": "100 IU/ml"
+        }
+      ],
+      "dose_form": "Injection",
+      "route": "Subcutaneous",
+      "dose_quantity": "10 units",
+      "slot_doses": null,
+      "frequency_code": "HS",
+      "frequency_expanded": "at bedtime",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Inj. Lantus (Insulin glargine)                | 10 U  | at bedtime  | -      | long term | -       |"
+    },
+    {
+      "drug_name_source": "Janumet 50/500",
+      "ingredients": [
+        {
+          "generic": "Sitagliptin",
+          "strength": "50 mg"
+        },
+        {
+          "generic": "Metformin",
+          "strength": "500 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Janumet 50/500 (Sitagliptin + Metformin) | 1 tab | twice daily | PC     | long term | -       |"
+    },
+    {
+      "drug_name_source": "Amaryl 2",
+      "ingredients": [
+        {
+          "generic": "Glimepiride",
+          "strength": "2 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": null,
+      "slot_doses": null,
+      "frequency_code": null,
+      "frequency_expanded": null,
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "STOP",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Amaryl 2 (Glimepiride)                   | -     | -           | -      | -         | STOPPED |"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Ceftriaxone 1 g IV BD",
+    "Inj. Pantoprazole 40 mg IV OD",
+    "IV fluids NS 100 ml/hr"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "vomiting, abdominal pain or fast breathing",
+      "action": "Contact the hospital immediately",
+      "source_line": "* Vomiting, abdominal pain or fast breathing - contact the hospital immediately"
+    },
+    {
+      "trigger_condition": "blood sugar above 300 mg/dl on two readings",
+      "action": "Contact the hospital immediately",
+      "source_line": "* Blood sugar above 300 mg/dl on two readings - contact the hospital immediately"
+    },
+    {
+      "trigger_condition": "fever, redness or pus from the foot wound",
+      "action": "Contact the hospital immediately",
+      "source_line": "* Fever, redness or pus from the foot wound - contact the hospital immediately"
+    },
+    {
+      "trigger_condition": "drowsiness or unconsciousness",
+      "action": "Contact the hospital immediately",
+      "source_line": "* Drowsiness or unconsciousness - contact the hospital immediately"
+    },
+    {
+      "trigger_condition": "blood sugar below 70 mg/dl or sweating, shaking, confusion",
+      "action": "Contact the hospital immediately",
+      "source_line": "* Blood sugar below 70 mg/dl or sweating, shaking, confusion - contact the hospital immediately"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Check feet daily for cuts or wounds",
+      "numeric_limit": null,
+      "source_line": "- Check feet daily for cuts or wounds"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Walk for 30 minutes daily",
+      "numeric_limit": "30 minutes/day",
+      "source_line": "- Walk for 30 minutes daily"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "on 2026-04-21",
+      "calendar_date": "2026-04-21",
+      "department_or_test": "Endocrinology OPD with FBS, PPBS",
+      "source_line": "Review in Endocrinology OPD with FBS, PPBS on 2026-04-21."
+    },
+    {
+      "when_text": "on 2026-04-24",
+      "calendar_date": "2026-04-24",
+      "department_or_test": "Podiatry / dressing clinic",
+      "source_line": "Revisit on 2026-04-24 - Podiatry / dressing clinic."
+    }
+  ],
+  "notation": {
+    "freq_notation": "words",
+    "caps": false,
+    "show_generic": true
+  }
+}

@@ -1,0 +1,241 @@
+{
+  "doc_id": "CS-0145",
+  "file": "CS-0145_maternity.json",
+  "domain": "maternity",
+  "format": "json",
+  "layout": "json",
+  "patient": {
+    "name": "Rekha Deshmukh",
+    "age": 28,
+    "sex": "F",
+    "uhid": "MRD496811",
+    "hospital": "Sevashram General Hospital, Patna",
+    "doctor": "Dr. Sheela George (MD OBG)",
+    "adm": "10-Jan-2026",
+    "dis": "17-Jan-2026",
+    "dx": "LSCS (lower segment caesarean section) - term, live female baby"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Labebet 100",
+      "ingredients": [
+        {
+          "generic": "Labetalol",
+          "strength": "100 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": "check BP daily; stop only on doctor's advice",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "{\"name\": \"Tab. Labebet 100\", \"dose\": \"1 tab\", \"frequency\": \"BD\", \"timing\": \"-\", \"duration\": \"till further advice\", \"remarks\": \"check BP daily; stop only on doctor's advice\"}"
+    },
+    {
+      "drug_name_source": "Orofer XT",
+      "ingredients": [
+        {
+          "generic": "Ferrous ascorbate",
+          "strength": "100 mg"
+        },
+        {
+          "generic": "Folic acid",
+          "strength": "1.5 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 3,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "{\"name\": \"Tab. Orofer XT\", \"dose\": \"1 tab\", \"frequency\": \"OD\", \"timing\": \"after meals\", \"duration\": \"for 3 months\", \"remarks\": \"-\"}"
+    },
+    {
+      "drug_name_source": "Shelcal 500",
+      "ingredients": [
+        {
+          "generic": "Calcium carbonate",
+          "strength": "1250 mg"
+        },
+        {
+          "generic": "Vitamin D3",
+          "strength": "250 IU"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 3,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "{\"name\": \"Tab. Shelcal 500\", \"dose\": \"1 tab\", \"frequency\": \"OD\", \"timing\": \"after meals\", \"duration\": \"for 3 months\", \"remarks\": \"-\"}"
+    },
+    {
+      "drug_name_source": "Taxim-O 200",
+      "ingredients": [
+        {
+          "generic": "Cefixime",
+          "strength": "200 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "{\"name\": \"Tab. Taxim-O 200\", \"dose\": \"1 tab\", \"frequency\": \"BD\", \"timing\": \"after meals\", \"duration\": \"x 5D\", \"remarks\": \"-\"}"
+    },
+    {
+      "drug_name_source": "Dolo 650",
+      "ingredients": [
+        {
+          "generic": "Paracetamol",
+          "strength": "650 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "SOS",
+      "frequency_expanded": "if needed",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "PRN_SOS",
+      "taper_phases": null,
+      "conditional_note": "for pain or fever",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "{\"name\": \"Tab. Dolo 650\", \"dose\": \"1 tab\", \"frequency\": \"SOS\", \"timing\": \"-\", \"duration\": \"-\", \"remarks\": \"for pain or fever\"}"
+    },
+    {
+      "drug_name_source": "D-Vion Drops",
+      "ingredients": [
+        {
+          "generic": "Cholecalciferol",
+          "strength": "400 IU/ml"
+        }
+      ],
+      "dose_form": "Drops",
+      "route": "Oral",
+      "dose_quantity": "1 ml",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 6,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "NEWBORN",
+      "source_line": "{\"name\": \"D-Vion Drops\", \"dose\": \"1 ml\", \"frequency\": \"OD\", \"timing\": \"-\", \"duration\": \"for 6 months\", \"remarks\": \"-\", \"for\": \"baby\"}"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Diclofenac 75 mg IM SOS",
+    "Inj. Magnesium sulphate 4 g IV loading"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "fever or foul-smelling discharge",
+      "action": "Report to the emergency department at once",
+      "source_line": "fever or foul-smelling discharge"
+    },
+    {
+      "trigger_condition": "baby not feeding, yellow skin or fever in the baby",
+      "action": "Report to the emergency department at once",
+      "source_line": "baby not feeding, yellow skin or fever in the baby"
+    },
+    {
+      "trigger_condition": "severe headache, blurred vision or fits",
+      "action": "Report to the emergency department at once",
+      "source_line": "severe headache, blurred vision or fits"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "Avoid intercourse for 6 weeks",
+      "numeric_limit": "6 weeks",
+      "source_line": "Avoid intercourse for 6 weeks"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Sitz bath twice daily",
+      "numeric_limit": "2 times/day",
+      "source_line": "Sitz bath twice daily"
+    },
+    {
+      "category": "DIET",
+      "polarity": "DO",
+      "instruction": "High protein diet with green leafy vegetables",
+      "numeric_limit": null,
+      "source_line": "High protein diet with green leafy vegetables"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "on 31-Jan-2026",
+      "calendar_date": "2026-01-31",
+      "department_or_test": "Paediatrics OPD with baby vaccination (BCG, OPV, Hep B)",
+      "source_line": "Paediatrics OPD with baby vaccination (BCG, OPV, Hep B) on 31-Jan-2026"
+    }
+  ],
+  "notation": {
+    "freq_notation": "code",
+    "caps": false,
+    "show_generic": false
+  }
+}

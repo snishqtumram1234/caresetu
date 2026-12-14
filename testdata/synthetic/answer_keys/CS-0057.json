@@ -1,0 +1,278 @@
+{
+  "doc_id": "CS-0057",
+  "file": "CS-0057_cardiac.txt",
+  "domain": "cardiac",
+  "format": "txt",
+  "layout": "caps_classic",
+  "patient": {
+    "name": "Bharat Yadav",
+    "age": 70,
+    "sex": "M",
+    "uhid": "MRD571213",
+    "hospital": "Lotus Superspeciality Hospital, Jaipur",
+    "doctor": "Dr. Ritu Malhotra (DM Cardiology)",
+    "adm": "22-Apr-2026",
+    "dis": "25-Apr-2026",
+    "dx": "Unstable angina, CAD - double vessel disease"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Aldactone 25",
+      "ingredients": [
+        {
+          "generic": "Spironolactone",
+          "strength": "25 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "TAB ALDACTONE 25 (SPIRONOLACTONE) 1 tab OD long term"
+    },
+    {
+      "drug_name_source": "Lasix 40",
+      "ingredients": [
+        {
+          "generic": "Furosemide",
+          "strength": "40 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 7,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": "morning dose; skip if feeling dizzy",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "TAB LASIX 40 (FUROSEMIDE) 1 tab OD x 7 days - MORNING DOSE; SKIP IF FEELING DIZZY"
+    },
+    {
+      "drug_name_source": "Met XL 25",
+      "ingredients": [
+        {
+          "generic": "Metoprolol succinate",
+          "strength": "25 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "½ tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "TAB MET XL 25 (METOPROLOL SUCCINATE) ½ tab OD long term"
+    },
+    {
+      "drug_name_source": "Sorbitrate 5",
+      "ingredients": [
+        {
+          "generic": "Isosorbide dinitrate",
+          "strength": "5 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Sublingual",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "SOS",
+      "frequency_expanded": "if needed",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "PRN_SOS",
+      "taper_phases": null,
+      "conditional_note": "for chest pain; keep under the tongue; may repeat after 5 minutes, max 3 tablets; if pain continues go to emergency",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "TAB SORBITRATE 5 (ISOSORBIDE DINITRATE) 1 tab sublingual PRN - FOR CHEST PAIN; KEEP UNDER THE TONGUE; MAY REPEAT AFTER 5 MINUTES, MAX 3 TABLETS; IF PAIN CONTINUES GO TO EMERGENCY"
+    },
+    {
+      "drug_name_source": "Brilinta 90",
+      "ingredients": [
+        {
+          "generic": "Ticagrelor",
+          "strength": "90 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 1,
+        "unit": "year"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "TAB BRILINTA 90 (TICAGRELOR) 1 tab BID x 1 year"
+    },
+    {
+      "drug_name_source": "Atorva 40",
+      "ingredients": [
+        {
+          "generic": "Atorvastatin",
+          "strength": "40 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "HS",
+      "frequency_expanded": "at bedtime",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "TAB ATORVA 40 (ATORVASTATIN) 1 tab HS long term"
+    },
+    {
+      "drug_name_source": "Pan 40",
+      "ingredients": [
+        {
+          "generic": "Pantoprazole",
+          "strength": "40 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "EMPTY_STOMACH",
+      "duration": {
+        "value": 3,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "TAB PAN 40 (PANTOPRAZOLE) 1 tab OD EMPTY STOMACH x 3 months"
+    },
+    {
+      "drug_name_source": "Ecosprin 75",
+      "ingredients": [
+        {
+          "generic": "Aspirin",
+          "strength": "75 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "TAB ECOSPRIN 75 (ASPIRIN) 1 tab OD AFTER FOOD long term"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Lasix 40 mg IV BD",
+    "Inj. Tenecteplase 40 mg IV"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "swelling of feet or weight gain of more than 2 kg in 3 days",
+      "action": "Come to casualty immediately",
+      "source_line": "1. swelling of feet or weight gain of more than 2 kg in 3 days"
+    },
+    {
+      "trigger_condition": "bleeding from gums, black stools or blood in urine",
+      "action": "Come to casualty immediately",
+      "source_line": "2. bleeding from gums, black stools or blood in urine"
+    },
+    {
+      "trigger_condition": "fainting or giddiness",
+      "action": "Come to casualty immediately",
+      "source_line": "3. fainting or giddiness"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "DIET",
+      "polarity": "AVOID",
+      "instruction": "Avoid fried and oily food",
+      "numeric_limit": null,
+      "source_line": "- Avoid fried and oily food"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "Avoid lifting weights more than 5 kg for 6 weeks",
+      "numeric_limit": "5 kg / 6 weeks",
+      "source_line": "- Avoid lifting weights more than 5 kg for 6 weeks"
+    },
+    {
+      "category": "DIET",
+      "polarity": "LIMIT",
+      "instruction": "Fluid restriction 1.5 litres per day",
+      "numeric_limit": "1.5 L/day",
+      "source_line": "- Fluid restriction 1.5 litres per day"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "after 30 days",
+      "calendar_date": null,
+      "department_or_test": "Anticoagulation clinic with PT-INR",
+      "source_line": "Follow up after 30 days in Anticoagulation clinic with PT-INR."
+    }
+  ],
+  "notation": {
+    "freq_notation": "altcode",
+    "caps": true,
+    "show_generic": true
+  }
+}

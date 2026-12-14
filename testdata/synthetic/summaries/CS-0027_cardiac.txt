@@ -1,0 +1,48 @@
+Sunrise Institute of Medical Sciences, Kochi
+DISCHARGE SUMMARY
+
+PATIENT DETAILS:
+Name: Imran Reddy
+Age/Sex: 75/M
+UHID: UH649395
+Ward: ICCU
+Date of admission: 03 Sep 2026
+Date of discharge: 08 Sep 2026
+Consultant: Dr. Ritu Malhotra (DM Cardiology)
+
+DIAGNOSIS:
+Heart failure with reduced ejection fraction (EF 30%)
+
+Summary of stay:
+Patient presented with breathlessness and swelling of both legs. 2D Echo showed reduced EF.
+Treated with Inj. Enoxaparin 60 mg SC BD, Inj. Heparin 5000 IU IV bolus. Diuresed well and
+was shifted to oral medicines.
+
+Medications on discharge:
++------------------------+-----------+-----------+------------------+---------------------+---------------------------------------------------------------------------------------------------------------------+
+| Medicine               | Dose      | Frequency | Timing           | Duration            | Remarks                                                                                                             |
++------------------------+-----------+-----------+------------------+---------------------+---------------------------------------------------------------------------------------------------------------------+
+| Tab. Cardace 2.5       | 1 tablet  | q.d.      | -                | till further advice | -                                                                                                                   |
+| Cap. Ecosprin AV 75/20 | 1 capsule | h.s.      | -                | till further advice | -                                                                                                                   |
+| Tab. Pan 40            | 1 tablet  | q.d.      | on empty stomach | for 3 months        | -                                                                                                                   |
+| Tab. Sorbitrate 5      | 1 tablet  | p.r.n.    | -                | -                   | for chest pain; keep under the tongue; may repeat after 5 minutes, max 3 tablets; if pain continues go to emergency |
+| Tab. Met XL 25         | ½ tablet  | q.d.      | -                | till further advice | -                                                                                                                   |
+| Tab. Brilinta 90       | 1 tablet  | b.i.d.    | -                | for 1 year          | -                                                                                                                   |
++------------------------+-----------+-----------+------------------+---------------------+---------------------------------------------------------------------------------------------------------------------+
+
+Return immediately if:
+* Bleeding from gums, black stools or blood in urine - report to the emergency department at once
+* Breathlessness at rest or while lying flat - report to the emergency department at once
+* Swelling of feet or weight gain of more than 2 kg in 3 days - report to the emergency department at once
+* Fainting or giddiness - report to the emergency department at once
+
+DIET AND ACTIVITY:
+- Avoid lifting weights more than 5 kg for 6 weeks
+- Stop smoking completely
+- Avoid fried and oily food
+
+Review:
+Review in Anticoagulation clinic with PT-INR on 15 Sep 2026.
+
+Discharged in stable condition.
+Dr. Ritu Malhotra (DM Cardiology)

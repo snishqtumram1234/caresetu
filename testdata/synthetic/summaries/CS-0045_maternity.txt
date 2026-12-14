@@ -1,0 +1,45 @@
+Vatsalya Hospital, Raipur
+DISCHARGE SUMMARY
+
+[IDENTIFICATION]
+Name: Neha Qureshi
+Age/Sex: 35/F
+UHID: IP213000
+Ward: Labour Ward
+Date of admission: 2026-06-11
+Date of discharge: 2026-06-14
+Consultant: Dr. Nandini Rao (MS OBG)
+
+[DIAGNOSIS]
+Normal vaginal delivery with right mediolateral episiotomy - live male baby
+
+[Summary of stay]
+Patient was admitted in labour at 39+1 weeks of gestation. Received Inj. Oxytocin 10 IU IM,
+Inj. Iron sucrose 200 mg IV, Inj. Magnesium sulphate 4 g IV loading. Post-partum period was
+uneventful. Baby is healthy, breastfeeding well, birth weight 2.8 kg.
+
+[Advice on discharge - medicines]
+Rx 1: Tab. Orofer XT (Ferrous ascorbate + Folic acid) 1 tab OD after food x 3 months
+Rx 2: Tab. Shelcal 500 (Calcium carbonate + Vitamin D3) 1 tab BID after food x 3 months
+Rx 3: Sol. Betadine Sitz Bath (Povidone iodine) BID x 7 days (add to warm water for sitz bath)
+Rx 4: Tab. Meftal Spas (Mefenamic acid + Dicyclomine) 1 tab PRN (for abdominal pain; max 3 tablets in a day)
+
+[Newborn advice]
+Rx 1: D-Vion Drops 1 ml OD x 12 months
+
+[WARNING SIGNS]
+* Fever or foul-smelling discharge - report to the emergency department at once
+* Pain, redness or pus from the stitches - report to the emergency department at once
+* Heavy vaginal bleeding (soaking more than 1 pad per hour) - report to the emergency department at once
+
+[Do's and Don'ts]
+Activity: Sitz bath twice daily
+Diet: Exclusive breastfeeding for 6 months
+Diet: High protein diet with green leafy vegetables
+Activity: Avoid intercourse for 6 weeks
+
+[FOLLOW UP]
+Revisit on 2026-06-28 - Obstetrics OPD with suture check.
+
+(Sd/-) Treating doctor
+Dr. Nandini Rao (MS OBG)

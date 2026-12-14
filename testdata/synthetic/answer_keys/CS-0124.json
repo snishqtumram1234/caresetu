@@ -1,0 +1,349 @@
+{
+  "doc_id": "CS-0124",
+  "file": "CS-0124_post_op.txt",
+  "domain": "post_op",
+  "format": "txt",
+  "layout": "plain",
+  "patient": {
+    "name": "Manoj Naidu",
+    "age": 60,
+    "sex": "M",
+    "uhid": "MRD376648",
+    "hospital": "Aastha Women & Child Hospital, Bhopal",
+    "doctor": "Dr. S. Venkataraman (MS General Surgery)",
+    "adm": "09/08/2026",
+    "dis": "16/08/2026",
+    "dx": "Open appendicectomy for acute appendicitis"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Ceftum 500",
+      "ingredients": [
+        {
+          "generic": "Cefuroxime",
+          "strength": "500 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Ceftum 500 (Cefuroxime) 1 tab twice daily after meals x 5 days"
+    },
+    {
+      "drug_name_source": "Metrogyl 400",
+      "ingredients": [
+        {
+          "generic": "Metronidazole",
+          "strength": "400 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "TDS",
+      "frequency_expanded": "three times daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Metrogyl 400 (Metronidazole) 1 tab three times daily after meals x 5 days"
+    },
+    {
+      "drug_name_source": "T-Bact",
+      "ingredients": [
+        {
+          "generic": "Mupirocin",
+          "strength": "2% w/w"
+        }
+      ],
+      "dose_form": "Ointment",
+      "route": "Topical",
+      "dose_quantity": null,
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": "apply on the wound edges",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Oint. T-Bact (Mupirocin) twice daily x 5 days (apply on the wound edges)"
+    },
+    {
+      "drug_name_source": "Pan 40",
+      "ingredients": [
+        {
+          "generic": "Pantoprazole",
+          "strength": "40 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "EMPTY_STOMACH",
+      "duration": {
+        "value": 14,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Pan 40 (Pantoprazole) 1 tab once daily on empty stomach x 14 days"
+    },
+    {
+      "drug_name_source": "Shelcal 500",
+      "ingredients": [
+        {
+          "generic": "Calcium carbonate",
+          "strength": "1250 mg"
+        },
+        {
+          "generic": "Vitamin D3",
+          "strength": "250 IU"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 3,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Shelcal 500 (Calcium carbonate + Vitamin D3) 1 tab once daily after meals x 3 months"
+    },
+    {
+      "drug_name_source": "Dolo 650",
+      "ingredients": [
+        {
+          "generic": "Paracetamol",
+          "strength": "650 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "SOS",
+      "frequency_expanded": "if needed",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "PRN_SOS",
+      "taper_phases": null,
+      "conditional_note": "for pain or fever; minimum 6 hours gap; max 3 tablets in 24 hours",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Dolo 650 (Paracetamol) 1 tab if needed (for pain or fever; minimum 6 hours gap; max 3 tablets in 24 hours)"
+    },
+    {
+      "drug_name_source": "Zerodol-SP",
+      "ingredients": [
+        {
+          "generic": "Aceclofenac",
+          "strength": "100 mg"
+        },
+        {
+          "generic": "Paracetamol",
+          "strength": "325 mg"
+        },
+        {
+          "generic": "Serratiopeptidase",
+          "strength": "15 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Zerodol-SP (Aceclofenac + Paracetamol + Serratiopeptidase) 1 tab twice daily after meals x 5 days"
+    },
+    {
+      "drug_name_source": "Wysolone",
+      "ingredients": [
+        {
+          "generic": "Prednisolone",
+          "strength": "10 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": null,
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 11,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": [
+        {
+          "days": "1-5",
+          "dose": "20 mg",
+          "frequency": "OD"
+        },
+        {
+          "days": "6-8",
+          "dose": "10 mg",
+          "frequency": "OD"
+        },
+        {
+          "days": "9-11",
+          "dose": "5 mg",
+          "frequency": "OD"
+        }
+      ],
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Wysolone 10 mg (Prednisolone) - 20 mg OD x 5 days, then 10 mg OD x 3 days, then 5 mg OD x 3 days after meals, then stop"
+    },
+    {
+      "drug_name_source": "Voveran 50",
+      "ingredients": [
+        {
+          "generic": "Diclofenac",
+          "strength": "50 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": null,
+      "slot_doses": null,
+      "frequency_code": null,
+      "frequency_expanded": null,
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "STOP",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "STOP Tab. Voveran 50 (Diclofenac)"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Paracetamol 1 g IV Q8H",
+    "Inj. Tramadol 50 mg IV TDS",
+    "Inj. Cefuroxime 1.5 g IV BD"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "bleeding that soaks the dressing",
+      "action": "Contact the hospital immediately",
+      "source_line": "Contact the hospital immediately if you have: bleeding that soaks the dressing; pain or swelling in the calf; severe abdominal pain or vomiting."
+    },
+    {
+      "trigger_condition": "pain or swelling in the calf",
+      "action": "Contact the hospital immediately",
+      "source_line": "Contact the hospital immediately if you have: bleeding that soaks the dressing; pain or swelling in the calf; severe abdominal pain or vomiting."
+    },
+    {
+      "trigger_condition": "severe abdominal pain or vomiting",
+      "action": "Contact the hospital immediately",
+      "source_line": "Contact the hospital immediately if you have: bleeding that soaks the dressing; pain or swelling in the calf; severe abdominal pain or vomiting."
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "DIET",
+      "polarity": "AVOID",
+      "instruction": "Avoid fatty foods for 4 weeks",
+      "numeric_limit": "4 weeks",
+      "source_line": "- Avoid fatty foods for 4 weeks"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Keep the wound clean and dry",
+      "numeric_limit": null,
+      "source_line": "- Keep the wound clean and dry"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Walk inside the house every 2 hours",
+      "numeric_limit": null,
+      "source_line": "- Walk inside the house every 2 hours"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "after 10 days",
+      "calendar_date": null,
+      "department_or_test": "Surgery OPD with wound check",
+      "source_line": "Visit Surgery OPD with wound check after 10 days."
+    },
+    {
+      "when_text": "after 5 days",
+      "calendar_date": null,
+      "department_or_test": "Surgery OPD with suture removal",
+      "source_line": "Follow up after 5 days in Surgery OPD with suture removal."
+    }
+  ],
+  "notation": {
+    "freq_notation": "words",
+    "caps": false,
+    "show_generic": true
+  }
+}

@@ -1,0 +1,238 @@
+{
+  "doc_id": "CS-0099",
+  "file": "CS-0099_post_op.txt",
+  "domain": "post_op",
+  "format": "txt",
+  "layout": "loose",
+  "patient": {
+    "name": "Sanjay Nair",
+    "age": 62,
+    "sex": "M",
+    "uhid": "REG898868",
+    "hospital": "Ganga Healthcare, Varanasi",
+    "doctor": "Dr. P. K. Bose (MS Ortho)",
+    "adm": "03 Aug 2026",
+    "dis": "12 Aug 2026",
+    "dx": "Laparoscopic cholecystectomy for symptomatic cholelithiasis"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Augmentin 625",
+      "ingredients": [
+        {
+          "generic": "Amoxicillin",
+          "strength": "500 mg"
+        },
+        {
+          "generic": "Clavulanic acid",
+          "strength": "125 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 7,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Augmentin 625 1 tab BD after food for 7 days"
+    },
+    {
+      "drug_name_source": "Shelcal 500",
+      "ingredients": [
+        {
+          "generic": "Calcium carbonate",
+          "strength": "1250 mg"
+        },
+        {
+          "generic": "Vitamin D3",
+          "strength": "250 IU"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 3,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Shelcal 500 1 tab OD after food for 3 months"
+    },
+    {
+      "drug_name_source": "Pan 40",
+      "ingredients": [
+        {
+          "generic": "Pantoprazole",
+          "strength": "40 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "EMPTY_STOMACH",
+      "duration": {
+        "value": 14,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Pan 40 1 tab OD on empty stomach for 14 days"
+    },
+    {
+      "drug_name_source": "Dolo 650",
+      "ingredients": [
+        {
+          "generic": "Paracetamol",
+          "strength": "650 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "SOS",
+      "frequency_expanded": "if needed",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "PRN_SOS",
+      "taper_phases": null,
+      "conditional_note": "for pain or fever; minimum 6 hours gap; max 3 tablets in 24 hours",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Dolo 650 1 tab SOS (for pain or fever; minimum 6 hours gap; max 3 tablets in 24 hours)"
+    },
+    {
+      "drug_name_source": "Ultracet",
+      "ingredients": [
+        {
+          "generic": "Tramadol",
+          "strength": "37.5 mg"
+        },
+        {
+          "generic": "Paracetamol",
+          "strength": "325 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Ultracet 1 tab BD after food for 5 days"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Paracetamol 1 g IV Q8H",
+    "Inj. Cefuroxime 1.5 g IV BD",
+    "Inj. Ondansetron 4 mg IV SOS"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "redness, swelling or discharge from the wound",
+      "action": "Return to hospital immediately",
+      "source_line": "* Redness, swelling or discharge from the wound - return to hospital immediately"
+    },
+    {
+      "trigger_condition": "pain or swelling in the calf",
+      "action": "Return to hospital immediately",
+      "source_line": "* Pain or swelling in the calf - return to hospital immediately"
+    },
+    {
+      "trigger_condition": "fever above 100.4 F",
+      "action": "Return to hospital immediately",
+      "source_line": "* Fever above 100.4 F - return to hospital immediately"
+    },
+    {
+      "trigger_condition": "severe abdominal pain or vomiting",
+      "action": "Return to hospital immediately",
+      "source_line": "* Severe abdominal pain or vomiting - return to hospital immediately"
+    },
+    {
+      "trigger_condition": "bleeding that soaks the dressing",
+      "action": "Return to hospital immediately",
+      "source_line": "* Bleeding that soaks the dressing - return to hospital immediately"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "DIET",
+      "polarity": "DO",
+      "instruction": "Soft diet for 3 days, then normal diet",
+      "numeric_limit": "3 days",
+      "source_line": "- Soft diet for 3 days, then normal diet"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Keep the wound clean and dry",
+      "numeric_limit": null,
+      "source_line": "- Keep the wound clean and dry"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "No heavy lifting (more than 5 kg) for 6 weeks",
+      "numeric_limit": "5 kg / 6 weeks",
+      "source_line": "- No heavy lifting (more than 5 kg) for 6 weeks"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "after 1 week",
+      "calendar_date": null,
+      "department_or_test": "Surgery OPD with wound check",
+      "source_line": "Review in Surgery OPD with wound check after 1 week."
+    },
+    {
+      "when_text": "on 22 Aug 2026",
+      "calendar_date": "2026-08-22",
+      "department_or_test": "Surgery OPD with suture removal",
+      "source_line": "Review in Surgery OPD with suture removal on 22 Aug 2026."
+    }
+  ],
+  "notation": {
+    "freq_notation": "code",
+    "caps": false,
+    "show_generic": false
+  }
+}

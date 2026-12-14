@@ -1,0 +1,312 @@
+{
+  "doc_id": "CS-0062",
+  "file": "CS-0062_cardiac.pdf",
+  "domain": "cardiac",
+  "format": "pdf",
+  "layout": "pdf_table",
+  "patient": {
+    "name": "Swati Parmar",
+    "age": 49,
+    "sex": "F",
+    "uhid": "MRD878427",
+    "hospital": "Sahyadri Life Hospital, Nashik",
+    "doctor": "Dr. Rajiv Menon (DM Cardiology)",
+    "adm": "18-Aug-2026",
+    "dis": "22-Aug-2026",
+    "dx": "NSTEMI, s/p PCI to RCA"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Clopilet 75",
+      "ingredients": [
+        {
+          "generic": "Clopidogrel",
+          "strength": "75 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 1,
+        "unit": "year"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Clopilet 75 (Clopidogrel) | 1 tablet | OD | PC | for 1 year | -"
+    },
+    {
+      "drug_name_source": "Cardace 2.5",
+      "ingredients": [
+        {
+          "generic": "Ramipril",
+          "strength": "2.5 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Cardace 2.5 (Ramipril) | 1 tablet | OD | - | continue | -"
+    },
+    {
+      "drug_name_source": "Pan 40",
+      "ingredients": [
+        {
+          "generic": "Pantoprazole",
+          "strength": "40 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "EMPTY_STOMACH",
+      "duration": {
+        "value": 3,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Pan 40 (Pantoprazole) | 1 tablet | OD | on empty stomach | for 3 months | -"
+    },
+    {
+      "drug_name_source": "Rosuvas 20",
+      "ingredients": [
+        {
+          "generic": "Rosuvastatin",
+          "strength": "20 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "HS",
+      "frequency_expanded": "at bedtime",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Rosuvas 20 (Rosuvastatin) | 1 tablet | HS | - | continue | -"
+    },
+    {
+      "drug_name_source": "Sorbitrate 5",
+      "ingredients": [
+        {
+          "generic": "Isosorbide dinitrate",
+          "strength": "5 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Sublingual",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "SOS",
+      "frequency_expanded": "if needed",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "PRN_SOS",
+      "taper_phases": null,
+      "conditional_note": "for chest pain; keep under the tongue; may repeat after 5 minutes, max 3 tablets; if pain continues go to emergency",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Sorbitrate 5 (Isosorbide dinitrate) | 1 tablet | PRN | - | - | for chest pain; keep under the tongue; may repeat after 5 minutes, max 3 tablets; if pain continues go to emergency"
+    },
+    {
+      "drug_name_source": "Met XL 25",
+      "ingredients": [
+        {
+          "generic": "Metoprolol succinate",
+          "strength": "25 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Met XL 25 (Metoprolol succinate) | 1 tablet | OD | - | continue | -"
+    },
+    {
+      "drug_name_source": "Aldactone 25",
+      "ingredients": [
+        {
+          "generic": "Spironolactone",
+          "strength": "25 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Aldactone 25 (Spironolactone) | 1 tablet | OD | - | continue | -"
+    },
+    {
+      "drug_name_source": "Ecosprin 75",
+      "ingredients": [
+        {
+          "generic": "Aspirin",
+          "strength": "75 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Ecosprin 75 (Aspirin) | 1 tablet | OD | PC | continue | -"
+    },
+    {
+      "drug_name_source": "Voveran 50",
+      "ingredients": [
+        {
+          "generic": "Diclofenac",
+          "strength": "50 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": null,
+      "slot_doses": null,
+      "frequency_code": null,
+      "frequency_expanded": null,
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "STOP",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Voveran 50 (Diclofenac) | - | - | - | - | STOPPED"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Heparin 5000 IU IV bolus",
+    "Inj. Enoxaparin 60 mg SC BD"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "chest pain lasting more than 10 minutes",
+      "action": "Return to hospital immediately",
+      "source_line": "chest pain lasting more than 10 minutes"
+    },
+    {
+      "trigger_condition": "fainting or giddiness",
+      "action": "Return to hospital immediately",
+      "source_line": "fainting or giddiness"
+    },
+    {
+      "trigger_condition": "bleeding from gums, black stools or blood in urine",
+      "action": "Return to hospital immediately",
+      "source_line": "bleeding from gums, black stools or blood in urine"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "Avoid lifting weights more than 5 kg for 6 weeks",
+      "numeric_limit": "5 kg / 6 weeks",
+      "source_line": "Avoid lifting weights more than 5 kg for 6 weeks"
+    },
+    {
+      "category": "DIET",
+      "polarity": "LIMIT",
+      "instruction": "Fluid restriction 1.5 litres per day",
+      "numeric_limit": "1.5 L/day",
+      "source_line": "Fluid restriction 1.5 litres per day"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "Stop smoking completely",
+      "numeric_limit": null,
+      "source_line": "Stop smoking completely"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "No driving for 2 weeks",
+      "numeric_limit": "2 weeks",
+      "source_line": "No driving for 2 weeks"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "after 7 days",
+      "calendar_date": null,
+      "department_or_test": "Cardiology OPD with ECG, 2D Echo",
+      "source_line": "Cardiology OPD with ECG, 2D Echo after 7 days"
+    },
+    {
+      "when_text": "after 5 days",
+      "calendar_date": null,
+      "department_or_test": "Cardiology OPD with Lipid profile",
+      "source_line": "Cardiology OPD with Lipid profile after 5 days"
+    }
+  ],
+  "notation": {
+    "freq_notation": "altcode",
+    "caps": false,
+    "show_generic": true
+  }
+}

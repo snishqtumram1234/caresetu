@@ -1,0 +1,125 @@
+{
+  "doc_id": "CS-0186",
+  "file": "CS-0186_diabetes.md",
+  "domain": "diabetes",
+  "format": "md",
+  "layout": "markdown",
+  "patient": {
+    "name": "Fatima Pandey",
+    "age": 45,
+    "sex": "F",
+    "uhid": "REG695539",
+    "hospital": "Shree Narayan Multispeciality Hospital, Indore",
+    "doctor": "Dr. Sunil Chandra (MD Medicine)",
+    "adm": "01/04/2026",
+    "dis": "09/04/2026",
+    "dx": "T2DM with hypoglycaemic episode"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Human Actrapid",
+      "ingredients": [
+        {
+          "generic": "Regular insulin",
+          "strength": "40 IU/ml"
+        }
+      ],
+      "dose_form": "Injection",
+      "route": "Subcutaneous",
+      "dose_quantity": "8 units",
+      "slot_doses": null,
+      "frequency_code": "TDS",
+      "frequency_expanded": "three times daily",
+      "time_slots_stated": null,
+      "timing": "AC",
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Inj. Human Actrapid (Regular insulin) | 8 U | three times daily | before food | till further advice | - |"
+    },
+    {
+      "drug_name_source": "Glycomet",
+      "ingredients": [
+        {
+          "generic": "Metformin",
+          "strength": "500 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Glycomet 500mg (Metformin) | 1 tab | twice daily | after food | till further advice | - |"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "IV fluids NS 100 ml/hr",
+    "Inj. Pantoprazole 40 mg IV OD"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "blood sugar below 70 mg/dl or sweating, shaking, confusion",
+      "action": "Report to the emergency department at once",
+      "source_line": "1. blood sugar below 70 mg/dl or sweating, shaking, confusion"
+    },
+    {
+      "trigger_condition": "drowsiness or unconsciousness",
+      "action": "Report to the emergency department at once",
+      "source_line": "2. drowsiness or unconsciousness"
+    },
+    {
+      "trigger_condition": "fever, redness or pus from the foot wound",
+      "action": "Report to the emergency department at once",
+      "source_line": "3. fever, redness or pus from the foot wound"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Walk for 30 minutes daily",
+      "numeric_limit": "30 minutes/day",
+      "source_line": "- Walk for 30 minutes daily"
+    },
+    {
+      "category": "DIET",
+      "polarity": "DO",
+      "instruction": "Eat small meals at regular times",
+      "numeric_limit": null,
+      "source_line": "- Eat small meals at regular times"
+    },
+    {
+      "category": "DIET",
+      "polarity": "LIMIT",
+      "instruction": "Limit rice to 1 small bowl per meal",
+      "numeric_limit": "1 bowl/meal",
+      "source_line": "- Limit rice to 1 small bowl per meal"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "after 15 days",
+      "calendar_date": null,
+      "department_or_test": "Podiatry / dressing clinic",
+      "source_line": "Revisit after 15 days - Podiatry / dressing clinic."
+    }
+  ],
+  "notation": {
+    "freq_notation": "words",
+    "caps": false,
+    "show_generic": true
+  }
+}

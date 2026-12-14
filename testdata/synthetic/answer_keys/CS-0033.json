@@ -1,0 +1,300 @@
+{
+  "doc_id": "CS-0033",
+  "file": "CS-0033_respiratory.json",
+  "domain": "respiratory",
+  "format": "json",
+  "layout": "json",
+  "patient": {
+    "name": "Savitri Sandhu",
+    "age": 69,
+    "sex": "F",
+    "uhid": "IP315425",
+    "hospital": "Shree Narayan Multispeciality Hospital, Indore",
+    "doctor": "Dr. Anjali Deshpande (MD Respiratory Medicine)",
+    "adm": "16/02/2026",
+    "dis": "19/02/2026",
+    "dx": "Community acquired pneumonia (right lower lobe)"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Duolin Respules",
+      "ingredients": [
+        {
+          "generic": "Levosalbutamol",
+          "strength": "1.25 mg"
+        },
+        {
+          "generic": "Ipratropium",
+          "strength": "500 mcg"
+        }
+      ],
+      "dose_form": "Nebulisation",
+      "route": "Inhalation",
+      "dose_quantity": "1 respule",
+      "slot_doses": null,
+      "frequency_code": "QID",
+      "frequency_expanded": "four times daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": "via nebuliser",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "{\"name\": \"Neb. Duolin Respules\", \"dose\": \"1 respule\", \"frequency\": \"QID\", \"timing\": \"-\", \"duration\": \"x 5 days\", \"remarks\": \"via nebuliser\"}"
+    },
+    {
+      "drug_name_source": "Augmentin 625",
+      "ingredients": [
+        {
+          "generic": "Amoxicillin",
+          "strength": "500 mg"
+        },
+        {
+          "generic": "Clavulanic acid",
+          "strength": "125 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "{\"name\": \"Tab. Augmentin 625\", \"dose\": \"1 tab\", \"frequency\": \"BD\", \"timing\": \"after food\", \"duration\": \"x 5 days\", \"remarks\": \"-\"}"
+    },
+    {
+      "drug_name_source": "Wysolone",
+      "ingredients": [
+        {
+          "generic": "Prednisolone",
+          "strength": "10 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": null,
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 15,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": [
+        {
+          "days": "1-7",
+          "dose": "30 mg",
+          "frequency": "OD"
+        },
+        {
+          "days": "8-10",
+          "dose": "20 mg",
+          "frequency": "OD"
+        },
+        {
+          "days": "11-15",
+          "dose": "10 mg",
+          "frequency": "OD"
+        }
+      ],
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "{\"name\": \"Tab. Wysolone 10mg\", \"dose\": \"Day 1-7: 30 mg; Day 8-10: 20 mg; Day 11-15: 10 mg\", \"frequency\": \"OD\", \"timing\": \"after food\", \"duration\": \"15 days\", \"remarks\": \"tapering dose, then stop\"}"
+    },
+    {
+      "drug_name_source": "Foracort 200",
+      "ingredients": [
+        {
+          "generic": "Formoterol",
+          "strength": "6 mcg"
+        },
+        {
+          "generic": "Budesonide",
+          "strength": "200 mcg"
+        }
+      ],
+      "dose_form": "Inhaler",
+      "route": "Inhalation",
+      "dose_quantity": "2 puffs",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": "rinse mouth after use",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "{\"name\": \"Inh. Foracort 200\", \"dose\": \"2 puffs\", \"frequency\": \"BD\", \"timing\": \"-\", \"duration\": \"to continue\", \"remarks\": \"rinse mouth after use\"}"
+    },
+    {
+      "drug_name_source": "Ascoril LS",
+      "ingredients": [
+        {
+          "generic": "Ambroxol",
+          "strength": "30 mg/5 ml"
+        },
+        {
+          "generic": "Levosalbutamol",
+          "strength": "1 mg/5 ml"
+        },
+        {
+          "generic": "Guaifenesin",
+          "strength": "50 mg/5 ml"
+        }
+      ],
+      "dose_form": "Syrup",
+      "route": "Oral",
+      "dose_quantity": "10 ml",
+      "slot_doses": null,
+      "frequency_code": "TDS",
+      "frequency_expanded": "three times daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "{\"name\": \"Syp. Ascoril LS\", \"dose\": \"10 ml\", \"frequency\": \"TDS\", \"timing\": \"-\", \"duration\": \"x 5 days\", \"remarks\": \"-\"}"
+    },
+    {
+      "drug_name_source": "Asthalin",
+      "ingredients": [
+        {
+          "generic": "Salbutamol",
+          "strength": "100 mcg"
+        }
+      ],
+      "dose_form": "Inhaler",
+      "route": "Inhalation",
+      "dose_quantity": "2 puffs",
+      "slot_doses": null,
+      "frequency_code": "SOS",
+      "frequency_expanded": "if needed",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "PRN_SOS",
+      "taper_phases": null,
+      "conditional_note": "for breathlessness; max 8 puffs in a day",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "{\"name\": \"Inh. Asthalin\", \"dose\": \"2 puffs\", \"frequency\": \"SOS\", \"timing\": \"-\", \"duration\": \"-\", \"remarks\": \"for breathlessness; max 8 puffs in a day\"}"
+    },
+    {
+      "drug_name_source": "Doxolin 400",
+      "ingredients": [
+        {
+          "generic": "Doxofylline",
+          "strength": "400 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "{\"name\": \"Tab. Doxolin 400\", \"dose\": \"1 tab\", \"frequency\": \"BD\", \"timing\": \"after food\", \"duration\": \"to continue\", \"remarks\": \"-\"}"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Methylprednisolone 40 mg IV BD",
+    "Nebulisation with Duolin Q6H"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "lips or fingertips turning blue",
+      "action": "Come to casualty immediately",
+      "source_line": "lips or fingertips turning blue"
+    },
+    {
+      "trigger_condition": "breathlessness not relieved by the inhaler",
+      "action": "Come to casualty immediately",
+      "source_line": "breathlessness not relieved by the inhaler"
+    },
+    {
+      "trigger_condition": "fever above 101 F for more than 2 days",
+      "action": "Come to casualty immediately",
+      "source_line": "fever above 101 F for more than 2 days"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "DIET",
+      "polarity": "DO",
+      "instruction": "Drink warm fluids",
+      "numeric_limit": null,
+      "source_line": "Drink warm fluids"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Do breathing exercises 3 times a day",
+      "numeric_limit": "3 times/day",
+      "source_line": "Do breathing exercises 3 times a day"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "Stop smoking completely",
+      "numeric_limit": null,
+      "source_line": "Stop smoking completely"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Rinse mouth with water after using the inhaler",
+      "numeric_limit": null,
+      "source_line": "Rinse mouth with water after using the inhaler"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "after 5 days",
+      "calendar_date": null,
+      "department_or_test": "Pulmonology OPD with PFT",
+      "source_line": "Pulmonology OPD with PFT after 5 days"
+    }
+  ],
+  "notation": {
+    "freq_notation": "code",
+    "caps": false,
+    "show_generic": false
+  }
+}

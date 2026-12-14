@@ -1,0 +1,40 @@
+Sanjeevani Medical Centre, Nagpur
+DISCHARGE SUMMARY
+
+Patient Information:
+Name: Farida Iyer
+Age/Sex: 54/F
+UHID: REG446337
+Ward: MICU
+Date of admission: 15.04.26
+Date of discharge: 23.04.26
+Consultant: Dr. Faisal Ahmed (MD Pulmonary Medicine)
+
+DIAGNOSIS:
+COPD with type 2 respiratory failure (resolved)
+
+Treatment given:
+Patient came with breathlessness and cough with expectoration for 8 days. SpO2 at admission
+was 84% on room air. Treated with Nebulisation with Duolin Q6H, Inj. Hydrocortisone 100 mg
+IV Q8H, O2 via nasal prongs at 2 L/min. Symptoms improved and patient was weaned off oxygen.
+
+Medications on discharge:
+Inh. Foracort 200 (Formoterol + Budesonide) 2 puffs b.i.d. to continue (rinse mouth after use). Tab. Montair LC (Montelukast + Levocetirizine) 1 tab h.s. x 10 days. Inh. Asthalin (Salbutamol) 2 puffs p.r.n. (for breathlessness; max 8 puffs in a day). Advised Tab. Wysolone 10 mg (Prednisolone) - 4 tablets OD x 5 days, then 3 tablets OD x 5 days, then 2 tablets OD x 5 days, then 1 tablet OD x 5 days, then stop. Advised Tab. Azee 500 (Azithromycin) 1 tab q.d. x 3 days.
+
+Danger signs - report to emergency:
+Report to the emergency department at once if any of the following:
+1. coughing out blood
+2. fever above 101 F for more than 2 days
+3. drowsiness or confusion
+4. lips or fingertips turning blue
+
+General advice:
+- Stop smoking completely
+- Do breathing exercises 3 times a day
+
+Review:
+Follow up on 30.04.26 in Pulmonology OPD with PFT.
+Review in Pulmonology OPD after 30 days.
+
+(Sd/-) Treating doctor
+Dr. Faisal Ahmed (MD Pulmonary Medicine)

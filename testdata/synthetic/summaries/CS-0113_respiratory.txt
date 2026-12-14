@@ -1,0 +1,53 @@
+NIRMAL HOSPITAL & RESEARCH CENTRE, SURAT
+DISCHARGE SUMMARY
+
+IDENTIFICATION
+==============
+Name: Gurpreet Sandhu
+Age/Sex: 52/M
+UHID: REG676023
+Ward: Private Room 355
+Date of admission: 17 Mar 2026
+Date of discharge: 24 Mar 2026
+Consultant: Dr. Sunil Chandra (MD Medicine)
+
+PROVISIONAL / FINAL DIAGNOSIS
+=============================
+Community acquired pneumonia (right lower lobe)
+
+COURSE IN HOSPITAL
+==================
+Patient came with breathlessness and cough with expectoration for 9 days. SpO2 at admission
+was 89% on room air. Treated with Inj. Hydrocortisone 100 mg IV Q8H, O2 via nasal prongs at
+2 L/min, Inj. Methylprednisolone 40 mg IV BD. Symptoms improved and patient was weaned off
+oxygen.
+
+ADVICE ON DISCHARGE - MEDICINES
+===============================
+1. TAB MONTAIR LC 1 tab HS x 30D
+2. TAB AZEE 500 1 tab 1-0-0 x 5D
+3. INH ASTHALIN 2 puffs SOS - FOR BREATHLESSNESS; MAX 8 PUFFS IN A DAY
+4. TAB WYSOLONE 10 MG - 40 mg OD x 5 days, then 30 mg OD x 3 days, then 20 mg OD x 3 days, then 10 mg OD x 7 days PC, then stop
+5. INH FORACORT 200 2 puffs 1-0-1 till further advice
+
+DANGER SIGNS - REPORT TO EMERGENCY
+==================================
+Report to the emergency department at once if any of the following:
+1. coughing out blood
+2. fever above 101 F for more than 2 days
+3. breathlessness not relieved by the inhaler
+4. drowsiness or confusion
+5. lips or fingertips turning blue
+
+DO'S AND DON'TS
+===============
+- Stop smoking completely
+- Drink warm fluids
+
+REVISIT
+=======
+Follow up after 30 days in Chest medicine OPD with Chest X-ray.
+Review in Pulmonology OPD on 03 Apr 2026.
+
+(Sd/-) Treating doctor
+Dr. Sunil Chandra (MD Medicine)

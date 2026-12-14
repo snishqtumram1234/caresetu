@@ -1,0 +1,188 @@
+{
+  "doc_id": "CS-0061",
+  "file": "CS-0061_diabetes.txt",
+  "domain": "diabetes",
+  "format": "txt",
+  "layout": "loose",
+  "patient": {
+    "name": "Balwant Agarwal",
+    "age": 76,
+    "sex": "M",
+    "uhid": "UH681896",
+    "hospital": "Sahyadri Life Hospital, Nashik",
+    "doctor": "Dr. Kavya Shetty (DM Endocrinology)",
+    "adm": "13.05.26",
+    "dis": "22.05.26",
+    "dx": "Newly detected Type 2 DM with hypertension"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Jardiance 10",
+      "ingredients": [
+        {
+          "generic": "Empagliflozin",
+          "strength": "10 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 3,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Jardiance 10 1 tablet OD x 3 months"
+    },
+    {
+      "drug_name_source": "Human Mixtard 30/70",
+      "ingredients": [
+        {
+          "generic": "Biphasic isophane insulin",
+          "strength": "40 IU/ml"
+        }
+      ],
+      "dose_form": "Injection",
+      "route": "Subcutaneous",
+      "dose_quantity": null,
+      "slot_doses": {
+        "morning": "14 units",
+        "night": "10 units"
+      },
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": [
+        "morning",
+        "night"
+      ],
+      "timing": "AC",
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Inj. Human Mixtard 30/70 14 units before breakfast and 10 units before dinner BID AC to continue"
+    },
+    {
+      "drug_name_source": "Glycomet",
+      "ingredients": [
+        {
+          "generic": "Metformin",
+          "strength": "500 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Glycomet 500mg 1 tablet BID PC to continue"
+    },
+    {
+      "drug_name_source": "Galvus 50",
+      "ingredients": [
+        {
+          "generic": "Vildagliptin",
+          "strength": "50 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": null,
+      "slot_doses": null,
+      "frequency_code": null,
+      "frequency_expanded": null,
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "HOLD",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": "until next review",
+      "patient_subject": "PATIENT",
+      "source_line": "Hold Tab. Galvus 50 until next review"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "IV fluids NS 100 ml/hr",
+    "Inj. Ceftriaxone 1 g IV BD"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "drowsiness or unconsciousness",
+      "action": "Return to hospital immediately",
+      "source_line": "Return to hospital immediately if you have: drowsiness or unconsciousness; vomiting, abdominal pain or fast breathing; blood sugar above 300 mg/dl on two readings."
+    },
+    {
+      "trigger_condition": "vomiting, abdominal pain or fast breathing",
+      "action": "Return to hospital immediately",
+      "source_line": "Return to hospital immediately if you have: drowsiness or unconsciousness; vomiting, abdominal pain or fast breathing; blood sugar above 300 mg/dl on two readings."
+    },
+    {
+      "trigger_condition": "blood sugar above 300 mg/dl on two readings",
+      "action": "Return to hospital immediately",
+      "source_line": "Return to hospital immediately if you have: drowsiness or unconsciousness; vomiting, abdominal pain or fast breathing; blood sugar above 300 mg/dl on two readings."
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Check feet daily for cuts or wounds",
+      "numeric_limit": null,
+      "source_line": "- Check feet daily for cuts or wounds"
+    },
+    {
+      "category": "DIET",
+      "polarity": "DO",
+      "instruction": "Eat small meals at regular times",
+      "numeric_limit": null,
+      "source_line": "- Eat small meals at regular times"
+    },
+    {
+      "category": "DIET",
+      "polarity": "AVOID",
+      "instruction": "Avoid sugar, sweets, jaggery and fruit juices",
+      "numeric_limit": null,
+      "source_line": "- Avoid sugar, sweets, jaggery and fruit juices"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "after 10 days",
+      "calendar_date": null,
+      "department_or_test": "Podiatry / dressing clinic",
+      "source_line": "Revisit after 10 days - Podiatry / dressing clinic."
+    },
+    {
+      "when_text": "on 01.06.26",
+      "calendar_date": "2026-06-01",
+      "department_or_test": "Diabetology clinic with HbA1c",
+      "source_line": "Follow up on 01.06.26 in Diabetology clinic with HbA1c."
+    }
+  ],
+  "notation": {
+    "freq_notation": "altcode",
+    "caps": false,
+    "show_generic": false
+  }
+}

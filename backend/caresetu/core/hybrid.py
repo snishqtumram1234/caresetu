@@ -11,6 +11,7 @@ import re
 
 from pydantic import BaseModel, ConfigDict
 
+from caresetu.core.drug_names import table_names, unplanned_drugs
 from caresetu.core.extract import LLM
 from caresetu.core.ingest import NOT_READ, UNKNOWN_HEADING, Document
 from caresetu.core.rules import follow_ups, table_medicines, warning_signs
@@ -184,14 +185,21 @@ def hybrid(doc: Document, llm: LLM | None) -> tuple[CarePlan, list[str]]:
     )
     unread = f"{UNREAD}: STOP/HOLD medicines in text, tapers, diet and activity advice"
     if llm is None:
-        return plan, [*review, unread]
+        return plan, [*review, *_unplanned(doc, plan), unread]
     try:
         found = _ask(doc, llm)
     except Exception as err:  # noqa: BLE001 - quota or bad reply: keep the rules' plan
         # Error type only: a provider's message can quote the request or key.
-        return plan, [*review, f"{unread} [{type(err).__name__}]"]
+        unread = f"{unread} [{type(err).__name__}]"
+        return plan, [*review, *_unplanned(doc, plan), unread]
     _merge(plan, found, review)
-    return plan, review
+    return plan, [*review, *_unplanned(doc, plan)]
+
+
+def _unplanned(doc: Document, plan: CarePlan) -> list[str]:
+    """Drugs named in the summary but missing from the final plan (Chunk 31)."""
+    planned = [m.drug_name_source for m in plan.medicines]
+    return unplanned_drugs(doc, planned, table_names())
 
 
 def _merge(plan: CarePlan, found: Leftovers, review: list[str]) -> None:

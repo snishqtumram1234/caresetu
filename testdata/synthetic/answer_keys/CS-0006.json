@@ -1,0 +1,180 @@
+{
+  "doc_id": "CS-0006",
+  "file": "CS-0006_diabetes.pdf",
+  "domain": "diabetes",
+  "format": "pdf",
+  "layout": "pdf_table",
+  "patient": {
+    "name": "Thomas Gupta",
+    "age": 73,
+    "sex": "M",
+    "uhid": "MRD853240",
+    "hospital": "Vatsalya Hospital, Raipur",
+    "doctor": "Dr. Kavya Shetty (DM Endocrinology)",
+    "adm": "12.08.26",
+    "dis": "14.08.26",
+    "dx": "Type 2 DM with diabetic ketoacidosis (resolved)"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Glycomet-GP 1",
+      "ingredients": [
+        {
+          "generic": "Metformin",
+          "strength": "500 mg"
+        },
+        {
+          "generic": "Glimepiride",
+          "strength": "1 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "AC",
+      "duration": null,
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Glycomet-GP 1 (Metformin + Glimepiride) | 1 tablet | q.d. | AC | - | -"
+    },
+    {
+      "drug_name_source": "Telma 40",
+      "ingredients": [
+        {
+          "generic": "Telmisartan",
+          "strength": "40 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Telma 40 (Telmisartan) | 1 tablet | q.d. | - | long term | -"
+    },
+    {
+      "drug_name_source": "Lantus",
+      "ingredients": [
+        {
+          "generic": "Insulin glargine",
+          "strength": "100 IU/ml"
+        }
+      ],
+      "dose_form": "Injection",
+      "route": "Subcutaneous",
+      "dose_quantity": "14 units",
+      "slot_doses": null,
+      "frequency_code": "HS",
+      "frequency_expanded": "at bedtime",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Inj. Lantus (Insulin glargine) | 14 units | h.s. | - | long term | -"
+    },
+    {
+      "drug_name_source": "Amaryl 2",
+      "ingredients": [
+        {
+          "generic": "Glimepiride",
+          "strength": "2 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": null,
+      "slot_doses": null,
+      "frequency_code": null,
+      "frequency_expanded": null,
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "STOP",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Amaryl 2 (Glimepiride) | - | - | - | - | STOPPED"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "IV fluids NS 100 ml/hr",
+    "Inj. Ceftriaxone 1 g IV BD"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "blood sugar above 300 mg/dl on two readings",
+      "action": "Return to hospital immediately",
+      "source_line": "blood sugar above 300 mg/dl on two readings"
+    },
+    {
+      "trigger_condition": "blood sugar below 70 mg/dl or sweating, shaking, confusion",
+      "action": "Return to hospital immediately",
+      "source_line": "blood sugar below 70 mg/dl or sweating, shaking, confusion"
+    },
+    {
+      "trigger_condition": "drowsiness or unconsciousness",
+      "action": "Return to hospital immediately",
+      "source_line": "drowsiness or unconsciousness"
+    },
+    {
+      "trigger_condition": "vomiting, abdominal pain or fast breathing",
+      "action": "Return to hospital immediately",
+      "source_line": "vomiting, abdominal pain or fast breathing"
+    },
+    {
+      "trigger_condition": "fever, redness or pus from the foot wound",
+      "action": "Return to hospital immediately",
+      "source_line": "fever, redness or pus from the foot wound"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Walk for 30 minutes daily",
+      "numeric_limit": "30 minutes/day",
+      "source_line": "Walk for 30 minutes daily"
+    },
+    {
+      "category": "DIET",
+      "polarity": "DO",
+      "instruction": "Eat small meals at regular times",
+      "numeric_limit": null,
+      "source_line": "Eat small meals at regular times"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "after 1 week",
+      "calendar_date": null,
+      "department_or_test": "Endocrinology OPD with FBS, PPBS",
+      "source_line": "Endocrinology OPD with FBS, PPBS after 1 week"
+    }
+  ],
+  "notation": {
+    "freq_notation": "latin",
+    "caps": false,
+    "show_generic": true
+  }
+}

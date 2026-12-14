@@ -1,0 +1,255 @@
+{
+  "doc_id": "CS-0070",
+  "file": "CS-0070_maternity.txt",
+  "domain": "maternity",
+  "format": "txt",
+  "layout": "narrative",
+  "patient": {
+    "name": "Divya Mehta",
+    "age": 21,
+    "sex": "F",
+    "uhid": "REG112439",
+    "hospital": "Sahyadri Life Hospital, Nashik",
+    "doctor": "Dr. Nandini Rao (MS OBG)",
+    "adm": "27/05/2026",
+    "dis": "05/06/2026",
+    "dx": "Normal vaginal delivery - live female baby, GDM on diet"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Shelcal 500",
+      "ingredients": [
+        {
+          "generic": "Calcium carbonate",
+          "strength": "1250 mg"
+        },
+        {
+          "generic": "Vitamin D3",
+          "strength": "250 IU"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 3,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Shelcal 500 (Calcium carbonate + Vitamin D3) 1 tab OD after food x 3 months."
+    },
+    {
+      "drug_name_source": "Betadine Sitz Bath",
+      "ingredients": [
+        {
+          "generic": "Povidone iodine",
+          "strength": "5% w/v"
+        }
+      ],
+      "dose_form": "Solution",
+      "route": "Topical",
+      "dose_quantity": null,
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 7,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": "add to warm water for sitz bath",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Sol. Betadine Sitz Bath (Povidone iodine) BD x 7 days (add to warm water for sitz bath)."
+    },
+    {
+      "drug_name_source": "Meftal Spas",
+      "ingredients": [
+        {
+          "generic": "Mefenamic acid",
+          "strength": "250 mg"
+        },
+        {
+          "generic": "Dicyclomine",
+          "strength": "10 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "SOS",
+      "frequency_expanded": "if needed",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "PRN_SOS",
+      "taper_phases": null,
+      "conditional_note": "for abdominal pain; max 3 tablets in a day",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Meftal Spas (Mefenamic acid + Dicyclomine) 1 tab SOS (for abdominal pain; max 3 tablets in a day)."
+    },
+    {
+      "drug_name_source": "Orofer XT",
+      "ingredients": [
+        {
+          "generic": "Ferrous ascorbate",
+          "strength": "100 mg"
+        },
+        {
+          "generic": "Folic acid",
+          "strength": "1.5 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 3,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Orofer XT (Ferrous ascorbate + Folic acid) 1 tab OD after food x 3 months."
+    },
+    {
+      "drug_name_source": "Folvite 5",
+      "ingredients": [
+        {
+          "generic": "Folic acid",
+          "strength": "5 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": null,
+      "slot_doses": null,
+      "frequency_code": null,
+      "frequency_expanded": null,
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "STOP",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Do not take Tab. Folvite 5 (Folic acid) anymore."
+    },
+    {
+      "drug_name_source": "D-Vion Drops",
+      "ingredients": [
+        {
+          "generic": "Cholecalciferol",
+          "strength": "400 IU/ml"
+        }
+      ],
+      "dose_form": "Drops",
+      "route": "Oral",
+      "dose_quantity": "1 ml",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 6,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "NEWBORN",
+      "source_line": "Advised D-Vion Drops 1 ml OD x 6 months."
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Diclofenac 75 mg IM SOS",
+    "Inj. Iron sucrose 200 mg IV"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "severe headache, blurred vision or fits",
+      "action": "Contact the hospital immediately",
+      "source_line": "* Severe headache, blurred vision or fits - contact the hospital immediately"
+    },
+    {
+      "trigger_condition": "heavy vaginal bleeding (soaking more than 1 pad per hour)",
+      "action": "Contact the hospital immediately",
+      "source_line": "* Heavy vaginal bleeding (soaking more than 1 pad per hour) - contact the hospital immediately"
+    },
+    {
+      "trigger_condition": "pain, redness or pus from the stitches",
+      "action": "Contact the hospital immediately",
+      "source_line": "* Pain, redness or pus from the stitches - contact the hospital immediately"
+    },
+    {
+      "trigger_condition": "baby not feeding, yellow skin or fever in the baby",
+      "action": "Contact the hospital immediately",
+      "source_line": "* Baby not feeding, yellow skin or fever in the baby - contact the hospital immediately"
+    },
+    {
+      "trigger_condition": "fever or foul-smelling discharge",
+      "action": "Contact the hospital immediately",
+      "source_line": "* Fever or foul-smelling discharge - contact the hospital immediately"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Sitz bath twice daily",
+      "numeric_limit": "2 times/day",
+      "source_line": "- Sitz bath twice daily"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "Avoid lifting heavy weights for 6 weeks",
+      "numeric_limit": "6 weeks",
+      "source_line": "- Avoid lifting heavy weights for 6 weeks"
+    },
+    {
+      "category": "DIET",
+      "polarity": "DO",
+      "instruction": "High protein diet with green leafy vegetables",
+      "numeric_limit": null,
+      "source_line": "- High protein diet with green leafy vegetables"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "on 19/06/2026",
+      "calendar_date": "2026-06-19",
+      "department_or_test": "Paediatrics OPD with baby vaccination (BCG, OPV, Hep B)",
+      "source_line": "Revisit on 19/06/2026 - Paediatrics OPD with baby vaccination (BCG, OPV, Hep B)."
+    }
+  ],
+  "notation": {
+    "freq_notation": "code",
+    "caps": false,
+    "show_generic": true
+  }
+}

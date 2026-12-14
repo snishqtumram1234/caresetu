@@ -1,0 +1,198 @@
+{
+  "doc_id": "CS-0196",
+  "file": "CS-0196_diabetes.txt",
+  "domain": "diabetes",
+  "format": "txt",
+  "layout": "caps_classic",
+  "patient": {
+    "name": "Savitri Sharma",
+    "age": 28,
+    "sex": "F",
+    "uhid": "REG860205",
+    "hospital": "Shree Narayan Multispeciality Hospital, Indore",
+    "doctor": "Dr. Meera Kapoor (MD, DM Endocrinology)",
+    "adm": "21.09.26",
+    "dis": "29.09.26",
+    "dx": "Type 2 diabetes mellitus with diabetic foot ulcer (left great toe)"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Taxim-O 200",
+      "ingredients": [
+        {
+          "generic": "Cefixime",
+          "strength": "200 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 7,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "TAB TAXIM-O 200 1 tab twice daily AFTER FOOD x 7 days"
+    },
+    {
+      "drug_name_source": "Human Mixtard 30/70",
+      "ingredients": [
+        {
+          "generic": "Biphasic isophane insulin",
+          "strength": "40 IU/ml"
+        }
+      ],
+      "dose_form": "Injection",
+      "route": "Subcutaneous",
+      "dose_quantity": null,
+      "slot_doses": {
+        "morning": "18 units",
+        "night": "8 units"
+      },
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": [
+        "morning",
+        "night"
+      ],
+      "timing": "AC",
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "INJ HUMAN MIXTARD 30/70 18 units before breakfast and 8 units before dinner twice daily ½ HR BEFORE FOOD to continue"
+    },
+    {
+      "drug_name_source": "Glycomet",
+      "ingredients": [
+        {
+          "generic": "Metformin",
+          "strength": "500 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 1,
+        "unit": "month"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "TAB GLYCOMET 500MG 1 tab twice daily AFTER FOOD x 1 month"
+    },
+    {
+      "drug_name_source": "Amaryl 2",
+      "ingredients": [
+        {
+          "generic": "Glimepiride",
+          "strength": "2 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": null,
+      "slot_doses": null,
+      "frequency_code": null,
+      "frequency_expanded": null,
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "STOP",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "STOP TAB AMARYL 2"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Pantoprazole 40 mg IV OD",
+    "IV fluids NS 100 ml/hr"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "fever, redness or pus from the foot wound",
+      "action": "Come to casualty immediately",
+      "source_line": "* Fever, redness or pus from the foot wound - come to casualty immediately"
+    },
+    {
+      "trigger_condition": "drowsiness or unconsciousness",
+      "action": "Come to casualty immediately",
+      "source_line": "* Drowsiness or unconsciousness - come to casualty immediately"
+    },
+    {
+      "trigger_condition": "blood sugar above 300 mg/dl on two readings",
+      "action": "Come to casualty immediately",
+      "source_line": "* Blood sugar above 300 mg/dl on two readings - come to casualty immediately"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Walk for 30 minutes daily",
+      "numeric_limit": "30 minutes/day",
+      "source_line": "- Walk for 30 minutes daily"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Check feet daily for cuts or wounds",
+      "numeric_limit": null,
+      "source_line": "- Check feet daily for cuts or wounds"
+    },
+    {
+      "category": "DIET",
+      "polarity": "AVOID",
+      "instruction": "Avoid sugar, sweets, jaggery and fruit juices",
+      "numeric_limit": null,
+      "source_line": "- Avoid sugar, sweets, jaggery and fruit juices"
+    },
+    {
+      "category": "DIET",
+      "polarity": "LIMIT",
+      "instruction": "Limit rice to 1 small bowl per meal",
+      "numeric_limit": "1 bowl/meal",
+      "source_line": "- Limit rice to 1 small bowl per meal"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "on 13.10.26",
+      "calendar_date": "2026-10-13",
+      "department_or_test": "Endocrinology OPD with FBS, PPBS",
+      "source_line": "Review in Endocrinology OPD with FBS, PPBS on 13.10.26."
+    },
+    {
+      "when_text": "on 06.10.26",
+      "calendar_date": "2026-10-06",
+      "department_or_test": "Diabetology clinic with HbA1c",
+      "source_line": "Follow up on 06.10.26 in Diabetology clinic with HbA1c."
+    }
+  ],
+  "notation": {
+    "freq_notation": "words",
+    "caps": true,
+    "show_generic": false
+  }
+}

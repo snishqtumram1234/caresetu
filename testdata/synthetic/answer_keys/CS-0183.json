@@ -1,0 +1,265 @@
+{
+  "doc_id": "CS-0183",
+  "file": "CS-0183_respiratory.pdf",
+  "domain": "respiratory",
+  "format": "pdf",
+  "layout": "pdf_table",
+  "patient": {
+    "name": "Mary Bhatt",
+    "age": 44,
+    "sex": "F",
+    "uhid": "IP357989",
+    "hospital": "Sanjeevani Medical Centre, Nagpur",
+    "doctor": "Dr. Anjali Deshpande (MD Respiratory Medicine)",
+    "adm": "10/01/2026",
+    "dis": "13/01/2026",
+    "dx": "Acute exacerbation of bronchial asthma with LRTI"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Foracort 200",
+      "ingredients": [
+        {
+          "generic": "Formoterol",
+          "strength": "6 mcg"
+        },
+        {
+          "generic": "Budesonide",
+          "strength": "200 mcg"
+        }
+      ],
+      "dose_form": "Inhaler",
+      "route": "Inhalation",
+      "dose_quantity": "2 puffs",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": "rinse mouth after use",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Inh. Foracort 200 (Formoterol + Budesonide) | 2 puffs | BD | - | long term | rinse mouth after use"
+    },
+    {
+      "drug_name_source": "Wysolone",
+      "ingredients": [
+        {
+          "generic": "Prednisolone",
+          "strength": "10 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": null,
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 13,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": [
+        {
+          "days": "1-5",
+          "dose": "3 tablets",
+          "frequency": "OD"
+        },
+        {
+          "days": "6-8",
+          "dose": "2 tablets",
+          "frequency": "OD"
+        },
+        {
+          "days": "9-13",
+          "dose": "1 tablet",
+          "frequency": "OD"
+        }
+      ],
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Wysolone 10mg (Prednisolone) | Day 1-5: 3 tablets; Day 6-8: 2 tablets; Day 9-13: 1 tablet | OD | PC | 13 days | tapering dose, then stop"
+    },
+    {
+      "drug_name_source": "Asthalin",
+      "ingredients": [
+        {
+          "generic": "Salbutamol",
+          "strength": "100 mcg"
+        }
+      ],
+      "dose_form": "Inhaler",
+      "route": "Inhalation",
+      "dose_quantity": "2 puffs",
+      "slot_doses": null,
+      "frequency_code": "SOS",
+      "frequency_expanded": "if needed",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "PRN_SOS",
+      "taper_phases": null,
+      "conditional_note": "for breathlessness; max 8 puffs in a day",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Inh. Asthalin (Salbutamol) | 2 puffs | SOS | - | - | for breathlessness; max 8 puffs in a day"
+    },
+    {
+      "drug_name_source": "Pan 40",
+      "ingredients": [
+        {
+          "generic": "Pantoprazole",
+          "strength": "40 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "EMPTY_STOMACH",
+      "duration": {
+        "value": 2,
+        "unit": "weeks"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Pan 40 (Pantoprazole) | 1 tablet | OD | on empty stomach | x 2 weeks | -"
+    },
+    {
+      "drug_name_source": "Ascoril LS",
+      "ingredients": [
+        {
+          "generic": "Ambroxol",
+          "strength": "30 mg/5 ml"
+        },
+        {
+          "generic": "Levosalbutamol",
+          "strength": "1 mg/5 ml"
+        },
+        {
+          "generic": "Guaifenesin",
+          "strength": "50 mg/5 ml"
+        }
+      ],
+      "dose_form": "Syrup",
+      "route": "Oral",
+      "dose_quantity": "10 ml",
+      "slot_doses": null,
+      "frequency_code": "TDS",
+      "frequency_expanded": "three times daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Syp. Ascoril LS (Ambroxol + Levosalbutamol + Guaifenesin) | 10 ml | TDS | - | x 5 days | -"
+    },
+    {
+      "drug_name_source": "Azee 500",
+      "ingredients": [
+        {
+          "generic": "Azithromycin",
+          "strength": "500 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 3,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Azee 500 (Azithromycin) | 1 tablet | OD | - | x 3 days | -"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Piperacillin-Tazobactam 4.5 g IV Q8H",
+    "Inj. Hydrocortisone 100 mg IV Q8H",
+    "Inj. Methylprednisolone 40 mg IV BD"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "breathlessness not relieved by the inhaler",
+      "action": "Return to hospital immediately",
+      "source_line": "breathlessness not relieved by the inhaler"
+    },
+    {
+      "trigger_condition": "fever above 101 F for more than 2 days",
+      "action": "Return to hospital immediately",
+      "source_line": "fever above 101 F for more than 2 days"
+    },
+    {
+      "trigger_condition": "lips or fingertips turning blue",
+      "action": "Return to hospital immediately",
+      "source_line": "lips or fingertips turning blue"
+    },
+    {
+      "trigger_condition": "drowsiness or confusion",
+      "action": "Return to hospital immediately",
+      "source_line": "drowsiness or confusion"
+    },
+    {
+      "trigger_condition": "coughing out blood",
+      "action": "Return to hospital immediately",
+      "source_line": "coughing out blood"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Rinse mouth with water after using the inhaler",
+      "numeric_limit": null,
+      "source_line": "Rinse mouth with water after using the inhaler"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "Avoid smoke, dust and cold air",
+      "numeric_limit": null,
+      "source_line": "Avoid smoke, dust and cold air"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "after 15 days",
+      "calendar_date": null,
+      "department_or_test": "Chest medicine OPD with Chest X-ray",
+      "source_line": "Chest medicine OPD with Chest X-ray after 15 days"
+    }
+  ],
+  "notation": {
+    "freq_notation": "code",
+    "caps": false,
+    "show_generic": true
+  }
+}

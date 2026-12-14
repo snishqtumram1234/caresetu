@@ -1,0 +1,281 @@
+{
+  "doc_id": "CS-0098",
+  "file": "CS-0098_respiratory.json",
+  "domain": "respiratory",
+  "format": "json",
+  "layout": "json",
+  "patient": {
+    "name": "Tanvi Sharma",
+    "age": 58,
+    "sex": "F",
+    "uhid": "MRD308665",
+    "hospital": "Sunrise Institute of Medical Sciences, Kochi",
+    "doctor": "Dr. Faisal Ahmed (MD Pulmonary Medicine)",
+    "adm": "2026-09-20",
+    "dis": "2026-09-24",
+    "dx": "COPD with type 2 respiratory failure (resolved)"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Foracort 200",
+      "ingredients": [
+        {
+          "generic": "Formoterol",
+          "strength": "6 mcg"
+        },
+        {
+          "generic": "Budesonide",
+          "strength": "200 mcg"
+        }
+      ],
+      "dose_form": "Inhaler",
+      "route": "Inhalation",
+      "dose_quantity": "2 puffs",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": "rinse mouth after use",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Inh. Foracort 200 (Formoterol + Budesonide) 2 puffs BD continue (rinse mouth after use)"
+    },
+    {
+      "drug_name_source": "Montair LC",
+      "ingredients": [
+        {
+          "generic": "Montelukast",
+          "strength": "10 mg"
+        },
+        {
+          "generic": "Levocetirizine",
+          "strength": "5 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "HS",
+      "frequency_expanded": "at bedtime",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 30,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Montair LC (Montelukast + Levocetirizine) 1 tab HS for 30 days"
+    },
+    {
+      "drug_name_source": "Augmentin 625",
+      "ingredients": [
+        {
+          "generic": "Amoxicillin",
+          "strength": "500 mg"
+        },
+        {
+          "generic": "Clavulanic acid",
+          "strength": "125 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 7,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Augmentin 625 (Amoxicillin + Clavulanic acid) 1 tab BD PC for 7 days"
+    },
+    {
+      "drug_name_source": "Asthalin",
+      "ingredients": [
+        {
+          "generic": "Salbutamol",
+          "strength": "100 mcg"
+        }
+      ],
+      "dose_form": "Inhaler",
+      "route": "Inhalation",
+      "dose_quantity": "2 puffs",
+      "slot_doses": null,
+      "frequency_code": "SOS",
+      "frequency_expanded": "if needed",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "PRN_SOS",
+      "taper_phases": null,
+      "conditional_note": "for breathlessness; max 8 puffs in a day",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Inh. Asthalin (Salbutamol) 2 puffs SOS (for breathlessness; max 8 puffs in a day)"
+    },
+    {
+      "drug_name_source": "Ascoril LS",
+      "ingredients": [
+        {
+          "generic": "Ambroxol",
+          "strength": "30 mg/5 ml"
+        },
+        {
+          "generic": "Levosalbutamol",
+          "strength": "1 mg/5 ml"
+        },
+        {
+          "generic": "Guaifenesin",
+          "strength": "50 mg/5 ml"
+        }
+      ],
+      "dose_form": "Syrup",
+      "route": "Oral",
+      "dose_quantity": "10 ml",
+      "slot_doses": null,
+      "frequency_code": "TDS",
+      "frequency_expanded": "three times daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Syp. Ascoril LS (Ambroxol + Levosalbutamol + Guaifenesin) 10 ml TDS for 5 days"
+    },
+    {
+      "drug_name_source": "Wysolone",
+      "ingredients": [
+        {
+          "generic": "Prednisolone",
+          "strength": "10 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": null,
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 18,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": [
+        {
+          "days": "1-5",
+          "dose": "4 tablets",
+          "frequency": "OD"
+        },
+        {
+          "days": "6-8",
+          "dose": "3 tablets",
+          "frequency": "OD"
+        },
+        {
+          "days": "9-13",
+          "dose": "2 tablets",
+          "frequency": "OD"
+        },
+        {
+          "days": "14-18",
+          "dose": "1 tablet",
+          "frequency": "OD"
+        }
+      ],
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Wysolone 10 mg (Prednisolone) - 4 tablets OD x 5 days, then 3 tablets OD x 3 days, then 2 tablets OD x 5 days, then 1 tablet OD x 5 days PC, then stop"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "O2 via nasal prongs at 2 L/min",
+    "Nebulisation with Duolin Q6H",
+    "Inj. Piperacillin-Tazobactam 4.5 g IV Q8H"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "coughing out blood",
+      "action": "Return to hospital immediately",
+      "source_line": "coughing out blood"
+    },
+    {
+      "trigger_condition": "breathlessness not relieved by the inhaler",
+      "action": "Return to hospital immediately",
+      "source_line": "breathlessness not relieved by the inhaler"
+    },
+    {
+      "trigger_condition": "fever above 101 F for more than 2 days",
+      "action": "Return to hospital immediately",
+      "source_line": "fever above 101 F for more than 2 days"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "Stop smoking completely",
+      "numeric_limit": null,
+      "source_line": "Stop smoking completely"
+    },
+    {
+      "category": "DIET",
+      "polarity": "DO",
+      "instruction": "Drink warm fluids",
+      "numeric_limit": null,
+      "source_line": "Drink warm fluids"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "Avoid smoke, dust and cold air",
+      "numeric_limit": null,
+      "source_line": "Avoid smoke, dust and cold air"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "on 2026-10-04",
+      "calendar_date": "2026-10-04",
+      "department_or_test": "Pulmonology OPD",
+      "source_line": "Pulmonology OPD on 2026-10-04"
+    },
+    {
+      "when_text": "after 5 days",
+      "calendar_date": null,
+      "department_or_test": "Chest medicine OPD with Chest X-ray",
+      "source_line": "Chest medicine OPD with Chest X-ray after 5 days"
+    }
+  ],
+  "notation": {
+    "freq_notation": "code",
+    "caps": false,
+    "show_generic": true
+  }
+}

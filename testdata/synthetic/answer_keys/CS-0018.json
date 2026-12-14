@@ -1,0 +1,252 @@
+{
+  "doc_id": "CS-0018",
+  "file": "CS-0018_respiratory.txt",
+  "domain": "respiratory",
+  "format": "txt",
+  "layout": "ascii_table",
+  "patient": {
+    "name": "Swati Shaikh",
+    "age": 41,
+    "sex": "F",
+    "uhid": "IP571145",
+    "hospital": "Arogya Sadan Hospital, Lucknow",
+    "doctor": "Dr. Faisal Ahmed (MD Pulmonary Medicine)",
+    "adm": "24-Jun-2026",
+    "dis": "03-Jul-2026",
+    "dx": "COPD with type 2 respiratory failure (resolved)"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Duolin Respules",
+      "ingredients": [
+        {
+          "generic": "Levosalbutamol",
+          "strength": "1.25 mg"
+        },
+        {
+          "generic": "Ipratropium",
+          "strength": "500 mcg"
+        }
+      ],
+      "dose_form": "Nebulisation",
+      "route": "Inhalation",
+      "dose_quantity": "1 respule",
+      "slot_doses": null,
+      "frequency_code": "QID",
+      "frequency_expanded": "four times daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": "via nebuliser",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Neb. Duolin Respules (Levosalbutamol + Ipratropium) | 1 respule                                        | QID       | -      | for 5 days | via nebuliser                            |"
+    },
+    {
+      "drug_name_source": "Foracort 200",
+      "ingredients": [
+        {
+          "generic": "Formoterol",
+          "strength": "6 mcg"
+        },
+        {
+          "generic": "Budesonide",
+          "strength": "200 mcg"
+        }
+      ],
+      "dose_form": "Inhaler",
+      "route": "Inhalation",
+      "dose_quantity": "2 puffs",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Inh. Foracort 200 (Formoterol + Budesonide)         | 2 puffs                                          | BD        | -      | continue   | -                                        |"
+    },
+    {
+      "drug_name_source": "Wysolone",
+      "ingredients": [
+        {
+          "generic": "Prednisolone",
+          "strength": "10 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": null,
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 15,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": [
+        {
+          "days": "1-3",
+          "dose": "20 mg",
+          "frequency": "OD"
+        },
+        {
+          "days": "4-10",
+          "dose": "10 mg",
+          "frequency": "OD"
+        },
+        {
+          "days": "11-15",
+          "dose": "5 mg",
+          "frequency": "OD"
+        }
+      ],
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Wysolone 10 mg (Prednisolone)                  | Day 1-3: 20 mg; Day 4-10: 10 mg; Day 11-15: 5 mg | OD        | PC     | 15 days    | tapering dose, then stop                 |"
+    },
+    {
+      "drug_name_source": "Asthalin",
+      "ingredients": [
+        {
+          "generic": "Salbutamol",
+          "strength": "100 mcg"
+        }
+      ],
+      "dose_form": "Inhaler",
+      "route": "Inhalation",
+      "dose_quantity": "2 puffs",
+      "slot_doses": null,
+      "frequency_code": "SOS",
+      "frequency_expanded": "if needed",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "PRN_SOS",
+      "taper_phases": null,
+      "conditional_note": "for breathlessness; max 8 puffs in a day",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Inh. Asthalin (Salbutamol)                          | 2 puffs                                          | SOS       | -      | -          | for breathlessness; max 8 puffs in a day |"
+    },
+    {
+      "drug_name_source": "Augmentin 625",
+      "ingredients": [
+        {
+          "generic": "Amoxicillin",
+          "strength": "500 mg"
+        },
+        {
+          "generic": "Clavulanic acid",
+          "strength": "125 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Augmentin 625 (Amoxicillin + Clavulanic acid)  | 1 tablet                                         | BD        | PC     | for 5 days | -                                        |"
+    },
+    {
+      "drug_name_source": "Doxolin 400",
+      "ingredients": [
+        {
+          "generic": "Doxofylline",
+          "strength": "400 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Doxolin 400 (Doxofylline)                      | 1 tablet                                         | BD        | PC     | continue   | -                                        |"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Methylprednisolone 40 mg IV BD",
+    "Inj. Piperacillin-Tazobactam 4.5 g IV Q8H",
+    "O2 via nasal prongs at 2 L/min"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "drowsiness or confusion",
+      "action": "Come to casualty immediately",
+      "source_line": "* Drowsiness or confusion - come to casualty immediately"
+    },
+    {
+      "trigger_condition": "lips or fingertips turning blue",
+      "action": "Come to casualty immediately",
+      "source_line": "* Lips or fingertips turning blue - come to casualty immediately"
+    },
+    {
+      "trigger_condition": "coughing out blood",
+      "action": "Come to casualty immediately",
+      "source_line": "* Coughing out blood - come to casualty immediately"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "DIET",
+      "polarity": "DO",
+      "instruction": "Drink warm fluids",
+      "numeric_limit": null,
+      "source_line": "- Drink warm fluids"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Do breathing exercises 3 times a day",
+      "numeric_limit": "3 times/day",
+      "source_line": "- Do breathing exercises 3 times a day"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "on 08-Jul-2026",
+      "calendar_date": "2026-07-08",
+      "department_or_test": "Pulmonology OPD",
+      "source_line": "Follow up on 08-Jul-2026 in Pulmonology OPD."
+    }
+  ],
+  "notation": {
+    "freq_notation": "code",
+    "caps": false,
+    "show_generic": true
+  }
+}

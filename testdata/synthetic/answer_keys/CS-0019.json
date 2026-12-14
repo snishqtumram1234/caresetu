@@ -1,0 +1,268 @@
+{
+  "doc_id": "CS-0019",
+  "file": "CS-0019_post_op.pdf",
+  "domain": "post_op",
+  "format": "pdf",
+  "layout": "scanned",
+  "patient": {
+    "name": "Bharat Deshmukh",
+    "age": 29,
+    "sex": "M",
+    "uhid": "UH474440",
+    "hospital": "Medilink Hospital, Ahmedabad",
+    "doctor": "Dr. P. K. Bose (MS Ortho)",
+    "adm": "13 Jun 2026",
+    "dis": "16 Jun 2026",
+    "dx": "ORIF of left distal radius fracture"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Metrogyl 400",
+      "ingredients": [
+        {
+          "generic": "Metronidazole",
+          "strength": "400 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "TDS",
+      "frequency_expanded": "three times daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "TAB METROGYL 400 1 tab TID AFTER MEALS for 5 days"
+    },
+    {
+      "drug_name_source": "Dolo 650",
+      "ingredients": [
+        {
+          "generic": "Paracetamol",
+          "strength": "650 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "SOS",
+      "frequency_expanded": "if needed",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "PRN_SOS",
+      "taper_phases": null,
+      "conditional_note": "for pain or fever; minimum 6 hours gap; max 3 tablets in 24 hours",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "TAB DOLO 650 1 tab PRN - FOR PAIN OR FEVER; MINIMUM 6 HOURS GAP; MAX 3 TABLETS IN 24 HOURS"
+    },
+    {
+      "drug_name_source": "Duphalac",
+      "ingredients": [
+        {
+          "generic": "Lactulose",
+          "strength": "10 g/15 ml"
+        }
+      ],
+      "dose_form": "Syrup",
+      "route": "Oral",
+      "dose_quantity": "15 ml",
+      "slot_doses": null,
+      "frequency_code": "HS",
+      "frequency_expanded": "at bedtime",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": "for constipation",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "SYP DUPHALAC 15 ml HS for 5 days - FOR CONSTIPATION"
+    },
+    {
+      "drug_name_source": "Pan 40",
+      "ingredients": [
+        {
+          "generic": "Pantoprazole",
+          "strength": "40 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "EMPTY_STOMACH",
+      "duration": {
+        "value": 7,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "TAB PAN 40 1 tab OD EMPTY STOMACH for 7 days"
+    },
+    {
+      "drug_name_source": "Ultracet",
+      "ingredients": [
+        {
+          "generic": "Tramadol",
+          "strength": "37.5 mg"
+        },
+        {
+          "generic": "Paracetamol",
+          "strength": "325 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "TAB ULTRACET 1 tab BID AFTER MEALS for 5 days"
+    },
+    {
+      "drug_name_source": "Ceftum 500",
+      "ingredients": [
+        {
+          "generic": "Cefuroxime",
+          "strength": "500 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "TAB CEFTUM 500 1 tab BID AFTER MEALS for 5 days"
+    },
+    {
+      "drug_name_source": "Voveran 50",
+      "ingredients": [
+        {
+          "generic": "Diclofenac",
+          "strength": "50 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": null,
+      "slot_doses": null,
+      "frequency_code": null,
+      "frequency_expanded": null,
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "STOP",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "TAB VOVERAN 50 - discontinued"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Metronidazole 500 mg IV TDS",
+    "Inj. Cefuroxime 1.5 g IV BD",
+    "Inj. Ondansetron 4 mg IV SOS"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "pain or swelling in the calf",
+      "action": "Contact the hospital immediately",
+      "source_line": "1. pain or swelling in the calf"
+    },
+    {
+      "trigger_condition": "redness, swelling or discharge from the wound",
+      "action": "Contact the hospital immediately",
+      "source_line": "2. redness, swelling or discharge from the wound"
+    },
+    {
+      "trigger_condition": "severe abdominal pain or vomiting",
+      "action": "Contact the hospital immediately",
+      "source_line": "3. severe abdominal pain or vomiting"
+    },
+    {
+      "trigger_condition": "fever above 100.4 F",
+      "action": "Contact the hospital immediately",
+      "source_line": "4. fever above 100.4 F"
+    },
+    {
+      "trigger_condition": "bleeding that soaks the dressing",
+      "action": "Contact the hospital immediately",
+      "source_line": "5. bleeding that soaks the dressing"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Walk inside the house every 2 hours",
+      "numeric_limit": null,
+      "source_line": "- Walk inside the house every 2 hours"
+    },
+    {
+      "category": "DIET",
+      "polarity": "AVOID",
+      "instruction": "Avoid fatty foods for 4 weeks",
+      "numeric_limit": "4 weeks",
+      "source_line": "- Avoid fatty foods for 4 weeks"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "on 21 Jun 2026",
+      "calendar_date": "2026-06-21",
+      "department_or_test": "Orthopaedics OPD with X-ray",
+      "source_line": "Follow up on 21 Jun 2026 in Orthopaedics OPD with X-ray."
+    }
+  ],
+  "notation": {
+    "freq_notation": "altcode",
+    "caps": true,
+    "show_generic": false
+  }
+}

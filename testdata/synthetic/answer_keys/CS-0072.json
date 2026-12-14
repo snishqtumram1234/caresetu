@@ -1,0 +1,298 @@
+{
+  "doc_id": "CS-0072",
+  "file": "CS-0072_cardiac.txt",
+  "domain": "cardiac",
+  "format": "txt",
+  "layout": "keyvalue",
+  "patient": {
+    "name": "Vikram Patel",
+    "age": 64,
+    "sex": "M",
+    "uhid": "IP623956",
+    "hospital": "Sevashram General Hospital, Patna",
+    "doctor": "Dr. Ritu Malhotra (DM Cardiology)",
+    "adm": "09/05/2026",
+    "dis": "18/05/2026",
+    "dx": "Acute anterior wall STEMI, s/p PTCA to LAD"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Pan 40",
+      "ingredients": [
+        {
+          "generic": "Pantoprazole",
+          "strength": "40 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "EMPTY_STOMACH",
+      "duration": {
+        "value": 1,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Pan 40 1 tab once daily on empty stomach x 1 month"
+    },
+    {
+      "drug_name_source": "Met XL 25",
+      "ingredients": [
+        {
+          "generic": "Metoprolol succinate",
+          "strength": "25 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "½ tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Met XL 25 ½ tab once daily to continue"
+    },
+    {
+      "drug_name_source": "Brilinta 90",
+      "ingredients": [
+        {
+          "generic": "Ticagrelor",
+          "strength": "90 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 1,
+        "unit": "year"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Brilinta 90 1 tab twice daily x 1 year"
+    },
+    {
+      "drug_name_source": "Rosuvas 20",
+      "ingredients": [
+        {
+          "generic": "Rosuvastatin",
+          "strength": "20 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "HS",
+      "frequency_expanded": "at bedtime",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Rosuvas 20 1 tab at bedtime to continue"
+    },
+    {
+      "drug_name_source": "Sorbitrate 5",
+      "ingredients": [
+        {
+          "generic": "Isosorbide dinitrate",
+          "strength": "5 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Sublingual",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "SOS",
+      "frequency_expanded": "if needed",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "PRN_SOS",
+      "taper_phases": null,
+      "conditional_note": "for chest pain; keep under the tongue; may repeat after 5 minutes, max 3 tablets; if pain continues go to emergency",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Sorbitrate 5 1 tab if needed (for chest pain; keep under the tongue; may repeat after 5 minutes, max 3 tablets; if pain continues go to emergency)"
+    },
+    {
+      "drug_name_source": "Cardace 2.5",
+      "ingredients": [
+        {
+          "generic": "Ramipril",
+          "strength": "2.5 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Cardace 2.5 1 tab once daily to continue"
+    },
+    {
+      "drug_name_source": "Ecosprin 75",
+      "ingredients": [
+        {
+          "generic": "Aspirin",
+          "strength": "75 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Ecosprin 75 1 tab once daily PC to continue"
+    },
+    {
+      "drug_name_source": "Voveran 50",
+      "ingredients": [
+        {
+          "generic": "Diclofenac",
+          "strength": "50 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": null,
+      "slot_doses": null,
+      "frequency_code": null,
+      "frequency_expanded": null,
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "STOP",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "STOP Tab. Voveran 50"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Lasix 40 mg IV BD",
+    "Inj. Tenecteplase 40 mg IV"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "breathlessness at rest or while lying flat",
+      "action": "Contact the hospital immediately",
+      "source_line": "1. breathlessness at rest or while lying flat"
+    },
+    {
+      "trigger_condition": "fainting or giddiness",
+      "action": "Contact the hospital immediately",
+      "source_line": "2. fainting or giddiness"
+    },
+    {
+      "trigger_condition": "swelling of feet or weight gain of more than 2 kg in 3 days",
+      "action": "Contact the hospital immediately",
+      "source_line": "3. swelling of feet or weight gain of more than 2 kg in 3 days"
+    },
+    {
+      "trigger_condition": "bleeding from gums, black stools or blood in urine",
+      "action": "Contact the hospital immediately",
+      "source_line": "4. bleeding from gums, black stools or blood in urine"
+    },
+    {
+      "trigger_condition": "chest pain lasting more than 10 minutes",
+      "action": "Contact the hospital immediately",
+      "source_line": "5. chest pain lasting more than 10 minutes"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "Stop smoking completely",
+      "numeric_limit": null,
+      "source_line": "Activity: Stop smoking completely"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "No driving for 2 weeks",
+      "numeric_limit": "2 weeks",
+      "source_line": "Activity: No driving for 2 weeks"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "Avoid lifting weights more than 5 kg for 6 weeks",
+      "numeric_limit": "5 kg / 6 weeks",
+      "source_line": "Activity: Avoid lifting weights more than 5 kg for 6 weeks"
+    },
+    {
+      "category": "DIET",
+      "polarity": "LIMIT",
+      "instruction": "Restrict salt to less than 5 g per day",
+      "numeric_limit": "<5 g/day",
+      "source_line": "Diet: Restrict salt to less than 5 g per day"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "after 7 days",
+      "calendar_date": null,
+      "department_or_test": "Anticoagulation clinic with PT-INR",
+      "source_line": "Revisit after 7 days - Anticoagulation clinic with PT-INR."
+    },
+    {
+      "when_text": "on 25/05/2026",
+      "calendar_date": "2026-05-25",
+      "department_or_test": "Cardiology OPD with ECG, 2D Echo",
+      "source_line": "Follow up on 25/05/2026 in Cardiology OPD with ECG, 2D Echo."
+    }
+  ],
+  "notation": {
+    "freq_notation": "words",
+    "caps": false,
+    "show_generic": false
+  }
+}

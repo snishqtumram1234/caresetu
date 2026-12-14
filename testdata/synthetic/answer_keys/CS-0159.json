@@ -1,0 +1,241 @@
+{
+  "doc_id": "CS-0159",
+  "file": "CS-0159_post_op.md",
+  "domain": "post_op",
+  "format": "md",
+  "layout": "markdown",
+  "patient": {
+    "name": "Balwant Verma",
+    "age": 31,
+    "sex": "M",
+    "uhid": "REG143829",
+    "hospital": "Shree Narayan Multispeciality Hospital, Indore",
+    "doctor": "Dr. Vivek Arora (MS, MCh Surgical Gastro)",
+    "adm": "05-Jun-2026",
+    "dis": "13-Jun-2026",
+    "dx": "Right total knee replacement"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Zerodol-SP",
+      "ingredients": [
+        {
+          "generic": "Aceclofenac",
+          "strength": "100 mg"
+        },
+        {
+          "generic": "Paracetamol",
+          "strength": "325 mg"
+        },
+        {
+          "generic": "Serratiopeptidase",
+          "strength": "15 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": [
+        "morning",
+        "night"
+      ],
+      "timing": "PC",
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Zerodol-SP (Aceclofenac + Paracetamol + Serratiopeptidase) | 1 tablet | 1-0-1 | after food | x 5D | - |"
+    },
+    {
+      "drug_name_source": "Pan 40",
+      "ingredients": [
+        {
+          "generic": "Pantoprazole",
+          "strength": "40 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": [
+        "morning"
+      ],
+      "timing": "EMPTY_STOMACH",
+      "duration": {
+        "value": 7,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Pan 40 (Pantoprazole) | 1 tablet | 1-0-0 | on empty stomach | x 7D | - |"
+    },
+    {
+      "drug_name_source": "Metrogyl 400",
+      "ingredients": [
+        {
+          "generic": "Metronidazole",
+          "strength": "400 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "TDS",
+      "frequency_expanded": "three times daily",
+      "time_slots_stated": [
+        "morning",
+        "afternoon",
+        "night"
+      ],
+      "timing": "PC",
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Metrogyl 400 (Metronidazole) | 1 tablet | 1-1-1 | after food | x 5D | - |"
+    },
+    {
+      "drug_name_source": "Dolo 650",
+      "ingredients": [
+        {
+          "generic": "Paracetamol",
+          "strength": "650 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "SOS",
+      "frequency_expanded": "if needed",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "PRN_SOS",
+      "taper_phases": null,
+      "conditional_note": "for pain or fever; minimum 6 hours gap; max 3 tablets in 24 hours",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Dolo 650 (Paracetamol) | 1 tablet | SOS | - | - | for pain or fever; minimum 6 hours gap; max 3 tablets in 24 hours |"
+    },
+    {
+      "drug_name_source": "Taxim-O 200",
+      "ingredients": [
+        {
+          "generic": "Cefixime",
+          "strength": "200 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": [
+        "morning",
+        "night"
+      ],
+      "timing": "PC",
+      "duration": {
+        "value": 7,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Taxim-O 200 (Cefixime) | 1 tablet | 1-0-1 | after food | x 7D | - |"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Tramadol 50 mg IV TDS",
+    "Inj. Paracetamol 1 g IV Q8H",
+    "Inj. Cefuroxime 1.5 g IV BD"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "bleeding that soaks the dressing",
+      "action": "Come to casualty immediately",
+      "source_line": "1. bleeding that soaks the dressing"
+    },
+    {
+      "trigger_condition": "severe abdominal pain or vomiting",
+      "action": "Come to casualty immediately",
+      "source_line": "2. severe abdominal pain or vomiting"
+    },
+    {
+      "trigger_condition": "fever above 100.4 F",
+      "action": "Come to casualty immediately",
+      "source_line": "3. fever above 100.4 F"
+    },
+    {
+      "trigger_condition": "redness, swelling or discharge from the wound",
+      "action": "Come to casualty immediately",
+      "source_line": "4. redness, swelling or discharge from the wound"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "DIET",
+      "polarity": "AVOID",
+      "instruction": "Avoid fatty foods for 4 weeks",
+      "numeric_limit": "4 weeks",
+      "source_line": "- Avoid fatty foods for 4 weeks"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "No heavy lifting (more than 5 kg) for 6 weeks",
+      "numeric_limit": "5 kg / 6 weeks",
+      "source_line": "- No heavy lifting (more than 5 kg) for 6 weeks"
+    },
+    {
+      "category": "DIET",
+      "polarity": "DO",
+      "instruction": "Soft diet for 3 days, then normal diet",
+      "numeric_limit": "3 days",
+      "source_line": "- Soft diet for 3 days, then normal diet"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "on 20-Jun-2026",
+      "calendar_date": "2026-06-20",
+      "department_or_test": "Orthopaedics OPD with X-ray",
+      "source_line": "Visit Orthopaedics OPD with X-ray on 20-Jun-2026."
+    },
+    {
+      "when_text": "on 27-Jun-2026",
+      "calendar_date": "2026-06-27",
+      "department_or_test": "Surgery OPD with wound check",
+      "source_line": "Revisit on 27-Jun-2026 - Surgery OPD with wound check."
+    }
+  ],
+  "notation": {
+    "freq_notation": "dash",
+    "caps": false,
+    "show_generic": true
+  }
+}

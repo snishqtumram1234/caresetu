@@ -1,0 +1,154 @@
+{
+  "doc_id": "CS-0081",
+  "file": "CS-0081_diabetes.txt",
+  "domain": "diabetes",
+  "format": "txt",
+  "layout": "keyvalue",
+  "patient": {
+    "name": "Kavita Gupta",
+    "age": 39,
+    "sex": "F",
+    "uhid": "IP139193",
+    "hospital": "Lotus Superspeciality Hospital, Jaipur",
+    "doctor": "Dr. Meera Kapoor (MD, DM Endocrinology)",
+    "adm": "13 Oct 2026",
+    "dis": "19 Oct 2026",
+    "dx": "T2DM with hypoglycaemic episode"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Jardiance 10",
+      "ingredients": [
+        {
+          "generic": "Empagliflozin",
+          "strength": "10 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 3,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Jardiance 10 (Empagliflozin) 1 tab OD for 3 months"
+    },
+    {
+      "drug_name_source": "Glycomet-GP 1",
+      "ingredients": [
+        {
+          "generic": "Metformin",
+          "strength": "500 mg"
+        },
+        {
+          "generic": "Glimepiride",
+          "strength": "1 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "AC",
+      "duration": null,
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Glycomet-GP 1 (Metformin + Glimepiride) 1 tab OD ½ hr before food"
+    },
+    {
+      "drug_name_source": "Lantus",
+      "ingredients": [
+        {
+          "generic": "Insulin glargine",
+          "strength": "100 IU/ml"
+        }
+      ],
+      "dose_form": "Injection",
+      "route": "Subcutaneous",
+      "dose_quantity": "10 units",
+      "slot_doses": null,
+      "frequency_code": "HS",
+      "frequency_expanded": "at bedtime",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Inj. Lantus (Insulin glargine) 10 U HS till further advice"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Human Actrapid infusion as per sliding scale",
+    "Inj. Pantoprazole 40 mg IV OD"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "fever, redness or pus from the foot wound",
+      "action": "Come to casualty immediately",
+      "source_line": "* Fever, redness or pus from the foot wound - come to casualty immediately"
+    },
+    {
+      "trigger_condition": "vomiting, abdominal pain or fast breathing",
+      "action": "Come to casualty immediately",
+      "source_line": "* Vomiting, abdominal pain or fast breathing - come to casualty immediately"
+    },
+    {
+      "trigger_condition": "blood sugar below 70 mg/dl or sweating, shaking, confusion",
+      "action": "Come to casualty immediately",
+      "source_line": "* Blood sugar below 70 mg/dl or sweating, shaking, confusion - come to casualty immediately"
+    },
+    {
+      "trigger_condition": "drowsiness or unconsciousness",
+      "action": "Come to casualty immediately",
+      "source_line": "* Drowsiness or unconsciousness - come to casualty immediately"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "DIET",
+      "polarity": "DO",
+      "instruction": "Eat small meals at regular times",
+      "numeric_limit": null,
+      "source_line": "Diet: Eat small meals at regular times"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Walk for 30 minutes daily",
+      "numeric_limit": "30 minutes/day",
+      "source_line": "Activity: Walk for 30 minutes daily"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "after 10 days",
+      "calendar_date": null,
+      "department_or_test": "Podiatry / dressing clinic",
+      "source_line": "Revisit after 10 days - Podiatry / dressing clinic."
+    }
+  ],
+  "notation": {
+    "freq_notation": "code",
+    "caps": false,
+    "show_generic": true
+  }
+}

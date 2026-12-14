@@ -1,0 +1,45 @@
+Prakash Nursing Home, Kanpur
+DISCHARGE SUMMARY
+
+Pt. details:
+Name: Meena Deshmukh
+Age/Sex: 41/F
+UHID: UH162833
+Ward: MICU
+Date of admission: February 24, 2026
+Date of discharge: March 03, 2026
+Consultant: Dr. A. K. Saxena (MD Medicine)
+
+Diagnosis at discharge:
+Type 2 diabetes mellitus with diabetic foot ulcer (left great toe)
+
+Course in hospital:
+Patient was admitted with a non-healing ulcer over the left great toe and high sugars (RBS
+493 mg/dl). Wound debridement was done. Received IV fluids NS 100 ml/hr, Inj. Pantoprazole
+40 mg IV OD. Wound is healthy at discharge.
+
+Medications on discharge:
++---------------------------------+-------+-----------+------------+---------------------+---------+
+| Medicine                        | Dose  | Frequency | Timing     | Duration            | Remarks |
++---------------------------------+-------+-----------+------------+---------------------+---------+
+| Inj. Lantus (Insulin glargine)  | 16 U  | HS        | -          | till further advice | -       |
+| Tab. Glycomet 500mg (Metformin) | 1 tab | BD        | after food | till further advice | -       |
+| Tab. Amaryl 2 (Glimepiride)     | -     | -         | -          | -                   | STOPPED |
++---------------------------------+-------+-----------+------------+---------------------+---------+
+
+WARNING SIGNS:
+* Vomiting, abdominal pain or fast breathing - report to the emergency department at once
+* Blood sugar below 70 mg/dl or sweating, shaking, confusion - report to the emergency department at once
+* Drowsiness or unconsciousness - report to the emergency department at once
+
+Lifestyle advice:
+- Check feet daily for cuts or wounds
+- Limit rice to 1 small bowl per meal
+- Walk for 30 minutes daily
+- Avoid sugar, sweets, jaggery and fruit juices
+
+Revisit:
+Visit Endocrinology OPD with FBS, PPBS after 5 days.
+
+(Sd/-) Treating doctor
+Dr. A. K. Saxena (MD Medicine)

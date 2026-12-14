@@ -1,0 +1,84 @@
+{
+  "document_type": "discharge_summary",
+  "facility": "Sahyadri Life Hospital, Nashik",
+  "patientDetails": {
+    "name": "Simran Pandey",
+    "age": 37,
+    "sex": "F",
+    "uhid": "UH682791",
+    "ward": "Labour Ward",
+    "admitted_on": "2026-01-22",
+    "discharged_on": "2026-01-29",
+    "consultant": "Dr. Sheela George (MD OBG)"
+  },
+  "finalDiagnosis": "LSCS for pre-eclampsia - live male baby",
+  "clinicalSummary": "Patient was admitted in labour at 37+2 weeks of gestation. Received Inj. Magnesium sulphate 4 g IV loading, Inj. Oxytocin 10 IU IM, Inj. Cefazolin 2 g IV stat. Post-partum period was uneventful. Baby is healthy, breastfeeding well, birth weight 3.4 kg.",
+  "rxOnDischarge": [
+    {
+      "name": "Syp. Duphalac (Lactulose)",
+      "dose": "10 ml",
+      "frequency": "at bedtime",
+      "timing": "-",
+      "duration": "x 7D",
+      "remarks": "-"
+    },
+    {
+      "name": "Tab. Orofer XT (Ferrous ascorbate + Folic acid)",
+      "dose": "1 tab",
+      "frequency": "once daily",
+      "timing": "after food",
+      "duration": "for 3 months",
+      "remarks": "-"
+    },
+    {
+      "name": "D-Vion Drops",
+      "dose": "1 ml",
+      "frequency": "once daily",
+      "timing": "-",
+      "duration": "for 6 months",
+      "remarks": "-",
+      "for": "baby"
+    },
+    {
+      "name": "Tab. Taxim-O 200 (Cefixime)",
+      "dose": "1 tab",
+      "frequency": "twice daily",
+      "timing": "after food",
+      "duration": "x 5D",
+      "remarks": "-"
+    },
+    {
+      "name": "Tab. Shelcal 500 (Calcium carbonate + Vitamin D3)",
+      "dose": "1 tab",
+      "frequency": "once daily",
+      "timing": "after food",
+      "duration": "for 3 months",
+      "remarks": "-"
+    },
+    {
+      "name": "Tab. Meftal Spas (Mefenamic acid + Dicyclomine)",
+      "dose": "1 tab",
+      "frequency": "if needed",
+      "timing": "-",
+      "duration": "-",
+      "remarks": "for abdominal pain; max 3 tablets in a day"
+    }
+  ],
+  "redFlags": {
+    "action": "Contact the hospital immediately",
+    "signs": [
+      "pain, redness or pus from the stitches",
+      "fever or foul-smelling discharge",
+      "heavy vaginal bleeding (soaking more than 1 pad per hour)"
+    ]
+  },
+  "advice": [
+    "Avoid intercourse for 6 weeks",
+    "Sitz bath twice daily",
+    "Avoid lifting heavy weights for 6 weeks"
+  ],
+  "nextVisit": [
+    "Obstetrics OPD with suture check after 5 days",
+    "Obstetrics OPD with Hb, BP check on 2026-02-03"
+  ]
+}

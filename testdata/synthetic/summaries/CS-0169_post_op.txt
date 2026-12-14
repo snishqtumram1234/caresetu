@@ -1,0 +1,53 @@
+PRAKASH NURSING HOME, KANPUR
+DISCHARGE SUMMARY
+
+DEMOGRAPHICS
+============
+Name: Anita Das
+Age/Sex: 77/F
+UHID: REG930434
+Ward: Female Surgical Ward
+Date of admission: January 18, 2026
+Date of discharge: January 21, 2026
+Consultant: Dr. Vivek Arora (MS, MCh Surgical Gastro)
+
+DIAGNOSIS AT DISCHARGE
+======================
+Lap. inguinal hernia repair (TEP) - left side
+
+HOSPITAL COURSE
+===============
+Patient underwent the procedure under general anaesthesia. Post-operative period was
+uneventful. Received Inj. Cefuroxime 1.5 g IV BD, Inj. Paracetamol 1 g IV Q8H. Drain was
+removed on POD 3 and patient was mobilised.
+
+TREATMENT ADVISED
+=================
+1. TAB DOLO 650 1 tablet SOS - FOR PAIN OR FEVER; MINIMUM 6 HOURS GAP; MAX 3 TABLETS IN 24 HOURS
+2. TAB PAN 40 1 tablet OD EMPTY STOMACH x 7D
+3. TAB METROGYL 400 1 tablet TDS AFTER MEALS x 5D
+4. TAB ULTRACET 1 tablet BD AFTER MEALS x 5D
+5. TAB TAXIM-O 200 1 tablet BD AFTER MEALS x 7D
+
+STOP THE FOLLOWING
+==================
+1. TAB VOVERAN 50 - discontinued
+
+DANGER SIGNS - REPORT TO EMERGENCY
+==================================
+* Severe abdominal pain or vomiting - return to hospital immediately
+* Pain or swelling in the calf - return to hospital immediately
+* Fever above 100.4 F - return to hospital immediately
+* Redness, swelling or discharge from the wound - return to hospital immediately
+
+DO'S AND DON'TS
+===============
+- Avoid fatty foods for 4 weeks
+- Do not take bath until stitches are removed
+
+REVIEW
+======
+Follow up on January 26, 2026 in Surgery OPD with suture removal.
+
+Doctor's signature & seal
+Dr. Vivek Arora (MS, MCh Surgical Gastro)

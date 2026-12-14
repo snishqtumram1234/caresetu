@@ -1,0 +1,202 @@
+{
+  "doc_id": "CS-0031",
+  "file": "CS-0031_diabetes.json",
+  "domain": "diabetes",
+  "format": "json",
+  "layout": "json",
+  "patient": {
+    "name": "Gopal Mehta",
+    "age": 65,
+    "sex": "M",
+    "uhid": "REG207391",
+    "hospital": "Vatsalya Hospital, Raipur",
+    "doctor": "Dr. A. K. Saxena (MD Medicine)",
+    "adm": "February 13, 2026",
+    "dis": "February 17, 2026",
+    "dx": "Type 2 diabetes mellitus with diabetic foot ulcer (left great toe)"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Lantus",
+      "ingredients": [
+        {
+          "generic": "Insulin glargine",
+          "strength": "100 IU/ml"
+        }
+      ],
+      "dose_form": "Injection",
+      "route": "Subcutaneous",
+      "dose_quantity": "12 units",
+      "slot_doses": null,
+      "frequency_code": "HS",
+      "frequency_expanded": "at bedtime",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "{\"name\": \"Inj. Lantus (Insulin glargine)\", \"dose\": \"12 units\", \"frequency\": \"HS\", \"timing\": \"-\", \"duration\": \"long term\", \"remarks\": \"-\"}"
+    },
+    {
+      "drug_name_source": "Telma 40",
+      "ingredients": [
+        {
+          "generic": "Telmisartan",
+          "strength": "40 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "{\"name\": \"Tab. Telma 40 (Telmisartan)\", \"dose\": \"1 tablet\", \"frequency\": \"OD\", \"timing\": \"-\", \"duration\": \"long term\", \"remarks\": \"-\"}"
+    },
+    {
+      "drug_name_source": "Taxim-O 200",
+      "ingredients": [
+        {
+          "generic": "Cefixime",
+          "strength": "200 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 7,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "{\"name\": \"Tab. Taxim-O 200 (Cefixime)\", \"dose\": \"1 tablet\", \"frequency\": \"BD\", \"timing\": \"PC\", \"duration\": \"x 7 days\", \"remarks\": \"-\"}"
+    },
+    {
+      "drug_name_source": "Amaryl 2",
+      "ingredients": [
+        {
+          "generic": "Glimepiride",
+          "strength": "2 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": null,
+      "slot_doses": null,
+      "frequency_code": null,
+      "frequency_expanded": null,
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "STOP",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "{\"name\": \"Tab. Amaryl 2 (Glimepiride)\", \"dose\": \"-\", \"frequency\": \"-\", \"timing\": \"-\", \"duration\": \"-\", \"remarks\": \"STOPPED\", \"status\": \"stop\"}"
+    },
+    {
+      "drug_name_source": "Glycomet",
+      "ingredients": [
+        {
+          "generic": "Metformin",
+          "strength": "500 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 1,
+        "unit": "month"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "{\"name\": \"Tab. Glycomet 500 mg (Metformin)\", \"dose\": \"1 tablet\", \"frequency\": \"BD\", \"timing\": \"PC\", \"duration\": \"x 1 month\", \"remarks\": \"-\"}"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Pantoprazole 40 mg IV OD",
+    "IV fluids NS 100 ml/hr",
+    "Inj. Ceftriaxone 1 g IV BD"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "blood sugar below 70 mg/dl or sweating, shaking, confusion",
+      "action": "Return to hospital immediately",
+      "source_line": "blood sugar below 70 mg/dl or sweating, shaking, confusion"
+    },
+    {
+      "trigger_condition": "vomiting, abdominal pain or fast breathing",
+      "action": "Return to hospital immediately",
+      "source_line": "vomiting, abdominal pain or fast breathing"
+    },
+    {
+      "trigger_condition": "drowsiness or unconsciousness",
+      "action": "Return to hospital immediately",
+      "source_line": "drowsiness or unconsciousness"
+    },
+    {
+      "trigger_condition": "blood sugar above 300 mg/dl on two readings",
+      "action": "Return to hospital immediately",
+      "source_line": "blood sugar above 300 mg/dl on two readings"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Check feet daily for cuts or wounds",
+      "numeric_limit": null,
+      "source_line": "Check feet daily for cuts or wounds"
+    },
+    {
+      "category": "DIET",
+      "polarity": "LIMIT",
+      "instruction": "Limit rice to 1 small bowl per meal",
+      "numeric_limit": "1 bowl/meal",
+      "source_line": "Limit rice to 1 small bowl per meal"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "after 15 days",
+      "calendar_date": null,
+      "department_or_test": "Podiatry / dressing clinic",
+      "source_line": "Podiatry / dressing clinic after 15 days"
+    }
+  ],
+  "notation": {
+    "freq_notation": "code",
+    "caps": false,
+    "show_generic": true
+  }
+}

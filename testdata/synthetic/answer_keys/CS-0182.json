@@ -1,0 +1,243 @@
+{
+  "doc_id": "CS-0182",
+  "file": "CS-0182_cardiac.txt",
+  "domain": "cardiac",
+  "format": "txt",
+  "layout": "loose",
+  "patient": {
+    "name": "Ravi Chauhan",
+    "age": 53,
+    "sex": "M",
+    "uhid": "IP287664",
+    "hospital": "Nirmal Hospital & Research Centre, Surat",
+    "doctor": "Dr. Ritu Malhotra (DM Cardiology)",
+    "adm": "02/01/2026",
+    "dis": "10/01/2026",
+    "dx": "Heart failure with reduced ejection fraction (EF 30%)"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Clopilet 75",
+      "ingredients": [
+        {
+          "generic": "Clopidogrel",
+          "strength": "75 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 1,
+        "unit": "year"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Clopilet 75 (Clopidogrel) 1 tablet OD after meals for 1 year"
+    },
+    {
+      "drug_name_source": "Pan 40",
+      "ingredients": [
+        {
+          "generic": "Pantoprazole",
+          "strength": "40 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "EMPTY_STOMACH",
+      "duration": {
+        "value": 1,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Pan 40 (Pantoprazole) 1 tablet OD on empty stomach for 1 month"
+    },
+    {
+      "drug_name_source": "Ecosprin AV 75/20",
+      "ingredients": [
+        {
+          "generic": "Aspirin",
+          "strength": "75 mg"
+        },
+        {
+          "generic": "Atorvastatin",
+          "strength": "20 mg"
+        }
+      ],
+      "dose_form": "Capsule",
+      "route": "Oral",
+      "dose_quantity": "1 capsule",
+      "slot_doses": null,
+      "frequency_code": "HS",
+      "frequency_expanded": "at bedtime",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Cap. Ecosprin AV 75/20 (Aspirin + Atorvastatin) 1 capsule HS till further advice"
+    },
+    {
+      "drug_name_source": "Met XL 25",
+      "ingredients": [
+        {
+          "generic": "Metoprolol succinate",
+          "strength": "25 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "½ tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Met XL 25 (Metoprolol succinate) ½ tablet OD till further advice"
+    },
+    {
+      "drug_name_source": "Sorbitrate 5",
+      "ingredients": [
+        {
+          "generic": "Isosorbide dinitrate",
+          "strength": "5 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Sublingual",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "SOS",
+      "frequency_expanded": "if needed",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "PRN_SOS",
+      "taper_phases": null,
+      "conditional_note": "for chest pain; keep under the tongue; may repeat after 5 minutes, max 3 tablets; if pain continues go to emergency",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Sorbitrate 5 (Isosorbide dinitrate) 1 tablet SOS (for chest pain; keep under the tongue; may repeat after 5 minutes, max 3 tablets; if pain continues go to emergency)"
+    },
+    {
+      "drug_name_source": "Lasix 40",
+      "ingredients": [
+        {
+          "generic": "Furosemide",
+          "strength": "40 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 10,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": "morning dose; skip if feeling dizzy",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Lasix 40 (Furosemide) 1 tablet OD x 10D (morning dose; skip if feeling dizzy)"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Morphine 2 mg IV stat",
+    "Inj. Heparin 5000 IU IV bolus"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "fainting or giddiness",
+      "action": "Return to hospital immediately",
+      "source_line": "* Fainting or giddiness - return to hospital immediately"
+    },
+    {
+      "trigger_condition": "bleeding from gums, black stools or blood in urine",
+      "action": "Return to hospital immediately",
+      "source_line": "* Bleeding from gums, black stools or blood in urine - return to hospital immediately"
+    },
+    {
+      "trigger_condition": "breathlessness at rest or while lying flat",
+      "action": "Return to hospital immediately",
+      "source_line": "* Breathlessness at rest or while lying flat - return to hospital immediately"
+    },
+    {
+      "trigger_condition": "chest pain lasting more than 10 minutes",
+      "action": "Return to hospital immediately",
+      "source_line": "* Chest pain lasting more than 10 minutes - return to hospital immediately"
+    },
+    {
+      "trigger_condition": "swelling of feet or weight gain of more than 2 kg in 3 days",
+      "action": "Return to hospital immediately",
+      "source_line": "* Swelling of feet or weight gain of more than 2 kg in 3 days - return to hospital immediately"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "Stop smoking completely",
+      "numeric_limit": null,
+      "source_line": "- Stop smoking completely"
+    },
+    {
+      "category": "DIET",
+      "polarity": "LIMIT",
+      "instruction": "Fluid restriction 1.5 litres per day",
+      "numeric_limit": "1.5 L/day",
+      "source_line": "- Fluid restriction 1.5 litres per day"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "after 15 days",
+      "calendar_date": null,
+      "department_or_test": "Cardiology OPD with ECG, 2D Echo",
+      "source_line": "Review in Cardiology OPD with ECG, 2D Echo after 15 days."
+    },
+    {
+      "when_text": "after 7 days",
+      "calendar_date": null,
+      "department_or_test": "Cardiology OPD with Lipid profile",
+      "source_line": "Visit Cardiology OPD with Lipid profile after 7 days."
+    }
+  ],
+  "notation": {
+    "freq_notation": "code",
+    "caps": false,
+    "show_generic": true
+  }
+}

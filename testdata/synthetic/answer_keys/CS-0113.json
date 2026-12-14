@@ -1,0 +1,250 @@
+{
+  "doc_id": "CS-0113",
+  "file": "CS-0113_respiratory.txt",
+  "domain": "respiratory",
+  "format": "txt",
+  "layout": "caps_classic",
+  "patient": {
+    "name": "Gurpreet Sandhu",
+    "age": 52,
+    "sex": "M",
+    "uhid": "REG676023",
+    "hospital": "Nirmal Hospital & Research Centre, Surat",
+    "doctor": "Dr. Sunil Chandra (MD Medicine)",
+    "adm": "17 Mar 2026",
+    "dis": "24 Mar 2026",
+    "dx": "Community acquired pneumonia (right lower lobe)"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Montair LC",
+      "ingredients": [
+        {
+          "generic": "Montelukast",
+          "strength": "10 mg"
+        },
+        {
+          "generic": "Levocetirizine",
+          "strength": "5 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "HS",
+      "frequency_expanded": "at bedtime",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 30,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "TAB MONTAIR LC 1 tab HS x 30D"
+    },
+    {
+      "drug_name_source": "Azee 500",
+      "ingredients": [
+        {
+          "generic": "Azithromycin",
+          "strength": "500 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": [
+        "morning"
+      ],
+      "timing": null,
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "TAB AZEE 500 1 tab 1-0-0 x 5D"
+    },
+    {
+      "drug_name_source": "Asthalin",
+      "ingredients": [
+        {
+          "generic": "Salbutamol",
+          "strength": "100 mcg"
+        }
+      ],
+      "dose_form": "Inhaler",
+      "route": "Inhalation",
+      "dose_quantity": "2 puffs",
+      "slot_doses": null,
+      "frequency_code": "SOS",
+      "frequency_expanded": "if needed",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "PRN_SOS",
+      "taper_phases": null,
+      "conditional_note": "for breathlessness; max 8 puffs in a day",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "INH ASTHALIN 2 puffs SOS - FOR BREATHLESSNESS; MAX 8 PUFFS IN A DAY"
+    },
+    {
+      "drug_name_source": "Wysolone",
+      "ingredients": [
+        {
+          "generic": "Prednisolone",
+          "strength": "10 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": null,
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 18,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": [
+        {
+          "days": "1-5",
+          "dose": "40 mg",
+          "frequency": "OD"
+        },
+        {
+          "days": "6-8",
+          "dose": "30 mg",
+          "frequency": "OD"
+        },
+        {
+          "days": "9-11",
+          "dose": "20 mg",
+          "frequency": "OD"
+        },
+        {
+          "days": "12-18",
+          "dose": "10 mg",
+          "frequency": "OD"
+        }
+      ],
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "TAB WYSOLONE 10 MG - 40 mg OD x 5 days, then 30 mg OD x 3 days, then 20 mg OD x 3 days, then 10 mg OD x 7 days PC, then stop"
+    },
+    {
+      "drug_name_source": "Foracort 200",
+      "ingredients": [
+        {
+          "generic": "Formoterol",
+          "strength": "6 mcg"
+        },
+        {
+          "generic": "Budesonide",
+          "strength": "200 mcg"
+        }
+      ],
+      "dose_form": "Inhaler",
+      "route": "Inhalation",
+      "dose_quantity": "2 puffs",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": [
+        "morning",
+        "night"
+      ],
+      "timing": null,
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "INH FORACORT 200 2 puffs 1-0-1 till further advice"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Hydrocortisone 100 mg IV Q8H",
+    "O2 via nasal prongs at 2 L/min",
+    "Inj. Methylprednisolone 40 mg IV BD"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "coughing out blood",
+      "action": "Report to the emergency department at once",
+      "source_line": "1. coughing out blood"
+    },
+    {
+      "trigger_condition": "fever above 101 F for more than 2 days",
+      "action": "Report to the emergency department at once",
+      "source_line": "2. fever above 101 F for more than 2 days"
+    },
+    {
+      "trigger_condition": "breathlessness not relieved by the inhaler",
+      "action": "Report to the emergency department at once",
+      "source_line": "3. breathlessness not relieved by the inhaler"
+    },
+    {
+      "trigger_condition": "drowsiness or confusion",
+      "action": "Report to the emergency department at once",
+      "source_line": "4. drowsiness or confusion"
+    },
+    {
+      "trigger_condition": "lips or fingertips turning blue",
+      "action": "Report to the emergency department at once",
+      "source_line": "5. lips or fingertips turning blue"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "Stop smoking completely",
+      "numeric_limit": null,
+      "source_line": "- Stop smoking completely"
+    },
+    {
+      "category": "DIET",
+      "polarity": "DO",
+      "instruction": "Drink warm fluids",
+      "numeric_limit": null,
+      "source_line": "- Drink warm fluids"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "after 30 days",
+      "calendar_date": null,
+      "department_or_test": "Chest medicine OPD with Chest X-ray",
+      "source_line": "Follow up after 30 days in Chest medicine OPD with Chest X-ray."
+    },
+    {
+      "when_text": "on 03 Apr 2026",
+      "calendar_date": "2026-04-03",
+      "department_or_test": "Pulmonology OPD",
+      "source_line": "Review in Pulmonology OPD on 03 Apr 2026."
+    }
+  ],
+  "notation": {
+    "freq_notation": "dash",
+    "caps": true,
+    "show_generic": false
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "doc_id": "CS-0036",
+  "file": "CS-0036_diabetes.txt",
+  "domain": "diabetes",
+  "format": "txt",
+  "layout": "ascii_table",
+  "patient": {
+    "name": "Bhavna Fernandes",
+    "age": 75,
+    "sex": "F",
+    "uhid": "MRD227352",
+    "hospital": "Vatsalya Hospital, Raipur",
+    "doctor": "Dr. Meera Kapoor (MD, DM Endocrinology)",
+    "adm": "13.02.26",
+    "dis": "16.02.26",
+    "dx": "Type 2 diabetes mellitus with uncontrolled hyperglycaemia"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Human Actrapid",
+      "ingredients": [
+        {
+          "generic": "Regular insulin",
+          "strength": "40 IU/ml"
+        }
+      ],
+      "dose_form": "Injection",
+      "route": "Subcutaneous",
+      "dose_quantity": "8 units",
+      "slot_doses": null,
+      "frequency_code": "TDS",
+      "frequency_expanded": "three times daily",
+      "time_slots_stated": null,
+      "timing": "AC",
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Inj. Human Actrapid (Regular insulin)         | 8 units  | TDS       | ½ hr before food | to continue | -       |"
+    },
+    {
+      "drug_name_source": "Telma 40",
+      "ingredients": [
+        {
+          "generic": "Telmisartan",
+          "strength": "40 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Telma 40 (Telmisartan)                   | 1 tablet | OD        | -                | to continue | -       |"
+    },
+    {
+      "drug_name_source": "Janumet 50/500",
+      "ingredients": [
+        {
+          "generic": "Sitagliptin",
+          "strength": "50 mg"
+        },
+        {
+          "generic": "Metformin",
+          "strength": "500 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Janumet 50/500 (Sitagliptin + Metformin) | 1 tablet | BD        | after food       | to continue | -       |"
+    },
+    {
+      "drug_name_source": "Galvus 50",
+      "ingredients": [
+        {
+          "generic": "Vildagliptin",
+          "strength": "50 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": null,
+      "slot_doses": null,
+      "frequency_code": null,
+      "frequency_expanded": null,
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "HOLD",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": "until next review",
+      "patient_subject": "PATIENT",
+      "source_line": "Hold Tab. Galvus 50 (Vildagliptin) until next review"
+    },
+    {
+      "drug_name_source": "Amaryl 2",
+      "ingredients": [
+        {
+          "generic": "Glimepiride",
+          "strength": "2 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": null,
+      "slot_doses": null,
+      "frequency_code": null,
+      "frequency_expanded": null,
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "STOP",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "STOP Tab. Amaryl 2 (Glimepiride)"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Pantoprazole 40 mg IV OD",
+    "Inj. Ceftriaxone 1 g IV BD",
+    "Inj. Human Actrapid infusion as per sliding scale"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "blood sugar above 300 mg/dl on two readings",
+      "action": "Return to hospital immediately",
+      "source_line": "Return to hospital immediately if you have: blood sugar above 300 mg/dl on two readings; vomiting, abdominal pain or fast breathing; drowsiness or unconsciousness."
+    },
+    {
+      "trigger_condition": "vomiting, abdominal pain or fast breathing",
+      "action": "Return to hospital immediately",
+      "source_line": "Return to hospital immediately if you have: blood sugar above 300 mg/dl on two readings; vomiting, abdominal pain or fast breathing; drowsiness or unconsciousness."
+    },
+    {
+      "trigger_condition": "drowsiness or unconsciousness",
+      "action": "Return to hospital immediately",
+      "source_line": "Return to hospital immediately if you have: blood sugar above 300 mg/dl on two readings; vomiting, abdominal pain or fast breathing; drowsiness or unconsciousness."
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "DIET",
+      "polarity": "AVOID",
+      "instruction": "Avoid sugar, sweets, jaggery and fruit juices",
+      "numeric_limit": null,
+      "source_line": "- Avoid sugar, sweets, jaggery and fruit juices"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Walk for 30 minutes daily",
+      "numeric_limit": "30 minutes/day",
+      "source_line": "- Walk for 30 minutes daily"
+    },
+    {
+      "category": "DIET",
+      "polarity": "DO",
+      "instruction": "Eat small meals at regular times",
+      "numeric_limit": null,
+      "source_line": "- Eat small meals at regular times"
+    },
+    {
+      "category": "DIET",
+      "polarity": "LIMIT",
+      "instruction": "Limit rice to 1 small bowl per meal",
+      "numeric_limit": "1 bowl/meal",
+      "source_line": "- Limit rice to 1 small bowl per meal"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "on 23.02.26",
+      "calendar_date": "2026-02-23",
+      "department_or_test": "Diabetology clinic with HbA1c",
+      "source_line": "Review in Diabetology clinic with HbA1c on 23.02.26."
+    }
+  ],
+  "notation": {
+    "freq_notation": "code",
+    "caps": false,
+    "show_generic": true
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "doc_id": "CS-0051",
+  "file": "CS-0051_diabetes.json",
+  "domain": "diabetes",
+  "format": "json",
+  "layout": "json",
+  "patient": {
+    "name": "Farida Menon",
+    "age": 34,
+    "sex": "F",
+    "uhid": "REG111230",
+    "hospital": "Lotus Superspeciality Hospital, Jaipur",
+    "doctor": "Dr. Kavya Shetty (DM Endocrinology)",
+    "adm": "21 Mar 2026",
+    "dis": "29 Mar 2026",
+    "dx": "Newly detected Type 2 DM with hypertension"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Human Mixtard 30/70",
+      "ingredients": [
+        {
+          "generic": "Biphasic isophane insulin",
+          "strength": "40 IU/ml"
+        }
+      ],
+      "dose_form": "Injection",
+      "route": "Subcutaneous",
+      "dose_quantity": null,
+      "slot_doses": {
+        "morning": "16 units",
+        "night": "10 units"
+      },
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": [
+        "morning",
+        "night"
+      ],
+      "timing": "AC",
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "{\"name\": \"Inj. Human Mixtard 30/70\", \"dose\": \"16 units before breakfast and 10 units before dinner\", \"frequency\": \"b.i.d.\", \"timing\": \"before meals\", \"duration\": \"long term\", \"remarks\": \"-\"}"
+    },
+    {
+      "drug_name_source": "Glycomet",
+      "ingredients": [
+        {
+          "generic": "Metformin",
+          "strength": "500 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 1,
+        "unit": "month"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "{\"name\": \"Tab. Glycomet 500 mg\", \"dose\": \"1 tablet\", \"frequency\": \"b.i.d.\", \"timing\": \"after meals\", \"duration\": \"x 1 month\", \"remarks\": \"-\"}"
+    },
+    {
+      "drug_name_source": "Jardiance 10",
+      "ingredients": [
+        {
+          "generic": "Empagliflozin",
+          "strength": "10 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 3,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "{\"name\": \"Tab. Jardiance 10\", \"dose\": \"1 tablet\", \"frequency\": \"q.d.\", \"timing\": \"-\", \"duration\": \"x 3 months\", \"remarks\": \"-\"}"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Ceftriaxone 1 g IV BD",
+    "Inj. Human Actrapid infusion as per sliding scale",
+    "IV fluids NS 100 ml/hr"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "fever, redness or pus from the foot wound",
+      "action": "Return to hospital immediately",
+      "source_line": "fever, redness or pus from the foot wound"
+    },
+    {
+      "trigger_condition": "drowsiness or unconsciousness",
+      "action": "Return to hospital immediately",
+      "source_line": "drowsiness or unconsciousness"
+    },
+    {
+      "trigger_condition": "blood sugar below 70 mg/dl or sweating, shaking, confusion",
+      "action": "Return to hospital immediately",
+      "source_line": "blood sugar below 70 mg/dl or sweating, shaking, confusion"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Walk for 30 minutes daily",
+      "numeric_limit": "30 minutes/day",
+      "source_line": "Walk for 30 minutes daily"
+    },
+    {
+      "category": "DIET",
+      "polarity": "DO",
+      "instruction": "Eat small meals at regular times",
+      "numeric_limit": null,
+      "source_line": "Eat small meals at regular times"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "on 12 Apr 2026",
+      "calendar_date": "2026-04-12",
+      "department_or_test": "Endocrinology OPD with FBS, PPBS",
+      "source_line": "Endocrinology OPD with FBS, PPBS on 12 Apr 2026"
+    },
+    {
+      "when_text": "on 08 Apr 2026",
+      "calendar_date": "2026-04-08",
+      "department_or_test": "Podiatry / dressing clinic",
+      "source_line": "Podiatry / dressing clinic on 08 Apr 2026"
+    }
+  ],
+  "notation": {
+    "freq_notation": "latin",
+    "caps": false,
+    "show_generic": false
+  }
+}

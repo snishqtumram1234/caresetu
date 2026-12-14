@@ -1,0 +1,53 @@
+LOTUS SUPERSPECIALITY HOSPITAL, JAIPUR
+DISCHARGE SUMMARY
+
+IDENTIFICATION
+==============
+Name: Bharat Yadav
+Age/Sex: 70/M
+UHID: MRD571213
+Ward: CCU
+Date of admission: 22-Apr-2026
+Date of discharge: 25-Apr-2026
+Consultant: Dr. Ritu Malhotra (DM Cardiology)
+
+DIAGNOSIS AT DISCHARGE
+======================
+Unstable angina, CAD - double vessel disease
+
+SUMMARY OF STAY
+===============
+Patient presented with chest pain of 5 hours duration. ECG showed ST changes. Treated with
+Inj. Lasix 40 mg IV BD, Inj. Tenecteplase 40 mg IV. Coronary angiography was done and the
+patient remained haemodynamically stable post procedure.
+
+DISCHARGE MEDICATIONS
+=====================
+1. TAB ALDACTONE 25 (SPIRONOLACTONE) 1 tab OD long term
+2. TAB LASIX 40 (FUROSEMIDE) 1 tab OD x 7 days - MORNING DOSE; SKIP IF FEELING DIZZY
+3. TAB MET XL 25 (METOPROLOL SUCCINATE) ½ tab OD long term
+4. TAB SORBITRATE 5 (ISOSORBIDE DINITRATE) 1 tab sublingual PRN - FOR CHEST PAIN; KEEP UNDER THE TONGUE; MAY REPEAT AFTER 5 MINUTES, MAX 3 TABLETS; IF PAIN CONTINUES GO TO EMERGENCY
+5. TAB BRILINTA 90 (TICAGRELOR) 1 tab BID x 1 year
+6. TAB ATORVA 40 (ATORVASTATIN) 1 tab HS long term
+7. TAB PAN 40 (PANTOPRAZOLE) 1 tab OD EMPTY STOMACH x 3 months
+8. TAB ECOSPRIN 75 (ASPIRIN) 1 tab OD AFTER FOOD long term
+
+RETURN IMMEDIATELY IF
+=====================
+Come to casualty immediately if any of the following:
+1. swelling of feet or weight gain of more than 2 kg in 3 days
+2. bleeding from gums, black stools or blood in urine
+3. fainting or giddiness
+
+DIET AND ACTIVITY
+=================
+- Avoid fried and oily food
+- Avoid lifting weights more than 5 kg for 6 weeks
+- Fluid restriction 1.5 litres per day
+
+REVISIT
+=======
+Follow up after 30 days in Anticoagulation clinic with PT-INR.
+
+Doctor's signature & seal
+Dr. Ritu Malhotra (DM Cardiology)

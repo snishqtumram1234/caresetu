@@ -1,0 +1,260 @@
+{
+  "doc_id": "CS-0130",
+  "file": "CS-0130_maternity.txt",
+  "domain": "maternity",
+  "format": "txt",
+  "layout": "ascii_table",
+  "patient": {
+    "name": "Radha Joshi",
+    "age": 31,
+    "sex": "F",
+    "uhid": "UH338158",
+    "hospital": "Arogya Sadan Hospital, Lucknow",
+    "doctor": "Dr. Sheela George (MD OBG)",
+    "adm": "31-Jan-2026",
+    "dis": "04-Feb-2026",
+    "dx": "Normal vaginal delivery - live female baby, GDM on diet"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Droxyl 500",
+      "ingredients": [
+        {
+          "generic": "Cefadroxil",
+          "strength": "500 mg"
+        }
+      ],
+      "dose_form": "Capsule",
+      "route": "Oral",
+      "dose_quantity": "1 capsule",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Cap. Droxyl 500 (Cefadroxil)                      | 1 capsule | b.i.d.    | after meals | x 5 days   | -                               |"
+    },
+    {
+      "drug_name_source": "Shelcal 500",
+      "ingredients": [
+        {
+          "generic": "Calcium carbonate",
+          "strength": "1250 mg"
+        },
+        {
+          "generic": "Vitamin D3",
+          "strength": "250 IU"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 3,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Shelcal 500 (Calcium carbonate + Vitamin D3) | 1 tablet  | q.d.      | after meals | x 3 months | -                               |"
+    },
+    {
+      "drug_name_source": "Dolo 650",
+      "ingredients": [
+        {
+          "generic": "Paracetamol",
+          "strength": "650 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "SOS",
+      "frequency_expanded": "if needed",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "PRN_SOS",
+      "taper_phases": null,
+      "conditional_note": "for pain or fever",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Dolo 650 (Paracetamol)                       | 1 tablet  | p.r.n.    | -           | -          | for pain or fever               |"
+    },
+    {
+      "drug_name_source": "Betadine Sitz Bath",
+      "ingredients": [
+        {
+          "generic": "Povidone iodine",
+          "strength": "5% w/v"
+        }
+      ],
+      "dose_form": "Solution",
+      "route": "Topical",
+      "dose_quantity": null,
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 7,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": "add to warm water for sitz bath",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Sol. Betadine Sitz Bath (Povidone iodine)         | -         | b.i.d.    | -           | x 7 days   | add to warm water for sitz bath |"
+    },
+    {
+      "drug_name_source": "Orofer XT",
+      "ingredients": [
+        {
+          "generic": "Ferrous ascorbate",
+          "strength": "100 mg"
+        },
+        {
+          "generic": "Folic acid",
+          "strength": "1.5 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 3,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Orofer XT (Ferrous ascorbate + Folic acid)   | 1 tablet  | q.d.      | after meals | x 3 months | -                               |"
+    },
+    {
+      "drug_name_source": "D-Vion Drops",
+      "ingredients": [
+        {
+          "generic": "Cholecalciferol",
+          "strength": "400 IU/ml"
+        }
+      ],
+      "dose_form": "Drops",
+      "route": "Oral",
+      "dose_quantity": "1 ml",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 12,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "NEWBORN",
+      "source_line": "| D-Vion Drops | 1 ml | q.d.      | -      | x 12 months | -       |"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Magnesium sulphate 4 g IV loading",
+    "Inj. Diclofenac 75 mg IM SOS"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "pain, redness or pus from the stitches",
+      "action": "Report to the emergency department at once",
+      "source_line": "* Pain, redness or pus from the stitches - report to the emergency department at once"
+    },
+    {
+      "trigger_condition": "heavy vaginal bleeding (soaking more than 1 pad per hour)",
+      "action": "Report to the emergency department at once",
+      "source_line": "* Heavy vaginal bleeding (soaking more than 1 pad per hour) - report to the emergency department at once"
+    },
+    {
+      "trigger_condition": "fever or foul-smelling discharge",
+      "action": "Report to the emergency department at once",
+      "source_line": "* Fever or foul-smelling discharge - report to the emergency department at once"
+    },
+    {
+      "trigger_condition": "severe headache, blurred vision or fits",
+      "action": "Report to the emergency department at once",
+      "source_line": "* Severe headache, blurred vision or fits - report to the emergency department at once"
+    },
+    {
+      "trigger_condition": "baby not feeding, yellow skin or fever in the baby",
+      "action": "Report to the emergency department at once",
+      "source_line": "* Baby not feeding, yellow skin or fever in the baby - report to the emergency department at once"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Sitz bath twice daily",
+      "numeric_limit": "2 times/day",
+      "source_line": "- Sitz bath twice daily"
+    },
+    {
+      "category": "DIET",
+      "polarity": "DO",
+      "instruction": "High protein diet with green leafy vegetables",
+      "numeric_limit": null,
+      "source_line": "- High protein diet with green leafy vegetables"
+    },
+    {
+      "category": "DIET",
+      "polarity": "DO",
+      "instruction": "Exclusive breastfeeding for 6 months",
+      "numeric_limit": "6 months",
+      "source_line": "- Exclusive breastfeeding for 6 months"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "after 10 days",
+      "calendar_date": null,
+      "department_or_test": "Obstetrics OPD with suture check",
+      "source_line": "Follow up after 10 days in Obstetrics OPD with suture check."
+    },
+    {
+      "when_text": "on 11-Feb-2026",
+      "calendar_date": "2026-02-11",
+      "department_or_test": "Paediatrics OPD with baby vaccination (BCG, OPV, Hep B)",
+      "source_line": "Visit Paediatrics OPD with baby vaccination (BCG, OPV, Hep B) on 11-Feb-2026."
+    }
+  ],
+  "notation": {
+    "freq_notation": "latin",
+    "caps": false,
+    "show_generic": true
+  }
+}

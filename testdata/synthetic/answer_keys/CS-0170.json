@@ -1,0 +1,215 @@
+{
+  "doc_id": "CS-0170",
+  "file": "CS-0170_maternity.md",
+  "domain": "maternity",
+  "format": "md",
+  "layout": "markdown",
+  "patient": {
+    "name": "Simran Solanki",
+    "age": 33,
+    "sex": "F",
+    "uhid": "REG263264",
+    "hospital": "Nirmal Hospital & Research Centre, Surat",
+    "doctor": "Dr. Sheela George (MD OBG)",
+    "adm": "July 10, 2026",
+    "dis": "July 19, 2026",
+    "dx": "LSCS (lower segment caesarean section) - term, live female baby"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Shelcal 500",
+      "ingredients": [
+        {
+          "generic": "Calcium carbonate",
+          "strength": "1250 mg"
+        },
+        {
+          "generic": "Vitamin D3",
+          "strength": "250 IU"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": [
+        "morning",
+        "night"
+      ],
+      "timing": "PC",
+      "duration": {
+        "value": 3,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Shelcal 500 (Calcium carbonate + Vitamin D3) | 1 tab | 1-0-1 | PC | for 3 months | - |"
+    },
+    {
+      "drug_name_source": "Orofer XT",
+      "ingredients": [
+        {
+          "generic": "Ferrous ascorbate",
+          "strength": "100 mg"
+        },
+        {
+          "generic": "Folic acid",
+          "strength": "1.5 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": [
+        "morning"
+      ],
+      "timing": "PC",
+      "duration": {
+        "value": 3,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Orofer XT (Ferrous ascorbate + Folic acid) | 1 tab | 1-0-0 | PC | for 3 months | - |"
+    },
+    {
+      "drug_name_source": "Dolo 650",
+      "ingredients": [
+        {
+          "generic": "Paracetamol",
+          "strength": "650 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "SOS",
+      "frequency_expanded": "if needed",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "PRN_SOS",
+      "taper_phases": null,
+      "conditional_note": "for pain or fever",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Dolo 650 (Paracetamol) | 1 tab | SOS | - | - | for pain or fever |"
+    },
+    {
+      "drug_name_source": "D-Vion Drops",
+      "ingredients": [
+        {
+          "generic": "Cholecalciferol",
+          "strength": "400 IU/ml"
+        }
+      ],
+      "dose_form": "Drops",
+      "route": "Oral",
+      "dose_quantity": "1 ml",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": [
+        "morning"
+      ],
+      "timing": null,
+      "duration": {
+        "value": 6,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "NEWBORN",
+      "source_line": "| D-Vion Drops | 1 ml | 1-0-0 | - | for 6 months | - |"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Cefazolin 2 g IV stat",
+    "Inj. Diclofenac 75 mg IM SOS"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "baby not feeding, yellow skin or fever in the baby",
+      "action": "Return to hospital immediately",
+      "source_line": "Return to hospital immediately if you have: baby not feeding, yellow skin or fever in the baby; fever or foul-smelling discharge; severe headache, blurred vision or fits; heavy vaginal bleeding (soaking more than 1 pad per hour)."
+    },
+    {
+      "trigger_condition": "fever or foul-smelling discharge",
+      "action": "Return to hospital immediately",
+      "source_line": "Return to hospital immediately if you have: baby not feeding, yellow skin or fever in the baby; fever or foul-smelling discharge; severe headache, blurred vision or fits; heavy vaginal bleeding (soaking more than 1 pad per hour)."
+    },
+    {
+      "trigger_condition": "severe headache, blurred vision or fits",
+      "action": "Return to hospital immediately",
+      "source_line": "Return to hospital immediately if you have: baby not feeding, yellow skin or fever in the baby; fever or foul-smelling discharge; severe headache, blurred vision or fits; heavy vaginal bleeding (soaking more than 1 pad per hour)."
+    },
+    {
+      "trigger_condition": "heavy vaginal bleeding (soaking more than 1 pad per hour)",
+      "action": "Return to hospital immediately",
+      "source_line": "Return to hospital immediately if you have: baby not feeding, yellow skin or fever in the baby; fever or foul-smelling discharge; severe headache, blurred vision or fits; heavy vaginal bleeding (soaking more than 1 pad per hour)."
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "Avoid lifting heavy weights for 6 weeks",
+      "numeric_limit": "6 weeks",
+      "source_line": "- Avoid lifting heavy weights for 6 weeks"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Sitz bath twice daily",
+      "numeric_limit": "2 times/day",
+      "source_line": "- Sitz bath twice daily"
+    },
+    {
+      "category": "DIET",
+      "polarity": "DO",
+      "instruction": "Exclusive breastfeeding for 6 months",
+      "numeric_limit": "6 months",
+      "source_line": "- Exclusive breastfeeding for 6 months"
+    },
+    {
+      "category": "DIET",
+      "polarity": "DO",
+      "instruction": "High protein diet with green leafy vegetables",
+      "numeric_limit": null,
+      "source_line": "- High protein diet with green leafy vegetables"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "on August 02, 2026",
+      "calendar_date": "2026-08-02",
+      "department_or_test": "Obstetrics OPD with Hb, BP check",
+      "source_line": "Review in Obstetrics OPD with Hb, BP check on August 02, 2026."
+    },
+    {
+      "when_text": "after 10 days",
+      "calendar_date": null,
+      "department_or_test": "Paediatrics OPD with baby vaccination (BCG, OPV, Hep B)",
+      "source_line": "Follow up after 10 days in Paediatrics OPD with baby vaccination (BCG, OPV, Hep B)."
+    }
+  ],
+  "notation": {
+    "freq_notation": "dash",
+    "caps": false,
+    "show_generic": true
+  }
+}

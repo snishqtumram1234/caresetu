@@ -74,7 +74,7 @@ def test_run_on_a_folder_of_text_files(tmp_path: Path) -> None:
     folder = tmp_path / "in"
     folder.mkdir()
     (folder / "one.txt").write_text(SUMMARY, encoding="utf-8")
-    (folder / "notes.md").write_text("ignored", encoding="utf-8")
+    (folder / "notes.docx").write_text("ignored", encoding="utf-8")
     out = tmp_path / "out"
     assert main(["run", "--input", str(folder), "--out", str(out)], llm=fake_llm) == 0
     assert sorted(p.name for p in out.iterdir()) == [

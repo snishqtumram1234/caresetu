@@ -1,0 +1,246 @@
+{
+  "doc_id": "CS-0084",
+  "file": "CS-0084_post_op.pdf",
+  "domain": "post_op",
+  "format": "pdf",
+  "layout": "scanned",
+  "patient": {
+    "name": "Bhavna Das",
+    "age": 29,
+    "sex": "F",
+    "uhid": "MRD988102",
+    "hospital": "Nirmal Hospital & Research Centre, Surat",
+    "doctor": "Dr. Vivek Arora (MS, MCh Surgical Gastro)",
+    "adm": "18 Jan 2026",
+    "dis": "20 Jan 2026",
+    "dx": "Lap. inguinal hernia repair (TEP) - left side"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Ceftum 500",
+      "ingredients": [
+        {
+          "generic": "Cefuroxime",
+          "strength": "500 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "TAB CEFTUM 500 1 tab BID PC x 5 days"
+    },
+    {
+      "drug_name_source": "Shelcal 500",
+      "ingredients": [
+        {
+          "generic": "Calcium carbonate",
+          "strength": "1250 mg"
+        },
+        {
+          "generic": "Vitamin D3",
+          "strength": "250 IU"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 3,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "TAB SHELCAL 500 1 tab OD PC x 3 months"
+    },
+    {
+      "drug_name_source": "Dolo 650",
+      "ingredients": [
+        {
+          "generic": "Paracetamol",
+          "strength": "650 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "SOS",
+      "frequency_expanded": "if needed",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "PRN_SOS",
+      "taper_phases": null,
+      "conditional_note": "for pain or fever; minimum 6 hours gap; max 3 tablets in 24 hours",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "TAB DOLO 650 1 tab PRN - FOR PAIN OR FEVER; MINIMUM 6 HOURS GAP; MAX 3 TABLETS IN 24 HOURS"
+    },
+    {
+      "drug_name_source": "Pan 40",
+      "ingredients": [
+        {
+          "generic": "Pantoprazole",
+          "strength": "40 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "EMPTY_STOMACH",
+      "duration": {
+        "value": 10,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "TAB PAN 40 1 tab OD EMPTY STOMACH x 10 days"
+    },
+    {
+      "drug_name_source": "Ultracet",
+      "ingredients": [
+        {
+          "generic": "Tramadol",
+          "strength": "37.5 mg"
+        },
+        {
+          "generic": "Paracetamol",
+          "strength": "325 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "TAB ULTRACET 1 tab BID PC x 5 days"
+    },
+    {
+      "drug_name_source": "Voveran 50",
+      "ingredients": [
+        {
+          "generic": "Diclofenac",
+          "strength": "50 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": null,
+      "slot_doses": null,
+      "frequency_code": null,
+      "frequency_expanded": null,
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "STOP",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "TAB VOVERAN 50: stopped"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Cefuroxime 1.5 g IV BD",
+    "Inj. Paracetamol 1 g IV Q8H",
+    "Inj. Tramadol 50 mg IV TDS"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "pain or swelling in the calf",
+      "action": "Report to the emergency department at once",
+      "source_line": "Report to the emergency department at once if you have: pain or swelling in the calf; severe abdominal pain or vomiting; redness, swelling or discharge from the wound; fever above 100.4 F."
+    },
+    {
+      "trigger_condition": "severe abdominal pain or vomiting",
+      "action": "Report to the emergency department at once",
+      "source_line": "Report to the emergency department at once if you have: pain or swelling in the calf; severe abdominal pain or vomiting; redness, swelling or discharge from the wound; fever above 100.4 F."
+    },
+    {
+      "trigger_condition": "redness, swelling or discharge from the wound",
+      "action": "Report to the emergency department at once",
+      "source_line": "Report to the emergency department at once if you have: pain or swelling in the calf; severe abdominal pain or vomiting; redness, swelling or discharge from the wound; fever above 100.4 F."
+    },
+    {
+      "trigger_condition": "fever above 100.4 F",
+      "action": "Report to the emergency department at once",
+      "source_line": "Report to the emergency department at once if you have: pain or swelling in the calf; severe abdominal pain or vomiting; redness, swelling or discharge from the wound; fever above 100.4 F."
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "DIET",
+      "polarity": "AVOID",
+      "instruction": "Avoid fatty foods for 4 weeks",
+      "numeric_limit": "4 weeks",
+      "source_line": "- Avoid fatty foods for 4 weeks"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Keep the wound clean and dry",
+      "numeric_limit": null,
+      "source_line": "- Keep the wound clean and dry"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "after 1 week",
+      "calendar_date": null,
+      "department_or_test": "Surgery OPD with wound check",
+      "source_line": "Review in Surgery OPD with wound check after 1 week."
+    },
+    {
+      "when_text": "after 5 days",
+      "calendar_date": null,
+      "department_or_test": "Surgery OPD with suture removal",
+      "source_line": "Revisit after 5 days - Surgery OPD with suture removal."
+    }
+  ],
+  "notation": {
+    "freq_notation": "altcode",
+    "caps": true,
+    "show_generic": false
+  }
+}

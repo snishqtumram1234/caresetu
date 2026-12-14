@@ -1,0 +1,271 @@
+{
+  "doc_id": "CS-0002",
+  "file": "CS-0002_cardiac.md",
+  "domain": "cardiac",
+  "format": "md",
+  "layout": "markdown",
+  "patient": {
+    "name": "Jyoti Iyer",
+    "age": 44,
+    "sex": "F",
+    "uhid": "UH189814",
+    "hospital": "Sanjeevani Medical Centre, Nagpur",
+    "doctor": "Dr. Ritu Malhotra (DM Cardiology)",
+    "adm": "13 Mar 2026",
+    "dis": "18 Mar 2026",
+    "dx": "NSTEMI, s/p PCI to RCA"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Lasix 40",
+      "ingredients": [
+        {
+          "generic": "Furosemide",
+          "strength": "40 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": "morning dose; skip if feeling dizzy",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Lasix 40 (Furosemide) | 1 tablet | q.d. | - | x 5D | morning dose; skip if feeling dizzy |"
+    },
+    {
+      "drug_name_source": "Clopilet 75",
+      "ingredients": [
+        {
+          "generic": "Clopidogrel",
+          "strength": "75 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 1,
+        "unit": "year"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Clopilet 75 (Clopidogrel) | 1 tablet | q.d. | after meals | for 1 year | - |"
+    },
+    {
+      "drug_name_source": "Met XL 25",
+      "ingredients": [
+        {
+          "generic": "Metoprolol succinate",
+          "strength": "25 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Met XL 25 (Metoprolol succinate) | 1 tablet | q.d. | - | till further advice | - |"
+    },
+    {
+      "drug_name_source": "Atorva 40",
+      "ingredients": [
+        {
+          "generic": "Atorvastatin",
+          "strength": "40 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "HS",
+      "frequency_expanded": "at bedtime",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Atorva 40 (Atorvastatin) | 1 tablet | h.s. | - | till further advice | - |"
+    },
+    {
+      "drug_name_source": "Sorbitrate 5",
+      "ingredients": [
+        {
+          "generic": "Isosorbide dinitrate",
+          "strength": "5 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Sublingual",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "SOS",
+      "frequency_expanded": "if needed",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "PRN_SOS",
+      "taper_phases": null,
+      "conditional_note": "for chest pain; keep under the tongue; may repeat after 5 minutes, max 3 tablets; if pain continues go to emergency",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Sorbitrate 5 (Isosorbide dinitrate) | 1 tablet | p.r.n. | - | - | for chest pain; keep under the tongue; may repeat after 5 minutes, max 3 tablets; if pain continues go to emergency |"
+    },
+    {
+      "drug_name_source": "Ecosprin 75",
+      "ingredients": [
+        {
+          "generic": "Aspirin",
+          "strength": "75 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Ecosprin 75 (Aspirin) | 1 tablet | q.d. | after meals | till further advice | - |"
+    },
+    {
+      "drug_name_source": "Pan 40",
+      "ingredients": [
+        {
+          "generic": "Pantoprazole",
+          "strength": "40 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "EMPTY_STOMACH",
+      "duration": {
+        "value": 3,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Pan 40 (Pantoprazole) | 1 tablet | q.d. | on empty stomach | for 3 months | - |"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Lasix 40 mg IV BD",
+    "Inj. Morphine 2 mg IV stat"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "bleeding from gums, black stools or blood in urine",
+      "action": "Report to the emergency department at once",
+      "source_line": "* Bleeding from gums, black stools or blood in urine - report to the emergency department at once"
+    },
+    {
+      "trigger_condition": "breathlessness at rest or while lying flat",
+      "action": "Report to the emergency department at once",
+      "source_line": "* Breathlessness at rest or while lying flat - report to the emergency department at once"
+    },
+    {
+      "trigger_condition": "chest pain lasting more than 10 minutes",
+      "action": "Report to the emergency department at once",
+      "source_line": "* Chest pain lasting more than 10 minutes - report to the emergency department at once"
+    },
+    {
+      "trigger_condition": "swelling of feet or weight gain of more than 2 kg in 3 days",
+      "action": "Report to the emergency department at once",
+      "source_line": "* Swelling of feet or weight gain of more than 2 kg in 3 days - report to the emergency department at once"
+    },
+    {
+      "trigger_condition": "fainting or giddiness",
+      "action": "Report to the emergency department at once",
+      "source_line": "* Fainting or giddiness - report to the emergency department at once"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "DIET",
+      "polarity": "AVOID",
+      "instruction": "Avoid fried and oily food",
+      "numeric_limit": null,
+      "source_line": "- Avoid fried and oily food"
+    },
+    {
+      "category": "DIET",
+      "polarity": "LIMIT",
+      "instruction": "Restrict salt to less than 5 g per day",
+      "numeric_limit": "<5 g/day",
+      "source_line": "- Restrict salt to less than 5 g per day"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "No driving for 2 weeks",
+      "numeric_limit": "2 weeks",
+      "source_line": "- No driving for 2 weeks"
+    },
+    {
+      "category": "DIET",
+      "polarity": "LIMIT",
+      "instruction": "Fluid restriction 1.5 litres per day",
+      "numeric_limit": "1.5 L/day",
+      "source_line": "- Fluid restriction 1.5 litres per day"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "on 28 Mar 2026",
+      "calendar_date": "2026-03-28",
+      "department_or_test": "Cardiology OPD with ECG, 2D Echo",
+      "source_line": "Follow up on 28 Mar 2026 in Cardiology OPD with ECG, 2D Echo."
+    }
+  ],
+  "notation": {
+    "freq_notation": "latin",
+    "caps": false,
+    "show_generic": true
+  }
+}

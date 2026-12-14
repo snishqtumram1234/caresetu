@@ -1,0 +1,45 @@
+{
+    "document_type": "discharge_summary",
+    "facility": "Sahyadri Life Hospital, Nashik",
+    "demographics": {
+        "name": "Parvati Sharma",
+        "age": 82,
+        "sex": "F",
+        "uhid": "MRD856442",
+        "ward": "Private Room 127",
+        "admitted_on": "25-Feb-2026",
+        "discharged_on": "05-Mar-2026",
+        "consultant": "Dr. Ashwin Kulkarni (DM Cardiology)"
+    },
+    "dx": "Atrial fibrillation with rapid ventricular rate",
+    "course": "Patient presented with palpitations and giddiness. ECG showed AF with fast ventricular rate. Treated with Inj. Lasix 40 mg IV BD, Inj. Morphine 2 mg IV stat. Rate was controlled and the patient remained stable.",
+    "medications": [
+        "Cap. Ecosprin AV 75/20 (Aspirin + Atorvastatin) 1 cap HS till further advice",
+        "Tab. Cardace 2.5 (Ramipril) 1 tab 1-0-0 till further advice",
+        "Tab. Pan 40 (Pantoprazole) 1 tab 1-0-0 on empty stomach for 1 month",
+        "Tab. Clopilet 75 (Clopidogrel) 1 tab 1-0-0 after meals for 1 year",
+        "Tab. Met XL 25 (Metoprolol succinate) ½ tab ½-0-0 till further advice",
+        "Tab. Aldactone 25 (Spironolactone) 1 tab 1-0-0 till further advice",
+        "Tab. Sorbitrate 5 (Isosorbide dinitrate) 1 tab sublingual SOS (for chest pain; keep under the tongue; may repeat after 5 minutes, max 3 tablets; if pain continues go to emergency)",
+        "Hold Tab. Acitrom 2 (Acenocoumarol) until INR report is reviewed",
+        "Do not take Tab. Voveran 50 (Diclofenac) anymore"
+    ],
+    "return_if": {
+        "action": "Contact the hospital immediately",
+        "signs": [
+            "fainting or giddiness",
+            "bleeding from gums, black stools or blood in urine",
+            "swelling of feet or weight gain of more than 2 kg in 3 days",
+            "breathlessness at rest or while lying flat",
+            "chest pain lasting more than 10 minutes"
+        ]
+    },
+    "diet_activity": [
+        "Restrict salt to less than 5 g per day",
+        "No driving for 2 weeks",
+        "Avoid fried and oily food"
+    ],
+    "review": [
+        "Cardiology OPD with Lipid profile on 10-Mar-2026"
+    ]
+}

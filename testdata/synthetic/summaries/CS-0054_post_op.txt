@@ -1,0 +1,43 @@
+Sahyadri Life Hospital, Nashik
+DISCHARGE SUMMARY
+
+[Pt. details]
+Name: Swati Mishra
+Age/Sex: 63/F
+UHID: IP884225
+Ward: Private Room 401
+Date of admission: 2026-10-18
+Date of discharge: 2026-10-20
+Consultant: Dr. P. K. Bose (MS Ortho)
+
+[Final Diagnosis]
+Lap. inguinal hernia repair (TEP) - left side
+
+[Course in hospital]
+Patient underwent the procedure under spinal anaesthesia. Post-operative period was
+uneventful. Received Inj. Metronidazole 500 mg IV TDS, Inj. Paracetamol 1 g IV Q8H, Inj.
+Ondansetron 4 mg IV SOS. Drain was removed on POD 2 and patient was mobilised.
+
+[Discharge Rx]
+Rx 1: Tab. Ceftum 500 1 tab BD PC x 5 days
+Rx 2: Tab. Dolo 650 1 tab SOS (for pain or fever; minimum 6 hours gap; max 3 tablets in 24 hours)
+Rx 3: Tab. Pan 40 1 tab OD on empty stomach x 14 days
+Rx 4: Tab. Zerodol-SP 1 tab BD PC x 7 days
+Rx 5: Tab. Shelcal 500 1 tab OD PC x 3 months
+
+[Return immediately if]
+* Severe abdominal pain or vomiting - contact the hospital immediately
+* Pain or swelling in the calf - contact the hospital immediately
+* Bleeding that soaks the dressing - contact the hospital immediately
+* Redness, swelling or discharge from the wound - contact the hospital immediately
+* Fever above 100.4 F - contact the hospital immediately
+
+[Diet / Activity]
+Activity: Keep the wound clean and dry
+Activity: Do not take bath until stitches are removed
+
+[FOLLOW UP]
+Review in Orthopaedics OPD with X-ray after 10 days.
+
+Signature of consultant
+Dr. P. K. Bose (MS Ortho)

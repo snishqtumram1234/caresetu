@@ -1,0 +1,214 @@
+{
+  "doc_id": "CS-0115",
+  "file": "CS-0115_maternity.txt",
+  "domain": "maternity",
+  "format": "txt",
+  "layout": "plain",
+  "patient": {
+    "name": "Sarita Jain",
+    "age": 30,
+    "sex": "F",
+    "uhid": "UH423595",
+    "hospital": "Sanjeevani Medical Centre, Nagpur",
+    "doctor": "Dr. Harpreet Kaur (DNB OBG)",
+    "adm": "27-Apr-2026",
+    "dis": "05-May-2026",
+    "dx": "Normal vaginal delivery with right mediolateral episiotomy - live male baby"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Dolo 650",
+      "ingredients": [
+        {
+          "generic": "Paracetamol",
+          "strength": "650 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "SOS",
+      "frequency_expanded": "if needed",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "PRN_SOS",
+      "taper_phases": null,
+      "conditional_note": "for pain or fever",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Dolo 650 1 tab SOS (for pain or fever)"
+    },
+    {
+      "drug_name_source": "Orofer XT",
+      "ingredients": [
+        {
+          "generic": "Ferrous ascorbate",
+          "strength": "100 mg"
+        },
+        {
+          "generic": "Folic acid",
+          "strength": "1.5 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": [
+        "morning"
+      ],
+      "timing": "PC",
+      "duration": {
+        "value": 3,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Orofer XT 1 tab 1-0-0 after food for 3 months"
+    },
+    {
+      "drug_name_source": "Shelcal 500",
+      "ingredients": [
+        {
+          "generic": "Calcium carbonate",
+          "strength": "1250 mg"
+        },
+        {
+          "generic": "Vitamin D3",
+          "strength": "250 IU"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": [
+        "morning"
+      ],
+      "timing": "PC",
+      "duration": {
+        "value": 3,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Shelcal 500 1 tab 1-0-0 after food for 3 months"
+    },
+    {
+      "drug_name_source": "Folvite 5",
+      "ingredients": [
+        {
+          "generic": "Folic acid",
+          "strength": "5 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": null,
+      "slot_doses": null,
+      "frequency_code": null,
+      "frequency_expanded": null,
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "STOP",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Folvite 5 - discontinued"
+    },
+    {
+      "drug_name_source": "D-Vion Drops",
+      "ingredients": [
+        {
+          "generic": "Cholecalciferol",
+          "strength": "400 IU/ml"
+        }
+      ],
+      "dose_form": "Drops",
+      "route": "Oral",
+      "dose_quantity": "1 ml",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": [
+        "morning"
+      ],
+      "timing": null,
+      "duration": {
+        "value": 12,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "NEWBORN",
+      "source_line": "D-Vion Drops 1 ml 1-0-0 for 12 months"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Iron sucrose 200 mg IV",
+    "Inj. Magnesium sulphate 4 g IV loading",
+    "Inj. Oxytocin 10 IU IM"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "baby not feeding, yellow skin or fever in the baby",
+      "action": "Return to hospital immediately",
+      "source_line": "1. baby not feeding, yellow skin or fever in the baby"
+    },
+    {
+      "trigger_condition": "fever or foul-smelling discharge",
+      "action": "Return to hospital immediately",
+      "source_line": "2. fever or foul-smelling discharge"
+    },
+    {
+      "trigger_condition": "severe headache, blurred vision or fits",
+      "action": "Return to hospital immediately",
+      "source_line": "3. severe headache, blurred vision or fits"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "DIET",
+      "polarity": "DO",
+      "instruction": "High protein diet with green leafy vegetables",
+      "numeric_limit": null,
+      "source_line": "- High protein diet with green leafy vegetables"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "Avoid lifting heavy weights for 6 weeks",
+      "numeric_limit": "6 weeks",
+      "source_line": "- Avoid lifting heavy weights for 6 weeks"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "on 19-May-2026",
+      "calendar_date": "2026-05-19",
+      "department_or_test": "Obstetrics OPD with Hb, BP check",
+      "source_line": "Review in Obstetrics OPD with Hb, BP check on 19-May-2026."
+    }
+  ],
+  "notation": {
+    "freq_notation": "dash",
+    "caps": false,
+    "show_generic": false
+  }
+}

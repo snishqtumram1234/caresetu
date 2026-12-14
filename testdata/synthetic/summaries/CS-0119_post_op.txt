@@ -1,0 +1,42 @@
+Nirmal Hospital & Research Centre, Surat
+DISCHARGE SUMMARY
+
+[IDENTIFICATION]
+Name: Umesh Mehta
+Age/Sex: 62/M
+UHID: MRD628751
+Ward: Private Room 161
+Date of admission: 21.02.26
+Date of discharge: 02.03.26
+Consultant: Dr. S. Venkataraman (MS General Surgery)
+
+[Dx]
+Laparoscopic cholecystectomy for symptomatic cholelithiasis
+
+[Brief clinical summary]
+Patient underwent the procedure under regional anaesthesia. Post-operative period was
+uneventful. Received Inj. Cefuroxime 1.5 g IV BD, Inj. Paracetamol 1 g IV Q8H. Drain was
+removed on POD 3 and patient was mobilised.
+
+[Discharge Rx]
+Rx 1: Tab. Taxim-O 200 (Cefixime) 1 tablet b.i.d. after food x 7 days
+Rx 2: Tab. Pan 40 (Pantoprazole) 1 tablet q.d. on empty stomach x 10 days
+Rx 3: Tab. Zerodol-SP (Aceclofenac + Paracetamol + Serratiopeptidase) 1 tablet b.i.d. after food x 7 days
+Rx 4: Oint. T-Bact (Mupirocin) b.i.d. x 5 days (apply on the wound edges)
+Rx 5: Tab. Dolo 650 (Paracetamol) 1 tablet p.r.n. (for pain or fever; minimum 6 hours gap; max 3 tablets in 24 hours)
+
+[Return immediately if]
+Contact the hospital immediately if you have: bleeding that soaks the dressing; pain or swelling in the calf; fever above 100.4 F.
+
+[DIET AND ACTIVITY]
+Diet: Soft diet for 3 days, then normal diet
+Activity: Keep the wound clean and dry
+Diet: Avoid fatty foods for 4 weeks
+Activity: No heavy lifting (more than 5 kg) for 6 weeks
+
+[FOLLOW UP]
+Follow up on 09.03.26 in Surgery OPD with suture removal.
+Review in Orthopaedics OPD with X-ray after 10 days.
+
+Signature of consultant
+Dr. S. Venkataraman (MS General Surgery)

@@ -1,0 +1,42 @@
+{
+  "document_type": "discharge_summary",
+  "facility": "Prakash Nursing Home, Kanpur",
+  "patientDetails": {
+    "name": "Arjun Gupta",
+    "age": 81,
+    "sex": "M",
+    "uhid": "MRD430489",
+    "ward": "Medical Ward B",
+    "admitted_on": "10-May-2026",
+    "discharged_on": "18-May-2026",
+    "consultant": "Dr. Kavya Shetty (DM Endocrinology)"
+  },
+  "finalDiagnosis": "T2DM with hypoglycaemic episode",
+  "clinicalSummary": "Patient was admitted with high blood sugars (RBS 320 mg/dl) and polyuria. Managed with IV fluids NS 100 ml/hr, Inj. Pantoprazole 40 mg IV OD, Inj. Ceftriaxone 1 g IV BD. Sugars gradually came under control and oral agents were optimised.",
+  "rxOnDischarge": [
+    "Tab. Glycomet 500 mg (Metformin) 1 tablet twice daily after food",
+    "Tab. Taxim-O 200 (Cefixime) 1 tablet twice daily after food x 7D",
+    "Inj. Lantus (Insulin glargine) 14 units at bedtime till further advice",
+    "Do not take Tab. Amaryl 2 (Glimepiride) anymore",
+    "Hold Tab. Galvus 50 (Vildagliptin) until next review"
+  ],
+  "redFlags": {
+    "action": "Contact the hospital immediately",
+    "signs": [
+      "drowsiness or unconsciousness",
+      "vomiting, abdominal pain or fast breathing",
+      "fever, redness or pus from the foot wound",
+      "blood sugar above 300 mg/dl on two readings",
+      "blood sugar below 70 mg/dl or sweating, shaking, confusion"
+    ]
+  },
+  "advice": [
+    "Avoid sugar, sweets, jaggery and fruit juices",
+    "Check feet daily for cuts or wounds",
+    "Walk for 30 minutes daily"
+  ],
+  "nextVisit": [
+    "Podiatry / dressing clinic after 10 days",
+    "Diabetology clinic with HbA1c after 30 days"
+  ]
+}

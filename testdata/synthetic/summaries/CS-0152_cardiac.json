@@ -1,0 +1,42 @@
+{
+  "document_type": "DischargeSummary",
+  "facility": "Sunrise Institute of Medical Sciences, Kochi",
+  "patient": {
+    "name": "Zoya Gill",
+    "age": 80,
+    "sex": "F",
+    "uhid": "MRD231945",
+    "ward": "Cardiac Ward 2",
+    "admitted_on": "22-Mar-2026",
+    "discharged_on": "30-Mar-2026",
+    "consultant": "Dr. Rajiv Menon (DM Cardiology)"
+  },
+  "diagnosis": "Acute anterior wall STEMI, s/p PTCA to LAD",
+  "hospital_course": "Patient presented with chest pain of 5 hours duration. ECG showed ST changes. Treated with Inj. Enoxaparin 60 mg SC BD, Inj. Heparin 5000 IU IV bolus. Coronary angiography was done and the patient remained haemodynamically stable post procedure.",
+  "discharge_medications": [
+    "Tab. Met XL 25 ½ tab OD continue",
+    "Tab. Aldactone 25 1 tab OD continue",
+    "Tab. Pan 40 1 tab OD on empty stomach for 1 month",
+    "Tab. Lasix 40 1 tab OD for 7 days (morning dose; skip if feeling dizzy)",
+    "Tab. Brilinta 90 1 tab BD for 1 year",
+    "Tab. Sorbitrate 5 1 tab sublingual SOS (for chest pain; keep under the tongue; may repeat after 5 minutes, max 3 tablets; if pain continues go to emergency)",
+    "Cap. Ecosprin AV 75/20 1 cap HS continue"
+  ],
+  "warning_signs": {
+    "action": "Return to hospital immediately",
+    "signs": [
+      "bleeding from gums, black stools or blood in urine",
+      "swelling of feet or weight gain of more than 2 kg in 3 days",
+      "chest pain lasting more than 10 minutes",
+      "fainting or giddiness"
+    ]
+  },
+  "lifestyle": [
+    "Avoid lifting weights more than 5 kg for 6 weeks",
+    "Stop smoking completely",
+    "No driving for 2 weeks"
+  ],
+  "follow_up": [
+    "Cardiology OPD with Lipid profile on 09-Apr-2026"
+  ]
+}

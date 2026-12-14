@@ -1,0 +1,41 @@
+{
+    "document_type": "IPD_DISCHARGE",
+    "facility": "Kaveri Valley Hospital, Mysuru",
+    "patientDetails": {
+        "name": "Deepak Rao",
+        "age": 58,
+        "sex": "M",
+        "uhid": "UH870327",
+        "ward": "MICU",
+        "admitted_on": "14-Jul-2026",
+        "discharged_on": "23-Jul-2026",
+        "consultant": "Dr. Anjali Deshpande (MD Respiratory Medicine)"
+    },
+    "finalDiagnosis": "Community acquired pneumonia (right lower lobe)",
+    "clinicalSummary": "Patient came with breathlessness and cough with expectoration for 6 days. SpO2 at admission was 90% on room air. Treated with O2 via nasal prongs at 2 L/min, Inj. Methylprednisolone 40 mg IV BD. Symptoms improved and patient was weaned off oxygen.",
+    "rxOnDischarge": [
+        "Tab. Augmentin 625 (Amoxicillin + Clavulanic acid) 1 tab BD after meals x 7D",
+        "Tab. Wysolone 10mg (Prednisolone) - 40 mg OD x 5 days, then 30 mg OD x 3 days, then 20 mg OD x 3 days, then 10 mg OD x 3 days, then stop",
+        "Inh. Asthalin (Salbutamol) 2 puffs SOS (for breathlessness; max 8 puffs in a day)",
+        "Inh. Foracort 200 (Formoterol + Budesonide) 2 puffs BD till further advice (rinse mouth after use)"
+    ],
+    "redFlags": {
+        "action": "Return to hospital immediately",
+        "signs": [
+            "lips or fingertips turning blue",
+            "breathlessness not relieved by the inhaler",
+            "fever above 101 F for more than 2 days",
+            "coughing out blood"
+        ]
+    },
+    "advice": [
+        "Do breathing exercises 3 times a day",
+        "Rinse mouth with water after using the inhaler",
+        "Stop smoking completely",
+        "Drink warm fluids"
+    ],
+    "nextVisit": [
+        "Pulmonology OPD with PFT on 06-Aug-2026",
+        "Chest medicine OPD with Chest X-ray on 02-Aug-2026"
+    ]
+}

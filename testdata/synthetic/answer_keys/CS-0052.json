@@ -1,0 +1,277 @@
+{
+  "doc_id": "CS-0052",
+  "file": "CS-0052_cardiac.txt",
+  "domain": "cardiac",
+  "format": "txt",
+  "layout": "loose",
+  "patient": {
+    "name": "Durga Pillai",
+    "age": 70,
+    "sex": "F",
+    "uhid": "MRD599704",
+    "hospital": "Arogya Sadan Hospital, Lucknow",
+    "doctor": "Dr. Ashwin Kulkarni (DM Cardiology)",
+    "adm": "22.07.26",
+    "dis": "30.07.26",
+    "dx": "Unstable angina, CAD - double vessel disease"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Lasix 40",
+      "ingredients": [
+        {
+          "generic": "Furosemide",
+          "strength": "40 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 7,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": "morning dose; skip if feeling dizzy",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Lasix 40 (Furosemide) 1 tablet OD x 7 days (morning dose; skip if feeling dizzy)"
+    },
+    {
+      "drug_name_source": "Pan 40",
+      "ingredients": [
+        {
+          "generic": "Pantoprazole",
+          "strength": "40 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "EMPTY_STOMACH",
+      "duration": {
+        "value": 3,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Pan 40 (Pantoprazole) 1 tablet OD on empty stomach x 3 months"
+    },
+    {
+      "drug_name_source": "Brilinta 90",
+      "ingredients": [
+        {
+          "generic": "Ticagrelor",
+          "strength": "90 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 1,
+        "unit": "year"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Brilinta 90 (Ticagrelor) 1 tablet BD x 1 year"
+    },
+    {
+      "drug_name_source": "Met XL 25",
+      "ingredients": [
+        {
+          "generic": "Metoprolol succinate",
+          "strength": "25 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Met XL 25 (Metoprolol succinate) 1 tablet OD to continue"
+    },
+    {
+      "drug_name_source": "Ecosprin AV 75/20",
+      "ingredients": [
+        {
+          "generic": "Aspirin",
+          "strength": "75 mg"
+        },
+        {
+          "generic": "Atorvastatin",
+          "strength": "20 mg"
+        }
+      ],
+      "dose_form": "Capsule",
+      "route": "Oral",
+      "dose_quantity": "1 capsule",
+      "slot_doses": null,
+      "frequency_code": "HS",
+      "frequency_expanded": "at bedtime",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Cap. Ecosprin AV 75/20 (Aspirin + Atorvastatin) 1 capsule HS to continue"
+    },
+    {
+      "drug_name_source": "Sorbitrate 5",
+      "ingredients": [
+        {
+          "generic": "Isosorbide dinitrate",
+          "strength": "5 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Sublingual",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "SOS",
+      "frequency_expanded": "if needed",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "PRN_SOS",
+      "taper_phases": null,
+      "conditional_note": "for chest pain; keep under the tongue; may repeat after 5 minutes, max 3 tablets; if pain continues go to emergency",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Sorbitrate 5 (Isosorbide dinitrate) 1 tablet SOS (for chest pain; keep under the tongue; may repeat after 5 minutes, max 3 tablets; if pain continues go to emergency)"
+    },
+    {
+      "drug_name_source": "Acitrom 2",
+      "ingredients": [
+        {
+          "generic": "Acenocoumarol",
+          "strength": "2 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": null,
+      "slot_doses": null,
+      "frequency_code": null,
+      "frequency_expanded": null,
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "HOLD",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": "until INR report is reviewed",
+      "patient_subject": "PATIENT",
+      "source_line": "Hold Tab. Acitrom 2 (Acenocoumarol) until INR report is reviewed"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Tenecteplase 40 mg IV",
+    "Inj. Lasix 40 mg IV BD",
+    "Inj. Morphine 2 mg IV stat"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "chest pain lasting more than 10 minutes",
+      "action": "Come to casualty immediately",
+      "source_line": "Come to casualty immediately if you have: chest pain lasting more than 10 minutes; fainting or giddiness; bleeding from gums, black stools or blood in urine; breathlessness at rest or while lying flat."
+    },
+    {
+      "trigger_condition": "fainting or giddiness",
+      "action": "Come to casualty immediately",
+      "source_line": "Come to casualty immediately if you have: chest pain lasting more than 10 minutes; fainting or giddiness; bleeding from gums, black stools or blood in urine; breathlessness at rest or while lying flat."
+    },
+    {
+      "trigger_condition": "bleeding from gums, black stools or blood in urine",
+      "action": "Come to casualty immediately",
+      "source_line": "Come to casualty immediately if you have: chest pain lasting more than 10 minutes; fainting or giddiness; bleeding from gums, black stools or blood in urine; breathlessness at rest or while lying flat."
+    },
+    {
+      "trigger_condition": "breathlessness at rest or while lying flat",
+      "action": "Come to casualty immediately",
+      "source_line": "Come to casualty immediately if you have: chest pain lasting more than 10 minutes; fainting or giddiness; bleeding from gums, black stools or blood in urine; breathlessness at rest or while lying flat."
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "DIET",
+      "polarity": "LIMIT",
+      "instruction": "Fluid restriction 1.5 litres per day",
+      "numeric_limit": "1.5 L/day",
+      "source_line": "- Fluid restriction 1.5 litres per day"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "Stop smoking completely",
+      "numeric_limit": null,
+      "source_line": "- Stop smoking completely"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "No driving for 2 weeks",
+      "numeric_limit": "2 weeks",
+      "source_line": "- No driving for 2 weeks"
+    },
+    {
+      "category": "DIET",
+      "polarity": "AVOID",
+      "instruction": "Avoid fried and oily food",
+      "numeric_limit": null,
+      "source_line": "- Avoid fried and oily food"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "on 09.08.26",
+      "calendar_date": "2026-08-09",
+      "department_or_test": "Anticoagulation clinic with PT-INR",
+      "source_line": "Follow up on 09.08.26 in Anticoagulation clinic with PT-INR."
+    },
+    {
+      "when_text": "after 5 days",
+      "calendar_date": null,
+      "department_or_test": "Cardiology OPD with ECG, 2D Echo",
+      "source_line": "Follow up after 5 days in Cardiology OPD with ECG, 2D Echo."
+    }
+  ],
+  "notation": {
+    "freq_notation": "code",
+    "caps": false,
+    "show_generic": true
+  }
+}

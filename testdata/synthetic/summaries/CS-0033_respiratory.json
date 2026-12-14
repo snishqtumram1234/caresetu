@@ -1,0 +1,91 @@
+{
+  "document_type": "discharge_summary",
+  "facility": "Shree Narayan Multispeciality Hospital, Indore",
+  "patientDetails": {
+    "name": "Savitri Sandhu",
+    "age": 69,
+    "sex": "F",
+    "uhid": "IP315425",
+    "ward": "Chest Ward",
+    "admitted_on": "16/02/2026",
+    "discharged_on": "19/02/2026",
+    "consultant": "Dr. Anjali Deshpande (MD Respiratory Medicine)"
+  },
+  "finalDiagnosis": "Community acquired pneumonia (right lower lobe)",
+  "clinicalSummary": "Patient came with breathlessness and cough with expectoration for 9 days. SpO2 at admission was 91% on room air. Treated with Inj. Methylprednisolone 40 mg IV BD, Nebulisation with Duolin Q6H. Symptoms improved and patient was weaned off oxygen.",
+  "rxOnDischarge": [
+    {
+      "name": "Neb. Duolin Respules",
+      "dose": "1 respule",
+      "frequency": "QID",
+      "timing": "-",
+      "duration": "x 5 days",
+      "remarks": "via nebuliser"
+    },
+    {
+      "name": "Tab. Augmentin 625",
+      "dose": "1 tab",
+      "frequency": "BD",
+      "timing": "after food",
+      "duration": "x 5 days",
+      "remarks": "-"
+    },
+    {
+      "name": "Tab. Wysolone 10mg",
+      "dose": "Day 1-7: 30 mg; Day 8-10: 20 mg; Day 11-15: 10 mg",
+      "frequency": "OD",
+      "timing": "after food",
+      "duration": "15 days",
+      "remarks": "tapering dose, then stop"
+    },
+    {
+      "name": "Inh. Foracort 200",
+      "dose": "2 puffs",
+      "frequency": "BD",
+      "timing": "-",
+      "duration": "to continue",
+      "remarks": "rinse mouth after use"
+    },
+    {
+      "name": "Syp. Ascoril LS",
+      "dose": "10 ml",
+      "frequency": "TDS",
+      "timing": "-",
+      "duration": "x 5 days",
+      "remarks": "-"
+    },
+    {
+      "name": "Inh. Asthalin",
+      "dose": "2 puffs",
+      "frequency": "SOS",
+      "timing": "-",
+      "duration": "-",
+      "remarks": "for breathlessness; max 8 puffs in a day"
+    },
+    {
+      "name": "Tab. Doxolin 400",
+      "dose": "1 tab",
+      "frequency": "BD",
+      "timing": "after food",
+      "duration": "to continue",
+      "remarks": "-"
+    }
+  ],
+  "redFlags": {
+    "action": "Come to casualty immediately",
+    "signs": [
+      "lips or fingertips turning blue",
+      "breathlessness not relieved by the inhaler",
+      "fever above 101 F for more than 2 days"
+    ]
+  },
+  "advice": [
+    "Drink warm fluids",
+    "Do breathing exercises 3 times a day",
+    "Stop smoking completely",
+    "Rinse mouth with water after using the inhaler"
+  ],
+  "nextVisit": [
+    "Pulmonology OPD with PFT after 5 days"
+  ]
+}

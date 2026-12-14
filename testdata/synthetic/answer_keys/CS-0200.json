@@ -1,0 +1,266 @@
+{
+  "doc_id": "CS-0200",
+  "file": "CS-0200_maternity.txt",
+  "domain": "maternity",
+  "format": "txt",
+  "layout": "narrative",
+  "patient": {
+    "name": "Meena Khan",
+    "age": 29,
+    "sex": "F",
+    "uhid": "UH687132",
+    "hospital": "Nirmal Hospital & Research Centre, Surat",
+    "doctor": "Dr. Sheela George (MD OBG)",
+    "adm": "05 Oct 2026",
+    "dis": "09 Oct 2026",
+    "dx": "LSCS (lower segment caesarean section) - term, live female baby"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Orofer XT",
+      "ingredients": [
+        {
+          "generic": "Ferrous ascorbate",
+          "strength": "100 mg"
+        },
+        {
+          "generic": "Folic acid",
+          "strength": "1.5 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": [
+        "morning"
+      ],
+      "timing": "PC",
+      "duration": {
+        "value": 3,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Take Tab. Orofer XT (Ferrous ascorbate + Folic acid) 1 tab 1-0-0 after meals x 3 months."
+    },
+    {
+      "drug_name_source": "Taxim-O 200",
+      "ingredients": [
+        {
+          "generic": "Cefixime",
+          "strength": "200 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": [
+        "morning",
+        "night"
+      ],
+      "timing": "PC",
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Taxim-O 200 (Cefixime) 1 tab 1-0-1 after meals x 5 days."
+    },
+    {
+      "drug_name_source": "Betadine Sitz Bath",
+      "ingredients": [
+        {
+          "generic": "Povidone iodine",
+          "strength": "5% w/v"
+        }
+      ],
+      "dose_form": "Solution",
+      "route": "Topical",
+      "dose_quantity": null,
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": [
+        "morning",
+        "night"
+      ],
+      "timing": null,
+      "duration": {
+        "value": 7,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": "add to warm water for sitz bath",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Sol. Betadine Sitz Bath (Povidone iodine) 1-0-1 x 7 days (add to warm water for sitz bath)."
+    },
+    {
+      "drug_name_source": "Shelcal 500",
+      "ingredients": [
+        {
+          "generic": "Calcium carbonate",
+          "strength": "1250 mg"
+        },
+        {
+          "generic": "Vitamin D3",
+          "strength": "250 IU"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": [
+        "morning"
+      ],
+      "timing": "PC",
+      "duration": {
+        "value": 3,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "To take Tab. Shelcal 500 (Calcium carbonate + Vitamin D3) 1 tab 1-0-0 after meals x 3 months."
+    },
+    {
+      "drug_name_source": "Meftal Spas",
+      "ingredients": [
+        {
+          "generic": "Mefenamic acid",
+          "strength": "250 mg"
+        },
+        {
+          "generic": "Dicyclomine",
+          "strength": "10 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "SOS",
+      "frequency_expanded": "if needed",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "PRN_SOS",
+      "taper_phases": null,
+      "conditional_note": "for abdominal pain; max 3 tablets in a day",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Advised Tab. Meftal Spas (Mefenamic acid + Dicyclomine) 1 tab SOS (for abdominal pain; max 3 tablets in a day)."
+    },
+    {
+      "drug_name_source": "D-Vion Drops",
+      "ingredients": [
+        {
+          "generic": "Cholecalciferol",
+          "strength": "400 IU/ml"
+        }
+      ],
+      "dose_form": "Drops",
+      "route": "Oral",
+      "dose_quantity": "1 ml",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": [
+        "morning"
+      ],
+      "timing": null,
+      "duration": {
+        "value": 12,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "NEWBORN",
+      "source_line": "To take D-Vion Drops 1 ml 1-0-0 x 12 months."
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Diclofenac 75 mg IM SOS",
+    "Inj. Cefazolin 2 g IV stat",
+    "Inj. Iron sucrose 200 mg IV"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "pain, redness or pus from the stitches",
+      "action": "Return to hospital immediately",
+      "source_line": "* Pain, redness or pus from the stitches - return to hospital immediately"
+    },
+    {
+      "trigger_condition": "fever or foul-smelling discharge",
+      "action": "Return to hospital immediately",
+      "source_line": "* Fever or foul-smelling discharge - return to hospital immediately"
+    },
+    {
+      "trigger_condition": "severe headache, blurred vision or fits",
+      "action": "Return to hospital immediately",
+      "source_line": "* Severe headache, blurred vision or fits - return to hospital immediately"
+    },
+    {
+      "trigger_condition": "heavy vaginal bleeding (soaking more than 1 pad per hour)",
+      "action": "Return to hospital immediately",
+      "source_line": "* Heavy vaginal bleeding (soaking more than 1 pad per hour) - return to hospital immediately"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "Avoid intercourse for 6 weeks",
+      "numeric_limit": "6 weeks",
+      "source_line": "- Avoid intercourse for 6 weeks"
+    },
+    {
+      "category": "DIET",
+      "polarity": "DO",
+      "instruction": "High protein diet with green leafy vegetables",
+      "numeric_limit": null,
+      "source_line": "- High protein diet with green leafy vegetables"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "Avoid lifting heavy weights for 6 weeks",
+      "numeric_limit": "6 weeks",
+      "source_line": "- Avoid lifting heavy weights for 6 weeks"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "on 19 Oct 2026",
+      "calendar_date": "2026-10-19",
+      "department_or_test": "Paediatrics OPD with baby vaccination (BCG, OPV, Hep B)",
+      "source_line": "Review in Paediatrics OPD with baby vaccination (BCG, OPV, Hep B) on 19 Oct 2026."
+    }
+  ],
+  "notation": {
+    "freq_notation": "dash",
+    "caps": false,
+    "show_generic": true
+  }
+}

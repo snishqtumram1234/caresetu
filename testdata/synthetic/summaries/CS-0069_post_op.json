@@ -1,0 +1,41 @@
+{
+  "document_type": "DischargeSummary",
+  "facility": "Vatsalya Hospital, Raipur",
+  "patientDetails": {
+    "name": "Vikram Verma",
+    "age": 37,
+    "sex": "M",
+    "uhid": "REG701846",
+    "ward": "Ortho Ward 2",
+    "admitted_on": "07-Sep-2026",
+    "discharged_on": "15-Sep-2026",
+    "consultant": "Dr. Vivek Arora (MS, MCh Surgical Gastro)"
+  },
+  "finalDiagnosis": "Lap. inguinal hernia repair (TEP) - left side",
+  "clinicalSummary": "Patient underwent the procedure under spinal anaesthesia. Post-operative period was uneventful. Received Inj. Ondansetron 4 mg IV SOS, Inj. Cefuroxime 1.5 g IV BD, Inj. Metronidazole 500 mg IV TDS. Drain was removed on POD 2 and patient was mobilised.",
+  "rxOnDischarge": [
+    "Tab. Zerodol-SP 1 tablet BD PC x 7D",
+    "Tab. Pan 40 1 tablet OD on empty stomach x 10D",
+    "Tab. Augmentin 625 1 tablet BD PC x 7D",
+    "Tab. Dolo 650 1 tablet SOS (for pain or fever; minimum 6 hours gap; max 3 tablets in 24 hours)",
+    "Tab. Shelcal 500 1 tablet OD PC for 3 months",
+    "Syp. Duphalac 15 ml HS x 5D (for constipation)"
+  ],
+  "redFlags": {
+    "action": "Contact the hospital immediately",
+    "signs": [
+      "pain or swelling in the calf",
+      "fever above 100.4 F",
+      "severe abdominal pain or vomiting"
+    ]
+  },
+  "advice": [
+    "Walk inside the house every 2 hours",
+    "Avoid fatty foods for 4 weeks",
+    "Do not take bath until stitches are removed",
+    "Soft diet for 3 days, then normal diet"
+  ],
+  "nextVisit": [
+    "Orthopaedics OPD with X-ray on 20-Sep-2026"
+  ]
+}

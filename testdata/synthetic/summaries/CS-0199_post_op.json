@@ -1,0 +1,92 @@
+{
+  "document_type": "discharge_summary",
+  "facility": "Shree Narayan Multispeciality Hospital, Indore",
+  "demographics": {
+    "name": "Kishore Gupta",
+    "age": 66,
+    "sex": "M",
+    "uhid": "MRD815484",
+    "ward": "Ortho Ward 2",
+    "admitted_on": "28 Apr 2026",
+    "discharged_on": "06 May 2026",
+    "consultant": "Dr. P. K. Bose (MS Ortho)"
+  },
+  "dx": "Right total knee replacement",
+  "course": "Patient underwent the procedure under spinal anaesthesia. Post-operative period was uneventful. Received Inj. Cefuroxime 1.5 g IV BD, Inj. Paracetamol 1 g IV Q8H. Drain was removed on POD 3 and patient was mobilised.",
+  "medications": [
+    {
+      "name": "Tab. Augmentin 625 (Amoxicillin + Clavulanic acid)",
+      "dose": "1 tablet",
+      "frequency": "b.i.d.",
+      "timing": "after meals",
+      "duration": "x 7 days",
+      "remarks": "-"
+    },
+    {
+      "name": "Tab. Dolo 650 (Paracetamol)",
+      "dose": "1 tablet",
+      "frequency": "p.r.n.",
+      "timing": "-",
+      "duration": "-",
+      "remarks": "for pain or fever; minimum 6 hours gap; max 3 tablets in 24 hours"
+    },
+    {
+      "name": "Oint. T-Bact (Mupirocin)",
+      "dose": "-",
+      "frequency": "b.i.d.",
+      "timing": "-",
+      "duration": "x 5 days",
+      "remarks": "apply on the wound edges"
+    },
+    {
+      "name": "Tab. Pan 40 (Pantoprazole)",
+      "dose": "1 tablet",
+      "frequency": "q.d.",
+      "timing": "on empty stomach",
+      "duration": "x 10 days",
+      "remarks": "-"
+    },
+    {
+      "name": "Syp. Duphalac (Lactulose)",
+      "dose": "15 ml",
+      "frequency": "h.s.",
+      "timing": "-",
+      "duration": "x 7 days",
+      "remarks": "for constipation"
+    },
+    {
+      "name": "Tab. Zerodol-SP (Aceclofenac + Paracetamol + Serratiopeptidase)",
+      "dose": "1 tablet",
+      "frequency": "b.i.d.",
+      "timing": "after meals",
+      "duration": "x 5 days",
+      "remarks": "-"
+    },
+    {
+      "name": "Tab. Voveran 50 (Diclofenac)",
+      "dose": "-",
+      "frequency": "-",
+      "timing": "-",
+      "duration": "-",
+      "remarks": "STOPPED",
+      "status": "stop"
+    }
+  ],
+  "return_if": {
+    "action": "Come to casualty immediately",
+    "signs": [
+      "redness, swelling or discharge from the wound",
+      "pain or swelling in the calf",
+      "severe abdominal pain or vomiting",
+      "bleeding that soaks the dressing",
+      "fever above 100.4 F"
+    ]
+  },
+  "diet_activity": [
+    "Do not take bath until stitches are removed",
+    "Walk inside the house every 2 hours"
+  ],
+  "review": [
+    "Orthopaedics OPD with X-ray on 11 May 2026"
+  ]
+}

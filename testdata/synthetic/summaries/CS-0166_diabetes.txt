@@ -1,0 +1,46 @@
+Sahyadri Life Hospital, Nashik
+DISCHARGE SUMMARY
+
+Demographics:
+Name: Fatima Tiwari
+Age/Sex: 49/F
+UHID: IP832251
+Ward: Medical Ward B
+Date of admission: 2026-04-12
+Date of discharge: 2026-04-14
+Consultant: Dr. Sunil Chandra (MD Medicine)
+
+Provisional / Final Diagnosis:
+Newly detected Type 2 DM with hypertension
+
+Course in hospital:
+Patient was admitted with high blood sugars (RBS 429 mg/dl) and polyuria. Managed with Inj.
+Ceftriaxone 1 g IV BD, Inj. Pantoprazole 40 mg IV OD, IV fluids NS 100 ml/hr. Sugars
+gradually came under control and oral agents were optimised.
+
+Take-home medicines:
++-----------------------------------------------+-------+-------------+--------+-----------+---------+
+| Medicine                                      | Dose  | Frequency   | Timing | Duration  | Remarks |
++-----------------------------------------------+-------+-------------+--------+-----------+---------+
+| Inj. Lantus (Insulin glargine)                | 10 U  | at bedtime  | -      | long term | -       |
+| Tab. Janumet 50/500 (Sitagliptin + Metformin) | 1 tab | twice daily | PC     | long term | -       |
+| Tab. Amaryl 2 (Glimepiride)                   | -     | -           | -      | -         | STOPPED |
++-----------------------------------------------+-------+-------------+--------+-----------+---------+
+
+Danger signs - report to emergency:
+* Vomiting, abdominal pain or fast breathing - contact the hospital immediately
+* Blood sugar above 300 mg/dl on two readings - contact the hospital immediately
+* Fever, redness or pus from the foot wound - contact the hospital immediately
+* Drowsiness or unconsciousness - contact the hospital immediately
+* Blood sugar below 70 mg/dl or sweating, shaking, confusion - contact the hospital immediately
+
+Do's and Don'ts:
+- Check feet daily for cuts or wounds
+- Walk for 30 minutes daily
+
+Follow-up appointment:
+Review in Endocrinology OPD with FBS, PPBS on 2026-04-21.
+Revisit on 2026-04-24 - Podiatry / dressing clinic.
+
+(Sd/-) Treating doctor
+Dr. Sunil Chandra (MD Medicine)

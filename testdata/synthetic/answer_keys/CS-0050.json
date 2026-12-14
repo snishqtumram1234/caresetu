@@ -1,0 +1,288 @@
+{
+  "doc_id": "CS-0050",
+  "file": "CS-0050_maternity.txt",
+  "domain": "maternity",
+  "format": "txt",
+  "layout": "plain",
+  "patient": {
+    "name": "Sarita Iyer",
+    "age": 22,
+    "sex": "F",
+    "uhid": "MRD366881",
+    "hospital": "City Care Institute of Medical Sciences, Pune",
+    "doctor": "Dr. Harpreet Kaur (DNB OBG)",
+    "adm": "27-Mar-2026",
+    "dis": "02-Apr-2026",
+    "dx": "Emergency LSCS for foetal distress - live female baby"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Taxim-O 200",
+      "ingredients": [
+        {
+          "generic": "Cefixime",
+          "strength": "200 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Taxim-O 200 1 tab b.i.d. after food x 5 days"
+    },
+    {
+      "drug_name_source": "Shelcal 500",
+      "ingredients": [
+        {
+          "generic": "Calcium carbonate",
+          "strength": "1250 mg"
+        },
+        {
+          "generic": "Vitamin D3",
+          "strength": "250 IU"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 3,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Shelcal 500 1 tab b.i.d. after food x 3 months"
+    },
+    {
+      "drug_name_source": "Orofer XT",
+      "ingredients": [
+        {
+          "generic": "Ferrous ascorbate",
+          "strength": "100 mg"
+        },
+        {
+          "generic": "Folic acid",
+          "strength": "1.5 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 3,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Orofer XT 1 tab q.d. after food x 3 months"
+    },
+    {
+      "drug_name_source": "Betadine Sitz Bath",
+      "ingredients": [
+        {
+          "generic": "Povidone iodine",
+          "strength": "5% w/v"
+        }
+      ],
+      "dose_form": "Solution",
+      "route": "Topical",
+      "dose_quantity": null,
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 7,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": "add to warm water for sitz bath",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Sol. Betadine Sitz Bath b.i.d. x 7 days (add to warm water for sitz bath)"
+    },
+    {
+      "drug_name_source": "Meftal Spas",
+      "ingredients": [
+        {
+          "generic": "Mefenamic acid",
+          "strength": "250 mg"
+        },
+        {
+          "generic": "Dicyclomine",
+          "strength": "10 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "SOS",
+      "frequency_expanded": "if needed",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "PRN_SOS",
+      "taper_phases": null,
+      "conditional_note": "for abdominal pain; max 3 tablets in a day",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Meftal Spas 1 tab p.r.n. (for abdominal pain; max 3 tablets in a day)"
+    },
+    {
+      "drug_name_source": "Folvite 5",
+      "ingredients": [
+        {
+          "generic": "Folic acid",
+          "strength": "5 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": null,
+      "slot_doses": null,
+      "frequency_code": null,
+      "frequency_expanded": null,
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "STOP",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Do not take Tab. Folvite 5 anymore"
+    },
+    {
+      "drug_name_source": "D-Vion Drops",
+      "ingredients": [
+        {
+          "generic": "Cholecalciferol",
+          "strength": "400 IU/ml"
+        }
+      ],
+      "dose_form": "Drops",
+      "route": "Oral",
+      "dose_quantity": "1 ml",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 12,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "NEWBORN",
+      "source_line": "D-Vion Drops 1 ml q.d. x 12 months"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Oxytocin 10 IU IM",
+    "Inj. Cefazolin 2 g IV stat"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "baby not feeding, yellow skin or fever in the baby",
+      "action": "Come to casualty immediately",
+      "source_line": "Come to casualty immediately if you have: baby not feeding, yellow skin or fever in the baby; heavy vaginal bleeding (soaking more than 1 pad per hour); severe headache, blurred vision or fits; pain, redness or pus from the stitches; fever or foul-smelling discharge."
+    },
+    {
+      "trigger_condition": "heavy vaginal bleeding (soaking more than 1 pad per hour)",
+      "action": "Come to casualty immediately",
+      "source_line": "Come to casualty immediately if you have: baby not feeding, yellow skin or fever in the baby; heavy vaginal bleeding (soaking more than 1 pad per hour); severe headache, blurred vision or fits; pain, redness or pus from the stitches; fever or foul-smelling discharge."
+    },
+    {
+      "trigger_condition": "severe headache, blurred vision or fits",
+      "action": "Come to casualty immediately",
+      "source_line": "Come to casualty immediately if you have: baby not feeding, yellow skin or fever in the baby; heavy vaginal bleeding (soaking more than 1 pad per hour); severe headache, blurred vision or fits; pain, redness or pus from the stitches; fever or foul-smelling discharge."
+    },
+    {
+      "trigger_condition": "pain, redness or pus from the stitches",
+      "action": "Come to casualty immediately",
+      "source_line": "Come to casualty immediately if you have: baby not feeding, yellow skin or fever in the baby; heavy vaginal bleeding (soaking more than 1 pad per hour); severe headache, blurred vision or fits; pain, redness or pus from the stitches; fever or foul-smelling discharge."
+    },
+    {
+      "trigger_condition": "fever or foul-smelling discharge",
+      "action": "Come to casualty immediately",
+      "source_line": "Come to casualty immediately if you have: baby not feeding, yellow skin or fever in the baby; heavy vaginal bleeding (soaking more than 1 pad per hour); severe headache, blurred vision or fits; pain, redness or pus from the stitches; fever or foul-smelling discharge."
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "DIET",
+      "polarity": "DO",
+      "instruction": "High protein diet with green leafy vegetables",
+      "numeric_limit": null,
+      "source_line": "- High protein diet with green leafy vegetables"
+    },
+    {
+      "category": "DIET",
+      "polarity": "DO",
+      "instruction": "Exclusive breastfeeding for 6 months",
+      "numeric_limit": "6 months",
+      "source_line": "- Exclusive breastfeeding for 6 months"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "Avoid lifting heavy weights for 6 weeks",
+      "numeric_limit": "6 weeks",
+      "source_line": "- Avoid lifting heavy weights for 6 weeks"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "after 5 days",
+      "calendar_date": null,
+      "department_or_test": "Obstetrics OPD with Hb, BP check",
+      "source_line": "Review in Obstetrics OPD with Hb, BP check after 5 days."
+    },
+    {
+      "when_text": "after 2 weeks",
+      "calendar_date": null,
+      "department_or_test": "Paediatrics OPD with baby vaccination (BCG, OPV, Hep B)",
+      "source_line": "Revisit after 2 weeks - Paediatrics OPD with baby vaccination (BCG, OPV, Hep B)."
+    }
+  ],
+  "notation": {
+    "freq_notation": "latin",
+    "caps": false,
+    "show_generic": false
+  }
+}
