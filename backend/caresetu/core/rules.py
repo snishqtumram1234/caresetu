@@ -230,12 +230,20 @@ def follow_ups(doc: Document) -> list[FollowUp]:
     for block, text in _section_lines(doc, SectionTag.FOLLOW_UP):
         date = re.search(r"\b\d{1,2}/\d{1,2}/\d{2,4}\b", text)
         relative = re.search(r"\bAFTER \d+ (DAY|WEEK|MONTH)S?\b", text, re.IGNORECASE)
+        # Everything else (place, tests to bring) is kept as written.
+        rest = re.sub(r"^(FOLL?OW[ -]?UP|REVIEW)\b", "", text, flags=re.IGNORECASE)
+        if date:
+            rest = re.sub(rf"(\bON )?{re.escape(date.group())}", " ", rest)
+        if relative:
+            rest = rest.replace(relative.group(), " ")
+        rest = " ".join(rest.split()).strip(" .,:-")
         out.append(
             FollowUp(
                 clause_id=block.clause_id,
                 raw_quote=text,
                 when_text=relative.group() if relative else None,
                 calendar_date=date.group() if date else None,
+                department_or_test=rest or None,
             )
         )
     return out
