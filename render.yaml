@@ -1,0 +1,30 @@
+# Render blueprint for the CareSetu API (Chunk 19). Free web service, Render's
+# own Python environment (no Docker). No secret is written here: every
+# `sync: false` value is pasted into Render's dashboard by a team member.
+services:
+  - type: web
+    name: caresetu-api
+    runtime: python
+    plan: free
+    # Editable install: templates, fonts and docs/scores.json are read from
+    # the repository, as in development.
+    buildCommand: pip install -e .
+    startCommand: uvicorn caresetu.api:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SECRET_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: ELEVEN_LABS_API
+        sync: false
+      - key: PUBLIC_URL
+        sync: false
+      - key: SENTRY_DSN
+        sync: false
