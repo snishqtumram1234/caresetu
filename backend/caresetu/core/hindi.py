@@ -58,8 +58,8 @@ def dose_hi(dose: str) -> str:
     return THEN.sub(", फिर", DOSE_UNIT.sub(plain, dose))
 
 
-def _copy(text: str, review: list[str]) -> str:
-    review.append(f"not in Hindi phrase bank, copied as written: {text}")
+def _copy(text: str, review: list[str], clause_id: str) -> str:
+    review.append(f"{clause_id}: not in Hindi phrase bank, copied as written: {text}")
     return text
 
 
@@ -71,10 +71,12 @@ def _when(m: Medicine, review: list[str]) -> str:
     elif upper in NOT_DAILY:
         freq = NOT_DAILY_HI[NOT_DAILY[upper]]
     elif m.frequency_text and not parse_frequency(m.frequency_text).timing:
-        freq = _copy(m.frequency_text, review)
+        freq = _copy(m.frequency_text, review, m.clause_id)
     else:  # unstated, or the cell only gave a timing (shown below)
         freq = None
-    words = ", ".join(TIMING.get(p) or _copy(p, review) for p in parts if p not in SLOT)
+    words = ", ".join(
+        TIMING.get(p) or _copy(p, review, m.clause_id) for p in parts if p not in SLOT
+    )
     slots = ", ".join(SLOT[p] for p in parts if p in SLOT)
     timing = " ".join(filter(None, [words, f"({slots})" if slots else ""]))
     sep = ", " if words else " "
@@ -93,14 +95,18 @@ def _how_long(m: Medicine, review: list[str]) -> str:
         return KEEP_TAKING_HI
     if found := LENGTH.fullmatch(written):
         return f"{found[1]} {AFTER_UNIT[found[2]]} तक"
-    return _copy(m.duration_text, review) if m.duration_text else NOT_SPECIFIED_HI
+    return (
+        _copy(m.duration_text, review, m.clause_id)
+        if m.duration_text
+        else NOT_SPECIFIED_HI
+    )
 
 
 def _note(m: Medicine, simple_hi: dict[str, str], review: list[str]) -> str:
     parts = []
     if m.conditional_note:
         note = m.conditional_note
-        parts.append(simple_hi.get(note) or _copy(note, review))
+        parts.append(simple_hi.get(note) or _copy(note, review, m.clause_id))
     if m.route in ROUTE_HI:
         parts.append(ROUTE_HI[m.route])
     for t in m.taper_phases:
@@ -144,7 +150,7 @@ def follow_up_line_hi(f: FollowUp, review: list[str]) -> str:
         if found and found[2] in AFTER_UNIT:
             when = f"{found[1]} {AFTER_UNIT[found[2]]} बाद"
         else:
-            when = _copy(f.when_text, review)
+            when = _copy(f.when_text, review, f.clause_id)
     if f.calendar_date:
         when = f"{when} ({f.calendar_date})" if when else f.calendar_date
     parts = [p for p in (when, f.department_or_test) if p]

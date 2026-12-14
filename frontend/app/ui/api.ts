@@ -25,6 +25,7 @@ export type Plan = {
   needs_human_review: boolean;
   review: string[];
   unread_text: boolean; // the model did not read the paragraphs
+  no_table: boolean; // no medicine table was read: maybe no medicines at all
   general_flags: string[];
   lines: Line[];
   document: { filename: string; text: string };
@@ -98,6 +99,7 @@ export function publish(
   reviewerName: string,
   acknowledgeFlags: boolean,
   readText: boolean,
+  noMedicines: boolean,
 ): Promise<{ id: string; status: string }> {
   return call(
     `/api/care-plans/${planId}/publish`,
@@ -105,6 +107,7 @@ export function publish(
       reviewer_name: reviewerName,
       acknowledge_flags: acknowledgeFlags,
       read_text: readText,
+      no_medicines: noMedicines,
     }),
   );
 }
