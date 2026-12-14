@@ -29,6 +29,7 @@ table.meds { width: 100%; border-collapse: collapse; table-layout: fixed; }
 .meds th.left { text-align: left; }
 .meds tr { page-break-inside: avoid; }
 .brand { font-size: 13pt; font-weight: 700; }
+.brand.long { font-size: 11pt; font-weight: 400; overflow-wrap: break-word; }
 .small { font-size: 11pt; color: #444; }
 .much { font-size: 13pt; font-weight: 700; }
 .days { font-size: 12pt; font-weight: 700; text-align: center; }
@@ -63,29 +64,30 @@ img.qr { width: 20mm; height: 20mm; }
 <h2>{{ t.medicines }}</h2>
 {% if rows %}
 <table class="meds">
-  <colgroup><col style="width:21%"><col style="width:23%">{% for s in slots %}<col style="width:8.5%">{% endfor %}<col style="width:10%"><col style="width:12%"></colgroup>
+  <colgroup><col style="width:23%"><col style="width:26%">{% for s in slots %}<col style="width:10%">{% endfor %}<col style="width:11%"></colgroup>
   <thead><tr>
     <th class="left">{{ t.medicine }}</th><th class="left">{{ t.how_much }}</th>
     {% for key, name in slots %}<th>{% if key == "Morning" %}<svg width="18" height="13" viewBox="0 0 18 13"><path d="M4 11 A5 5 0 0 1 14 11 Z" fill="#f08c00"/><line x1="0" y1="11.5" x2="18" y2="11.5" stroke="#333"/><g stroke="#f08c00"><line x1="9" y1="0" x2="9" y2="3"/><line x1="2.5" y1="3" x2="4.5" y2="5"/><line x1="15.5" y1="3" x2="13.5" y2="5"/></g></svg>{% elif key == "Noon" %}<svg width="15" height="15" viewBox="0 0 14 14"><circle cx="7" cy="7" r="3.3" fill="#f59f00"/><g stroke="#f59f00"><line x1="7" y1="0" x2="7" y2="2"/><line x1="7" y1="12" x2="7" y2="14"/><line x1="0" y1="7" x2="2" y2="7"/><line x1="12" y1="7" x2="14" y2="7"/><line x1="2" y1="2" x2="3.5" y2="3.5"/><line x1="12" y1="12" x2="10.5" y2="10.5"/><line x1="12" y1="2" x2="10.5" y2="3.5"/><line x1="2" y1="12" x2="3.5" y2="10.5"/></g></svg>{% elif key == "Evening" %}<svg width="18" height="13" viewBox="0 0 18 13"><path d="M4 11 A5 5 0 0 1 14 11 Z" fill="#d9480f"/><line x1="0" y1="11.5" x2="18" y2="11.5" stroke="#333"/><path d="M9 0 L9 4 M7 2.5 L9 4.5 L11 2.5" stroke="#d9480f" fill="none"/></svg>{% else %}<svg width="14" height="14" viewBox="0 0 14 14"><path d="M9 1 A6 6 0 1 0 13 10 A5 5 0 1 1 9 1 Z" fill="#364fc7"/></svg>{% endif %}<br>{{ name }}</th>{% endfor %}
-    <th>{{ t.food }}</th><th>{{ t.how_long }}</th>
+    <th>{{ t.how_long }}</th>
   </tr></thead>
   <tbody>
   {% for r in rows %}
   <tr>
-    <td style="border-left: 2.5mm solid {{ r.dot }}">{% if r.subject %}<div class="small">{{ r.subject }}</div>{% endif %}<span class="brand">{{ r.brand }}</span>
+    <td style="border-left: 2.5mm solid {{ r.dot }}">{% if r.subject %}<div class="small">{{ r.subject }}</div>{% endif %}<span class="brand{{ ' long' if r.long }}">{{ r.brand }}</span>
       {% if r.detail %}<div class="small">{{ r.detail }}</div>{% endif %}
       {% if r.form %}<div class="small">{{ r.form }}</div>{% endif %}
       {% if r.action %}<div class="small">{{ r.action }}</div>{% endif %}</td>
-    <td><span class="much">{{ r.how_much }}</span>{% if r.much_note %}<div class="small">{{ r.much_note }}</div>{% endif %}</td>
+    <td><span class="much">{{ r.how_much }}{% if r.much_note %}&nbsp;*{% endif %}</span>
+      {% if r.food %}<div class="small">{{ r.food }}</div>{% endif %}
+      {% if r.note %}<div class="small">{{ r.note }}</div>{% endif %}</td>
     {% if r.span %}<td colspan="4" class="span" style="background: {{ r.tint }}">{{ r.span }}</td>
     {% else %}{% for on in r.ticks %}<td class="tick"{% if on %} style="background: {{ r.tint }}"{% endif %}>{% if on %}✓{% endif %}</td>{% endfor %}{% endif %}
-    <td class="small">{{ r.food }}{% if r.food and r.note %}<br>{% endif %}{{ r.note }}</td>
     <td class="{{ 'days' if r.how_long|length <= 12 else 'small' }}">{{ r.how_long }}</td>
   </tr>
   {% endfor %}
   </tbody>
 </table>
-<div class="legend">✓ = {{ t.legend_on }} · {{ t.legend_off }}</div>
+<div class="legend">✓ = {{ t.legend_on }} · {{ t.legend_off }}{% if rows|selectattr("much_note")|list %}<br>{{ t.not_written }}{% endif %}</div>
 {% else %}<p>{{ t.none }}</p>{% endif %}
 
 {% if stop %}
