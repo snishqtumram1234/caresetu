@@ -517,6 +517,17 @@ def _build(text: str, lines: list[_Line], parse_tables: bool) -> Document:
         if not content:
             last_row = None  # a wrapped line follows its row directly
             continue
+        if (
+            tag == SectionTag.DISCHARGE_MEDS
+            and line.cells is None
+            and pipe_keys is None
+            and not columns
+            and match_heading(content) is None
+            and (parts := _sentences(line))
+        ):
+            lines[i : i + 1] = parts
+            texts[i : i + 1] = [p.text for p in parts]
+            line, content = parts[0], parts[0].text
         start = line.start + len(line.text) - len(line.text.lstrip())
         cells = line.cells
         flags = line.flags
@@ -588,7 +599,7 @@ def _build(text: str, lines: list[_Line], parse_tables: bool) -> Document:
                         _continue_row(blocks[last_row], line.text, columns)
                         read = True
                 elif pipe_keys is None and not columns:
-                    cells = _list_cells(content)
+                    cells = cells or _list_cells(content)
             if (
                 found is None
                 and tag == SectionTag.DISCHARGE_MEDS
@@ -842,7 +853,8 @@ def _peel(text: str, name_first: bool) -> tuple[str, list[tuple[str, str | None]
     at its end is the dose; otherwise a rest starting with a number is the
     dose. A taper ("30 MG X 3 DAYS, THEN 20 MG") keeps its days in the dose.
     A second count in the frequency ("16 units before breakfast and 8 units
-    before dinner") means no one dose: none is read and the line is flagged.
+    before dinner", or a taper's "then 3 tablets") means no one dose: none is
+    read and the line is flagged.
     """
     rest = text.strip().rstrip(".,")
     dose = freq = days = route = note = None
@@ -856,7 +868,9 @@ def _peel(text: str, name_first: bool) -> tuple[str, list[tuple[str, str | None]
             days, freq = end[1], freq[: end.start(1)].rstrip(" ,") or None
     elif (end := _DAYS_AT_END.search(rest)) and "THEN" not in rest.upper():
         days, rest = end[1], rest[: end.start(1)].rstrip(" ,")
-    split = bool(freq and "THEN" not in freq.upper() and _COUNT_ANY.search(_mask(freq)))
+    # Also a taper whose later steps change the dose ("4 tablets OD x 5 days,
+    # then 3 tablets ..."): its first dose alone is not the dose (Chunk 32).
+    split = bool(freq and _COUNT_ANY.search(_mask(freq)))
     if name_first:
         if (at_end := _ROUTE_AT_END.search(rest)) and freq:
             route, rest = at_end[1], rest[: at_end.start()].rstrip(" ,")
@@ -873,10 +887,26 @@ def _peel(text: str, name_first: bool) -> tuple[str, list[tuple[str, str | None]
 
 # A stopped or held medicine written as a sentence (Chunk 26). The name must
 # start with its form ("Tab.", "INJ"), so "Stop smoking" is never a medicine.
-_FORM = (
+_FORM_WORD = (
     r"(?:TAB|CAP|INJ|INH|SYP|SYR|NEB|OINT|SOL|DROPS?|SUSP|GEL|CREAM|LOTION|SACHET|"
-    r"PATCH|SUPP|(?:NASAL |EYE |EAR )?SPRAY|EYE DROPS|EAR DROPS)\b\.?\s+\S.*?"
+    r"PATCH|SUPP|(?:NASAL |EYE |EAR )?SPRAY|EYE DROPS|EAR DROPS)\b\.?"
 )
+_FORM = rf"{_FORM_WORD}\s+\S.*?"
+# Medicines written as sentences (Chunk 32): a sentence starts with a form
+# ("Tab."), a word that only introduces it ("Take", "To take", "Advised") or a
+# stop / hold word before a form.
+_LEAD = re.compile(r"(?:(?:TO )?TAKE|ADVISED)\s+(?=\S)", re.IGNORECASE)
+_SENTENCE_START = re.compile(
+    rf"{_LEAD.pattern}|(?:(?:STOP|HOLD|DO NOT TAKE)\s+)?{_FORM_WORD}\s",
+    re.IGNORECASE,
+)
+_FORM_SOON = re.compile(
+    rf"(?:(?:STOP|HOLD|DO NOT TAKE)\s+)?(?:[^\s\d]\S*\s+){{0,2}}{_FORM_WORD}\s",
+    re.IGNORECASE,
+)
+# A sentence ends at ". " before a capital, unless the dot ends a form or title.
+_SENTENCE_END = re.compile(r"\.\s+(?=[A-Z])")
+_NOT_AN_END = re.compile(rf"(?:{_FORM_WORD}|DR\.|MR\.|MRS\.|NO\.|VIT\.)", re.IGNORECASE)
 _STOP_LINES = [
     re.compile(
         rf"(?:DO NOT|DON'T) TAKE\s+(?P<name>{_FORM})(?:\s+ANY ?MORE)?", re.IGNORECASE
@@ -913,6 +943,37 @@ def _stop_cells(text: str) -> Cells | None:
             "status": f"ON HOLD ({m['note']})" if m["note"] else "ON HOLD",
         }
     return None
+
+
+def _sentences(line: _Line) -> list[_Line] | None:
+    """A medicine-section line that starts like a medicine sentence -> one line
+    per sentence, as printed, each read like a list line; a sentence that is
+    not one gets no cells (NOT_READ)."""
+    content = line.text.strip()
+    if not _SENTENCE_START.match(content):
+        return None
+    offset = line.start + len(line.text) - len(line.text.lstrip())
+    parts, pos = [], 0
+    for m in _SENTENCE_END.finditer(content):
+        word = content[: m.start() + 1].split()[-1]
+        if not _NOT_AN_END.fullmatch(word):
+            parts.append((pos, content[pos : m.start() + 1]))
+            pos = m.end()
+    parts.append((pos, content[pos:]))
+    return [
+        _Line(offset + at, text, line.page, _sentence_cells(text)) for at, text in parts
+    ]
+
+
+def _sentence_cells(text: str) -> Cells | None:
+    """A sentence is read only with a form ("Tab.", "Drops") in its first
+    words: "Take Levofloxacin 750 mg ... and keep Lisinopril" may hold two."""
+    body = _LEAD.sub("", text, count=1)
+    if not _FORM_SOON.match(body):
+        return None
+    if body.endswith(".") and not re.search(r"(?:\b\w\.){2,}$", body):
+        body = body[:-1]  # the full stop, not an abbreviation's ("b.i.d.")
+    return _list_cells(f"- {body}")
 
 
 def _list_cells(content: str) -> Cells | None:

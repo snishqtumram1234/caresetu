@@ -52,8 +52,7 @@ def test_a_generic_before_a_brand_does_not_hide_it(tmp_path: Path) -> None:
 
 def test_a_drug_in_a_sentence_is_named(tmp_path: Path) -> None:
     doc = ingest_text(
-        "DISCHARGE MEDICATIONS:\n"
-        "Take Tab. Pan 40 1 tab OD. Tab. Orofer XT 1 tab OD PC x 3 months.\n"
+        "DISCHARGE MEDICATIONS:\nPatient to continue Pan 40 and Orofer XT as before.\n"
     )
     [note] = unplanned_drugs(doc, [], _names(tmp_path))
     assert note.startswith("CL002 " + DRUG_NOTE)
@@ -102,7 +101,7 @@ def test_hybrid_adds_the_note() -> None:
     """With the drug table in the repo (testdata, until the official one)."""
     doc = ingest_text(
         "DISCHARGE MEDICATIONS:\n"
-        "Take Tab. Meftal Spas 1 tab SOS. Tab. Shelcal 500 1 tab OD PC x 3 months.\n"
+        "Patient to continue Meftal Spas and Shelcal 500 as before.\n"
     )
     _, review = hybrid(doc, None)
     assert any(DRUG_NOTE in n and "Meftal Spas, Shelcal" in n for n in review)
