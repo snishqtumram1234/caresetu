@@ -32,6 +32,7 @@ from caresetu.core.hindi import tts
 from caresetu.core.repair import Result
 from caresetu.core.schema import MedAction
 from caresetu.core.simplify import as_read
+from caresetu.core.spoken_names_hi import SPOKEN_HI
 
 Segment = tuple[str, str]  # (voice "en" | "hi", text): Piper's pieces
 Engine = Callable[[list[str], str], bytes]  # (sentences, language) -> audio
@@ -50,6 +51,9 @@ ELEVEN_VOICE = "nPczCjzI2devNBz1zQrb"  # "Brian", a built-in male voice
 LATIN = re.compile(r"[A-Za-z][A-Za-z0-9 .,+\-/%']*[A-Za-z0-9%]|[A-Za-z]")
 SPOKEN = re.compile(r"[ऀ-ॿ0-9]")
 END = ".।?!:"
+# Said before each medicine after the first, so the patient hears a new one
+# begin. Audio only; Hindi from the team's own wording (2026-12-14).
+NEXT = {"en": "Next medicine.", "hi": "अब अगली दवाई।"}
 # Short capital words said as words; other short ones (AV, SR, XL) stay letters.
 WORDS = {"IF", "OR", "TO", "AT", "IN", "ON", "OF", "NO", "BY", "AS", "IS", "DO", "UP"}
 
@@ -73,13 +77,29 @@ def spoken(text: str) -> str:
     return re.sub(r"[A-Za-z]+", word, text)
 
 
-def _say(out: list[str], text: str, lang: str) -> None:
-    """One whole sentence, punctuation kept, ended with . or ।."""
+NAME_WORD = re.compile(r"[A-Za-z]+(?:-[A-Za-z]+)*")
+
+
+def _devanagari(run: str) -> str:
+    """A drug name in Devanagari if every word of it is in the checked list,
+    else unchanged: never half converted, never guessed."""
+    if not all(w.upper() in SPOKEN_HI for w in NAME_WORD.findall(run)):
+        return run
+    said = NAME_WORD.sub(lambda w: SPOKEN_HI[w[0].upper()], run)
+    return re.sub(r"(?<=[\u0900-\u097F])\.", "", said)  # "Syp." -> "सिरप"
+
+
+def _say(out: list[str], text: str, lang: str, names: bool = False) -> None:
+    """One whole sentence, punctuation kept, ended with . (English) or ।
+    (Hindi). `names`: the text is a drug name line, said in Devanagari in Hindi
+    where the list allows."""
     text = text.strip()
     if not text:
         return
+    if names and lang == "hi":
+        text = LATIN.sub(lambda r: _devanagari(r[0]), text)
     if text[-1] not in END:
-        text += "." if lang == "en" or LATIN.search(text[-1]) else "।"
+        text += "." if lang == "en" else "।"
     out.append(spoken(text))
 
 
@@ -131,17 +151,21 @@ def script(result: Result, lang: str) -> list[str]:
     stopping = (MedAction.STOP, MedAction.HOLD)
     fields = ("action", "what", "how_much", "when", "how_long", "note")
 
+    taking = [line for m, line in pairs if m.med_action not in stopping]
     _say(out, t["medicines"], lang)
-    for m, line in pairs:
-        if m.med_action not in stopping:
-            for f in fields:
-                _say(out, line[f], lang)
-    if any(m.med_action in stopping for m, _ in pairs):
+    for i, line in enumerate(taking):
+        if i:
+            out.append(NEXT[lang])
+        for f in fields:
+            _say(out, line[f], lang, names=f == "what")
+    stops = [line for m, line in pairs if m.med_action in stopping]
+    if stops:
         _say(out, t["stop"], lang)
-        for m, line in pairs:
-            if m.med_action in stopping:
-                for f in ("action", "what", "note"):
-                    _say(out, line[f], lang)
+        for i, line in enumerate(stops):
+            if i:
+                out.append(NEXT[lang])
+            for f in ("action", "what", "note"):
+                _say(out, line[f], lang, names=f == "what")
     if plan.diet_activity:
         _say(out, t["diet"], lang)
         for d in plan.diet_activity:

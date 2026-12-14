@@ -12,7 +12,9 @@ from typing import cast
 import pytest
 
 from caresetu.core.audio import (
+    NEXT,
     AudioUnavailable,
+    _say,
     chunks,
     eleven_from_env,
     script,
@@ -23,6 +25,7 @@ from caresetu.core.audio import (
 from caresetu.core.fridge import LABELS
 from caresetu.core.repair import Result, finish
 from caresetu.core.schema import MedAction
+from caresetu.core.spoken_names_hi import SPOKEN_HI
 from caresetu.demo import DO_NOT_STOP, SIMPLE, SWEETS, fake01
 
 DEVANAGARI = re.compile(r"[ऀ-ॿ]")
@@ -79,6 +82,8 @@ def test_every_hindi_word_said_is_in_an_approved_line() -> None:
             *cast(list[str], res.hindi["follow_ups"]),
             *(hi for _, hi in res.simple.values()),
             *LABELS["hi"].values(),
+            NEXT["hi"],
+            *SPOKEN_HI.values(),
         ]
     )
     for word in re.findall(r"[ऀ-ॣ०-ॿ]+", said(script(res, "hi"), "hi")):
@@ -179,3 +184,56 @@ def test_short_script_is_one_request() -> None:
     assert chunks(["Take 1 tablet.", "For 5 days."], 5000) == [
         "Take 1 tablet. For 5 days."
     ]
+
+
+def test_each_next_medicine_is_announced() -> None:
+    res = result()
+    home = [m for m in res.plan.medicines if m.med_action != MedAction.IN_HOSPITAL_ONLY]
+    stopping = [m for m in home if m.med_action in (MedAction.STOP, MedAction.HOLD)]
+    taking = len(home) - len(stopping)
+    expected = max(taking - 1, 0) + max(len(stopping) - 1, 0)
+    for lang in ("en", "hi"):
+        said_ = script(res, lang)
+        assert said_.count(NEXT[lang]) == expected, lang
+        heading = LABELS[lang]["medicines"].strip(".।: ").lower()
+        first = [x.strip(".।: ").lower() for x in said_].index(heading) + 1
+        assert said_[first] != NEXT[lang]  # not before the first one
+
+
+# --- drug names said in Devanagari (Hindi audio only) ------------------------
+
+
+def test_hindi_audio_says_a_listed_drug_name_in_devanagari() -> None:
+    out: list[str] = []
+    _say(out, "गोली Augmentin 625 Duo", "hi", names=True)
+    assert out == ["गोली ऑगमेंटिन 625 डुओ।"]
+    out.clear()
+    _say(out, "Syp. Cremaffin Plus", "hi", names=True)
+    assert out == ["सिरप क्रेमाफिन प्लस।"]
+
+
+def test_a_name_with_any_unlisted_word_stays_in_english_letters() -> None:
+    out: list[str] = []
+    _say(out, "गोली Augmentin Zzyzx 625", "hi", names=True)
+    assert out == ["गोली Augmentin Zzyzx 625।"]  # whole name, never half converted
+
+
+def test_only_drug_names_are_converted_not_other_english_text() -> None:
+    out: list[str] = []
+    _say(out, "Iron Plus", "hi")  # free text kept as written
+    assert out == ["Iron Plus।"]
+
+
+def test_english_audio_and_written_lines_are_unchanged() -> None:
+    res = result()
+    before = repr(res.hindi)
+    assert "Clopidogrel" in said(script(res, "en"))
+    hindi = said(script(res, "hi"))
+    assert "क्लोपिडोग्रेल" in hindi and "Clopidogrel 75" not in hindi
+    assert repr(res.hindi) == before  # the sheet's Hindi is not touched
+
+
+def test_spoken_name_list_is_clean() -> None:
+    for word, hindi in SPOKEN_HI.items():
+        assert re.fullmatch(r"[A-Z]+(-[A-Z]+)*", word), word
+        assert re.fullmatch(r"[ऀ-ॿ ]+", hindi), (word, hindi)
