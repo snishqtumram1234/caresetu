@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<title>{{ t.title }}</title>
+<style>
+@font-face { font-family: "Noto Sans Devanagari"; src: url("{{ font_regular }}"); font-weight: 400; }
+@font-face { font-family: "Noto Sans Devanagari"; src: url("{{ font_bold }}"); font-weight: 700; }
+@page {
+  size: A4 landscape;
+  margin: 8mm 8mm 12mm 8mm;
+  @bottom-center { content: "{{ t.page }} " counter(page) " {{ t.of }} " counter(pages); font-family: "Noto Sans Devanagari", sans-serif; font-size: 11pt; }
+}
+/* No-drop rule: nothing below 11pt; a long plan spills onto page 2. */
+body { font-family: "Noto Sans Devanagari", sans-serif; font-size: 12pt; line-height: 1.2; color: #111; }
+h1 { font-size: 18pt; margin: 0; }
+h2 { font-size: 13pt; margin: 2mm 0 1mm 0; }
+.who { font-size: 11pt; color: #444; margin: 0.5mm 0 1.5mm 0; }
+.draft { border: 2pt solid #000; background: #fff3b0; padding: 1.5mm 3mm; font-weight: 700; margin-bottom: 2mm; }
+table.grid { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.grid th, .grid td { border: 1pt solid #555; padding: 0.8mm 1.2mm; vertical-align: top; }
+.grid th { background: #f1f1f1; font-size: 12pt; text-align: center; }
+.grid th.left { text-align: left; }
+.grid tr { page-break-inside: avoid; }
+.brand { font-size: 13pt; font-weight: 700; }
+.small { font-size: 11pt; color: #444; }
+.much { font-weight: 700; }
+.dose { font-weight: 700; font-size: 11pt; }
+.box { font-size: 11pt; white-space: nowrap; }
+.box span { display: inline-block; width: 3.6mm; height: 3.6mm; border: 1.2pt solid #111; margin-right: 1mm; vertical-align: -0.6mm; }
+td.off { background: #d9d9d9; color: #555; text-align: center; vertical-align: middle; font-size: 11pt; }
+td.text { text-align: center; vertical-align: middle; font-weight: 700; }
+.bottom { margin-top: 2mm; page-break-inside: avoid; }
+.stop { border: 2pt solid #a30015; padding: 0 3mm 1mm 3mm; margin-top: 2mm; }
+.stop h2 { color: #a30015; }
+ul { margin: 0; padding-left: 5mm; }
+</style>
+</head>
+<body>
+{% if draft %}<div class="draft">{{ t.draft }}</div>{% endif %}
+<h1>{{ t.title }}</h1>
+<div class="who">{{ t.name }}: ____________________ · {{ t.how }} {{ t.day_one }}</div>
+<table class="grid">
+  <colgroup><col style="width: 22%">{% for d in days %}<col style="width: 10%">{% endfor %}<col style="width: 8%"></colgroup>
+  <thead>
+    <tr><th class="left">{{ t.medicine }}</th>{% for d in days %}<th>{{ t.day }} {{ d }}</th>{% endfor %}<th>{{ t.how_long }}</th></tr>
+  </thead>
+  <tbody>
+  {% for r in rows %}
+    <tr style="border-left: 4pt solid {{ r.dot }}">
+      <td>
+        <div class="brand">{{ r.subject }}{{ r.brand }}</div>
+        {% if r.detail %}<div class="small">{{ r.detail }}</div>{% endif %}
+        <div class="much">{{ r.how_much }}</div>
+        {% if r.much_note %}<div class="small">{{ r.much_note }}</div>{% endif %}
+        {% if r.food %}<div class="small">{{ r.food }}</div>{% endif %}
+        {% if r.note %}<div class="small">{{ r.note }}</div>{% endif %}
+        {% if r.note_taper %}<div class="small"><b>{{ t.taper }}</b></div>{% endif %}
+      </td>
+      {% if r.text %}
+        <td class="text" colspan="7">{{ r.text }}</td>
+      {% else %}
+        {% for d in r.days %}
+          {% if d.off %}
+            <td class="off">{{ t.off }}</td>
+          {% else %}
+            <td>
+              {% if d.dose %}<div class="dose">{{ d.dose }}</div>{% endif %}
+              {% for b in d.boxes %}<div class="box"><span></span>{{ b }}</div>{% endfor %}
+            </td>
+          {% endif %}
+        {% endfor %}
+      {% endif %}
+      <td class="small">{{ r.how_long }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% if stop %}
+<div class="stop bottom"><h2>{{ t.stop }}</h2><ul>{% for s in stop %}<li>{{ s }}</li>{% endfor %}</ul></div>
+{% endif %}
+<div class="bottom"><h2>{{ t.follow_up }}</h2>
+{% if follow_ups %}<ul>{% for f in follow_ups %}<li>{{ f }}</li>{% endfor %}</ul>{% else %}<p>{{ t.none }}</p>{% endif %}
+</div>
+</body>
+</html>

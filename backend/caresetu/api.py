@@ -423,14 +423,8 @@ def publish(plan_id: str, body: Publish, store: StoreDep) -> dict[str, str]:
 # --- fridge sheet -------------------------------------------------------------
 
 
-@app.get("/api/care-plans/{plan_id}/fridge-sheet.pdf")
-def fridge_sheet(
-    plan_id: str, lang: Literal["en", "hi"], store: StoreDep, download: bool = False
-) -> Response:
-    """The A4 sheet; download=1 saves it as a file (a link's download attribute
-    does not work across origins, and the website is on another port)."""
-    from caresetu.core.fridge import sheet_pdf  # needs WeasyPrint's libraries
-
+def _result(store: Store, plan_id: str) -> Result:
+    """The stored plan and its lines, as the sheets need them."""
     row = _one(store, "care_plans", "id", plan_id)
     en_out, hi_out = row["en_output_json"], row["hi_output_json"]
     simple = {
@@ -440,7 +434,7 @@ def fridge_sheet(
     review = (
         [] if row["status"] == "published" else view["review"] or ["not published yet"]
     )
-    result = Result(
+    return Result(
         plan=CarePlan.model_validate(row["canonical_json"]),
         simple=cast(dict[str, tuple[str, str]], simple),
         english=en_out,
@@ -451,9 +445,36 @@ def fridge_sheet(
         stats=Counter(),
         readability=row["readability_json"] or [],
     )
-    name = f'attachment; filename="caresetu-{plan_id}-{lang}.pdf"'
+
+
+def _pdf(pdf: bytes, name: str, download: bool) -> Response:
+    """download=1 saves it as a file (a link's download attribute does not
+    work across origins, and the website is on another port)."""
+    saved = f'attachment; filename="{name}"'
     return Response(
-        sheet_pdf(result, lang),
+        pdf,
         media_type="application/pdf",
-        headers={"Content-Disposition": name if download else "inline"},
+        headers={"Content-Disposition": saved if download else "inline"},
     )
+
+
+@app.get("/api/care-plans/{plan_id}/fridge-sheet.pdf")
+def fridge_sheet(
+    plan_id: str, lang: Literal["en", "hi"], store: StoreDep, download: bool = False
+) -> Response:
+    """The A4 fridge sheet."""
+    from caresetu.core.fridge import sheet_pdf  # needs WeasyPrint's libraries
+
+    pdf = sheet_pdf(_result(store, plan_id), lang)
+    return _pdf(pdf, f"caresetu-{plan_id}-{lang}.pdf", download)
+
+
+@app.get("/api/care-plans/{plan_id}/timetable.pdf")
+def timetable(
+    plan_id: str, lang: Literal["en", "hi"], store: StoreDep, download: bool = False
+) -> Response:
+    """The 7-day tick-box timetable (A4 landscape)."""
+    from caresetu.core.timetable import timetable_pdf  # needs WeasyPrint's libraries
+
+    pdf = timetable_pdf(_result(store, plan_id), lang)
+    return _pdf(pdf, f"caresetu-{plan_id}-timetable-{lang}.pdf", download)

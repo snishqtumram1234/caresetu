@@ -479,3 +479,19 @@ def test_fridge_sheet_downloads_with_a_file_name(api: TestClient) -> None:
     assert saved.headers["content-disposition"] == (
         f'attachment; filename="caresetu-{plan["id"]}-hi.pdf"'
     )
+
+
+def test_timetable_pdf_is_served_and_downloads(api: TestClient) -> None:
+    plan = processed(api)
+    url = f"/api/care-plans/{plan['id']}/timetable.pdf"
+    shown = api.get(url, params={"lang": "en"})
+    assert shown.status_code == 200
+    assert shown.headers["content-type"] == "application/pdf"
+    assert shown.headers["content-disposition"] == "inline"
+    page = PdfReader(io.BytesIO(shown.content)).pages[0]
+    assert page.mediabox.width > page.mediabox.height  # landscape
+    saved = api.get(url, params={"lang": "hi", "download": 1})
+    assert saved.headers["content-disposition"] == (
+        f'attachment; filename="caresetu-{plan["id"]}-timetable-hi.pdf"'
+    )
+    assert api.get("/api/care-plans/nope/timetable.pdf?lang=en").status_code == 404

@@ -92,8 +92,10 @@ export function publish(
   );
 }
 
-export function sheetUrl(planId: string, lang: Lang): string {
-  return `${API}/api/care-plans/${planId}/fridge-sheet.pdf?lang=${lang}`;
+export type SheetKind = "fridge-sheet" | "timetable";
+
+export function sheetUrl(planId: string, lang: Lang, kind: SheetKind = "fridge-sheet"): string {
+  return `${API}/api/care-plans/${planId}/${kind}.pdf?lang=${lang}`;
 }
 
 export type Run = {

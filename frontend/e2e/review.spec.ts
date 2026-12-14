@@ -50,8 +50,17 @@ test("upload, review, edit and publish a discharge summary", async ({ page, requ
   await page.getByRole("button", { name: "हिन्दी" }).click();
   await expect(page.getByTitle("Sheet preview")).toHaveAttribute("src", /lang=hi$/);
   const [file] = await Promise.all([
-    page.waitForEvent("download"),
+    page.waitForEvent("download", (d) => d.suggestedFilename().startsWith("caresetu-")),
     page.getByRole("link", { name: "Download PDF" }).click(),
   ]);
   expect(file.suggestedFilename()).toMatch(/^caresetu-.+-hi\.pdf$/);
+
+  // The 7-day timetable, in Hindi.
+  await page.getByRole("button", { name: "7-day timetable" }).click();
+  await expect(page.getByTitle("Sheet preview")).toHaveAttribute("src", /timetable\.pdf\?lang=hi$/);
+  const [table] = await Promise.all([
+    page.waitForEvent("download", (d) => d.suggestedFilename().startsWith("caresetu-")),
+    page.getByRole("link", { name: "Download PDF" }).click(),
+  ]);
+  expect(table.suggestedFilename()).toMatch(/^caresetu-.+-timetable-hi\.pdf$/);
 });
