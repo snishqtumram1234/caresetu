@@ -15,13 +15,16 @@ from caresetu.core.english import english_plan
 from caresetu.core.hindi import hindi_plan
 from caresetu.core.hybrid import hybrid
 from caresetu.core.ingest import Document, ingest_file
+from caresetu.core.rules import sentence_stops
 from caresetu.core.schema import (
     CarePlan,
     Category,
     DietActivity,
     Frequency,
+    MedAction,
     Medicine,
     Polarity,
+    Subject,
 )
 from caresetu.core.verify import Issue, check
 
@@ -80,6 +83,25 @@ def issues(case: Case) -> list[Issue]:
     )
 
 
+def stopped_in_text(doc: Document) -> list[Medicine]:
+    """The STOP/HOLD medicines a summary writes in sentences, added as the model
+    adds them, so a demo plan built without the model is complete."""
+    blocks = {b.clause_id: b for b in doc.blocks}
+    out: list[Medicine] = []
+    for clause_id, action, name in sentence_stops(doc):
+        if all(m.drug_name_source != name for m in out):
+            out.append(
+                Medicine(
+                    clause_id=clause_id,
+                    raw_quote=blocks[clause_id].raw_text,
+                    drug_name_source=name,
+                    med_action=MedAction(action),
+                    patient_subject=Subject.PATIENT,  # demo cases: no mother/baby
+                )
+            )
+    return out
+
+
 def block_id(doc: Document, text: str) -> str:
     return next(b.clause_id for b in doc.blocks if b.raw_text == text)
 
@@ -98,6 +120,7 @@ def fake01() -> Case:
         )
         for text, category in ((DO_NOT_STOP, Category.OTHER), (SWEETS, Category.DIET))
     ]
+    plan.medicines += stopped_in_text(doc)
     return build(doc, plan, dict(SIMPLE))
 
 
@@ -105,6 +128,7 @@ def fake0001() -> Case:
     """Synthetic FAKE0001 (dev split), rules plan."""
     doc = dict(load_inputs(ROOT / "synthetic" / "batch_001.json"))["FAKE0001"]
     plan, _ = hybrid(doc, None)
+    plan.medicines += stopped_in_text(doc)
     return build(doc, plan, {})
 
 
