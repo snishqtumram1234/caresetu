@@ -1,0 +1,78 @@
+##### FAKE - MADE UP FOR TESTING THE ENGINE. NOT A REAL PATIENT. NOT CLINICAL ADVICE. #####
+                                                            Discharge Summary
+ Patient Name              : FAKE97                                             Age / Sex                        : 67 Y/ Male
+ Admission Date             : 05/12/2026            23:40                       Discharge Date                     12/12/2026
+                                                                                Department                           :Pulmonology
+
+
+ICD CODE :
+    J44.1
+    I50.9
+    N18.3
+
+
+FINAL DIAGNOSIS :
+    AECOPD WITH TYPE II RESPIRATORY FAILURE
+    HFrEF (LVEF 35%) - DECOMPENSATED
+    CKD STAGE 3
+    K/C/O T2DM, HTN
+
+
+CHIEF COMPLAINTS & REASON FOR ADMISIION :
+    PROGRESSIVE DYSPNOEA (MMRC GRADE IV) SINCE 3 DAYS
+    ORTHOPNOEA, PND, B/L PEDAL OEDEMA
+    PRODUCTIVE COUGH WITH PURULENT SPUTUM
+
+
+HISTORY :
+    K/C/O COPD SINCE 8 YRS, T2DM, HTN. EX-SMOKER 30 PACK YEARS.
+
+
+HOSPITAL COURSE & TREATMENT GIVEN :
+    PATIENT  PRESENTED  IN  ACUTE  HYPERCAPNIC  RESPIRATORY  FAILURE  (ABG:  PH  7.28,  PCO2  68).  MANAGED  WITH
+    NIV,  IV  HYDROCORTISONE,  NEBULISED  BRONCHODILATORS,  IV  DIURETICS  AND  EMPIRICAL  ANTIBIOTICS.  SERUM
+    CREATININE  ROSE  FROM  1.4  TO  2.1  HENCE  TAB.  METFORMIN  WAS  STOPPED  AND  TAB.  RAMIPRIL  WITHHELD.  PATIENT
+    WEANED  OFF  NIV  ON  DAY  4  AND  IS  BEING  DISCHARGED  IN  HAEMODYNAMICALLY  STABLE  CONDITION  ON  FOLLOWING  ADVICE.
+
+
+CONDITION AT DISCHARGE :
+    STABLE
+    BP- 126/78MMHG, HR- 84/MIN, SPO2- 92% ON RA
+
+
+ADVISE ON DISCHARGE :
+    FLUID RESTRICTION 1.5 L/DAY, SALT RESTRICTED (<2 G/DAY) DIABETIC DIET
+    DAILY WEIGHT MONITORING; REPORT IF WEIGHT GAIN > 2 KG IN 3 DAYS
+    DO NOT TAKE NSAIDS
+    PERFORM PURSED LIP BREATHING AND INCENTIVE SPIROMETRY QID
+
+
+FOLLOW UP DETAIL :
+    FOLLOW UP IN PULMONOLOGY OPD ON 19/12/2026 WITH CXR, S. CREATININE AND S. ELECTROLYTES
+
+
+WHEN AND HOW TO OBTAIN EMERGENCY CARE :
+    PLEASE LOOK FOR FOLLOWING SIGNS & SYMPTOMS LIKE
+    WORSENING DYSPNOEA OR ORTHOPNOEA
+    ALTERED SENSORIUM OR EXCESSIVE SOMNOLENCE
+    HAEMOPTYSIS
+    SPO2 < 88% ON PULSE OXIMETER
+
+
+INVESTIGATION :
+    ( 2026-12-05 )
+    NT-PROBNP 4200, HBA1C 7.9, SERUM CREATININE 2.1, POTASSIUM 4.6, SODIUM 134,
+
+
+
+    ADVICE ON DISCHARGE MEDICINE                              Dose         Frequency                 Morning      Noon      Evening       Night        Days
+1             TAB. FUROSEMIDE                                 40MG         1-0-1                                                                       10
+2             TAB. CARDIVAS                                   3.125MG      BD PC                     Yes          No         No            Yes         1 MONTH
+3             TAB. WYSOLONE                                   40MG         OD X 3 DAYS THEN 30MG     Yes          No         No            No          6
+4             TAB. ECOSPRIN AV                                75/20 MG     HS                        No           No         No            Yes         30
+5             CAP. UPRISE D3                                  60000 IU     ONCE WEEKLY               Yes          No         No            No          8 WEEKS
+6             TAB. THYRONORM                                  50MCG        OD AC (EMPTY STOMACH)     Yes          No         No            No          TO CONTINUE
+7             INJ. HUMAN MIXTARD 30/70                        18U-0-12U    BEFORE MEALS S/C          Yes          No         No            Yes         30
+8             TAB. AUGMENTIN                                  625MG        TDS                       Yes          Yes        No            Yes         X 5/7
+9             TAB. SPIRONOLACTONE                             1/2 TAB      ALTERNATE DAY             Yes          No         No            No          15
+10            TAB. SORBITRATE                                 5MG          SOS S/L                   No           No         No            No          0

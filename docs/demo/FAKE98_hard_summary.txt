@@ -1,0 +1,77 @@
+##### FAKE - MADE UP FOR TESTING THE ENGINE. NOT A REAL PATIENT. NOT CLINICAL ADVICE. #####
+                                                            Discharge Summary
+ Patient Name              : FAKE98                                             Age / Sex                        : 67 Y/ Male
+ Admission Date             : 05/12/2026            23:40                       Discharge Date                     12/12/2026
+                                                                                Department                           :Pulmonology
+
+
+ICD CODE :
+    J44.1
+    I50.9
+    N18.3
+
+
+FINAL DIAGNOSIS :
+    AECOPD WITH TYPE II RESPIRATORY FAILURE
+    HFrEF (LVEF 35%) - DECOMPENSATED
+    CKD STAGE 3
+    K/C/O T2DM, HTN
+
+
+CHIEF COMPLAINTS & REASON FOR ADMISIION :
+    PROGRESSIVE DYSPNOEA (MMRC GRADE IV) SINCE 3 DAYS
+    ORTHOPNOEA, PND, B/L PEDAL OEDEMA
+    PRODUCTIVE COUGH WITH PURULENT SPUTUM
+
+
+HISTORY :
+    K/C/O COPD SINCE 8 YRS, T2DM, HTN. EX-SMOKER 30 PACK YEARS.
+
+
+HOSPITAL COURSE & TREATMENT GIVEN :
+    PATIENT  PRESENTED  IN  ACUTE  HYPERCAPNIC  RESPIRATORY  FAILURE  (ABG:  PH  7.28,  PCO2  68).  MANAGED  WITH
+    NIV,  IV  HYDROCORTISONE,  NEBULISED  BRONCHODILATORS,  IV  DIURETICS  AND  EMPIRICAL  ANTIBIOTICS.  SERUM
+    CREATININE  ROSE  FROM  1.4  TO  2.1  HENCE  TAB.  METFORMIN  WAS  STOPPED  AND  TAB.  RAMIPRIL  WITHHELD.  PATIENT
+    WEANED  OFF  NIV  ON  DAY  4  AND  IS  BEING  DISCHARGED  IN  HAEMODYNAMICALLY  STABLE  CONDITION  ON  FOLLOWING  ADVICE.
+
+
+CONDITION AT DISCHARGE :
+    STABLE
+    BP- 126/78MMHG, HR- 84/MIN, SPO2- 92% ON RA
+
+
+ADVISE ON DISCHARGE :
+    FLUID RESTRICTION 1.5 L/DAY, SALT RESTRICTED (<2 G/DAY) DIABETIC DIET
+    DAILY WEIGHT MONITORING; REPORT IF WEIGHT GAIN > 2 KG IN 3 DAYS
+    DO NOT TAKE NSAIDS
+    TAB. METFORMIN 500MG - STOPPED. DO NOT RESTART WITHOUT NEPHROLOGIST ADVICE
+    TAB. RAMIPRIL 2.5MG - HOLD TILL REPEAT CREATININE AT FOLLOW UP
+    PERFORM PURSED LIP BREATHING AND INCENTIVE SPIROMETRY QID
+
+
+FOLLOW UP DETAIL :
+    FOLLOW UP IN PULMONOLOGY OPD ON 19/12/2026 WITH CXR, S. CREATININE AND S. ELECTROLYTES
+
+
+WHEN AND HOW TO OBTAIN EMERGENCY CARE :
+    PLEASE LOOK FOR FOLLOWING SIGNS & SYMPTOMS LIKE
+    WORSENING DYSPNOEA OR ORTHOPNOEA
+    ALTERED SENSORIUM OR EXCESSIVE SOMNOLENCE
+    HAEMOPTYSIS
+    SPO2 < 88% ON PULSE OXIMETER
+
+
+INVESTIGATION :
+    ( 2026-12-05 )
+    NT-PROBNP 4200, HBA1C 7.9, SERUM CREATININE 2.1, POTASSIUM 4.6, SODIUM 134,
+
+
+
+    ADVICE ON DISCHARGE MEDICINE                              Dose         Frequency                 Morning      Noon      Evening       Night        Days
+1             TAB. FUROSEMIDE                                 40MG         TWICE A DAY               Yes          No         Yes           No          10
+2             TAB. CARVEDILOL                                 3.125MG      TWICE A DAY AFTER MEAL    Yes          No         No            Yes         30
+3             TAB. WYSOLONE                                   30MG         ONCE A DAY AFTER MEAL     Yes          No         No            No          5
+4             TAB. CEFTUM                                     500MG        TWICE A DAY AFTER MEAL    Yes          No         No            Yes         5
+5             INH. FORACORT 200                               2 PUFFS      TWICE A DAY               Yes          No         No            Yes         30
+6             TAB. PAN                                        40MG         BEFORE BREAKFAST          Yes          No         No            No          10
+7             INH. ASTHALIN                                   2 PUFFS      SOS                       No           No         No            No          30
