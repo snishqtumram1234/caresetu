@@ -313,11 +313,12 @@ def test_do_not_take_without_an_advice_line_is_kept_as_a_stop() -> None:
 
 # A layout our reader does not know (headings between dashed lines, a table
 # aligned with spaces): no table rows are found.
+# Medicines in a sentence: no shape the code reads (Chunk 22 reads tables and
+# lists, not prose).
 NO_TABLE = """DISCHARGE MEDICATIONS
 ------------------------------------------
-#  Medication         Dose        Route  Frequency
-1  Levofloxacin       750 mg      Oral   Once daily
-6  Lisinopril         10 mg       Oral   Once daily   ON HOLD
+Take Levofloxacin 750 mg once daily for 2 more days and keep Lisinopril 10 mg
+on hold until review.
 """
 
 

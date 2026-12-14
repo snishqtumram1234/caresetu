@@ -626,8 +626,7 @@ def test_cors_allows_only_the_website_address(monkeypatch: pytest.MonkeyPatch) -
 
 NO_TABLE_TEXT = b"""DISCHARGE MEDICATIONS
 ------------------------------------------
-#  Medication         Dose        Route  Frequency
-1  Levofloxacin       750 mg      Oral   Once daily
+Take Levofloxacin 750 mg once daily for 2 more days.
 """
 
 

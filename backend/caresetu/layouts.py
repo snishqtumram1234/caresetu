@@ -91,6 +91,12 @@ def _fields(parsed: Parsed) -> list[tuple[str, str]]:
     ]
 
 
+def _wrap(text: str, width: int) -> list[str]:
+    return textwrap.wrap(
+        text, width, break_long_words=False, break_on_hyphens=False
+    ) or [""]
+
+
 def _dashed_table(rows: list[list[str]]) -> list[str]:
     """Space-aligned, long cells wrapped onto the next lines (as in real PDFs)."""
     widths = (3, 24, 10, 22, 10)
@@ -99,8 +105,9 @@ def _dashed_table(rows: list[list[str]]) -> list[str]:
     lines.append("  ".join("-" * w for w in widths))
     for row in rows:
         no, name, dose, freq, days = row[0], row[1], row[2], row[3], row[8]
-        name_lines = textwrap.wrap(name, 24, break_long_words=False) or [""]
-        freq_lines = textwrap.wrap(freq, 22, break_long_words=False) or [""]
+        # Never at a hyphen: "ZERODOL-SP" must come back whole.
+        name_lines = _wrap(name, 24)
+        freq_lines = _wrap(freq, 22)
         for i in range(max(len(name_lines), len(freq_lines))):
             cells = (
                 no if i == 0 else "",

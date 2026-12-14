@@ -278,7 +278,7 @@ its own, between ---/=== rules, "#") and its name mapped through a synonym
 table; unknown headings are listed for the doctor.
 **Done when:** Chunk 20 layouts find their sections; template score unchanged.
 
-### [ ] Chunk 22 — Medicines by code
+### [x] Chunk 22 — Medicines by code
 **Goal:** tables (pipe, markdown, space-aligned, wrapped cells), one-per-line
 lists, timing words (once daily, BID, q8h, at bedtime, as needed) and status
 words (NEW, CONTINUED, STOPPED, ON HOLD). Unclear → both readings + flag.
