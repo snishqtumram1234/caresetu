@@ -24,7 +24,7 @@ from caresetu.core.extract import LLM
 from caresetu.core.hybrid import hybrid
 from caresetu.core.ingest import Document, ingest_file, ingest_text
 from caresetu.core.readability import EN_TARGET
-from caresetu.core.repair import Result, finish
+from caresetu.core.repair import SHORT_WORDS, Result, finish
 from caresetu.core.schema import CarePlan
 from caresetu.core.simplify import free_texts
 from caresetu.score import score_doc, summarize
@@ -86,6 +86,7 @@ def run(
     failed = reviews = 0
     stats: Counter[str] = Counter()
     grades: list[float] = []
+    short = 0
     for n, (doc_id, doc) in enumerate(docs, start=1):
         for old in (
             "json",
@@ -119,7 +120,12 @@ def run(
             for lang in ("en", "hi"):
                 (out / f"{doc_id}.{lang}.pdf").write_bytes(sheet_pdf(result, lang))
         stats += result.stats
-        grades += [float(r["en_grade"]) for r in result.readability]  # type: ignore[arg-type]
+        grades += [
+            float(r["en_grade"])  # type: ignore[arg-type]
+            for r in result.readability
+            if not r["too_short_to_grade"]
+        ]
+        short += sum(bool(r["too_short_to_grade"]) for r in result.readability)
         review = result.review
         if review:
             reviews += 1
@@ -134,7 +140,10 @@ def run(
     print("repair:", ", ".join(f"{k} {v}" for k, v in sorted(stats.items())) or "none")
     if grades:
         easy = sum(g <= EN_TARGET for g in grades)
-        print(f"readability: {easy}/{len(grades)} simplified lines at Class 8 or below")
+        print(
+            f"readability: {easy}/{len(grades)} simplified lines at Class 8 or below"
+            f" ({short} lines of {SHORT_WORDS} words or fewer not graded)"
+        )
     return 1 if failed else 0
 
 

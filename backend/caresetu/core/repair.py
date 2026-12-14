@@ -67,6 +67,15 @@ def _one(text: str, llm: LLM, why: str) -> tuple[tuple[str, str] | None, list[st
     return done.get(text), notes
 
 
+# Flesch-Kincaid is not meaningful on a line this short ("Persistent vomiting"
+# = grade 20.6): no extra LLM call to make it simpler, reported apart.
+SHORT_WORDS = 6
+
+
+def _too_short(text: str) -> bool:
+    return len(text.split()) <= SHORT_WORDS
+
+
 def simplify_checked(texts: list[str], llm: LLM | None) -> Simplified:
     out = Simplified()
     for text in texts:  # one medical word: the team's glossary, no LLM
@@ -95,7 +104,9 @@ def simplify_checked(texts: list[str], llm: LLM | None) -> Simplified:
             continue
         out.stats["repaired" if tries else "first try"] += 1
         grade = en_grade(pair[0])
-        if grade > EN_TARGET:
+        if grade > EN_TARGET and _too_short(pair[0]):
+            out.stats["too short to grade"] += 1
+        elif grade > EN_TARGET:
             simpler, notes = _one(
                 text,
                 llm,
@@ -143,6 +154,7 @@ def finish(
         {
             "source": text,
             "en_grade": en_grade(en),
+            "too_short_to_grade": _too_short(en),
             "hi_words_per_sentence_proxy": round(hi_words_per_sentence(hi), 1),
         }
         for text, (en, hi) in done.simple.items()

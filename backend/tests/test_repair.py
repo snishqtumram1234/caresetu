@@ -141,6 +141,29 @@ def sweets_is_hard(monkeypatch: pytest.MonkeyPatch) -> None:
     """The grade formula is tested below; here GOOD sweets reads at grade 12."""
     grades = {GOOD[SWEETS][0]: 12.0}
     monkeypatch.setattr(repair, "en_grade", lambda text: grades.get(text, 5.0))
+    monkeypatch.setattr(repair, "SHORT_WORDS", 0)  # count it as a long line
+
+
+def test_too_short_to_grade_gets_no_simpler_try(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Flesch-Kincaid is not meaningful on 6 words or fewer ("Persistent
+    vomiting" = grade 20.6): no extra LLM call for such a line."""
+    grades = {GOOD[SWEETS][0]: 12.0}
+    monkeypatch.setattr(repair, "en_grade", lambda text: grades.get(text, 5.0))
+    llm, calls = fake({DO_NOT_STOP: [GOOD[DO_NOT_STOP]], SWEETS: [GOOD[SWEETS]]})
+    got = simplify_checked(TEXTS, llm)
+    assert len(calls) == 1
+    assert got.simple[SWEETS] == GOOD[SWEETS]
+    assert got.stats["too short to grade"] == 1
+
+
+def test_readability_marks_short_lines() -> None:
+    doc, plan = fake01()
+    llm, _ = fake({t: [GOOD[t]] for t in TEXTS} | {t: [p] for t, p in OTHER.items()})
+    rows = {r["source"]: r for r in finish(doc, plan, [], llm).readability}
+    assert rows[SWEETS]["too_short_to_grade"] is True  # "Avoid sweets and sugar."
+    assert rows[DO_NOT_STOP]["too_short_to_grade"] is False
 
 
 @pytest.mark.usefixtures("sweets_is_hard")
