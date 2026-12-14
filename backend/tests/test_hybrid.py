@@ -210,3 +210,34 @@ def test_stop_note_on_a_text_block_says_a_medicine_may_be_missing() -> None:
 def test_prompt_says_text_medicines_never_go_in_row_notes() -> None:
     prompt = build_leftover_prompt(ingest_text(SUMMARY))
     assert "never in row_notes" in prompt
+
+
+def test_clause_id_without_its_cl_prefix_is_matched() -> None:
+    """FAKE0001: the model wrote "017" for CL017, and the whole reply was lost."""
+    stop = block_id(SUMMARY, "WAS STOPPED")
+    med = {
+        "clause_id": stop.removeprefix("CL"),
+        "raw_quote": "TAB. GLIMEPIRIDE 1MG WAS STOPPED",
+        "name": "TAB. GLIMEPIRIDE 1MG",
+        "med_action": "STOP",
+        "patient_subject": "PATIENT",
+    }
+    plan, review = hybrid(ingest_text(SUMMARY), lambda _: reply(other_medicines=[med]))
+    stopped = plan.medicines[-1]
+    assert (stopped.drug_name_source, stopped.clause_id) == (
+        "TAB. GLIMEPIRIDE 1MG",
+        stop,
+    )
+    assert review == []
+
+
+def test_an_unknown_clause_id_is_still_refused() -> None:
+    med = {
+        "clause_id": "999",
+        "raw_quote": "X",
+        "name": "TAB. X",
+        "med_action": "STOP",
+        "patient_subject": "PATIENT",
+    }
+    plan, review = hybrid(ingest_text(SUMMARY), lambda _: reply(other_medicines=[med]))
+    assert len(plan.medicines) == 2 and review

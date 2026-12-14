@@ -104,14 +104,17 @@ def build_leftover_prompt(doc: Document) -> str:
 def _parse(reply: str, doc: Document) -> Leftovers:
     found = Leftovers.model_validate_json(reply.strip())
     known = {b.clause_id for b in doc.blocks}
-    cited = [
-        *(i.clause_id for i in found.row_notes),
-        *(i.clause_id for i in found.other_medicines),
-        *(i.clause_id for i in found.warning_signs),
-        *(i.clause_id for i in found.diet_activity),
-        *(i.clause_id for i in found.follow_ups),
+    items: list[RowNote | OtherMedicine | WarningSign | DietActivity | FollowUp] = [
+        *found.row_notes,
+        *found.other_medicines,
+        *found.warning_signs,
+        *found.diet_activity,
+        *found.follow_ups,
     ]
-    unknown = sorted(set(cited) - known)
+    for item in items:  # "017" for CL017: one real id, so not a guess
+        if item.clause_id not in known and f"CL{item.clause_id}" in known:
+            item.clause_id = f"CL{item.clause_id}"
+    unknown = sorted({i.clause_id for i in items} - known)
     if unknown:
         raise ValueError(f"clause_id not in the summary: {', '.join(unknown)}")
     return found
