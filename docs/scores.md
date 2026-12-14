@@ -146,3 +146,32 @@ review). The prompt needs fixing before the next run.
   14 rolled back. Readability: 48/62 simplified lines at Class 8 or below.
 - Still to do: rerun the dev 35 when the budget is back (the 9 above come from
   the cache at no cost), then record the full "after" score.
+
+## Chunk 9: full dev run with Groq (2026-12-14) — the "after" score
+
+- Code: `main` at `6fb585b` (clause-id fix, 120B → 20B fallback) plus the CLI
+  UTF-8 fix on `chunk-09-full-run`. Dev 35, our scorer (not `evaluate.py`).
+- **The model read all 35** (no rate limit, no "not read"). An earlier attempt
+  crashed at summary 30: the CLI printed a Hindi review note to a Windows cp1252
+  console. Fixed: the CLI now prints UTF-8.
+
+| | Rules only | With Groq |
+|---|---|---|
+| Key medicines fully correct | 151/163 (92.6%) | **157/163 (96.3%)** |
+| missing_medicine | 11 | 5 |
+| Advice items found | 0/142 | **133/142** |
+| invented_medicine | 0 | 2 |
+| Plans with nothing to review | 0/35 | 10/35 |
+
+- The 5 missing medicines are all STOP/HOLD written in a sentence that the model
+  missed (FAKE0015, 0018, 0022, 0037, 0044). In 4 the word STOP or HOLD is next
+  to the name, so a code scan could catch them without the model: next fix.
+- The 2 "invented" medicines (FAKE0033) are the advice line "DO NOT TAKE ASPIRIN
+  OR BRUFEN PAINKILLERS" read as two STOP medicines. The meaning (do not take)
+  is kept, but it belongs in advice: needs a prompt fix.
+- wrong_dose FAKE0002: "14 units morning, 10 units night" for "14 UNITS - 0 -
+  10 UNITS": the same dose in words; our scorer compares text.
+- Repair: 173 first try, 50 repaired, 47 flagged for a human, 38 rolled back,
+  4 made simpler. Readability: 185/223 simplified lines (83%) at Class 8 or
+  below. Many above are 2-5 word warning signs, where Flesch-Kincaid is not
+  meaningful (e.g. "PERSISTENT VOMITING" = grade 20.6).

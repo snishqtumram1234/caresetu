@@ -13,6 +13,7 @@ the A4 fridge sheets <id>.en.pdf and <id>.hi.pdf.
 """
 
 import argparse
+import io
 import json
 import sys
 from collections import Counter
@@ -162,6 +163,9 @@ def score(pred: Path, ids: str | None, verbose: bool) -> int:
 
 
 def main(argv: Sequence[str] | None = None, llm: LLM | None = None) -> int:
+    # Progress lines can quote Hindi; a Windows console defaults to cp1252.
+    if isinstance(sys.stdout, io.TextIOWrapper):
+        sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(prog="python -m caresetu.cli")
     commands = parser.add_subparsers(dest="command", required=True)
     run_cmd = commands.add_parser("run", help="extract a care plan per summary")
