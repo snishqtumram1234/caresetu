@@ -444,3 +444,23 @@ ASCII, PDF tables, JSON). The 188 still missing are the narrative layout (medici
 92 of 93) and scanned PDFs (images, 96 of 96): both blocked as "no medicine
 table found", never silent. The
 holdout half was never read while tuning; it tracks dev within a few points.
+
+### Chunk 31: drug-name safety net (2026-12-14)
+
+`core/drug_names.py`: every line outside the hospital course and diagnosis,
+and not given in hospital (IV, IM, stat, infusion, received, given) or an
+allergy, is searched for the drug table's brand and generic names. A name not
+in the final plan (by itself, its brand or its generic) is named in a review
+note with its line. Nothing is added to the plan. The drug table is the test
+set's (`testdata/synthetic/reference/drug_table.csv`) until the official one
+is released: an assumption, not the official format.
+
+Scores are unchanged (the check only adds review notes). What it adds:
+
+| Half | Medicines dropped | Named drug by drug by the check | False alarms |
+|---|---|---|---|
+| dev | 95 | 45 (every narrative one) | 0 |
+| holdout | 93 | 47 (every narrative one) | 0 |
+
+The rest are scanned PDFs (no text to search). Template, sample PDFs and
+fixtures: unchanged, no new notes.

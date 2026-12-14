@@ -336,6 +336,12 @@ medicine heading.
 **Goal:** the EMR export (3 key schemas, medicines as objects or strings) read
 into the same plan.
 
+### [x] Chunk 31 — Drug-name safety net
+**Goal:** a drug named anywhere in the summary (outside the hospital course,
+diagnosis and in-hospital lines) but missing from the final plan is named in a
+review note, whatever the layout. Uses the drug table (the test set's until the
+official one is released: assumption). Adds nothing to the plan.
+
 Not planned unless the team decides: scanned PDFs (OCR) and medicines written
 only in sentences (the model reads those; rules-only they are flagged).
 
