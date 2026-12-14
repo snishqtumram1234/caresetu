@@ -440,7 +440,7 @@ longer marks a line as a medicine. Our Chunk 20 layouts score as before.
 | After Chunk 30, holdout | 496/589 | 456/589 | 98 |
 
 Every layout the code reads finds every medicine (text lists, markdown,
-ASCII, PDF tables, JSON). The 188 still missing are the narrative layout
-(medicines in sentences, 93) and scanned PDFs (images, 96 with 1 overlap
-counted): both blocked as "no medicine table found", never silent. The
+ASCII, PDF tables, JSON). The 188 still missing are the narrative layout (medicines in sentences,
+92 of 93) and scanned PDFs (images, 96 of 96): both blocked as "no medicine
+table found", never silent. The
 holdout half was never read while tuning; it tracks dev within a few points.
