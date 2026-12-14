@@ -3,15 +3,16 @@
 The script is built only from what was checked: the Hindi tts lines (units in
 Hindi words, numbers said once), the English template lines, the checked
 simplified text, or the source text as written where nothing passed. Headings
-are the fridge sheet's checked labels. Inside Hindi, every run of English
-letters (drug names, text kept as written) is said by the English voice, never
-guessed into Devanagari. Capital words are said as words ("AUGMENTIN" ->
-"Augmentin"); only the letter case changes.
+are the fridge sheet's checked labels. The script is whole sentences with
+their punctuation. Capital words are said as words ("AUGMENTIN" ->
+"Augmentin", "IF" -> "if"); only the letter case changes, never a spelling.
 
-Engines: ElevenLabs (API key ELEVEN_LABS_API, free tier, non-commercial) and,
-if that is missing or fails, Piper offline (male voices in .cache/voices).
-The ElevenLabs free tier may use the text for training unless that setting is
-off: send only demo data.
+Engines: ElevenLabs (API key ELEVEN_LABS_API, free tier, non-commercial) reads
+whole sentences, English names inside Hindi included. If it is missing or
+fails, Piper offline (male voices in .cache/voices) reads each run of English
+letters inside Hindi with its English voice: names are never guessed into
+Devanagari. The ElevenLabs free tier may use the text for training unless that
+setting is off: send only demo data.
 """
 
 import io
@@ -32,20 +33,25 @@ from caresetu.core.repair import Result
 from caresetu.core.schema import MedAction
 from caresetu.core.simplify import as_read
 
-Segment = tuple[str, str]  # (voice "en" | "hi", text)
-Engine = Callable[[list[Segment], str], bytes]
+Segment = tuple[str, str]  # (voice "en" | "hi", text): Piper's pieces
+Engine = Callable[[list[str], str], bytes]  # (sentences, language) -> audio
 
 LOG = logging.getLogger(__name__)
 ROOT = Path(__file__).resolve().parents[3]
 VOICES = ROOT / ".cache" / "voices"
 PIPER = {"en": "en_US-norman-medium", "hi": "hi_IN-rohan-medium"}
 ELEVEN_URL = "https://api.elevenlabs.io/v1/text-to-speech/{voice}"
-ELEVEN_MODEL = "eleven_flash_v2_5"  # half the credits of multilingual v2; has Hindi
+# v3 chosen by ear on 2026-12-14 (Flash's Hindi sounded bad). 1 credit a
+# character (free tier: about 10,000 a month); at most 5,000 characters a request.
+ELEVEN_MODEL = "eleven_v3"
+ELEVEN_LIMIT = 5000
 ELEVEN_VOICE = "nPczCjzI2devNBz1zQrb"  # "Brian", a built-in male voice
 
 LATIN = re.compile(r"[A-Za-z][A-Za-z0-9 .,+\-/%']*[A-Za-z0-9%]|[A-Za-z]")
 SPOKEN = re.compile(r"[ऀ-ॿ0-9]")
 END = ".।?!:"
+# Short capital words said as words; other short ones (AV, SR, XL) stay letters.
+WORDS = {"IF", "OR", "TO", "AT", "IN", "ON", "OF", "NO", "BY", "AS", "IS", "DO", "UP"}
 
 
 class AudioUnavailable(RuntimeError):
@@ -53,33 +59,43 @@ class AudioUnavailable(RuntimeError):
 
 
 def spoken(text: str) -> str:
-    """Capital words of 3+ letters with a vowel are said as words; short ones
-    (AV, SR, XL) stay letters. Nothing else changes."""
+    """Capital words are said as words; short ones that are not words stay
+    letters. Only the case changes."""
 
     def word(w: re.Match[str]) -> str:
         t = w[0]
-        if t.isupper() and len(t) >= 3 and re.search(r"[AEIOUY]", t):
+        if not t.isupper():
+            return t
+        if len(t) >= 3 and re.search(r"[AEIOUY]", t):
             return t.capitalize()
-        return t
+        return t.lower() if t in WORDS else t
 
     return re.sub(r"[A-Za-z]+", word, text)
 
 
-def _say(out: list[Segment], text: str, lang: str) -> None:
+def _say(out: list[str], text: str, lang: str) -> None:
+    """One whole sentence, punctuation kept, ended with . or ।."""
     text = text.strip()
     if not text:
         return
     if text[-1] not in END:
         text += "." if lang == "en" or LATIN.search(text[-1]) else "।"
+    out.append(spoken(text))
+
+
+def voices(sentence: str, lang: str) -> list[Segment]:
+    """For Piper: in Hindi, each run of English letters goes to the English
+    voice and the rest to the Hindi voice."""
     if lang == "en":
-        out.append(("en", spoken(text)))
-        return
+        return [("en", sentence)]
+    out: list[Segment] = []
     pos = 0
-    for run in LATIN.finditer(text):
-        _hindi(out, text[pos : run.start()])
-        out.append(("en", spoken(run[0])))
+    for run in LATIN.finditer(sentence):
+        _hindi(out, sentence[pos : run.start()])
+        out.append(("en", run[0]))
         pos = run.end()
-    _hindi(out, text[pos:])
+    _hindi(out, sentence[pos:])
+    return out
 
 
 def _hindi(out: list[Segment], text: str) -> None:
@@ -88,14 +104,14 @@ def _hindi(out: list[Segment], text: str) -> None:
         out.append(("hi", text))
 
 
-def script(result: Result, lang: str) -> list[Segment]:
+def script(result: Result, lang: str) -> list[str]:
     t = LABELS[lang]
 
     def free(text: str) -> str:  # checked rewrite, else the source as written
         en, hi = result.simple.get(text, (text, None))
         return en if lang == "en" else hi or text
 
-    out: list[Segment] = []
+    out: list[str] = []
     plan = result.plan
     _say(out, t["warnings"], lang)
     for w in plan.warning_signs:
@@ -136,6 +152,18 @@ def script(result: Result, lang: str) -> list[Segment]:
     return out
 
 
+def chunks(sentences: list[str], limit: int) -> list[str]:
+    """The script as few texts as possible, each at most `limit` characters,
+    split only between sentences (one sentence is far below the limit)."""
+    parts: list[str] = []
+    for text in sentences:
+        if parts and len(parts[-1]) + 1 + len(text) <= limit:
+            parts[-1] += " " + text
+        else:
+            parts.append(text)
+    return parts
+
+
 def eleven_from_env() -> Engine | None:
     """The ElevenLabs engine, or None without a key. A value in the process
     environment wins over .env, even empty (the browser tests use Piper)."""
@@ -149,29 +177,29 @@ def eleven_from_env() -> Engine | None:
     if not key:
         return None
 
-    def eleven(segments: list[Segment], lang: str) -> bytes:
-        r = httpx.post(
-            ELEVEN_URL.format(voice=ELEVEN_VOICE),
-            params={"output_format": "mp3_44100_128"},
-            headers={"xi-api-key": key},
-            json={
-                "text": " ".join(text for _, text in segments),
-                "model_id": ELEVEN_MODEL,
-                "language_code": lang,
-            },
-            timeout=120,
-        )
-        if r.status_code != 200:  # the reply never echoes the key
-            raise RuntimeError(f"ElevenLabs {r.status_code}: {r.text[:200]}")
-        return r.content
+    def eleven(sentences: list[str], lang: str) -> bytes:
+        audio = b""
+        for text in chunks(sentences, ELEVEN_LIMIT):  # MP3 parts join end to end
+            r = httpx.post(
+                ELEVEN_URL.format(voice=ELEVEN_VOICE),
+                params={"output_format": "mp3_44100_128"},
+                headers={"xi-api-key": key},
+                json={"text": text, "model_id": ELEVEN_MODEL, "language_code": lang},
+                timeout=180,
+            )
+            if r.status_code != 200:  # the reply never echoes the key
+                raise RuntimeError(f"ElevenLabs {r.status_code}: {r.text[:200]}")
+            audio += r.content
+        return audio
 
     return eleven
 
 
-def piper(segments: list[Segment], lang: str) -> bytes:
+def piper(sentences: list[str], lang: str) -> bytes:
     from piper_tts import PiperVoice  # loads onnxruntime: only when needed
 
-    voices = {
+    segments = [seg for s in sentences for seg in voices(s, lang)]
+    loaded = {
         v: PiperVoice.load(VOICES / f"{PIPER[v]}.onnx")
         for v in {v for v, _ in segments}
     }
@@ -181,21 +209,21 @@ def piper(segments: list[Segment], lang: str) -> bytes:
         w.setsampwidth(2)
         w.setframerate(22050)  # both voices are 22,050 Hz
         for voice, text in segments:
-            for chunk in voices[voice].synthesize(text):
+            for chunk in loaded[voice].synthesize(text):
                 w.writeframes(chunk.audio_int16_bytes)
     return buf.getvalue()
 
 
 def speak(
-    segments: list[Segment], lang: str, eleven: Engine | None, offline: Engine
+    sentences: list[str], lang: str, eleven: Engine | None, offline: Engine
 ) -> tuple[bytes, str]:
     """ElevenLabs if there is a key and it answers, else Piper."""
     if eleven is not None:
         try:
-            return eleven(segments, lang), "audio/mpeg"
+            return eleven(sentences, lang), "audio/mpeg"
         except Exception as err:  # noqa: BLE001 - any failure falls back to Piper
             LOG.warning("ElevenLabs failed (%s), using Piper", type(err).__name__)
     try:
-        return offline(segments, lang), "audio/wav"
+        return offline(sentences, lang), "audio/wav"
     except Exception as err:
         raise AudioUnavailable(type(err).__name__) from err

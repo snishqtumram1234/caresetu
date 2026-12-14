@@ -470,7 +470,7 @@ def fridge_sheet(
     return _pdf(pdf, f"caresetu-{plan_id}-{lang}.pdf", download)
 
 
-Speaker = Callable[[list[tuple[str, str]], str], tuple[bytes, str]]
+Speaker = Callable[[list[str], str], tuple[bytes, str]]
 
 
 def get_speaker() -> Speaker:
@@ -478,7 +478,7 @@ def get_speaker() -> Speaker:
     from caresetu.core.audio import eleven_from_env, piper, speak
 
     eleven = eleven_from_env()
-    return lambda segments, lang: speak(segments, lang, eleven, piper)
+    return lambda sentences, lang: speak(sentences, lang, eleven, piper)
 
 
 @app.get("/api/care-plans/{plan_id}/audio")
@@ -495,13 +495,13 @@ def audio(
     row = _one(store, "care_plans", "id", plan_id)
     if row["status"] != "published":
         raise HTTPException(409, "Audio is made only after the plan is published.")
-    segments = script(_result(store, plan_id), lang)
-    said = json.dumps([lang, segments], ensure_ascii=False).encode()
+    sentences = script(_result(store, plan_id), lang)
+    said = json.dumps([lang, sentences], ensure_ascii=False).encode()
     path = f"{plan_id}/{lang}-{hashlib.sha256(said).hexdigest()[:16]}"
     stored = store.download("audio", path)
     if stored is None:
         try:
-            stored = speaker(segments, lang)
+            stored = speaker(sentences, lang)
         except AudioUnavailable:
             raise HTTPException(503, "Audio is not available right now.") from None
         store.upload("audio", path, *stored)

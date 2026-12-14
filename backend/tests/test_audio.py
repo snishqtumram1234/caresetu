@@ -1,7 +1,8 @@
 """Chunk 17: spoken audio. The script is built only from the checked lines (the
-Hindi tts lines, checked simplified text, or the source as written); English
-letters inside Hindi are said by the English voice; ElevenLabs first, Piper if
-it fails. No engine runs here: fakes record what they are asked to say.
+Hindi tts lines, checked simplified text, or the source as written), as whole
+sentences. ElevenLabs reads them whole; Piper gives English letters inside
+Hindi to its English voice. ElevenLabs first, Piper if it fails. No engine
+runs here: fakes record what they are asked to say.
 """
 
 import dataclasses
@@ -10,7 +11,15 @@ from typing import cast
 
 import pytest
 
-from caresetu.core.audio import AudioUnavailable, eleven_from_env, script, speak, spoken
+from caresetu.core.audio import (
+    AudioUnavailable,
+    chunks,
+    eleven_from_env,
+    script,
+    speak,
+    spoken,
+    voices,
+)
 from caresetu.core.fridge import LABELS
 from caresetu.core.repair import Result, finish
 from caresetu.core.schema import MedAction
@@ -30,8 +39,11 @@ def hi_meds(res: Result) -> list[dict[str, dict[str, str]]]:
     return cast(list[dict[str, dict[str, str]]], res.hindi["medicines"])
 
 
-def said(segments: list[tuple[str, str]], voice: str | None = None) -> str:
-    return " ".join(t for v, t in segments if voice in (None, v))
+def said(sentences: list[str], voice: str | None = None, lang: str = "hi") -> str:
+    """All that is said, or only what Piper's `voice` says."""
+    if voice is None:
+        return " ".join(sentences)
+    return " ".join(t for s in sentences for v, t in voices(s, lang) if v == voice)
 
 
 def norm(text: str) -> str:
@@ -49,14 +61,14 @@ def test_hindi_medicines_come_from_the_tts_lines_only() -> None:
     assert not re.search(r"\b(MG|TAB|ML)\b", hindi)
 
 
-def test_english_letters_in_hindi_are_said_by_the_english_voice() -> None:
-    segments = script(result(), "hi")
+def test_piper_says_english_letters_in_hindi_with_the_english_voice() -> None:
+    segments = [seg for s in script(result(), "hi") for seg in voices(s, "hi")]
     for voice, text in segments:
         if voice == "hi":
             assert not LATIN.search(text), text
         else:
             assert not DEVANAGARI.search(text), text
-    assert "Clopidogrel" in said(segments, "en")
+    assert "Clopidogrel" in " ".join(t for v, t in segments if v == "en")
 
 
 def test_every_hindi_word_said_is_in_an_approved_line() -> None:
@@ -84,6 +96,7 @@ def test_unsimplified_text_is_said_as_written_by_the_english_voice() -> None:
     res = dataclasses.replace(result(), simple={})
     hindi_audio = script(res, "hi")
     assert norm(DO_NOT_STOP) in norm(said(hindi_audio, "en"))
+    assert norm(DO_NOT_STOP) in norm(said(hindi_audio))  # ElevenLabs: as written
     assert norm(DO_NOT_STOP) in norm(said(script(res, "en")))
 
 
@@ -101,24 +114,31 @@ def test_in_hospital_only_medicine_is_not_said() -> None:
 def test_capital_names_are_said_as_words_not_letters() -> None:
     assert spoken("TAB. AUGMENTIN 625 DUO") == "Tab. Augmentin 625 Duo"
     assert spoken("ECOSPRIN AV 75/20") == "Ecosprin AV 75/20"
+    assert spoken("IF Fever > 100.4 F OR Pain") == "if Fever > 100.4 F or Pain"
+
+
+def test_script_is_whole_sentences_with_their_end_mark() -> None:
+    for lang in ("en", "hi"):
+        for sentence in script(result(), lang):
+            assert sentence[-1] in ".।?!:", sentence
 
 
 def test_elevenlabs_first_then_piper() -> None:
     calls: list[str] = []
 
-    def eleven(segments: list[tuple[str, str]], lang: str) -> bytes:
+    def eleven(sentences: list[str], lang: str) -> bytes:
         calls.append("eleven")
         return b"mp3"
 
-    def piper(segments: list[tuple[str, str]], lang: str) -> bytes:
+    def piper(sentences: list[str], lang: str) -> bytes:
         calls.append("piper")
         return b"wav"
 
-    segs = [("hi", "नमस्ते।")]
+    segs = ["नमस्ते।"]
     assert speak(segs, "hi", eleven, piper) == (b"mp3", "audio/mpeg")
     assert calls == ["eleven"]
 
-    def broken(segments: list[tuple[str, str]], lang: str) -> bytes:
+    def broken(sentences: list[str], lang: str) -> bytes:
         calls.append("eleven")
         raise RuntimeError("401")
 
@@ -131,11 +151,11 @@ def test_elevenlabs_first_then_piper() -> None:
 
 
 def test_no_engine_at_all_is_unavailable() -> None:
-    def gone(segments: list[tuple[str, str]], lang: str) -> bytes:
+    def gone(sentences: list[str], lang: str) -> bytes:
         raise FileNotFoundError("no voice")
 
     with pytest.raises(AudioUnavailable):
-        speak([("en", "Hello.")], "en", None, gone)
+        speak(["Hello."], "en", None, gone)
 
 
 def test_empty_key_in_the_environment_means_piper(
@@ -145,3 +165,17 @@ def test_empty_key_in_the_environment_means_piper(
     assert eleven_from_env() is None
     monkeypatch.setenv("ELEVEN_LABS_API", "sk_test_not_real")
     assert eleven_from_env() is not None  # nothing is sent until it is called
+
+
+def test_long_script_is_sent_in_parts_under_the_limit() -> None:
+    sentences = [f"वाक्य {i} में कुछ शब्द हैं।" for i in range(800)]
+    parts = chunks(sentences, 5000)
+    assert len(parts) > 1
+    assert all(len(p) <= 5000 for p in parts)
+    assert " ".join(parts) == " ".join(sentences)  # nothing lost or cut
+
+
+def test_short_script_is_one_request() -> None:
+    assert chunks(["Take 1 tablet.", "For 5 days."], 5000) == [
+        "Take 1 tablet. For 5 days."
+    ]

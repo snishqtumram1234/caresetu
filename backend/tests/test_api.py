@@ -516,13 +516,13 @@ class FakeSpeaker:
     """Records what it is asked to say; no engine runs."""
 
     def __init__(self, fail: bool = False) -> None:
-        self.calls: list[tuple[list[tuple[str, str]], str]] = []
+        self.calls: list[tuple[list[str], str]] = []
         self.fail = fail
 
-    def __call__(self, segments: list[tuple[str, str]], lang: str) -> tuple[bytes, str]:
+    def __call__(self, sentences: list[str], lang: str) -> tuple[bytes, str]:
         from caresetu.core.audio import AudioUnavailable
 
-        self.calls.append((segments, lang))
+        self.calls.append((sentences, lang))
         if self.fail:
             raise AudioUnavailable("no engine")
         return b"ID3-fake-mp3", "audio/mpeg"
@@ -576,7 +576,7 @@ def test_audio_says_the_edited_line(api: TestClient, speaker: FakeSpeaker) -> No
     )
     publish_plan(api, plan)
     api.get(f"/api/care-plans/{plan['id']}/audio", params={"lang": "en"})
-    said = " ".join(t for _, t in speaker.calls[0][0])
+    said = " ".join(speaker.calls[0][0])
     assert "Take 2 tablets." in said
 
 
@@ -593,7 +593,7 @@ def test_changed_plan_gets_new_audio(
     store.update("care_plans", {"en_output_json": en}, id=plan["id"])
     api.get(url, params={"lang": "en"})
     assert len(speaker.calls) == 2
-    assert "Take 3 tablets." in " ".join(t for _, t in speaker.calls[1][0])
+    assert "Take 3 tablets." in " ".join(speaker.calls[1][0])
     paths = [p for b, p in store.files if b == "audio"]
     assert len(set(paths)) == 2
 
