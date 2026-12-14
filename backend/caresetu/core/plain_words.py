@@ -1,7 +1,7 @@
 """Plain words for medical terms in free-text advice and warning signs.
 
-Drafted by Claude on 2026-12-14. NOT YET CHECKED by a team member: every entry
-needs the team's check before the demo.
+Drafted by Claude on 2026-12-14; Hindi checked by the team on 2026-12-14
+(all entries below). A new entry needs the team's check again.
 
 Used twice: the simplify prompt gives the LLM these words for terms in its
 items, and the checker allows them as new English words only when the source

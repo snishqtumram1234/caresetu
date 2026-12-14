@@ -69,7 +69,7 @@ LABELS = {
         "how_long": "कितने दिन",
         "legend_on": "इस समय दवाई लें",
         "legend_off": "खाली = इस समय नहीं",
-        # Added 2026-12-14. NOT YET CHECKED by a team member.
+        # Added 2026-12-14, checked by the team on 2026-12-14.
         "not_written": "* = कितनी गोली या कैप्सूल, यह नहीं लिखा: डॉक्टर से पूछें",
         "stop": "ये दवाइयाँ बंद करें",
         "diet": "खाना और रोज़ का काम",
