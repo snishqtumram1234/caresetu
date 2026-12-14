@@ -63,4 +63,12 @@ test("upload, review, edit and publish a discharge summary", async ({ page, requ
     page.getByRole("link", { name: "Download PDF" }).click(),
   ]);
   expect(table.suggestedFilename()).toMatch(/^caresetu-.+-timetable-hi\.pdf$/);
+
+  // The published plan read aloud in Hindi (Piper here: no ElevenLabs credits).
+  const src = await page.getByLabel("Listen").getAttribute("src");
+  expect(src).toMatch(/\/audio\?lang=hi$/);
+  const audio = await page.request.get(src!, { timeout: 120_000 });
+  expect(audio.status()).toBe(200);
+  expect(audio.headers()["content-type"]).toBe("audio/wav");
+  expect((await audio.body()).length).toBeGreaterThan(100_000);
 });

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-import { getPlan, sheetUrl, type Lang, type Plan, type SheetKind } from "./api";
+import { audioUrl, getPlan, sheetUrl, type Lang, type Plan, type SheetKind } from "./api";
 import styles from "./review.module.css";
 
 // Page 2: the A4 fridge sheet or the 7-day timetable, in English or Hindi,
@@ -64,6 +64,14 @@ export default function Sheet({ planId }: { planId: string }) {
         <p className={styles.error}>
           Draft: not published yet. A doctor must check it before it is given to the patient.
         </p>
+      )}
+      {plan.status === "published" ? (
+        <p>
+          {/* Read aloud only once a doctor has approved the plan. */}
+          <audio aria-label="Listen" controls preload="none" src={audioUrl(plan.id, lang)} />
+        </p>
+      ) : (
+        <p>Audio is made only after a doctor publishes the plan.</p>
       )}
       <iframe title="Sheet preview" src={url} className={styles.preview} />
       <p>

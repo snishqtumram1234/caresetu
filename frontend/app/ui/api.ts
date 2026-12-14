@@ -127,3 +127,8 @@ export function getScores(): Promise<Scores> {
 export function mutate(name: string): Promise<MutationResult> {
   return call(`/api/demo/mutate/${name}`, { method: "POST" });
 }
+
+// The plan read aloud: only for a published plan (the API answers 409 otherwise).
+export function audioUrl(planId: string, lang: Lang): string {
+  return `${API}/api/care-plans/${planId}/audio?lang=${lang}`;
+}
