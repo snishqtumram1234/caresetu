@@ -294,6 +294,9 @@ medicine section not understood (each flagged on its line).
 advice / follow-up / other) as a second opinion for lines the rules could not
 place; it never writes text, a disagreement is flagged.
 **Build only if** the Chunk 20 re-run after 21–23 still shows unplaced lines.
+**Skipped (2026-12-14):** the re-run after Chunk 23 (`docs/scores.md`) shows no
+unread medicine line except prose, which is out of scope. Every such line is
+already named for the doctor.
 
 ---
 
