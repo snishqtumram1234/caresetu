@@ -1,0 +1,275 @@
+{
+  "doc_id": "CS-0144",
+  "file": "CS-0144_post_op.txt",
+  "domain": "post_op",
+  "format": "txt",
+  "layout": "narrative",
+  "patient": {
+    "name": "Prakash Pillai",
+    "age": 54,
+    "sex": "M",
+    "uhid": "REG325663",
+    "hospital": "Medilink Hospital, Ahmedabad",
+    "doctor": "Dr. Vivek Arora (MS, MCh Surgical Gastro)",
+    "adm": "January 09, 2026",
+    "dis": "January 18, 2026",
+    "dx": "ORIF of left distal radius fracture"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Zerodol-SP",
+      "ingredients": [
+        {
+          "generic": "Aceclofenac",
+          "strength": "100 mg"
+        },
+        {
+          "generic": "Paracetamol",
+          "strength": "325 mg"
+        },
+        {
+          "generic": "Serratiopeptidase",
+          "strength": "15 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": [
+        "morning",
+        "night"
+      ],
+      "timing": "PC",
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Take Tab. Zerodol-SP 1 tab 1-0-1 after food x 5 days."
+    },
+    {
+      "drug_name_source": "Dolo 650",
+      "ingredients": [
+        {
+          "generic": "Paracetamol",
+          "strength": "650 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "SOS",
+      "frequency_expanded": "if needed",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "PRN_SOS",
+      "taper_phases": null,
+      "conditional_note": "for pain or fever; minimum 6 hours gap; max 3 tablets in 24 hours",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "To take Tab. Dolo 650 1 tab SOS (for pain or fever; minimum 6 hours gap; max 3 tablets in 24 hours)."
+    },
+    {
+      "drug_name_source": "Taxim-O 200",
+      "ingredients": [
+        {
+          "generic": "Cefixime",
+          "strength": "200 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": [
+        "morning",
+        "night"
+      ],
+      "timing": "PC",
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Advised Tab. Taxim-O 200 1 tab 1-0-1 after food x 5 days."
+    },
+    {
+      "drug_name_source": "Pan 40",
+      "ingredients": [
+        {
+          "generic": "Pantoprazole",
+          "strength": "40 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": [
+        "morning"
+      ],
+      "timing": "EMPTY_STOMACH",
+      "duration": {
+        "value": 10,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Take Tab. Pan 40 1 tab 1-0-0 on empty stomach x 10 days."
+    },
+    {
+      "drug_name_source": "T-Bact",
+      "ingredients": [
+        {
+          "generic": "Mupirocin",
+          "strength": "2% w/w"
+        }
+      ],
+      "dose_form": "Ointment",
+      "route": "Topical",
+      "dose_quantity": null,
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": [
+        "morning",
+        "night"
+      ],
+      "timing": null,
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": "apply on the wound edges",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "To take Oint. T-Bact 1-0-1 x 5 days (apply on the wound edges)."
+    },
+    {
+      "drug_name_source": "Xarelto 10",
+      "ingredients": [
+        {
+          "generic": "Rivaroxaban",
+          "strength": "10 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": [
+        "morning"
+      ],
+      "timing": null,
+      "duration": {
+        "value": 35,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Xarelto 10 1 tab 1-0-0 x 35 days."
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Ondansetron 4 mg IV SOS",
+    "Inj. Cefuroxime 1.5 g IV BD",
+    "Inj. Paracetamol 1 g IV Q8H"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "severe abdominal pain or vomiting",
+      "action": "Return to hospital immediately",
+      "source_line": "* Severe abdominal pain or vomiting - return to hospital immediately"
+    },
+    {
+      "trigger_condition": "pain or swelling in the calf",
+      "action": "Return to hospital immediately",
+      "source_line": "* Pain or swelling in the calf - return to hospital immediately"
+    },
+    {
+      "trigger_condition": "redness, swelling or discharge from the wound",
+      "action": "Return to hospital immediately",
+      "source_line": "* Redness, swelling or discharge from the wound - return to hospital immediately"
+    },
+    {
+      "trigger_condition": "fever above 100.4 F",
+      "action": "Return to hospital immediately",
+      "source_line": "* Fever above 100.4 F - return to hospital immediately"
+    },
+    {
+      "trigger_condition": "bleeding that soaks the dressing",
+      "action": "Return to hospital immediately",
+      "source_line": "* Bleeding that soaks the dressing - return to hospital immediately"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "Do not take bath until stitches are removed",
+      "numeric_limit": null,
+      "source_line": "- Do not take bath until stitches are removed"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "No heavy lifting (more than 5 kg) for 6 weeks",
+      "numeric_limit": "5 kg / 6 weeks",
+      "source_line": "- No heavy lifting (more than 5 kg) for 6 weeks"
+    },
+    {
+      "category": "DIET",
+      "polarity": "DO",
+      "instruction": "Soft diet for 3 days, then normal diet",
+      "numeric_limit": "3 days",
+      "source_line": "- Soft diet for 3 days, then normal diet"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Walk inside the house every 2 hours",
+      "numeric_limit": null,
+      "source_line": "- Walk inside the house every 2 hours"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "after 10 days",
+      "calendar_date": null,
+      "department_or_test": "Surgery OPD with wound check",
+      "source_line": "Revisit after 10 days - Surgery OPD with wound check."
+    }
+  ],
+  "notation": {
+    "freq_notation": "dash",
+    "caps": false,
+    "show_generic": false
+  }
+}

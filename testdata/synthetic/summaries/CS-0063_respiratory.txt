@@ -1,0 +1,43 @@
+Sevashram General Hospital, Patna
+DISCHARGE SUMMARY
+
+[Patient Information]
+Name: Rani Naidu
+Age/Sex: 67/F
+UHID: MRD451475
+Ward: Chest Ward
+Date of admission: 20.10.26
+Date of discharge: 22.10.26
+Consultant: Dr. Faisal Ahmed (MD Pulmonary Medicine)
+
+[Final Diagnosis]
+Acute exacerbation of bronchial asthma with LRTI
+
+[Course in hospital]
+Patient came with breathlessness and cough with expectoration for 10 days. SpO2 at admission
+was 82% on room air. Treated with O2 via nasal prongs at 2 L/min, Inj. Piperacillin-
+Tazobactam 4.5 g IV Q8H. Symptoms improved and patient was weaned off oxygen.
+
+[Discharge Rx]
+Rx 1: Tab. Pan 40 1 tab OD on empty stomach for 2 weeks
+Rx 2: Tab. Wysolone 10 mg - 20 mg OD x 7 days, then 10 mg OD x 3 days, then 5 mg OD x 3 days, then stop
+Rx 3: Inh. Foracort 200 2 puffs BD till further advice
+Rx 4: Neb. Duolin Respules 1 respule TDS x 5D (via nebuliser)
+Rx 5: Tab. Azee 500 1 tab OD x 5D
+Rx 6: Inh. Asthalin 2 puffs SOS (for breathlessness; max 8 puffs in a day)
+
+[When to come back urgently]
+Contact the hospital immediately if you have: fever above 101 F for more than 2 days; drowsiness or confusion; coughing out blood.
+
+[Diet / Activity]
+Activity: Stop smoking completely
+Activity: Avoid smoke, dust and cold air
+Diet: Drink warm fluids
+Activity: Do breathing exercises 3 times a day
+
+[Follow-up appointment]
+Review in Pulmonology OPD after 30 days.
+Follow up on 29.10.26 in Chest medicine OPD with Chest X-ray.
+
+(Sd/-) Treating doctor
+Dr. Faisal Ahmed (MD Pulmonary Medicine)

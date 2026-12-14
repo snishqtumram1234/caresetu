@@ -1,0 +1,237 @@
+{
+  "doc_id": "CS-0185",
+  "file": "CS-0185_maternity.pdf",
+  "domain": "maternity",
+  "format": "pdf",
+  "layout": "pdf_table",
+  "patient": {
+    "name": "Lakshmi Naidu",
+    "age": 34,
+    "sex": "F",
+    "uhid": "IP558700",
+    "hospital": "Sunrise Institute of Medical Sciences, Kochi",
+    "doctor": "Dr. Harpreet Kaur (DNB OBG)",
+    "adm": "October 24, 2026",
+    "dis": "October 30, 2026",
+    "dx": "LSCS (lower segment caesarean section) - term, live female baby"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Folvite 5",
+      "ingredients": [
+        {
+          "generic": "Folic acid",
+          "strength": "5 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": null,
+      "slot_doses": null,
+      "frequency_code": null,
+      "frequency_expanded": null,
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "STOP",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Folvite 5 | - | - | - | - | STOPPED"
+    },
+    {
+      "drug_name_source": "Orofer XT",
+      "ingredients": [
+        {
+          "generic": "Ferrous ascorbate",
+          "strength": "100 mg"
+        },
+        {
+          "generic": "Folic acid",
+          "strength": "1.5 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 3,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Orofer XT | 1 tab | OD | after food | for 3 months | -"
+    },
+    {
+      "drug_name_source": "Meftal Spas",
+      "ingredients": [
+        {
+          "generic": "Mefenamic acid",
+          "strength": "250 mg"
+        },
+        {
+          "generic": "Dicyclomine",
+          "strength": "10 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "SOS",
+      "frequency_expanded": "if needed",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "PRN_SOS",
+      "taper_phases": null,
+      "conditional_note": "for abdominal pain; max 3 tablets in a day",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Meftal Spas | 1 tab | SOS | - | - | for abdominal pain; max 3 tablets in a day"
+    },
+    {
+      "drug_name_source": "D-Vion Drops",
+      "ingredients": [
+        {
+          "generic": "Cholecalciferol",
+          "strength": "400 IU/ml"
+        }
+      ],
+      "dose_form": "Drops",
+      "route": "Oral",
+      "dose_quantity": "1 ml",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 6,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "NEWBORN",
+      "source_line": "D-Vion Drops | 1 ml | OD | - | for 6 months | FOR BABY"
+    },
+    {
+      "drug_name_source": "Shelcal 500",
+      "ingredients": [
+        {
+          "generic": "Calcium carbonate",
+          "strength": "1250 mg"
+        },
+        {
+          "generic": "Vitamin D3",
+          "strength": "250 IU"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 3,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Shelcal 500 | 1 tab | OD | after food | for 3 months | -"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Cefazolin 2 g IV stat",
+    "Inj. Iron sucrose 200 mg IV",
+    "Inj. Diclofenac 75 mg IM SOS"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "fever or foul-smelling discharge",
+      "action": "Report to the emergency department at once",
+      "source_line": "fever or foul-smelling discharge"
+    },
+    {
+      "trigger_condition": "pain, redness or pus from the stitches",
+      "action": "Report to the emergency department at once",
+      "source_line": "pain, redness or pus from the stitches"
+    },
+    {
+      "trigger_condition": "heavy vaginal bleeding (soaking more than 1 pad per hour)",
+      "action": "Report to the emergency department at once",
+      "source_line": "heavy vaginal bleeding (soaking more than 1 pad per hour)"
+    },
+    {
+      "trigger_condition": "severe headache, blurred vision or fits",
+      "action": "Report to the emergency department at once",
+      "source_line": "severe headache, blurred vision or fits"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "DIET",
+      "polarity": "DO",
+      "instruction": "Exclusive breastfeeding for 6 months",
+      "numeric_limit": "6 months",
+      "source_line": "Exclusive breastfeeding for 6 months"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "Avoid lifting heavy weights for 6 weeks",
+      "numeric_limit": "6 weeks",
+      "source_line": "Avoid lifting heavy weights for 6 weeks"
+    },
+    {
+      "category": "DIET",
+      "polarity": "DO",
+      "instruction": "High protein diet with green leafy vegetables",
+      "numeric_limit": null,
+      "source_line": "High protein diet with green leafy vegetables"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Sitz bath twice daily",
+      "numeric_limit": "2 times/day",
+      "source_line": "Sitz bath twice daily"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "after 7 days",
+      "calendar_date": null,
+      "department_or_test": "Obstetrics OPD with Hb, BP check",
+      "source_line": "Obstetrics OPD with Hb, BP check after 7 days"
+    },
+    {
+      "when_text": "after 10 days",
+      "calendar_date": null,
+      "department_or_test": "Paediatrics OPD with baby vaccination (BCG, OPV, Hep B)",
+      "source_line": "Paediatrics OPD with baby vaccination (BCG, OPV, Hep B) after 10 days"
+    }
+  ],
+  "notation": {
+    "freq_notation": "code",
+    "caps": false,
+    "show_generic": false
+  }
+}

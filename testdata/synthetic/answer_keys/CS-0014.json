@@ -1,0 +1,226 @@
+{
+  "doc_id": "CS-0014",
+  "file": "CS-0014_post_op.txt",
+  "domain": "post_op",
+  "format": "txt",
+  "layout": "narrative",
+  "patient": {
+    "name": "Gurpreet Mukherjee",
+    "age": 77,
+    "sex": "M",
+    "uhid": "MRD533914",
+    "hospital": "Prakash Nursing Home, Kanpur",
+    "doctor": "Dr. P. K. Bose (MS Ortho)",
+    "adm": "March 17, 2026",
+    "dis": "March 19, 2026",
+    "dx": "Lap. inguinal hernia repair (TEP) - left side"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Ultracet",
+      "ingredients": [
+        {
+          "generic": "Tramadol",
+          "strength": "37.5 mg"
+        },
+        {
+          "generic": "Paracetamol",
+          "strength": "325 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Take Tab. Ultracet (Tramadol + Paracetamol) 1 tablet BD PC x 5 days."
+    },
+    {
+      "drug_name_source": "Duphalac",
+      "ingredients": [
+        {
+          "generic": "Lactulose",
+          "strength": "10 g/15 ml"
+        }
+      ],
+      "dose_form": "Syrup",
+      "route": "Oral",
+      "dose_quantity": "15 ml",
+      "slot_doses": null,
+      "frequency_code": "HS",
+      "frequency_expanded": "at bedtime",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": "for constipation",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Advised Syp. Duphalac (Lactulose) 15 ml HS x 5 days (for constipation)."
+    },
+    {
+      "drug_name_source": "Dolo 650",
+      "ingredients": [
+        {
+          "generic": "Paracetamol",
+          "strength": "650 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "SOS",
+      "frequency_expanded": "if needed",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "PRN_SOS",
+      "taper_phases": null,
+      "conditional_note": "for pain or fever; minimum 6 hours gap; max 3 tablets in 24 hours",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Advised Tab. Dolo 650 (Paracetamol) 1 tablet SOS (for pain or fever; minimum 6 hours gap; max 3 tablets in 24 hours)."
+    },
+    {
+      "drug_name_source": "Pan 40",
+      "ingredients": [
+        {
+          "generic": "Pantoprazole",
+          "strength": "40 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "EMPTY_STOMACH",
+      "duration": {
+        "value": 7,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Advised Tab. Pan 40 (Pantoprazole) 1 tablet OD on empty stomach x 7 days."
+    },
+    {
+      "drug_name_source": "Augmentin 625",
+      "ingredients": [
+        {
+          "generic": "Amoxicillin",
+          "strength": "500 mg"
+        },
+        {
+          "generic": "Clavulanic acid",
+          "strength": "125 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 7,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Advised Tab. Augmentin 625 (Amoxicillin + Clavulanic acid) 1 tablet BD PC x 7 days."
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Metronidazole 500 mg IV TDS",
+    "Inj. Ondansetron 4 mg IV SOS"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "pain or swelling in the calf",
+      "action": "Report to the emergency department at once",
+      "source_line": "* Pain or swelling in the calf - report to the emergency department at once"
+    },
+    {
+      "trigger_condition": "fever above 100.4 F",
+      "action": "Report to the emergency department at once",
+      "source_line": "* Fever above 100.4 F - report to the emergency department at once"
+    },
+    {
+      "trigger_condition": "bleeding that soaks the dressing",
+      "action": "Report to the emergency department at once",
+      "source_line": "* Bleeding that soaks the dressing - report to the emergency department at once"
+    },
+    {
+      "trigger_condition": "redness, swelling or discharge from the wound",
+      "action": "Report to the emergency department at once",
+      "source_line": "* Redness, swelling or discharge from the wound - report to the emergency department at once"
+    },
+    {
+      "trigger_condition": "severe abdominal pain or vomiting",
+      "action": "Report to the emergency department at once",
+      "source_line": "* Severe abdominal pain or vomiting - report to the emergency department at once"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Keep the wound clean and dry",
+      "numeric_limit": null,
+      "source_line": "- Keep the wound clean and dry"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "Do not take bath until stitches are removed",
+      "numeric_limit": null,
+      "source_line": "- Do not take bath until stitches are removed"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "after 15 days",
+      "calendar_date": null,
+      "department_or_test": "Orthopaedics OPD with X-ray",
+      "source_line": "Review in Orthopaedics OPD with X-ray after 15 days."
+    },
+    {
+      "when_text": "after 30 days",
+      "calendar_date": null,
+      "department_or_test": "Surgery OPD with wound check",
+      "source_line": "Visit Surgery OPD with wound check after 30 days."
+    }
+  ],
+  "notation": {
+    "freq_notation": "code",
+    "caps": false,
+    "show_generic": true
+  }
+}

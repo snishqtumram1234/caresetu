@@ -1,0 +1,42 @@
+Medilink Hospital, Ahmedabad
+DISCHARGE SUMMARY
+
+[Patient Information]
+Name: Kavita Deshmukh
+Age/Sex: 53/F
+UHID: MRD207798
+Ward: MICU
+Date of admission: 29-Jan-2026
+Date of discharge: 31-Jan-2026
+Consultant: Dr. A. K. Saxena (MD Medicine)
+
+[Final Diagnosis]
+Type 2 diabetes mellitus with uncontrolled hyperglycaemia
+
+[Treatment given]
+Patient was admitted with high blood sugars (RBS 403 mg/dl) and polyuria. Managed with IV
+fluids NS 100 ml/hr, Inj. Human Actrapid infusion as per sliding scale, Inj. Ceftriaxone 1 g
+IV BD. Sugars gradually came under control and oral agents were optimised.
+
+[Medications on discharge]
+Rx 1: Tab. Glycomet-GP 1 (Metformin + Glimepiride) 1 tab 1-0-0 AC for 1 month
+Rx 2: Inj. Human Actrapid (Regular insulin) 8 U 1-1-1 AC continue
+Rx 3: Tab. Jardiance 10 (Empagliflozin) 1 tab 1-0-0 for 3 months
+
+[Danger signs - report to emergency]
+* Drowsiness or unconsciousness - come to casualty immediately
+* Fever, redness or pus from the foot wound - come to casualty immediately
+* Vomiting, abdominal pain or fast breathing - come to casualty immediately
+* Blood sugar below 70 mg/dl or sweating, shaking, confusion - come to casualty immediately
+
+[General advice]
+Activity: Walk for 30 minutes daily
+Diet: Limit rice to 1 small bowl per meal
+Diet: Avoid sugar, sweets, jaggery and fruit juices
+
+[Revisit]
+Visit Endocrinology OPD with FBS, PPBS on 05-Feb-2026.
+Visit Podiatry / dressing clinic on 07-Feb-2026.
+
+(Sd/-) Treating doctor
+Dr. A. K. Saxena (MD Medicine)

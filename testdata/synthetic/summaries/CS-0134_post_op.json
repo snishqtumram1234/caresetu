@@ -1,0 +1,41 @@
+{
+    "document_type": "IPD_DISCHARGE",
+    "facility": "Shree Narayan Multispeciality Hospital, Indore",
+    "patientDetails": {
+        "name": "Ravi Gill",
+        "age": 42,
+        "sex": "M",
+        "uhid": "IP806642",
+        "ward": "Ortho Ward 2",
+        "admitted_on": "19.10.26",
+        "discharged_on": "23.10.26",
+        "consultant": "Dr. Vivek Arora (MS, MCh Surgical Gastro)"
+    },
+    "finalDiagnosis": "Right total knee replacement",
+    "clinicalSummary": "Patient underwent the procedure under regional anaesthesia. Post-operative period was uneventful. Received Inj. Paracetamol 1 g IV Q8H, Inj. Tramadol 50 mg IV TDS. Drain was removed on POD 3 and patient was mobilised.",
+    "rxOnDischarge": [
+        "Tab. Wysolone 10mg - 30 mg OD x 3 days, then 20 mg OD x 7 days, then 10 mg OD x 3 days after food, then stop",
+        "Tab. Dolo 650 1 tab SOS (for pain or fever; minimum 6 hours gap; max 3 tablets in 24 hours)",
+        "Tab. Xarelto 10 1 tab OD for 14 days",
+        "Tab. Pan 40 1 tab OD on empty stomach for 7 days",
+        "Tab. Ultracet 1 tab BD after food for 5 days",
+        "Tab. Augmentin 625 1 tab BD after food for 7 days"
+    ],
+    "redFlags": {
+        "action": "Report to the emergency department at once",
+        "signs": [
+            "severe abdominal pain or vomiting",
+            "pain or swelling in the calf",
+            "redness, swelling or discharge from the wound"
+        ]
+    },
+    "advice": [
+        "Soft diet for 3 days, then normal diet",
+        "Avoid fatty foods for 4 weeks",
+        "Do not take bath until stitches are removed",
+        "Keep the wound clean and dry"
+    ],
+    "nextVisit": [
+        "Surgery OPD with wound check after 15 days"
+    ]
+}

@@ -1,0 +1,40 @@
+Lotus Superspeciality Hospital, Jaipur
+DISCHARGE SUMMARY
+
+[IDENTIFICATION]
+Name: Kavita Gupta
+Age/Sex: 39/F
+UHID: IP139193
+Ward: Private Room 336
+Date of admission: 13 Oct 2026
+Date of discharge: 19 Oct 2026
+Consultant: Dr. Meera Kapoor (MD, DM Endocrinology)
+
+[Provisional / Final Diagnosis]
+T2DM with hypoglycaemic episode
+
+[Summary of stay]
+Patient was admitted with high blood sugars (RBS 409 mg/dl) and polyuria. Managed with Inj.
+Human Actrapid infusion as per sliding scale, Inj. Pantoprazole 40 mg IV OD. Sugars
+gradually came under control and oral agents were optimised.
+
+[Rx at discharge]
+Rx 1: Tab. Jardiance 10 (Empagliflozin) 1 tab OD for 3 months
+Rx 2: Tab. Glycomet-GP 1 (Metformin + Glimepiride) 1 tab OD ½ hr before food
+Rx 3: Inj. Lantus (Insulin glargine) 10 U HS till further advice
+
+[Danger signs - report to emergency]
+* Fever, redness or pus from the foot wound - come to casualty immediately
+* Vomiting, abdominal pain or fast breathing - come to casualty immediately
+* Blood sugar below 70 mg/dl or sweating, shaking, confusion - come to casualty immediately
+* Drowsiness or unconsciousness - come to casualty immediately
+
+[Do's and Don'ts]
+Diet: Eat small meals at regular times
+Activity: Walk for 30 minutes daily
+
+[FOLLOW UP]
+Revisit after 10 days - Podiatry / dressing clinic.
+
+Doctor's signature & seal
+Dr. Meera Kapoor (MD, DM Endocrinology)

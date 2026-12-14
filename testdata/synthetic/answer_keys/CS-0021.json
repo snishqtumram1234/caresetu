@@ -1,0 +1,216 @@
+{
+  "doc_id": "CS-0021",
+  "file": "CS-0021_diabetes.txt",
+  "domain": "diabetes",
+  "format": "txt",
+  "layout": "plain",
+  "patient": {
+    "name": "Yogesh Khan",
+    "age": 65,
+    "sex": "M",
+    "uhid": "REG622987",
+    "hospital": "Lotus Superspeciality Hospital, Jaipur",
+    "doctor": "Dr. Kavya Shetty (DM Endocrinology)",
+    "adm": "25-Oct-2026",
+    "dis": "29-Oct-2026",
+    "dx": "T2DM with hypoglycaemic episode"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Jardiance 10",
+      "ingredients": [
+        {
+          "generic": "Empagliflozin",
+          "strength": "10 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 3,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Jardiance 10 (Empagliflozin) 1 tablet OD x 3 months"
+    },
+    {
+      "drug_name_source": "Human Mixtard 30/70",
+      "ingredients": [
+        {
+          "generic": "Biphasic isophane insulin",
+          "strength": "40 IU/ml"
+        }
+      ],
+      "dose_form": "Injection",
+      "route": "Subcutaneous",
+      "dose_quantity": null,
+      "slot_doses": {
+        "morning": "16 units",
+        "night": "8 units"
+      },
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": [
+        "morning",
+        "night"
+      ],
+      "timing": "AC",
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Inj. Human Mixtard 30/70 (Biphasic isophane insulin) 16 units before breakfast and 8 units before dinner BID before meals to continue"
+    },
+    {
+      "drug_name_source": "Janumet 50/500",
+      "ingredients": [
+        {
+          "generic": "Sitagliptin",
+          "strength": "50 mg"
+        },
+        {
+          "generic": "Metformin",
+          "strength": "500 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Janumet 50/500 (Sitagliptin + Metformin) 1 tablet BID after meals to continue"
+    },
+    {
+      "drug_name_source": "Galvus 50",
+      "ingredients": [
+        {
+          "generic": "Vildagliptin",
+          "strength": "50 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": null,
+      "slot_doses": null,
+      "frequency_code": null,
+      "frequency_expanded": null,
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "HOLD",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": "until next review",
+      "patient_subject": "PATIENT",
+      "source_line": "Hold Tab. Galvus 50 (Vildagliptin) until next review"
+    },
+    {
+      "drug_name_source": "Amaryl 2",
+      "ingredients": [
+        {
+          "generic": "Glimepiride",
+          "strength": "2 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": null,
+      "slot_doses": null,
+      "frequency_code": null,
+      "frequency_expanded": null,
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "STOP",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "STOP Tab. Amaryl 2 (Glimepiride)"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "IV fluids NS 100 ml/hr",
+    "Inj. Ceftriaxone 1 g IV BD",
+    "Inj. Human Actrapid infusion as per sliding scale"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "blood sugar above 300 mg/dl on two readings",
+      "action": "Report to the emergency department at once",
+      "source_line": "* Blood sugar above 300 mg/dl on two readings - report to the emergency department at once"
+    },
+    {
+      "trigger_condition": "drowsiness or unconsciousness",
+      "action": "Report to the emergency department at once",
+      "source_line": "* Drowsiness or unconsciousness - report to the emergency department at once"
+    },
+    {
+      "trigger_condition": "blood sugar below 70 mg/dl or sweating, shaking, confusion",
+      "action": "Report to the emergency department at once",
+      "source_line": "* Blood sugar below 70 mg/dl or sweating, shaking, confusion - report to the emergency department at once"
+    },
+    {
+      "trigger_condition": "vomiting, abdominal pain or fast breathing",
+      "action": "Report to the emergency department at once",
+      "source_line": "* Vomiting, abdominal pain or fast breathing - report to the emergency department at once"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Check feet daily for cuts or wounds",
+      "numeric_limit": null,
+      "source_line": "- Check feet daily for cuts or wounds"
+    },
+    {
+      "category": "DIET",
+      "polarity": "LIMIT",
+      "instruction": "Limit rice to 1 small bowl per meal",
+      "numeric_limit": "1 bowl/meal",
+      "source_line": "- Limit rice to 1 small bowl per meal"
+    },
+    {
+      "category": "DIET",
+      "polarity": "AVOID",
+      "instruction": "Avoid sugar, sweets, jaggery and fruit juices",
+      "numeric_limit": null,
+      "source_line": "- Avoid sugar, sweets, jaggery and fruit juices"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "on 08-Nov-2026",
+      "calendar_date": "2026-11-08",
+      "department_or_test": "Diabetology clinic with HbA1c",
+      "source_line": "Revisit on 08-Nov-2026 - Diabetology clinic with HbA1c."
+    }
+  ],
+  "notation": {
+    "freq_notation": "altcode",
+    "caps": false,
+    "show_generic": true
+  }
+}

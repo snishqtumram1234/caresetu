@@ -1,0 +1,35 @@
+Sevashram General Hospital, Patna
+DISCHARGE SUMMARY
+
+Demographics:
+Name: Suresh Pandey
+Age/Sex: 35/M
+UHID: MRD732929
+Ward: General Ward 5
+Date of admission: 17 Apr 2026
+Date of discharge: 21 Apr 2026
+Consultant: Dr. Sunil Chandra (MD Medicine)
+
+Diagnosis at discharge:
+Type 2 diabetes mellitus with diabetic foot ulcer (left great toe)
+
+Treatment given:
+Patient was admitted with a non-healing ulcer over the left great toe and high sugars (RBS
+540 mg/dl). Wound debridement was done. Received IV fluids NS 100 ml/hr, Inj. Human Actrapid
+infusion as per sliding scale, Inj. Ceftriaxone 1 g IV BD. Wound is healthy at discharge.
+
+Discharge Rx:
+To take Tab. Jardiance 10 1 tab OD x 3 months. Advised Inj. Human Mixtard 30/70 16 units before breakfast and 10 units before dinner BD before food long term. Take Tab. Janumet 50/500 1 tab BD after food long term.
+
+RED FLAGS:
+Contact the hospital immediately if you have: fever, redness or pus from the foot wound; blood sugar below 70 mg/dl or sweating, shaking, confusion; blood sugar above 300 mg/dl on two readings.
+
+General advice:
+- Check feet daily for cuts or wounds
+- Walk for 30 minutes daily
+
+FOLLOW UP:
+Follow up after 30 days in Endocrinology OPD with FBS, PPBS.
+
+Discharged in stable condition.
+Dr. Sunil Chandra (MD Medicine)

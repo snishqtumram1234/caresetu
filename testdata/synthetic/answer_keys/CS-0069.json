@@ -1,0 +1,260 @@
+{
+  "doc_id": "CS-0069",
+  "file": "CS-0069_post_op.json",
+  "domain": "post_op",
+  "format": "json",
+  "layout": "json",
+  "patient": {
+    "name": "Vikram Verma",
+    "age": 37,
+    "sex": "M",
+    "uhid": "REG701846",
+    "hospital": "Vatsalya Hospital, Raipur",
+    "doctor": "Dr. Vivek Arora (MS, MCh Surgical Gastro)",
+    "adm": "07-Sep-2026",
+    "dis": "15-Sep-2026",
+    "dx": "Lap. inguinal hernia repair (TEP) - left side"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Zerodol-SP",
+      "ingredients": [
+        {
+          "generic": "Aceclofenac",
+          "strength": "100 mg"
+        },
+        {
+          "generic": "Paracetamol",
+          "strength": "325 mg"
+        },
+        {
+          "generic": "Serratiopeptidase",
+          "strength": "15 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 7,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Zerodol-SP 1 tablet BD PC x 7D"
+    },
+    {
+      "drug_name_source": "Pan 40",
+      "ingredients": [
+        {
+          "generic": "Pantoprazole",
+          "strength": "40 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "EMPTY_STOMACH",
+      "duration": {
+        "value": 10,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Pan 40 1 tablet OD on empty stomach x 10D"
+    },
+    {
+      "drug_name_source": "Augmentin 625",
+      "ingredients": [
+        {
+          "generic": "Amoxicillin",
+          "strength": "500 mg"
+        },
+        {
+          "generic": "Clavulanic acid",
+          "strength": "125 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 7,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Augmentin 625 1 tablet BD PC x 7D"
+    },
+    {
+      "drug_name_source": "Dolo 650",
+      "ingredients": [
+        {
+          "generic": "Paracetamol",
+          "strength": "650 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "SOS",
+      "frequency_expanded": "if needed",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "PRN_SOS",
+      "taper_phases": null,
+      "conditional_note": "for pain or fever; minimum 6 hours gap; max 3 tablets in 24 hours",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Dolo 650 1 tablet SOS (for pain or fever; minimum 6 hours gap; max 3 tablets in 24 hours)"
+    },
+    {
+      "drug_name_source": "Shelcal 500",
+      "ingredients": [
+        {
+          "generic": "Calcium carbonate",
+          "strength": "1250 mg"
+        },
+        {
+          "generic": "Vitamin D3",
+          "strength": "250 IU"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 3,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Shelcal 500 1 tablet OD PC for 3 months"
+    },
+    {
+      "drug_name_source": "Duphalac",
+      "ingredients": [
+        {
+          "generic": "Lactulose",
+          "strength": "10 g/15 ml"
+        }
+      ],
+      "dose_form": "Syrup",
+      "route": "Oral",
+      "dose_quantity": "15 ml",
+      "slot_doses": null,
+      "frequency_code": "HS",
+      "frequency_expanded": "at bedtime",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": "for constipation",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Syp. Duphalac 15 ml HS x 5D (for constipation)"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Ondansetron 4 mg IV SOS",
+    "Inj. Cefuroxime 1.5 g IV BD",
+    "Inj. Metronidazole 500 mg IV TDS"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "pain or swelling in the calf",
+      "action": "Contact the hospital immediately",
+      "source_line": "pain or swelling in the calf"
+    },
+    {
+      "trigger_condition": "fever above 100.4 F",
+      "action": "Contact the hospital immediately",
+      "source_line": "fever above 100.4 F"
+    },
+    {
+      "trigger_condition": "severe abdominal pain or vomiting",
+      "action": "Contact the hospital immediately",
+      "source_line": "severe abdominal pain or vomiting"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Walk inside the house every 2 hours",
+      "numeric_limit": null,
+      "source_line": "Walk inside the house every 2 hours"
+    },
+    {
+      "category": "DIET",
+      "polarity": "AVOID",
+      "instruction": "Avoid fatty foods for 4 weeks",
+      "numeric_limit": "4 weeks",
+      "source_line": "Avoid fatty foods for 4 weeks"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "Do not take bath until stitches are removed",
+      "numeric_limit": null,
+      "source_line": "Do not take bath until stitches are removed"
+    },
+    {
+      "category": "DIET",
+      "polarity": "DO",
+      "instruction": "Soft diet for 3 days, then normal diet",
+      "numeric_limit": "3 days",
+      "source_line": "Soft diet for 3 days, then normal diet"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "on 20-Sep-2026",
+      "calendar_date": "2026-09-20",
+      "department_or_test": "Orthopaedics OPD with X-ray",
+      "source_line": "Orthopaedics OPD with X-ray on 20-Sep-2026"
+    }
+  ],
+  "notation": {
+    "freq_notation": "code",
+    "caps": false,
+    "show_generic": false
+  }
+}

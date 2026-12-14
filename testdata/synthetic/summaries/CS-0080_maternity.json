@@ -1,0 +1,42 @@
+{
+    "document_type": "DischargeSummary",
+    "facility": "Sunrise Institute of Medical Sciences, Kochi",
+    "patientDetails": {
+        "name": "Simran Sharma",
+        "age": 36,
+        "sex": "F",
+        "uhid": "MRD407823",
+        "ward": "Private Room 355",
+        "admitted_on": "2026-02-23",
+        "discharged_on": "2026-03-03",
+        "consultant": "Dr. Harpreet Kaur (DNB OBG)"
+    },
+    "finalDiagnosis": "Normal vaginal delivery - live female baby, GDM on diet",
+    "clinicalSummary": "Patient was admitted in labour at 38+4 weeks of gestation. Received Inj. Diclofenac 75 mg IM SOS, Inj. Magnesium sulphate 4 g IV loading, Inj. Oxytocin 10 IU IM. Post-partum period was uneventful. Baby is healthy, breastfeeding well, birth weight 2.8 kg.",
+    "rxOnDischarge": [
+        "Tab. Orofer XT (Ferrous ascorbate + Folic acid) 1 tablet q.d. after food x 3 months",
+        "Tab. Shelcal 500 (Calcium carbonate + Vitamin D3) 1 tablet q.d. after food x 3 months",
+        "Tab. Dolo 650 (Paracetamol) 1 tablet p.r.n. (for pain or fever)",
+        "For baby: D-Vion Drops 1 ml q.d. x 12 months",
+        "Syp. Duphalac (Lactulose) 10 ml h.s. x 7 days",
+        "Cap. Droxyl 500 (Cefadroxil) 1 capsule b.i.d. after food x 5 days",
+        "Inj. Human Mixtard 30/70 (Biphasic isophane insulin) - discontinued"
+    ],
+    "redFlags": {
+        "action": "Return to hospital immediately",
+        "signs": [
+            "heavy vaginal bleeding (soaking more than 1 pad per hour)",
+            "baby not feeding, yellow skin or fever in the baby",
+            "fever or foul-smelling discharge"
+        ]
+    },
+    "advice": [
+        "Exclusive breastfeeding for 6 months",
+        "High protein diet with green leafy vegetables",
+        "Sitz bath twice daily",
+        "Avoid lifting heavy weights for 6 weeks"
+    ],
+    "nextVisit": [
+        "Paediatrics OPD with baby vaccination (BCG, OPV, Hep B) on 2026-03-08"
+    ]
+}

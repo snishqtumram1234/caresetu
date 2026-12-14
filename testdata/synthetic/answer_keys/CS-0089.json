@@ -1,0 +1,257 @@
+{
+  "doc_id": "CS-0089",
+  "file": "CS-0089_post_op.json",
+  "domain": "post_op",
+  "format": "json",
+  "layout": "json",
+  "patient": {
+    "name": "Meena Mehta",
+    "age": 42,
+    "sex": "F",
+    "uhid": "REG529191",
+    "hospital": "Kaveri Valley Hospital, Mysuru",
+    "doctor": "Dr. P. K. Bose (MS Ortho)",
+    "adm": "2026-03-03",
+    "dis": "2026-03-08",
+    "dx": "Laparoscopic cholecystectomy for symptomatic cholelithiasis"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Dolo 650",
+      "ingredients": [
+        {
+          "generic": "Paracetamol",
+          "strength": "650 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "SOS",
+      "frequency_expanded": "if needed",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "PRN_SOS",
+      "taper_phases": null,
+      "conditional_note": "for pain or fever; minimum 6 hours gap; max 3 tablets in 24 hours",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Dolo 650 1 tab SOS (for pain or fever; minimum 6 hours gap; max 3 tablets in 24 hours)"
+    },
+    {
+      "drug_name_source": "Wysolone",
+      "ingredients": [
+        {
+          "generic": "Prednisolone",
+          "strength": "10 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": null,
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 13,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": [
+        {
+          "days": "1-3",
+          "dose": "20 mg",
+          "frequency": "OD"
+        },
+        {
+          "days": "4-6",
+          "dose": "10 mg",
+          "frequency": "OD"
+        },
+        {
+          "days": "7-13",
+          "dose": "5 mg",
+          "frequency": "OD"
+        }
+      ],
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Wysolone 10 mg - 20 mg OD x 3 days, then 10 mg OD x 3 days, then 5 mg OD x 7 days after meals, then stop"
+    },
+    {
+      "drug_name_source": "Pan 40",
+      "ingredients": [
+        {
+          "generic": "Pantoprazole",
+          "strength": "40 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": [
+        "morning"
+      ],
+      "timing": "EMPTY_STOMACH",
+      "duration": {
+        "value": 10,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Pan 40 1 tab 1-0-0 on empty stomach x 10 days"
+    },
+    {
+      "drug_name_source": "Zerodol-SP",
+      "ingredients": [
+        {
+          "generic": "Aceclofenac",
+          "strength": "100 mg"
+        },
+        {
+          "generic": "Paracetamol",
+          "strength": "325 mg"
+        },
+        {
+          "generic": "Serratiopeptidase",
+          "strength": "15 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": [
+        "morning",
+        "night"
+      ],
+      "timing": "PC",
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Zerodol-SP 1 tab 1-0-1 after meals x 5 days"
+    },
+    {
+      "drug_name_source": "Augmentin 625",
+      "ingredients": [
+        {
+          "generic": "Amoxicillin",
+          "strength": "500 mg"
+        },
+        {
+          "generic": "Clavulanic acid",
+          "strength": "125 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": [
+        "morning",
+        "night"
+      ],
+      "timing": "PC",
+      "duration": {
+        "value": 7,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Augmentin 625 1 tab 1-0-1 after meals x 7 days"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Paracetamol 1 g IV Q8H",
+    "Inj. Metronidazole 500 mg IV TDS",
+    "Inj. Ondansetron 4 mg IV SOS"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "fever above 100.4 F",
+      "action": "Report to the emergency department at once",
+      "source_line": "fever above 100.4 F"
+    },
+    {
+      "trigger_condition": "redness, swelling or discharge from the wound",
+      "action": "Report to the emergency department at once",
+      "source_line": "redness, swelling or discharge from the wound"
+    },
+    {
+      "trigger_condition": "pain or swelling in the calf",
+      "action": "Report to the emergency department at once",
+      "source_line": "pain or swelling in the calf"
+    },
+    {
+      "trigger_condition": "severe abdominal pain or vomiting",
+      "action": "Report to the emergency department at once",
+      "source_line": "severe abdominal pain or vomiting"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Walk inside the house every 2 hours",
+      "numeric_limit": null,
+      "source_line": "Walk inside the house every 2 hours"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Keep the wound clean and dry",
+      "numeric_limit": null,
+      "source_line": "Keep the wound clean and dry"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "No heavy lifting (more than 5 kg) for 6 weeks",
+      "numeric_limit": "5 kg / 6 weeks",
+      "source_line": "No heavy lifting (more than 5 kg) for 6 weeks"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "after 30 days",
+      "calendar_date": null,
+      "department_or_test": "Orthopaedics OPD with X-ray",
+      "source_line": "Orthopaedics OPD with X-ray after 30 days"
+    },
+    {
+      "when_text": "after 15 days",
+      "calendar_date": null,
+      "department_or_test": "Surgery OPD with wound check",
+      "source_line": "Surgery OPD with wound check after 15 days"
+    }
+  ],
+  "notation": {
+    "freq_notation": "dash",
+    "caps": false,
+    "show_generic": false
+  }
+}

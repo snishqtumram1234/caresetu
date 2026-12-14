@@ -1,0 +1,41 @@
+{
+    "document_type": "discharge_summary",
+    "facility": "Kaveri Valley Hospital, Mysuru",
+    "patientDetails": {
+        "name": "Meena Mehta",
+        "age": 42,
+        "sex": "F",
+        "uhid": "REG529191",
+        "ward": "Ortho Ward 2",
+        "admitted_on": "2026-03-03",
+        "discharged_on": "2026-03-08",
+        "consultant": "Dr. P. K. Bose (MS Ortho)"
+    },
+    "finalDiagnosis": "Laparoscopic cholecystectomy for symptomatic cholelithiasis",
+    "clinicalSummary": "Patient underwent the procedure under general anaesthesia. Post-operative period was uneventful. Received Inj. Paracetamol 1 g IV Q8H, Inj. Metronidazole 500 mg IV TDS, Inj. Ondansetron 4 mg IV SOS. Drain was removed on POD 1 and patient was mobilised.",
+    "rxOnDischarge": [
+        "Tab. Dolo 650 1 tab SOS (for pain or fever; minimum 6 hours gap; max 3 tablets in 24 hours)",
+        "Tab. Wysolone 10 mg - 20 mg OD x 3 days, then 10 mg OD x 3 days, then 5 mg OD x 7 days after meals, then stop",
+        "Tab. Pan 40 1 tab 1-0-0 on empty stomach x 10 days",
+        "Tab. Zerodol-SP 1 tab 1-0-1 after meals x 5 days",
+        "Tab. Augmentin 625 1 tab 1-0-1 after meals x 7 days"
+    ],
+    "redFlags": {
+        "action": "Report to the emergency department at once",
+        "signs": [
+            "fever above 100.4 F",
+            "redness, swelling or discharge from the wound",
+            "pain or swelling in the calf",
+            "severe abdominal pain or vomiting"
+        ]
+    },
+    "advice": [
+        "Walk inside the house every 2 hours",
+        "Keep the wound clean and dry",
+        "No heavy lifting (more than 5 kg) for 6 weeks"
+    ],
+    "nextVisit": [
+        "Orthopaedics OPD with X-ray after 30 days",
+        "Surgery OPD with wound check after 15 days"
+    ]
+}

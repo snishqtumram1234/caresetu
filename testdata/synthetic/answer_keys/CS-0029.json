@@ -1,0 +1,294 @@
+{
+  "doc_id": "CS-0029",
+  "file": "CS-0029_post_op.md",
+  "domain": "post_op",
+  "format": "md",
+  "layout": "markdown",
+  "patient": {
+    "name": "Zoya Rao",
+    "age": 79,
+    "sex": "F",
+    "uhid": "IP274418",
+    "hospital": "Nirmal Hospital & Research Centre, Surat",
+    "doctor": "Dr. Vivek Arora (MS, MCh Surgical Gastro)",
+    "adm": "June 18, 2026",
+    "dis": "June 27, 2026",
+    "dx": "Laparoscopic cholecystectomy for symptomatic cholelithiasis"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Pan 40",
+      "ingredients": [
+        {
+          "generic": "Pantoprazole",
+          "strength": "40 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "EMPTY_STOMACH",
+      "duration": {
+        "value": 14,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Pan 40 | 1 tablet | once daily | on empty stomach | x 14 days | - |"
+    },
+    {
+      "drug_name_source": "T-Bact",
+      "ingredients": [
+        {
+          "generic": "Mupirocin",
+          "strength": "2% w/w"
+        }
+      ],
+      "dose_form": "Ointment",
+      "route": "Topical",
+      "dose_quantity": null,
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": "apply on the wound edges",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Oint. T-Bact | - | twice daily | - | x 5 days | apply on the wound edges |"
+    },
+    {
+      "drug_name_source": "Dolo 650",
+      "ingredients": [
+        {
+          "generic": "Paracetamol",
+          "strength": "650 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "SOS",
+      "frequency_expanded": "if needed",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "PRN_SOS",
+      "taper_phases": null,
+      "conditional_note": "for pain or fever; minimum 6 hours gap; max 3 tablets in 24 hours",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Dolo 650 | 1 tablet | if needed | - | - | for pain or fever; minimum 6 hours gap; max 3 tablets in 24 hours |"
+    },
+    {
+      "drug_name_source": "Ceftum 500",
+      "ingredients": [
+        {
+          "generic": "Cefuroxime",
+          "strength": "500 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Ceftum 500 | 1 tablet | twice daily | PC | x 5 days | - |"
+    },
+    {
+      "drug_name_source": "Metrogyl 400",
+      "ingredients": [
+        {
+          "generic": "Metronidazole",
+          "strength": "400 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "TDS",
+      "frequency_expanded": "three times daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Metrogyl 400 | 1 tablet | three times daily | PC | x 5 days | - |"
+    },
+    {
+      "drug_name_source": "Zerodol-SP",
+      "ingredients": [
+        {
+          "generic": "Aceclofenac",
+          "strength": "100 mg"
+        },
+        {
+          "generic": "Paracetamol",
+          "strength": "325 mg"
+        },
+        {
+          "generic": "Serratiopeptidase",
+          "strength": "15 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 7,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Zerodol-SP | 1 tablet | twice daily | PC | x 7 days | - |"
+    },
+    {
+      "drug_name_source": "Xarelto 10",
+      "ingredients": [
+        {
+          "generic": "Rivaroxaban",
+          "strength": "10 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 35,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Xarelto 10 | 1 tablet | once daily | - | x 35 days | - |"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Paracetamol 1 g IV Q8H",
+    "Inj. Ondansetron 4 mg IV SOS"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "redness, swelling or discharge from the wound",
+      "action": "Return to hospital immediately",
+      "source_line": "1. redness, swelling or discharge from the wound"
+    },
+    {
+      "trigger_condition": "pain or swelling in the calf",
+      "action": "Return to hospital immediately",
+      "source_line": "2. pain or swelling in the calf"
+    },
+    {
+      "trigger_condition": "bleeding that soaks the dressing",
+      "action": "Return to hospital immediately",
+      "source_line": "3. bleeding that soaks the dressing"
+    },
+    {
+      "trigger_condition": "fever above 100.4 F",
+      "action": "Return to hospital immediately",
+      "source_line": "4. fever above 100.4 F"
+    },
+    {
+      "trigger_condition": "severe abdominal pain or vomiting",
+      "action": "Return to hospital immediately",
+      "source_line": "5. severe abdominal pain or vomiting"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "DIET",
+      "polarity": "DO",
+      "instruction": "Soft diet for 3 days, then normal diet",
+      "numeric_limit": "3 days",
+      "source_line": "- Soft diet for 3 days, then normal diet"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Walk inside the house every 2 hours",
+      "numeric_limit": null,
+      "source_line": "- Walk inside the house every 2 hours"
+    },
+    {
+      "category": "DIET",
+      "polarity": "AVOID",
+      "instruction": "Avoid fatty foods for 4 weeks",
+      "numeric_limit": "4 weeks",
+      "source_line": "- Avoid fatty foods for 4 weeks"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "Do not take bath until stitches are removed",
+      "numeric_limit": null,
+      "source_line": "- Do not take bath until stitches are removed"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "on July 07, 2026",
+      "calendar_date": "2026-07-07",
+      "department_or_test": "Surgery OPD with wound check",
+      "source_line": "Follow up on July 07, 2026 in Surgery OPD with wound check."
+    },
+    {
+      "when_text": "on July 02, 2026",
+      "calendar_date": "2026-07-02",
+      "department_or_test": "Surgery OPD with suture removal",
+      "source_line": "Revisit on July 02, 2026 - Surgery OPD with suture removal."
+    }
+  ],
+  "notation": {
+    "freq_notation": "words",
+    "caps": false,
+    "show_generic": false
+  }
+}

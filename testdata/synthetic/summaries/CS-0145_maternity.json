@@ -1,0 +1,83 @@
+{
+    "document_type": "IPD_DISCHARGE",
+    "facility": "Sevashram General Hospital, Patna",
+    "demographics": {
+        "name": "Rekha Deshmukh",
+        "age": 28,
+        "sex": "F",
+        "uhid": "MRD496811",
+        "ward": "Labour Ward",
+        "admitted_on": "10-Jan-2026",
+        "discharged_on": "17-Jan-2026",
+        "consultant": "Dr. Sheela George (MD OBG)"
+    },
+    "dx": "LSCS (lower segment caesarean section) - term, live female baby",
+    "course": "Patient was admitted in labour at 40+0 weeks of gestation. Received Inj. Diclofenac 75 mg IM SOS, Inj. Magnesium sulphate 4 g IV loading. Post-partum period was uneventful. Baby is healthy, breastfeeding well, birth weight 3.4 kg.",
+    "medications": [
+        {
+            "name": "Tab. Labebet 100",
+            "dose": "1 tab",
+            "frequency": "BD",
+            "timing": "-",
+            "duration": "till further advice",
+            "remarks": "check BP daily; stop only on doctor's advice"
+        },
+        {
+            "name": "Tab. Orofer XT",
+            "dose": "1 tab",
+            "frequency": "OD",
+            "timing": "after meals",
+            "duration": "for 3 months",
+            "remarks": "-"
+        },
+        {
+            "name": "Tab. Shelcal 500",
+            "dose": "1 tab",
+            "frequency": "OD",
+            "timing": "after meals",
+            "duration": "for 3 months",
+            "remarks": "-"
+        },
+        {
+            "name": "Tab. Taxim-O 200",
+            "dose": "1 tab",
+            "frequency": "BD",
+            "timing": "after meals",
+            "duration": "x 5D",
+            "remarks": "-"
+        },
+        {
+            "name": "Tab. Dolo 650",
+            "dose": "1 tab",
+            "frequency": "SOS",
+            "timing": "-",
+            "duration": "-",
+            "remarks": "for pain or fever"
+        },
+        {
+            "name": "D-Vion Drops",
+            "dose": "1 ml",
+            "frequency": "OD",
+            "timing": "-",
+            "duration": "for 6 months",
+            "remarks": "-",
+            "for": "baby"
+        }
+    ],
+    "return_if": {
+        "action": "Report to the emergency department at once",
+        "signs": [
+            "fever or foul-smelling discharge",
+            "baby not feeding, yellow skin or fever in the baby",
+            "severe headache, blurred vision or fits"
+        ]
+    },
+    "diet_activity": [
+        "Avoid intercourse for 6 weeks",
+        "Sitz bath twice daily",
+        "High protein diet with green leafy vegetables"
+    ],
+    "review": [
+        "Paediatrics OPD with baby vaccination (BCG, OPV, Hep B) on 31-Jan-2026"
+    ]
+}

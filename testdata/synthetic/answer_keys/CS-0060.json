@@ -1,0 +1,237 @@
+{
+  "doc_id": "CS-0060",
+  "file": "CS-0060_maternity.json",
+  "domain": "maternity",
+  "format": "json",
+  "layout": "json",
+  "patient": {
+    "name": "Divya Naidu",
+    "age": 25,
+    "sex": "F",
+    "uhid": "UH354854",
+    "hospital": "City Care Institute of Medical Sciences, Pune",
+    "doctor": "Dr. Sheela George (MD OBG)",
+    "adm": "09/03/2026",
+    "dis": "16/03/2026",
+    "dx": "LSCS for pre-eclampsia - live male baby"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Duphalac",
+      "ingredients": [
+        {
+          "generic": "Lactulose",
+          "strength": "10 g/15 ml"
+        }
+      ],
+      "dose_form": "Syrup",
+      "route": "Oral",
+      "dose_quantity": "10 ml",
+      "slot_doses": null,
+      "frequency_code": "HS",
+      "frequency_expanded": "at bedtime",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 7,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Syp. Duphalac (Lactulose) 10 ml at bedtime x 7D"
+    },
+    {
+      "drug_name_source": "D-Vion Drops",
+      "ingredients": [
+        {
+          "generic": "Cholecalciferol",
+          "strength": "400 IU/ml"
+        }
+      ],
+      "dose_form": "Drops",
+      "route": "Oral",
+      "dose_quantity": "1 ml",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 6,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "NEWBORN",
+      "source_line": "For baby: D-Vion Drops 1 ml once daily for 6 months"
+    },
+    {
+      "drug_name_source": "Shelcal 500",
+      "ingredients": [
+        {
+          "generic": "Calcium carbonate",
+          "strength": "1250 mg"
+        },
+        {
+          "generic": "Vitamin D3",
+          "strength": "250 IU"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 3,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Shelcal 500 (Calcium carbonate + Vitamin D3) 1 tab once daily after food for 3 months"
+    },
+    {
+      "drug_name_source": "Dolo 650",
+      "ingredients": [
+        {
+          "generic": "Paracetamol",
+          "strength": "650 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "SOS",
+      "frequency_expanded": "if needed",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "PRN_SOS",
+      "taper_phases": null,
+      "conditional_note": "for pain or fever",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Dolo 650 (Paracetamol) 1 tab if needed (for pain or fever)"
+    },
+    {
+      "drug_name_source": "Droxyl 500",
+      "ingredients": [
+        {
+          "generic": "Cefadroxil",
+          "strength": "500 mg"
+        }
+      ],
+      "dose_form": "Capsule",
+      "route": "Oral",
+      "dose_quantity": "1 capsule",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Cap. Droxyl 500 (Cefadroxil) 1 cap twice daily after food x 5D"
+    },
+    {
+      "drug_name_source": "Orofer XT",
+      "ingredients": [
+        {
+          "generic": "Ferrous ascorbate",
+          "strength": "100 mg"
+        },
+        {
+          "generic": "Folic acid",
+          "strength": "1.5 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 3,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Orofer XT (Ferrous ascorbate + Folic acid) 1 tab once daily after food for 3 months"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Diclofenac 75 mg IM SOS",
+    "Inj. Iron sucrose 200 mg IV"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "severe headache, blurred vision or fits",
+      "action": "Return to hospital immediately",
+      "source_line": "severe headache, blurred vision or fits"
+    },
+    {
+      "trigger_condition": "pain, redness or pus from the stitches",
+      "action": "Return to hospital immediately",
+      "source_line": "pain, redness or pus from the stitches"
+    },
+    {
+      "trigger_condition": "baby not feeding, yellow skin or fever in the baby",
+      "action": "Return to hospital immediately",
+      "source_line": "baby not feeding, yellow skin or fever in the baby"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Sitz bath twice daily",
+      "numeric_limit": "2 times/day",
+      "source_line": "Sitz bath twice daily"
+    },
+    {
+      "category": "DIET",
+      "polarity": "DO",
+      "instruction": "Exclusive breastfeeding for 6 months",
+      "numeric_limit": "6 months",
+      "source_line": "Exclusive breastfeeding for 6 months"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "on 23/03/2026",
+      "calendar_date": "2026-03-23",
+      "department_or_test": "Obstetrics OPD with suture check",
+      "source_line": "Obstetrics OPD with suture check on 23/03/2026"
+    }
+  ],
+  "notation": {
+    "freq_notation": "words",
+    "caps": false,
+    "show_generic": true
+  }
+}

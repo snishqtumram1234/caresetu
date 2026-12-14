@@ -323,3 +323,20 @@ note, not new labels. Same run as before (rules only, dev 35, our scorer):
 - Prose: each summary's medicine sentence is now named on its own line, as
   well as the "no medicine table found" note.
 - Medicine scores and warning/follow-up counts are unchanged from Chunk 22.
+
+## Test set 2 baseline (Chunk 25, 2026-12-14)
+
+200 outside summaries in `testdata/synthetic/` (10 layouts, own answer keys),
+split by layout into dev 103 / holdout 97. Rules only:
+`python -m caresetu.cli run --input testdata/synthetic/summaries --no-llm --out .cache/runs/cs`
+then `python -m caresetu.cli score-cs --pred .cache/runs/cs --ids dev`.
+
+| Half | Medicines found | Fully correct | Hard penalties | Stop/hold shown as take | Silent | No output (JSON) |
+|---|---|---|---|---|---|---|
+| dev | 23/611 | 3/611 | 640 | 4 | 2 | 16 |
+| holdout | 41/589 | 7/589 | 619 | 8 | 3 | 15 |
+
+Only the "plain" and "caps_classic" text layouts are read at all; every other
+layout is blocked as having no medicine table. Lines from the warning, advice
+and follow-up sections are read as medicines (invented: 48 dev, 49 holdout)
+because those headings are not known.

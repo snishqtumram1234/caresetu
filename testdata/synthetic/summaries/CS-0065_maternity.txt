@@ -1,0 +1,52 @@
+Lotus Superspeciality Hospital, Jaipur
+DISCHARGE SUMMARY
+
+PATIENT DETAILS:
+Name: Asha Thakur
+Age/Sex: 27/F
+UHID: UH920347
+Ward: Maternity Ward 1
+Date of admission: 06 Jan 2026
+Date of discharge: 11 Jan 2026
+Consultant: Dr. Sheela George (MD OBG)
+
+Diagnosis at discharge:
+LSCS (lower segment caesarean section) - term, live female baby
+
+Summary of stay:
+Patient was admitted in labour at 39+1 weeks of gestation. Received Inj. Diclofenac 75 mg IM
+SOS, Inj. Iron sucrose 200 mg IV, Inj. Magnesium sulphate 4 g IV loading. Post-partum period
+was uneventful. Baby is healthy, breastfeeding well, birth weight 2.8 kg.
+
+DISCHARGE MEDICATIONS:
++---------------------------------------------------+-------+-----------+-------------+------------+--------------------------------------------+
+| Medicine                                          | Dose  | Frequency | Timing      | Duration   | Remarks                                    |
++---------------------------------------------------+-------+-----------+-------------+------------+--------------------------------------------+
+| Cap. Droxyl 500 (Cefadroxil)                      | 1 cap | 1-0-1     | after meals | x 5 days   | -                                          |
+| Syp. Duphalac (Lactulose)                         | 10 ml | HS        | -           | x 7 days   | -                                          |
+| Tab. Orofer XT (Ferrous ascorbate + Folic acid)   | 1 tab | 1-0-0     | after meals | x 3 months | -                                          |
+| Tab. Meftal Spas (Mefenamic acid + Dicyclomine)   | 1 tab | SOS       | -           | -          | for abdominal pain; max 3 tablets in a day |
+| Tab. Shelcal 500 (Calcium carbonate + Vitamin D3) | 1 tab | 1-0-1     | after meals | x 3 months | -                                          |
++---------------------------------------------------+-------+-----------+-------------+------------+--------------------------------------------+
+
+ADVICE FOR BABY:
++--------------+------+-----------+--------+------------+---------+
+| Medicine     | Dose | Frequency | Timing | Duration   | Remarks |
++--------------+------+-----------+--------+------------+---------+
+| D-Vion Drops | 1 ml | 1-0-0     | -      | x 6 months | -       |
++--------------+------+-----------+--------+------------+---------+
+
+When to come back urgently:
+* Baby not feeding, yellow skin or fever in the baby - contact the hospital immediately
+* Severe headache, blurred vision or fits - contact the hospital immediately
+* Fever or foul-smelling discharge - contact the hospital immediately
+
+General advice:
+- High protein diet with green leafy vegetables
+- Avoid lifting heavy weights for 6 weeks
+
+Next visit:
+Follow up on 18 Jan 2026 in Paediatrics OPD with baby vaccination (BCG, OPV, Hep B).
+
+Signature of consultant
+Dr. Sheela George (MD OBG)

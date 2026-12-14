@@ -2,6 +2,7 @@
 
     python -m caresetu.cli run --input <dir|file|batch.json> ... --out <dir> [--ids dev] [--no-llm] [--pdf]
     python -m caresetu.cli score --pred <dir> [--ids dev] [--keys file.json ...] [--verbose]
+    python -m caresetu.cli score-cs --pred <dir> [--ids dev] [--verbose]
 
 run writes <id>.json (a CarePlan) per document, <id>.out.json (the checked
 English and Hindi lines, simplified free text, problems found, readability) and
@@ -11,7 +12,8 @@ lines the code did not read. A document that fails gets
 <id>.error.json and the batch keeps going. --no-llm uses the rules alone (no
 key, no limits; free text is shown as written). score compares <id>.json files
 with the synthetic answer keys (our scorer, not evaluate.py). --pdf also writes
-the A4 fridge sheets <id>.en.pdf and <id>.hi.pdf.
+the A4 fridge sheets <id>.en.pdf and <id>.hi.pdf. score-cs scores against
+test set 2 (testdata/synthetic, its own answer keys and split).
 """
 
 import argparse
@@ -32,6 +34,7 @@ from caresetu.core.report import read_report
 from caresetu.core.schema import CarePlan
 from caresetu.core.simplify import free_texts
 from caresetu.score import score_doc, summarize
+from caresetu.score_cs import score as score_cs
 
 ROOT = Path(__file__).resolve().parents[2]
 SYNTHETIC = ROOT / "synthetic"
@@ -39,10 +42,10 @@ CACHE = ROOT / ".cache" / "llm"
 
 
 def load_inputs(path: Path) -> list[tuple[str, Document]]:
-    """A folder of .pdf/.txt files, one such file, or a synthetic batch .json."""
+    """A folder of .pdf/.txt/.md files, one such file, or a synthetic batch .json."""
     if path.is_dir():
         files = sorted(
-            p for p in path.iterdir() if p.suffix.lower() in (".pdf", ".txt")
+            p for p in path.iterdir() if p.suffix.lower() in (".pdf", ".txt", ".md")
         )
         return [(p.stem, ingest_file(p)) for p in files]
     if path.suffix.lower() == ".json":
@@ -203,8 +206,15 @@ def main(argv: Sequence[str] | None = None, llm: LLM | None = None) -> int:
     score_cmd.add_argument(
         "--keys", type=Path, nargs="+", help="answer keys (default: synthetic batches)"
     )
+    cs_cmd = commands.add_parser("score-cs", help="score plans against test set 2")
+    cs_cmd.add_argument("--pred", type=Path, required=True)
+    cs_cmd.add_argument("--ids", choices=["dev", "holdout"])
+    cs_cmd.add_argument("--verbose", action="store_true")
     args = parser.parse_args(argv)
 
+    if args.command == "score-cs":
+        print(score_cs(args.pred, args.ids, args.verbose))
+        return 0
     if args.command == "score":
         return score(args.pred, args.ids, args.verbose, args.keys)
     if args.no_llm:

@@ -1,0 +1,318 @@
+{
+  "doc_id": "CS-0172",
+  "file": "CS-0172_cardiac.json",
+  "domain": "cardiac",
+  "format": "json",
+  "layout": "json",
+  "patient": {
+    "name": "Parvati Yadav",
+    "age": 44,
+    "sex": "F",
+    "uhid": "MRD190573",
+    "hospital": "City Care Institute of Medical Sciences, Pune",
+    "doctor": "Dr. Ritu Malhotra (DM Cardiology)",
+    "adm": "27 Oct 2026",
+    "dis": "30 Oct 2026",
+    "dx": "NSTEMI, s/p PCI to RCA"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Sorbitrate 5",
+      "ingredients": [
+        {
+          "generic": "Isosorbide dinitrate",
+          "strength": "5 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Sublingual",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "SOS",
+      "frequency_expanded": "if needed",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "PRN_SOS",
+      "taper_phases": null,
+      "conditional_note": "for chest pain; keep under the tongue; may repeat after 5 minutes, max 3 tablets; if pain continues go to emergency",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Sorbitrate 5 (Isosorbide dinitrate) 1 tab sublingual p.r.n. (for chest pain; keep under the tongue; may repeat after 5 minutes, max 3 tablets; if pain continues go to emergency)"
+    },
+    {
+      "drug_name_source": "Clopilet 75",
+      "ingredients": [
+        {
+          "generic": "Clopidogrel",
+          "strength": "75 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 1,
+        "unit": "year"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Clopilet 75 (Clopidogrel) 1 tab q.d. after food for 1 year"
+    },
+    {
+      "drug_name_source": "Ecosprin 75",
+      "ingredients": [
+        {
+          "generic": "Aspirin",
+          "strength": "75 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Ecosprin 75 (Aspirin) 1 tab q.d. after food continue"
+    },
+    {
+      "drug_name_source": "Pan 40",
+      "ingredients": [
+        {
+          "generic": "Pantoprazole",
+          "strength": "40 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "EMPTY_STOMACH",
+      "duration": {
+        "value": 1,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Pan 40 (Pantoprazole) 1 tab q.d. on empty stomach for 1 month"
+    },
+    {
+      "drug_name_source": "Cardace 2.5",
+      "ingredients": [
+        {
+          "generic": "Ramipril",
+          "strength": "2.5 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Cardace 2.5 (Ramipril) 1 tab q.d. continue"
+    },
+    {
+      "drug_name_source": "Lasix 40",
+      "ingredients": [
+        {
+          "generic": "Furosemide",
+          "strength": "40 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 7,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": "morning dose; skip if feeling dizzy",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Lasix 40 (Furosemide) 1 tab q.d. for 7 days (morning dose; skip if feeling dizzy)"
+    },
+    {
+      "drug_name_source": "Voveran 50",
+      "ingredients": [
+        {
+          "generic": "Diclofenac",
+          "strength": "50 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": null,
+      "slot_doses": null,
+      "frequency_code": null,
+      "frequency_expanded": null,
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "STOP",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Voveran 50 (Diclofenac): stopped"
+    },
+    {
+      "drug_name_source": "Met XL 25",
+      "ingredients": [
+        {
+          "generic": "Metoprolol succinate",
+          "strength": "25 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Met XL 25 (Metoprolol succinate) 1 tab q.d. continue"
+    },
+    {
+      "drug_name_source": "Atorva 40",
+      "ingredients": [
+        {
+          "generic": "Atorvastatin",
+          "strength": "40 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "HS",
+      "frequency_expanded": "at bedtime",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Atorva 40 (Atorvastatin) 1 tab h.s. continue"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Heparin 5000 IU IV bolus",
+    "Inj. Enoxaparin 60 mg SC BD"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "bleeding from gums, black stools or blood in urine",
+      "action": "Report to the emergency department at once",
+      "source_line": "bleeding from gums, black stools or blood in urine"
+    },
+    {
+      "trigger_condition": "fainting or giddiness",
+      "action": "Report to the emergency department at once",
+      "source_line": "fainting or giddiness"
+    },
+    {
+      "trigger_condition": "swelling of feet or weight gain of more than 2 kg in 3 days",
+      "action": "Report to the emergency department at once",
+      "source_line": "swelling of feet or weight gain of more than 2 kg in 3 days"
+    },
+    {
+      "trigger_condition": "chest pain lasting more than 10 minutes",
+      "action": "Report to the emergency department at once",
+      "source_line": "chest pain lasting more than 10 minutes"
+    },
+    {
+      "trigger_condition": "breathlessness at rest or while lying flat",
+      "action": "Report to the emergency department at once",
+      "source_line": "breathlessness at rest or while lying flat"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "DIET",
+      "polarity": "LIMIT",
+      "instruction": "Restrict salt to less than 5 g per day",
+      "numeric_limit": "<5 g/day",
+      "source_line": "Restrict salt to less than 5 g per day"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "No driving for 2 weeks",
+      "numeric_limit": "2 weeks",
+      "source_line": "No driving for 2 weeks"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "Avoid lifting weights more than 5 kg for 6 weeks",
+      "numeric_limit": "5 kg / 6 weeks",
+      "source_line": "Avoid lifting weights more than 5 kg for 6 weeks"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "after 30 days",
+      "calendar_date": null,
+      "department_or_test": "Cardiology OPD with ECG, 2D Echo",
+      "source_line": "Cardiology OPD with ECG, 2D Echo after 30 days"
+    },
+    {
+      "when_text": "after 15 days",
+      "calendar_date": null,
+      "department_or_test": "Anticoagulation clinic with PT-INR",
+      "source_line": "Anticoagulation clinic with PT-INR after 15 days"
+    }
+  ],
+  "notation": {
+    "freq_notation": "latin",
+    "caps": false,
+    "show_generic": true
+  }
+}

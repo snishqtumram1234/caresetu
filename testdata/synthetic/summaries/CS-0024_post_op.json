@@ -1,0 +1,93 @@
+{
+    "document_type": "IPD_DISCHARGE",
+    "facility": "Nirmal Hospital & Research Centre, Surat",
+    "patient": {
+        "name": "Simran Gupta",
+        "age": 81,
+        "sex": "F",
+        "uhid": "MRD601410",
+        "ward": "Private Room 179",
+        "admitted_on": "23-Jul-2026",
+        "discharged_on": "01-Aug-2026",
+        "consultant": "Dr. S. Venkataraman (MS General Surgery)"
+    },
+    "diagnosis": "Lap. inguinal hernia repair (TEP) - left side",
+    "hospital_course": "Patient underwent the procedure under spinal anaesthesia. Post-operative period was uneventful. Received Inj. Tramadol 50 mg IV TDS, Inj. Metronidazole 500 mg IV TDS. Drain was removed on POD 1 and patient was mobilised.",
+    "discharge_medications": [
+        {
+            "name": "Tab. Shelcal 500 (Calcium carbonate + Vitamin D3)",
+            "dose": "1 tablet",
+            "frequency": "OD",
+            "timing": "after meals",
+            "duration": "x 3 months",
+            "remarks": "-"
+        },
+        {
+            "name": "Tab. Ultracet (Tramadol + Paracetamol)",
+            "dose": "1 tablet",
+            "frequency": "BID",
+            "timing": "after meals",
+            "duration": "x 5 days",
+            "remarks": "-"
+        },
+        {
+            "name": "Tab. Augmentin 625 (Amoxicillin + Clavulanic acid)",
+            "dose": "1 tablet",
+            "frequency": "BID",
+            "timing": "after meals",
+            "duration": "x 7 days",
+            "remarks": "-"
+        },
+        {
+            "name": "Tab. Dolo 650 (Paracetamol)",
+            "dose": "1 tablet",
+            "frequency": "PRN",
+            "timing": "-",
+            "duration": "-",
+            "remarks": "for pain or fever; minimum 6 hours gap; max 3 tablets in 24 hours"
+        },
+        {
+            "name": "Syp. Duphalac (Lactulose)",
+            "dose": "15 ml",
+            "frequency": "HS",
+            "timing": "-",
+            "duration": "x 5 days",
+            "remarks": "for constipation"
+        },
+        {
+            "name": "Tab. Pan 40 (Pantoprazole)",
+            "dose": "1 tablet",
+            "frequency": "OD",
+            "timing": "on empty stomach",
+            "duration": "x 14 days",
+            "remarks": "-"
+        },
+        {
+            "name": "Tab. Wysolone 10 mg (Prednisolone)",
+            "dose": "Day 1-3: 3 tablets; Day 4-6: 2 tablets; Day 7-11: 1 tablet",
+            "frequency": "OD",
+            "timing": "after meals",
+            "duration": "11 days",
+            "remarks": "tapering dose, then stop"
+        }
+    ],
+    "warning_signs": {
+        "action": "Come to casualty immediately",
+        "signs": [
+            "severe abdominal pain or vomiting",
+            "fever above 100.4 F",
+            "redness, swelling or discharge from the wound",
+            "bleeding that soaks the dressing"
+        ]
+    },
+    "lifestyle": [
+        "Keep the wound clean and dry",
+        "No heavy lifting (more than 5 kg) for 6 weeks",
+        "Walk inside the house every 2 hours",
+        "Avoid fatty foods for 4 weeks"
+    ],
+    "follow_up": [
+        "Surgery OPD with suture removal on 11-Aug-2026",
+        "Orthopaedics OPD with X-ray on 11-Aug-2026"
+    ]
+}

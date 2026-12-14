@@ -1,0 +1,241 @@
+{
+  "doc_id": "CS-0189",
+  "file": "CS-0189_post_op.txt",
+  "domain": "post_op",
+  "format": "txt",
+  "layout": "plain",
+  "patient": {
+    "name": "Yogesh Parmar",
+    "age": 62,
+    "sex": "M",
+    "uhid": "IP889084",
+    "hospital": "City Care Institute of Medical Sciences, Pune",
+    "doctor": "Dr. Vivek Arora (MS, MCh Surgical Gastro)",
+    "adm": "07.02.26",
+    "dis": "12.02.26",
+    "dx": "Laparoscopic cholecystectomy for symptomatic cholelithiasis"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Ceftum 500",
+      "ingredients": [
+        {
+          "generic": "Cefuroxime",
+          "strength": "500 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Ceftum 500 (Cefuroxime) 1 tab b.i.d. after food x 5 days"
+    },
+    {
+      "drug_name_source": "Xarelto 10",
+      "ingredients": [
+        {
+          "generic": "Rivaroxaban",
+          "strength": "10 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 14,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Xarelto 10 (Rivaroxaban) 1 tab q.d. x 14 days"
+    },
+    {
+      "drug_name_source": "T-Bact",
+      "ingredients": [
+        {
+          "generic": "Mupirocin",
+          "strength": "2% w/w"
+        }
+      ],
+      "dose_form": "Ointment",
+      "route": "Topical",
+      "dose_quantity": null,
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": "apply on the wound edges",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Oint. T-Bact (Mupirocin) b.i.d. x 5 days (apply on the wound edges)"
+    },
+    {
+      "drug_name_source": "Ultracet",
+      "ingredients": [
+        {
+          "generic": "Tramadol",
+          "strength": "37.5 mg"
+        },
+        {
+          "generic": "Paracetamol",
+          "strength": "325 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Ultracet (Tramadol + Paracetamol) 1 tab b.i.d. after food x 5 days"
+    },
+    {
+      "drug_name_source": "Pan 40",
+      "ingredients": [
+        {
+          "generic": "Pantoprazole",
+          "strength": "40 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "EMPTY_STOMACH",
+      "duration": {
+        "value": 7,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Pan 40 (Pantoprazole) 1 tab q.d. on empty stomach x 7 days"
+    },
+    {
+      "drug_name_source": "Dolo 650",
+      "ingredients": [
+        {
+          "generic": "Paracetamol",
+          "strength": "650 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "SOS",
+      "frequency_expanded": "if needed",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "PRN_SOS",
+      "taper_phases": null,
+      "conditional_note": "for pain or fever; minimum 6 hours gap; max 3 tablets in 24 hours",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Dolo 650 (Paracetamol) 1 tab p.r.n. (for pain or fever; minimum 6 hours gap; max 3 tablets in 24 hours)"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Cefuroxime 1.5 g IV BD",
+    "Inj. Metronidazole 500 mg IV TDS",
+    "Inj. Paracetamol 1 g IV Q8H"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "redness, swelling or discharge from the wound",
+      "action": "Contact the hospital immediately",
+      "source_line": "1. redness, swelling or discharge from the wound"
+    },
+    {
+      "trigger_condition": "pain or swelling in the calf",
+      "action": "Contact the hospital immediately",
+      "source_line": "2. pain or swelling in the calf"
+    },
+    {
+      "trigger_condition": "fever above 100.4 F",
+      "action": "Contact the hospital immediately",
+      "source_line": "3. fever above 100.4 F"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Walk inside the house every 2 hours",
+      "numeric_limit": null,
+      "source_line": "- Walk inside the house every 2 hours"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "Do not take bath until stitches are removed",
+      "numeric_limit": null,
+      "source_line": "- Do not take bath until stitches are removed"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "No heavy lifting (more than 5 kg) for 6 weeks",
+      "numeric_limit": "5 kg / 6 weeks",
+      "source_line": "- No heavy lifting (more than 5 kg) for 6 weeks"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "after 10 days",
+      "calendar_date": null,
+      "department_or_test": "Surgery OPD with wound check",
+      "source_line": "Review in Surgery OPD with wound check after 10 days."
+    }
+  ],
+  "notation": {
+    "freq_notation": "latin",
+    "caps": false,
+    "show_generic": true
+  }
+}

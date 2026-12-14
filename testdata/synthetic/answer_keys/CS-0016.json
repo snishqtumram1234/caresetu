@@ -1,0 +1,179 @@
+{
+  "doc_id": "CS-0016",
+  "file": "CS-0016_diabetes.txt",
+  "domain": "diabetes",
+  "format": "txt",
+  "layout": "keyvalue",
+  "patient": {
+    "name": "Kavita Deshmukh",
+    "age": 53,
+    "sex": "F",
+    "uhid": "MRD207798",
+    "hospital": "Medilink Hospital, Ahmedabad",
+    "doctor": "Dr. A. K. Saxena (MD Medicine)",
+    "adm": "29-Jan-2026",
+    "dis": "31-Jan-2026",
+    "dx": "Type 2 diabetes mellitus with uncontrolled hyperglycaemia"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Glycomet-GP 1",
+      "ingredients": [
+        {
+          "generic": "Metformin",
+          "strength": "500 mg"
+        },
+        {
+          "generic": "Glimepiride",
+          "strength": "1 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": [
+        "morning"
+      ],
+      "timing": "AC",
+      "duration": {
+        "value": 1,
+        "unit": "month"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Glycomet-GP 1 (Metformin + Glimepiride) 1 tab 1-0-0 AC for 1 month"
+    },
+    {
+      "drug_name_source": "Human Actrapid",
+      "ingredients": [
+        {
+          "generic": "Regular insulin",
+          "strength": "40 IU/ml"
+        }
+      ],
+      "dose_form": "Injection",
+      "route": "Subcutaneous",
+      "dose_quantity": "8 units",
+      "slot_doses": null,
+      "frequency_code": "TDS",
+      "frequency_expanded": "three times daily",
+      "time_slots_stated": [
+        "morning",
+        "afternoon",
+        "night"
+      ],
+      "timing": "AC",
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Inj. Human Actrapid (Regular insulin) 8 U 1-1-1 AC continue"
+    },
+    {
+      "drug_name_source": "Jardiance 10",
+      "ingredients": [
+        {
+          "generic": "Empagliflozin",
+          "strength": "10 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": [
+        "morning"
+      ],
+      "timing": null,
+      "duration": {
+        "value": 3,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Jardiance 10 (Empagliflozin) 1 tab 1-0-0 for 3 months"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "IV fluids NS 100 ml/hr",
+    "Inj. Human Actrapid infusion as per sliding scale",
+    "Inj. Ceftriaxone 1 g IV BD"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "drowsiness or unconsciousness",
+      "action": "Come to casualty immediately",
+      "source_line": "* Drowsiness or unconsciousness - come to casualty immediately"
+    },
+    {
+      "trigger_condition": "fever, redness or pus from the foot wound",
+      "action": "Come to casualty immediately",
+      "source_line": "* Fever, redness or pus from the foot wound - come to casualty immediately"
+    },
+    {
+      "trigger_condition": "vomiting, abdominal pain or fast breathing",
+      "action": "Come to casualty immediately",
+      "source_line": "* Vomiting, abdominal pain or fast breathing - come to casualty immediately"
+    },
+    {
+      "trigger_condition": "blood sugar below 70 mg/dl or sweating, shaking, confusion",
+      "action": "Come to casualty immediately",
+      "source_line": "* Blood sugar below 70 mg/dl or sweating, shaking, confusion - come to casualty immediately"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Walk for 30 minutes daily",
+      "numeric_limit": "30 minutes/day",
+      "source_line": "Activity: Walk for 30 minutes daily"
+    },
+    {
+      "category": "DIET",
+      "polarity": "LIMIT",
+      "instruction": "Limit rice to 1 small bowl per meal",
+      "numeric_limit": "1 bowl/meal",
+      "source_line": "Diet: Limit rice to 1 small bowl per meal"
+    },
+    {
+      "category": "DIET",
+      "polarity": "AVOID",
+      "instruction": "Avoid sugar, sweets, jaggery and fruit juices",
+      "numeric_limit": null,
+      "source_line": "Diet: Avoid sugar, sweets, jaggery and fruit juices"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "on 05-Feb-2026",
+      "calendar_date": "2026-02-05",
+      "department_or_test": "Endocrinology OPD with FBS, PPBS",
+      "source_line": "Visit Endocrinology OPD with FBS, PPBS on 05-Feb-2026."
+    },
+    {
+      "when_text": "on 07-Feb-2026",
+      "calendar_date": "2026-02-07",
+      "department_or_test": "Podiatry / dressing clinic",
+      "source_line": "Visit Podiatry / dressing clinic on 07-Feb-2026."
+    }
+  ],
+  "notation": {
+    "freq_notation": "dash",
+    "caps": false,
+    "show_generic": true
+  }
+}

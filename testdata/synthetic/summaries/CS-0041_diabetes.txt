@@ -1,0 +1,42 @@
+Arogya Sadan Hospital, Lucknow
+DISCHARGE SUMMARY
+
+Demographics:
+Name: Vandana Das
+Age/Sex: 73/F
+UHID: IP334176
+Ward: Private Room 258
+Date of admission: 2026-05-21
+Date of discharge: 2026-05-29
+Consultant: Dr. A. K. Saxena (MD Medicine)
+
+Diagnosis at discharge:
+T2DM with hypoglycaemic episode
+
+Brief clinical summary:
+Patient was admitted with high blood sugars (RBS 494 mg/dl) and polyuria. Managed with Inj.
+Pantoprazole 40 mg IV OD, IV fluids NS 100 ml/hr. Sugars gradually came under control and
+oral agents were optimised.
+
+TREATMENT ADVISED:
+Advised Tab. Taxim-O 200 (Cefixime) 1 tablet 1-0-1 after food x 7 days. Take Tab. Jardiance 10 (Empagliflozin) 1 tablet 1-0-0 x 3 months. To take Tab. Glycomet-GP 1 (Metformin + Glimepiride) 1 tablet 1-0-0 ½ hr before food. Advised Inj. Lantus (Insulin glargine) 14 units HS long term.
+
+WARNING SIGNS:
+Come to casualty immediately if any of the following:
+1. blood sugar below 70 mg/dl or sweating, shaking, confusion
+2. blood sugar above 300 mg/dl on two readings
+3. fever, redness or pus from the foot wound
+4. drowsiness or unconsciousness
+
+General advice:
+- Limit rice to 1 small bowl per meal
+- Check feet daily for cuts or wounds
+- Walk for 30 minutes daily
+- Eat small meals at regular times
+
+FOLLOW UP:
+Revisit after 14 days - Endocrinology OPD with FBS, PPBS.
+Visit Podiatry / dressing clinic on 2026-06-05.
+
+Discharged in stable condition.
+Dr. A. K. Saxena (MD Medicine)

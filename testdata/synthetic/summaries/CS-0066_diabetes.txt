@@ -1,0 +1,49 @@
+MEDILINK HOSPITAL, AHMEDABAD
+DISCHARGE SUMMARY
+
+PATIENT INFORMATION
+===================
+Name: Kavita Joshi
+Age/Sex: 33/F
+UHID: IP248433
+Ward: Medical Ward B
+Date of admission: 2026-08-16
+Date of discharge: 2026-08-18
+Consultant: Dr. Sunil Chandra (MD Medicine)
+
+DIAGNOSIS
+=========
+Type 2 diabetes mellitus with uncontrolled hyperglycaemia
+
+BRIEF CLINICAL SUMMARY
+======================
+Patient was admitted with high blood sugars (RBS 467 mg/dl) and polyuria. Managed with Inj.
+Human Actrapid infusion as per sliding scale, Inj. Pantoprazole 40 mg IV OD, Inj.
+Ceftriaxone 1 g IV BD. Sugars gradually came under control and oral agents were optimised.
+
+TREATMENT ADVISED
+=================
+1. Tab. Jardiance 10 1 tab q.d. for 3 months
+2. Inj. Human Mixtard 30/70 16 units before breakfast and 12 units before dinner b.i.d. AC continue
+3. Tab. Glycomet-GP 1 1 tab q.d. AC for 1 month
+
+DANGER SIGNS - REPORT TO EMERGENCY
+==================================
+Report to the emergency department at once if any of the following:
+1. vomiting, abdominal pain or fast breathing
+2. fever, redness or pus from the foot wound
+3. drowsiness or unconsciousness
+4. blood sugar below 70 mg/dl or sweating, shaking, confusion
+5. blood sugar above 300 mg/dl on two readings
+
+DIET AND ACTIVITY
+=================
+- Eat small meals at regular times
+- Walk for 30 minutes daily
+
+REVIEW
+======
+Review in Endocrinology OPD with FBS, PPBS on 2026-08-23.
+
+Signature of consultant
+Dr. Sunil Chandra (MD Medicine)

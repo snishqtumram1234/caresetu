@@ -1,0 +1,284 @@
+{
+  "doc_id": "CS-0137",
+  "file": "CS-0137_cardiac.txt",
+  "domain": "cardiac",
+  "format": "txt",
+  "layout": "keyvalue",
+  "patient": {
+    "name": "Radha Yadav",
+    "age": 45,
+    "sex": "F",
+    "uhid": "IP189041",
+    "hospital": "Sevashram General Hospital, Patna",
+    "doctor": "Dr. Ritu Malhotra (DM Cardiology)",
+    "adm": "September 06, 2026",
+    "dis": "September 11, 2026",
+    "dx": "NSTEMI, s/p PCI to RCA"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Atorva 40",
+      "ingredients": [
+        {
+          "generic": "Atorvastatin",
+          "strength": "40 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "HS",
+      "frequency_expanded": "at bedtime",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Atorva 40 (Atorvastatin) 1 tab HS long term"
+    },
+    {
+      "drug_name_source": "Sorbitrate 5",
+      "ingredients": [
+        {
+          "generic": "Isosorbide dinitrate",
+          "strength": "5 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Sublingual",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "SOS",
+      "frequency_expanded": "if needed",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "PRN_SOS",
+      "taper_phases": null,
+      "conditional_note": "for chest pain; keep under the tongue; may repeat after 5 minutes, max 3 tablets; if pain continues go to emergency",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Sorbitrate 5 (Isosorbide dinitrate) 1 tab sublingual PRN (for chest pain; keep under the tongue; may repeat after 5 minutes, max 3 tablets; if pain continues go to emergency)"
+    },
+    {
+      "drug_name_source": "Met XL 25",
+      "ingredients": [
+        {
+          "generic": "Metoprolol succinate",
+          "strength": "25 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Met XL 25 (Metoprolol succinate) 1 tab OD long term"
+    },
+    {
+      "drug_name_source": "Pan 40",
+      "ingredients": [
+        {
+          "generic": "Pantoprazole",
+          "strength": "40 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "EMPTY_STOMACH",
+      "duration": {
+        "value": 3,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Pan 40 (Pantoprazole) 1 tab OD on empty stomach x 3 months"
+    },
+    {
+      "drug_name_source": "Lasix 40",
+      "ingredients": [
+        {
+          "generic": "Furosemide",
+          "strength": "40 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 7,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": "morning dose; skip if feeling dizzy",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Lasix 40 (Furosemide) 1 tab OD x 7 days (morning dose; skip if feeling dizzy)"
+    },
+    {
+      "drug_name_source": "Ecosprin 75",
+      "ingredients": [
+        {
+          "generic": "Aspirin",
+          "strength": "75 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Ecosprin 75 (Aspirin) 1 tab OD after food long term"
+    },
+    {
+      "drug_name_source": "Aldactone 25",
+      "ingredients": [
+        {
+          "generic": "Spironolactone",
+          "strength": "25 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Aldactone 25 (Spironolactone) 1 tab OD long term"
+    },
+    {
+      "drug_name_source": "Brilinta 90",
+      "ingredients": [
+        {
+          "generic": "Ticagrelor",
+          "strength": "90 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 1,
+        "unit": "year"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Brilinta 90 (Ticagrelor) 1 tab BID x 1 year"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Tenecteplase 40 mg IV",
+    "Inj. Morphine 2 mg IV stat"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "chest pain lasting more than 10 minutes",
+      "action": "Contact the hospital immediately",
+      "source_line": "* Chest pain lasting more than 10 minutes - contact the hospital immediately"
+    },
+    {
+      "trigger_condition": "bleeding from gums, black stools or blood in urine",
+      "action": "Contact the hospital immediately",
+      "source_line": "* Bleeding from gums, black stools or blood in urine - contact the hospital immediately"
+    },
+    {
+      "trigger_condition": "fainting or giddiness",
+      "action": "Contact the hospital immediately",
+      "source_line": "* Fainting or giddiness - contact the hospital immediately"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "Avoid lifting weights more than 5 kg for 6 weeks",
+      "numeric_limit": "5 kg / 6 weeks",
+      "source_line": "Activity: Avoid lifting weights more than 5 kg for 6 weeks"
+    },
+    {
+      "category": "DIET",
+      "polarity": "LIMIT",
+      "instruction": "Restrict salt to less than 5 g per day",
+      "numeric_limit": "<5 g/day",
+      "source_line": "Diet: Restrict salt to less than 5 g per day"
+    },
+    {
+      "category": "DIET",
+      "polarity": "LIMIT",
+      "instruction": "Fluid restriction 1.5 litres per day",
+      "numeric_limit": "1.5 L/day",
+      "source_line": "Diet: Fluid restriction 1.5 litres per day"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "after 30 days",
+      "calendar_date": null,
+      "department_or_test": "Cardiology OPD with Lipid profile",
+      "source_line": "Visit Cardiology OPD with Lipid profile after 30 days."
+    },
+    {
+      "when_text": "after 30 days",
+      "calendar_date": null,
+      "department_or_test": "Cardiology OPD with ECG, 2D Echo",
+      "source_line": "Revisit after 30 days - Cardiology OPD with ECG, 2D Echo."
+    }
+  ],
+  "notation": {
+    "freq_notation": "altcode",
+    "caps": false,
+    "show_generic": true
+  }
+}

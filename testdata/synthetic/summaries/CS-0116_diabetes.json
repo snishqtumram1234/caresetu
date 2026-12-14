@@ -1,0 +1,67 @@
+{
+    "document_type": "DischargeSummary",
+    "facility": "Sahyadri Life Hospital, Nashik",
+    "demographics": {
+        "name": "Ganesh Rao",
+        "age": 58,
+        "sex": "M",
+        "uhid": "MRD229988",
+        "ward": "Private Room 392",
+        "admitted_on": "October 28, 2026",
+        "discharged_on": "October 30, 2026",
+        "consultant": "Dr. Kavya Shetty (DM Endocrinology)"
+    },
+    "dx": "T2DM with hypoglycaemic episode",
+    "course": "Patient was admitted with high blood sugars (RBS 460 mg/dl) and polyuria. Managed with Inj. Human Actrapid infusion as per sliding scale, Inj. Pantoprazole 40 mg IV OD, IV fluids NS 100 ml/hr. Sugars gradually came under control and oral agents were optimised.",
+    "medications": [
+        {
+            "name": "Tab. Amaryl 2",
+            "dose": "-",
+            "frequency": "-",
+            "timing": "-",
+            "duration": "-",
+            "remarks": "STOPPED",
+            "status": "stop"
+        },
+        {
+            "name": "Tab. Jardiance 10",
+            "dose": "1 tab",
+            "frequency": "OD",
+            "timing": "-",
+            "duration": "for 3 months",
+            "remarks": "-"
+        },
+        {
+            "name": "Tab. Glycomet-GP 1",
+            "dose": "1 tab",
+            "frequency": "OD",
+            "timing": "AC",
+            "duration": "for 1 month",
+            "remarks": "-"
+        },
+        {
+            "name": "Inj. Lantus",
+            "dose": "16 U",
+            "frequency": "HS",
+            "timing": "-",
+            "duration": "till further advice",
+            "remarks": "-"
+        }
+    ],
+    "return_if": {
+        "action": "Contact the hospital immediately",
+        "signs": [
+            "blood sugar below 70 mg/dl or sweating, shaking, confusion",
+            "vomiting, abdominal pain or fast breathing",
+            "fever, redness or pus from the foot wound"
+        ]
+    },
+    "diet_activity": [
+        "Walk for 30 minutes daily",
+        "Avoid sugar, sweets, jaggery and fruit juices",
+        "Check feet daily for cuts or wounds"
+    ],
+    "review": [
+        "Podiatry / dressing clinic on November 09, 2026"
+    ]
+}

@@ -298,6 +298,47 @@ place; it never writes text, a disagreement is flagged.
 unread medicine line except prose, which is out of scope. Every such line is
 already named for the doctor.
 
+## Phase F — An outside test set (2026-12-14)
+
+A 200-summary set from outside our own generator (`testdata/synthetic/`, 10
+layouts, its own answer keys) scored 64/1,200 medicines rules-only, and 5
+stopped or held medicines in 4 summaries came out as medicines to take. Our
+layouts in Phase E had been made from our own template, so they overstated
+how well the code reads unseen summaries. Each chunk below is tuned on the dev
+half only; the holdout half is scored at the end of each chunk, never read.
+
+### [ ] Chunk 25 — Test set 2 + scorer
+**Goal:** the set in `testdata/synthetic/` (data only, its scripts not run), a
+dev/holdout split by layout, `cli run` accepts .md, `cli score-cs` scores
+against its keys (recall, hard penalties, silent misses).
+**Done when:** baseline recorded in `docs/scores.md`.
+
+### [ ] Chunk 26 — Stop and hold lines are never shown as take
+**Goal:** "Do not take X", "Stop X", "Hold X until ...", "Discontinued
+medications:" lines read as STOP/HOLD with the name alone, or flagged.
+**Done when:** 0 stopped or held medicines shown as take, on dev and holdout.
+
+### [ ] Chunk 27 — Heading names and section ends
+**Goal:** the set's heading wordings ("Take-home medicines", "Discharge Rx",
+"Rx:", "[Section]", "Danger signs", "Revisit", "Lifestyle advice" ...), so
+the medicine section ends where the next section starts.
+**Done when:** dev: no warning, advice or follow-up line read as a medicine.
+
+### [ ] Chunk 28 — List lines and frequency extras
+**Goal:** "Rx 1: ...", "1 tab BID after food x 7D", "q.d./b.i.d.", "1-0-1",
+"½ tab", "till further advice"; anything else flagged.
+
+### [ ] Chunk 29 — Markdown, ASCII and PDF tables
+**Goal:** "+---+" tables, Timing/Remarks columns, PDF tables under any
+medicine heading.
+
+### [ ] Chunk 30 — JSON input
+**Goal:** the EMR export (3 key schemas, medicines as objects or strings) read
+into the same plan.
+
+Not planned unless the team decides: scanned PDFs (OCR) and medicines written
+only in sentences (the model reads those; rules-only they are flagged).
+
 ---
 
 **If short on time:** protect Chunks 0–10. Cut Phase D first, then simplify Page 3.

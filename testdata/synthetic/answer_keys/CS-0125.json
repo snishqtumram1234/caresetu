@@ -1,0 +1,253 @@
+{
+  "doc_id": "CS-0125",
+  "file": "CS-0125_maternity.json",
+  "domain": "maternity",
+  "format": "json",
+  "layout": "json",
+  "patient": {
+    "name": "Fatima Kumar",
+    "age": 24,
+    "sex": "F",
+    "uhid": "MRD648600",
+    "hospital": "Vatsalya Hospital, Raipur",
+    "doctor": "Dr. Sheela George (MD OBG)",
+    "adm": "2026-06-05",
+    "dis": "2026-06-12",
+    "dx": "LSCS (lower segment caesarean section) - term, live female baby"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Duphalac",
+      "ingredients": [
+        {
+          "generic": "Lactulose",
+          "strength": "10 g/15 ml"
+        }
+      ],
+      "dose_form": "Syrup",
+      "route": "Oral",
+      "dose_quantity": "10 ml",
+      "slot_doses": null,
+      "frequency_code": "HS",
+      "frequency_expanded": "at bedtime",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 7,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "{\"name\": \"Syp. Duphalac (Lactulose)\", \"dose\": \"10 ml\", \"frequency\": \"at bedtime\", \"timing\": \"-\", \"duration\": \"x 7 days\", \"remarks\": \"-\"}"
+    },
+    {
+      "drug_name_source": "Orofer XT",
+      "ingredients": [
+        {
+          "generic": "Ferrous ascorbate",
+          "strength": "100 mg"
+        },
+        {
+          "generic": "Folic acid",
+          "strength": "1.5 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 3,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "{\"name\": \"Tab. Orofer XT (Ferrous ascorbate + Folic acid)\", \"dose\": \"1 tab\", \"frequency\": \"once daily\", \"timing\": \"after meals\", \"duration\": \"x 3 months\", \"remarks\": \"-\"}"
+    },
+    {
+      "drug_name_source": "Dolo 650",
+      "ingredients": [
+        {
+          "generic": "Paracetamol",
+          "strength": "650 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "SOS",
+      "frequency_expanded": "if needed",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "PRN_SOS",
+      "taper_phases": null,
+      "conditional_note": "for pain or fever",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "{\"name\": \"Tab. Dolo 650 (Paracetamol)\", \"dose\": \"1 tab\", \"frequency\": \"if needed\", \"timing\": \"-\", \"duration\": \"-\", \"remarks\": \"for pain or fever\"}"
+    },
+    {
+      "drug_name_source": "Shelcal 500",
+      "ingredients": [
+        {
+          "generic": "Calcium carbonate",
+          "strength": "1250 mg"
+        },
+        {
+          "generic": "Vitamin D3",
+          "strength": "250 IU"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 3,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "{\"name\": \"Tab. Shelcal 500 (Calcium carbonate + Vitamin D3)\", \"dose\": \"1 tab\", \"frequency\": \"twice daily\", \"timing\": \"after meals\", \"duration\": \"x 3 months\", \"remarks\": \"-\"}"
+    },
+    {
+      "drug_name_source": "D-Vion Drops",
+      "ingredients": [
+        {
+          "generic": "Cholecalciferol",
+          "strength": "400 IU/ml"
+        }
+      ],
+      "dose_form": "Drops",
+      "route": "Oral",
+      "dose_quantity": "1 ml",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 6,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "NEWBORN",
+      "source_line": "{\"name\": \"D-Vion Drops\", \"dose\": \"1 ml\", \"frequency\": \"once daily\", \"timing\": \"-\", \"duration\": \"x 6 months\", \"remarks\": \"-\", \"for\": \"baby\"}"
+    },
+    {
+      "drug_name_source": "Human Mixtard 30/70",
+      "ingredients": [
+        {
+          "generic": "Biphasic isophane insulin",
+          "strength": "40 IU/ml"
+        }
+      ],
+      "dose_form": "Injection",
+      "route": "Subcutaneous",
+      "dose_quantity": null,
+      "slot_doses": null,
+      "frequency_code": null,
+      "frequency_expanded": null,
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "STOP",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "{\"name\": \"Inj. Human Mixtard 30/70 (Biphasic isophane insulin)\", \"dose\": \"-\", \"frequency\": \"-\", \"timing\": \"-\", \"duration\": \"-\", \"remarks\": \"STOPPED\", \"status\": \"stop\"}"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Magnesium sulphate 4 g IV loading",
+    "Inj. Cefazolin 2 g IV stat",
+    "Inj. Iron sucrose 200 mg IV"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "severe headache, blurred vision or fits",
+      "action": "Report to the emergency department at once",
+      "source_line": "severe headache, blurred vision or fits"
+    },
+    {
+      "trigger_condition": "baby not feeding, yellow skin or fever in the baby",
+      "action": "Report to the emergency department at once",
+      "source_line": "baby not feeding, yellow skin or fever in the baby"
+    },
+    {
+      "trigger_condition": "fever or foul-smelling discharge",
+      "action": "Report to the emergency department at once",
+      "source_line": "fever or foul-smelling discharge"
+    },
+    {
+      "trigger_condition": "pain, redness or pus from the stitches",
+      "action": "Report to the emergency department at once",
+      "source_line": "pain, redness or pus from the stitches"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "Avoid lifting heavy weights for 6 weeks",
+      "numeric_limit": "6 weeks",
+      "source_line": "Avoid lifting heavy weights for 6 weeks"
+    },
+    {
+      "category": "DIET",
+      "polarity": "DO",
+      "instruction": "High protein diet with green leafy vegetables",
+      "numeric_limit": null,
+      "source_line": "High protein diet with green leafy vegetables"
+    },
+    {
+      "category": "DIET",
+      "polarity": "DO",
+      "instruction": "Exclusive breastfeeding for 6 months",
+      "numeric_limit": "6 months",
+      "source_line": "Exclusive breastfeeding for 6 months"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "after 2 weeks",
+      "calendar_date": null,
+      "department_or_test": "Obstetrics OPD with Hb, BP check",
+      "source_line": "Obstetrics OPD with Hb, BP check after 2 weeks"
+    },
+    {
+      "when_text": "after 5 days",
+      "calendar_date": null,
+      "department_or_test": "Obstetrics OPD with suture check",
+      "source_line": "Obstetrics OPD with suture check after 5 days"
+    }
+  ],
+  "notation": {
+    "freq_notation": "words",
+    "caps": false,
+    "show_generic": true
+  }
+}

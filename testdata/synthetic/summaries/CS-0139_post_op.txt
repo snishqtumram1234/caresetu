@@ -1,0 +1,49 @@
+Vatsalya Hospital, Raipur
+DISCHARGE SUMMARY
+
+IDENTIFICATION:
+Name: Pawan Patel
+Age/Sex: 52/M
+UHID: UH164076
+Ward: Ortho Ward 2
+Date of admission: 07-Mar-2026
+Date of discharge: 09-Mar-2026
+Consultant: Dr. P. K. Bose (MS Ortho)
+
+Final Diagnosis:
+ORIF of left distal radius fracture
+
+HOSPITAL COURSE:
+Patient underwent the procedure under regional anaesthesia. Post-operative period was
+uneventful. Received Inj. Tramadol 50 mg IV TDS, Inj. Ondansetron 4 mg IV SOS. Drain was
+removed on POD 2 and patient was mobilised.
+
+Rx at discharge:
++----------------------------------------------------+----------+-----------+------------------+--------------+-------------------------------------------------------------------+
+| Medicine                                           | Dose     | Frequency | Timing           | Duration     | Remarks                                                           |
++----------------------------------------------------+----------+-----------+------------------+--------------+-------------------------------------------------------------------+
+| Tab. Augmentin 625 (Amoxicillin + Clavulanic acid) | 1 tablet | b.i.d.    | after food       | for 7 days   | -                                                                 |
+| Tab. Ultracet (Tramadol + Paracetamol)             | 1 tablet | b.i.d.    | after food       | for 5 days   | -                                                                 |
+| Tab. Pan 40 (Pantoprazole)                         | 1 tablet | q.d.      | on empty stomach | for 14 days  | -                                                                 |
+| Oint. T-Bact (Mupirocin)                           | -        | b.i.d.    | -                | for 5 days   | apply on the wound edges                                          |
+| Tab. Shelcal 500 (Calcium carbonate + Vitamin D3)  | 1 tablet | q.d.      | after food       | for 3 months | -                                                                 |
+| Tab. Dolo 650 (Paracetamol)                        | 1 tablet | p.r.n.    | -                | -            | for pain or fever; minimum 6 hours gap; max 3 tablets in 24 hours |
++----------------------------------------------------+----------+-----------+------------------+--------------+-------------------------------------------------------------------+
+
+WARNING SIGNS:
+* Severe abdominal pain or vomiting - return to hospital immediately
+* Redness, swelling or discharge from the wound - return to hospital immediately
+* Fever above 100.4 F - return to hospital immediately
+
+Lifestyle advice:
+- Avoid fatty foods for 4 weeks
+- Soft diet for 3 days, then normal diet
+- No heavy lifting (more than 5 kg) for 6 weeks
+- Keep the wound clean and dry
+
+Next visit:
+Visit Surgery OPD with suture removal after 5 days.
+Visit Surgery OPD with wound check on 16-Mar-2026.
+
+Discharged in stable condition.
+Dr. P. K. Bose (MS Ortho)

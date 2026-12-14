@@ -1,0 +1,240 @@
+{
+  "doc_id": "CS-0087",
+  "file": "CS-0087_cardiac.json",
+  "domain": "cardiac",
+  "format": "json",
+  "layout": "json",
+  "patient": {
+    "name": "Yogesh Sandhu",
+    "age": 54,
+    "sex": "M",
+    "uhid": "MRD217348",
+    "hospital": "Kaveri Valley Hospital, Mysuru",
+    "doctor": "Dr. Ritu Malhotra (DM Cardiology)",
+    "adm": "18 Feb 2026",
+    "dis": "27 Feb 2026",
+    "dx": "Atrial fibrillation with rapid ventricular rate"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Sorbitrate 5",
+      "ingredients": [
+        {
+          "generic": "Isosorbide dinitrate",
+          "strength": "5 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Sublingual",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "SOS",
+      "frequency_expanded": "if needed",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "PRN_SOS",
+      "taper_phases": null,
+      "conditional_note": "for chest pain; keep under the tongue; may repeat after 5 minutes, max 3 tablets; if pain continues go to emergency",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Sorbitrate 5 1 tablet PRN (for chest pain; keep under the tongue; may repeat after 5 minutes, max 3 tablets; if pain continues go to emergency)"
+    },
+    {
+      "drug_name_source": "Ecosprin AV 75/20",
+      "ingredients": [
+        {
+          "generic": "Aspirin",
+          "strength": "75 mg"
+        },
+        {
+          "generic": "Atorvastatin",
+          "strength": "20 mg"
+        }
+      ],
+      "dose_form": "Capsule",
+      "route": "Oral",
+      "dose_quantity": "1 capsule",
+      "slot_doses": null,
+      "frequency_code": "HS",
+      "frequency_expanded": "at bedtime",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Cap. Ecosprin AV 75/20 1 capsule HS long term"
+    },
+    {
+      "drug_name_source": "Clopilet 75",
+      "ingredients": [
+        {
+          "generic": "Clopidogrel",
+          "strength": "75 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 1,
+        "unit": "year"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Clopilet 75 1 tablet OD after meals x 1 year"
+    },
+    {
+      "drug_name_source": "Met XL 25",
+      "ingredients": [
+        {
+          "generic": "Metoprolol succinate",
+          "strength": "25 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Met XL 25 1 tablet OD long term"
+    },
+    {
+      "drug_name_source": "Lasix 40",
+      "ingredients": [
+        {
+          "generic": "Furosemide",
+          "strength": "40 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 7,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": "morning dose; skip if feeling dizzy",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Lasix 40 1 tablet OD x 7 days (morning dose; skip if feeling dizzy)"
+    },
+    {
+      "drug_name_source": "Pan 40",
+      "ingredients": [
+        {
+          "generic": "Pantoprazole",
+          "strength": "40 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "EMPTY_STOMACH",
+      "duration": {
+        "value": 3,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Pan 40 1 tablet OD on empty stomach x 3 months"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Enoxaparin 60 mg SC BD",
+    "Inj. Heparin 5000 IU IV bolus"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "chest pain lasting more than 10 minutes",
+      "action": "Report to the emergency department at once",
+      "source_line": "chest pain lasting more than 10 minutes"
+    },
+    {
+      "trigger_condition": "breathlessness at rest or while lying flat",
+      "action": "Report to the emergency department at once",
+      "source_line": "breathlessness at rest or while lying flat"
+    },
+    {
+      "trigger_condition": "fainting or giddiness",
+      "action": "Report to the emergency department at once",
+      "source_line": "fainting or giddiness"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "Avoid lifting weights more than 5 kg for 6 weeks",
+      "numeric_limit": "5 kg / 6 weeks",
+      "source_line": "Avoid lifting weights more than 5 kg for 6 weeks"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "Stop smoking completely",
+      "numeric_limit": null,
+      "source_line": "Stop smoking completely"
+    },
+    {
+      "category": "DIET",
+      "polarity": "AVOID",
+      "instruction": "Avoid fried and oily food",
+      "numeric_limit": null,
+      "source_line": "Avoid fried and oily food"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "on 13 Mar 2026",
+      "calendar_date": "2026-03-13",
+      "department_or_test": "Anticoagulation clinic with PT-INR",
+      "source_line": "Anticoagulation clinic with PT-INR on 13 Mar 2026"
+    },
+    {
+      "when_text": "on 04 Mar 2026",
+      "calendar_date": "2026-03-04",
+      "department_or_test": "Cardiology OPD with Lipid profile",
+      "source_line": "Cardiology OPD with Lipid profile on 04 Mar 2026"
+    }
+  ],
+  "notation": {
+    "freq_notation": "altcode",
+    "caps": false,
+    "show_generic": false
+  }
+}

@@ -1,0 +1,275 @@
+{
+  "doc_id": "CS-0177",
+  "file": "CS-0177_cardiac.md",
+  "domain": "cardiac",
+  "format": "md",
+  "layout": "markdown",
+  "patient": {
+    "name": "Radha Agarwal",
+    "age": 54,
+    "sex": "F",
+    "uhid": "REG142492",
+    "hospital": "Deccan Heart & General Hospital, Hyderabad",
+    "doctor": "Dr. Rajiv Menon (DM Cardiology)",
+    "adm": "27-Mar-2026",
+    "dis": "05-Apr-2026",
+    "dx": "Unstable angina, CAD - double vessel disease"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Lasix 40",
+      "ingredients": [
+        {
+          "generic": "Furosemide",
+          "strength": "40 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": "morning dose; skip if feeling dizzy",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Lasix 40 | 1 tab | OD | - | x 5 days | morning dose; skip if feeling dizzy |"
+    },
+    {
+      "drug_name_source": "Sorbitrate 5",
+      "ingredients": [
+        {
+          "generic": "Isosorbide dinitrate",
+          "strength": "5 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Sublingual",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "SOS",
+      "frequency_expanded": "if needed",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "PRN_SOS",
+      "taper_phases": null,
+      "conditional_note": "for chest pain; keep under the tongue; may repeat after 5 minutes, max 3 tablets; if pain continues go to emergency",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Sorbitrate 5 | 1 tab | SOS | - | - | for chest pain; keep under the tongue; may repeat after 5 minutes, max 3 tablets; if pain continues go to emergency |"
+    },
+    {
+      "drug_name_source": "Ecosprin AV 75/20",
+      "ingredients": [
+        {
+          "generic": "Aspirin",
+          "strength": "75 mg"
+        },
+        {
+          "generic": "Atorvastatin",
+          "strength": "20 mg"
+        }
+      ],
+      "dose_form": "Capsule",
+      "route": "Oral",
+      "dose_quantity": "1 capsule",
+      "slot_doses": null,
+      "frequency_code": "HS",
+      "frequency_expanded": "at bedtime",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Cap. Ecosprin AV 75/20 | 1 cap | HS | - | to continue | - |"
+    },
+    {
+      "drug_name_source": "Brilinta 90",
+      "ingredients": [
+        {
+          "generic": "Ticagrelor",
+          "strength": "90 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 1,
+        "unit": "year"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Brilinta 90 | 1 tab | BD | - | x 1 year | - |"
+    },
+    {
+      "drug_name_source": "Cardace 2.5",
+      "ingredients": [
+        {
+          "generic": "Ramipril",
+          "strength": "2.5 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Cardace 2.5 | 1 tab | OD | - | to continue | - |"
+    },
+    {
+      "drug_name_source": "Pan 40",
+      "ingredients": [
+        {
+          "generic": "Pantoprazole",
+          "strength": "40 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "EMPTY_STOMACH",
+      "duration": {
+        "value": 1,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Pan 40 | 1 tab | OD | on empty stomach | x 1 month | - |"
+    },
+    {
+      "drug_name_source": "Aldactone 25",
+      "ingredients": [
+        {
+          "generic": "Spironolactone",
+          "strength": "25 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Aldactone 25 | 1 tab | OD | - | to continue | - |"
+    },
+    {
+      "drug_name_source": "Met XL 25",
+      "ingredients": [
+        {
+          "generic": "Metoprolol succinate",
+          "strength": "25 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Met XL 25 | 1 tab | OD | - | to continue | - |"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Morphine 2 mg IV stat",
+    "Inj. Lasix 40 mg IV BD"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "breathlessness at rest or while lying flat",
+      "action": "Return to hospital immediately",
+      "source_line": "Return to hospital immediately if you have: breathlessness at rest or while lying flat; bleeding from gums, black stools or blood in urine; fainting or giddiness."
+    },
+    {
+      "trigger_condition": "bleeding from gums, black stools or blood in urine",
+      "action": "Return to hospital immediately",
+      "source_line": "Return to hospital immediately if you have: breathlessness at rest or while lying flat; bleeding from gums, black stools or blood in urine; fainting or giddiness."
+    },
+    {
+      "trigger_condition": "fainting or giddiness",
+      "action": "Return to hospital immediately",
+      "source_line": "Return to hospital immediately if you have: breathlessness at rest or while lying flat; bleeding from gums, black stools or blood in urine; fainting or giddiness."
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "No driving for 2 weeks",
+      "numeric_limit": "2 weeks",
+      "source_line": "- No driving for 2 weeks"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "Stop smoking completely",
+      "numeric_limit": null,
+      "source_line": "- Stop smoking completely"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "after 2 weeks",
+      "calendar_date": null,
+      "department_or_test": "Cardiology OPD with Lipid profile",
+      "source_line": "Follow up after 2 weeks in Cardiology OPD with Lipid profile."
+    }
+  ],
+  "notation": {
+    "freq_notation": "code",
+    "caps": false,
+    "show_generic": false
+  }
+}

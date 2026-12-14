@@ -1,0 +1,266 @@
+{
+  "doc_id": "CS-0195",
+  "file": "CS-0195_maternity.txt",
+  "domain": "maternity",
+  "format": "txt",
+  "layout": "ascii_table",
+  "patient": {
+    "name": "Farida Mehta",
+    "age": 21,
+    "sex": "F",
+    "uhid": "IP699268",
+    "hospital": "Kaveri Valley Hospital, Mysuru",
+    "doctor": "Dr. Nandini Rao (MS OBG)",
+    "adm": "13-Oct-2026",
+    "dis": "22-Oct-2026",
+    "dx": "Emergency LSCS for foetal distress - live female baby"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Droxyl 500",
+      "ingredients": [
+        {
+          "generic": "Cefadroxil",
+          "strength": "500 mg"
+        }
+      ],
+      "dose_form": "Capsule",
+      "route": "Oral",
+      "dose_quantity": "1 capsule",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Cap. Droxyl 500  | 1 cap | twice daily | after food | x 5D         | -                                          |"
+    },
+    {
+      "drug_name_source": "Meftal Spas",
+      "ingredients": [
+        {
+          "generic": "Mefenamic acid",
+          "strength": "250 mg"
+        },
+        {
+          "generic": "Dicyclomine",
+          "strength": "10 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "SOS",
+      "frequency_expanded": "if needed",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "PRN_SOS",
+      "taper_phases": null,
+      "conditional_note": "for abdominal pain; max 3 tablets in a day",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Meftal Spas | 1 tab | if needed   | -          | -            | for abdominal pain; max 3 tablets in a day |"
+    },
+    {
+      "drug_name_source": "Shelcal 500",
+      "ingredients": [
+        {
+          "generic": "Calcium carbonate",
+          "strength": "1250 mg"
+        },
+        {
+          "generic": "Vitamin D3",
+          "strength": "250 IU"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 3,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Shelcal 500 | 1 tab | twice daily | after food | for 3 months | -                                          |"
+    },
+    {
+      "drug_name_source": "Orofer XT",
+      "ingredients": [
+        {
+          "generic": "Ferrous ascorbate",
+          "strength": "100 mg"
+        },
+        {
+          "generic": "Folic acid",
+          "strength": "1.5 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 3,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Orofer XT   | 1 tab | once daily  | after food | for 3 months | -                                          |"
+    },
+    {
+      "drug_name_source": "Duphalac",
+      "ingredients": [
+        {
+          "generic": "Lactulose",
+          "strength": "10 g/15 ml"
+        }
+      ],
+      "dose_form": "Syrup",
+      "route": "Oral",
+      "dose_quantity": "10 ml",
+      "slot_doses": null,
+      "frequency_code": "HS",
+      "frequency_expanded": "at bedtime",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 7,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Syp. Duphalac    | 10 ml | at bedtime  | -          | x 7D         | -                                          |"
+    },
+    {
+      "drug_name_source": "D-Vion Drops",
+      "ingredients": [
+        {
+          "generic": "Cholecalciferol",
+          "strength": "400 IU/ml"
+        }
+      ],
+      "dose_form": "Drops",
+      "route": "Oral",
+      "dose_quantity": "1 ml",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 6,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "NEWBORN",
+      "source_line": "| D-Vion Drops | 1 ml | once daily | -      | for 6 months | -       |"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Diclofenac 75 mg IM SOS",
+    "Inj. Oxytocin 10 IU IM",
+    "Inj. Iron sucrose 200 mg IV"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "fever or foul-smelling discharge",
+      "action": "Return to hospital immediately",
+      "source_line": "Return to hospital immediately if you have: fever or foul-smelling discharge; pain, redness or pus from the stitches; severe headache, blurred vision or fits; baby not feeding, yellow skin or fever in the baby; heavy vaginal bleeding (soaking more than 1 pad per hour)."
+    },
+    {
+      "trigger_condition": "pain, redness or pus from the stitches",
+      "action": "Return to hospital immediately",
+      "source_line": "Return to hospital immediately if you have: fever or foul-smelling discharge; pain, redness or pus from the stitches; severe headache, blurred vision or fits; baby not feeding, yellow skin or fever in the baby; heavy vaginal bleeding (soaking more than 1 pad per hour)."
+    },
+    {
+      "trigger_condition": "severe headache, blurred vision or fits",
+      "action": "Return to hospital immediately",
+      "source_line": "Return to hospital immediately if you have: fever or foul-smelling discharge; pain, redness or pus from the stitches; severe headache, blurred vision or fits; baby not feeding, yellow skin or fever in the baby; heavy vaginal bleeding (soaking more than 1 pad per hour)."
+    },
+    {
+      "trigger_condition": "baby not feeding, yellow skin or fever in the baby",
+      "action": "Return to hospital immediately",
+      "source_line": "Return to hospital immediately if you have: fever or foul-smelling discharge; pain, redness or pus from the stitches; severe headache, blurred vision or fits; baby not feeding, yellow skin or fever in the baby; heavy vaginal bleeding (soaking more than 1 pad per hour)."
+    },
+    {
+      "trigger_condition": "heavy vaginal bleeding (soaking more than 1 pad per hour)",
+      "action": "Return to hospital immediately",
+      "source_line": "Return to hospital immediately if you have: fever or foul-smelling discharge; pain, redness or pus from the stitches; severe headache, blurred vision or fits; baby not feeding, yellow skin or fever in the baby; heavy vaginal bleeding (soaking more than 1 pad per hour)."
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Sitz bath twice daily",
+      "numeric_limit": "2 times/day",
+      "source_line": "- Sitz bath twice daily"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "Avoid intercourse for 6 weeks",
+      "numeric_limit": "6 weeks",
+      "source_line": "- Avoid intercourse for 6 weeks"
+    },
+    {
+      "category": "DIET",
+      "polarity": "DO",
+      "instruction": "High protein diet with green leafy vegetables",
+      "numeric_limit": null,
+      "source_line": "- High protein diet with green leafy vegetables"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "Avoid lifting heavy weights for 6 weeks",
+      "numeric_limit": "6 weeks",
+      "source_line": "- Avoid lifting heavy weights for 6 weeks"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "after 2 weeks",
+      "calendar_date": null,
+      "department_or_test": "Obstetrics OPD with suture check",
+      "source_line": "Review in Obstetrics OPD with suture check after 2 weeks."
+    }
+  ],
+  "notation": {
+    "freq_notation": "words",
+    "caps": false,
+    "show_generic": false
+  }
+}

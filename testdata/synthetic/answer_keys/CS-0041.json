@@ -1,0 +1,208 @@
+{
+  "doc_id": "CS-0041",
+  "file": "CS-0041_diabetes.txt",
+  "domain": "diabetes",
+  "format": "txt",
+  "layout": "narrative",
+  "patient": {
+    "name": "Vandana Das",
+    "age": 73,
+    "sex": "F",
+    "uhid": "IP334176",
+    "hospital": "Arogya Sadan Hospital, Lucknow",
+    "doctor": "Dr. A. K. Saxena (MD Medicine)",
+    "adm": "2026-05-21",
+    "dis": "2026-05-29",
+    "dx": "T2DM with hypoglycaemic episode"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Taxim-O 200",
+      "ingredients": [
+        {
+          "generic": "Cefixime",
+          "strength": "200 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": [
+        "morning",
+        "night"
+      ],
+      "timing": "PC",
+      "duration": {
+        "value": 7,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Advised Tab. Taxim-O 200 (Cefixime) 1 tablet 1-0-1 after food x 7 days."
+    },
+    {
+      "drug_name_source": "Jardiance 10",
+      "ingredients": [
+        {
+          "generic": "Empagliflozin",
+          "strength": "10 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": [
+        "morning"
+      ],
+      "timing": null,
+      "duration": {
+        "value": 3,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Take Tab. Jardiance 10 (Empagliflozin) 1 tablet 1-0-0 x 3 months."
+    },
+    {
+      "drug_name_source": "Glycomet-GP 1",
+      "ingredients": [
+        {
+          "generic": "Metformin",
+          "strength": "500 mg"
+        },
+        {
+          "generic": "Glimepiride",
+          "strength": "1 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": [
+        "morning"
+      ],
+      "timing": "AC",
+      "duration": null,
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "To take Tab. Glycomet-GP 1 (Metformin + Glimepiride) 1 tablet 1-0-0 ½ hr before food."
+    },
+    {
+      "drug_name_source": "Lantus",
+      "ingredients": [
+        {
+          "generic": "Insulin glargine",
+          "strength": "100 IU/ml"
+        }
+      ],
+      "dose_form": "Injection",
+      "route": "Subcutaneous",
+      "dose_quantity": "14 units",
+      "slot_doses": null,
+      "frequency_code": "HS",
+      "frequency_expanded": "at bedtime",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Advised Inj. Lantus (Insulin glargine) 14 units HS long term."
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Pantoprazole 40 mg IV OD",
+    "IV fluids NS 100 ml/hr"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "blood sugar below 70 mg/dl or sweating, shaking, confusion",
+      "action": "Come to casualty immediately",
+      "source_line": "1. blood sugar below 70 mg/dl or sweating, shaking, confusion"
+    },
+    {
+      "trigger_condition": "blood sugar above 300 mg/dl on two readings",
+      "action": "Come to casualty immediately",
+      "source_line": "2. blood sugar above 300 mg/dl on two readings"
+    },
+    {
+      "trigger_condition": "fever, redness or pus from the foot wound",
+      "action": "Come to casualty immediately",
+      "source_line": "3. fever, redness or pus from the foot wound"
+    },
+    {
+      "trigger_condition": "drowsiness or unconsciousness",
+      "action": "Come to casualty immediately",
+      "source_line": "4. drowsiness or unconsciousness"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "DIET",
+      "polarity": "LIMIT",
+      "instruction": "Limit rice to 1 small bowl per meal",
+      "numeric_limit": "1 bowl/meal",
+      "source_line": "- Limit rice to 1 small bowl per meal"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Check feet daily for cuts or wounds",
+      "numeric_limit": null,
+      "source_line": "- Check feet daily for cuts or wounds"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Walk for 30 minutes daily",
+      "numeric_limit": "30 minutes/day",
+      "source_line": "- Walk for 30 minutes daily"
+    },
+    {
+      "category": "DIET",
+      "polarity": "DO",
+      "instruction": "Eat small meals at regular times",
+      "numeric_limit": null,
+      "source_line": "- Eat small meals at regular times"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "after 14 days",
+      "calendar_date": null,
+      "department_or_test": "Endocrinology OPD with FBS, PPBS",
+      "source_line": "Revisit after 14 days - Endocrinology OPD with FBS, PPBS."
+    },
+    {
+      "when_text": "on 2026-06-05",
+      "calendar_date": "2026-06-05",
+      "department_or_test": "Podiatry / dressing clinic",
+      "source_line": "Visit Podiatry / dressing clinic on 2026-06-05."
+    }
+  ],
+  "notation": {
+    "freq_notation": "dash",
+    "caps": false,
+    "show_generic": true
+  }
+}

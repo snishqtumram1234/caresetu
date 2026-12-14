@@ -1,0 +1,168 @@
+{
+  "doc_id": "CS-0146",
+  "file": "CS-0146_diabetes.txt",
+  "domain": "diabetes",
+  "format": "txt",
+  "layout": "keyvalue",
+  "patient": {
+    "name": "Geeta Gill",
+    "age": 66,
+    "sex": "F",
+    "uhid": "IP239093",
+    "hospital": "Sunrise Institute of Medical Sciences, Kochi",
+    "doctor": "Dr. A. K. Saxena (MD Medicine)",
+    "adm": "May 23, 2026",
+    "dis": "May 30, 2026",
+    "dx": "Newly detected Type 2 DM with hypertension"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Janumet 50/500",
+      "ingredients": [
+        {
+          "generic": "Sitagliptin",
+          "strength": "50 mg"
+        },
+        {
+          "generic": "Metformin",
+          "strength": "500 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 30,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Janumet 50/500 (Sitagliptin + Metformin) 1 tab BID after food x 30 days"
+    },
+    {
+      "drug_name_source": "Lantus",
+      "ingredients": [
+        {
+          "generic": "Insulin glargine",
+          "strength": "100 IU/ml"
+        }
+      ],
+      "dose_form": "Injection",
+      "route": "Subcutaneous",
+      "dose_quantity": "10 units",
+      "slot_doses": null,
+      "frequency_code": "HS",
+      "frequency_expanded": "at bedtime",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Inj. Lantus (Insulin glargine) 10 U HS long term"
+    },
+    {
+      "drug_name_source": "Galvus 50",
+      "ingredients": [
+        {
+          "generic": "Vildagliptin",
+          "strength": "50 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": null,
+      "slot_doses": null,
+      "frequency_code": null,
+      "frequency_expanded": null,
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "HOLD",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": "until next review",
+      "patient_subject": "PATIENT",
+      "source_line": "Hold Tab. Galvus 50 (Vildagliptin) until next review"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Ceftriaxone 1 g IV BD",
+    "Inj. Human Actrapid infusion as per sliding scale"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "drowsiness or unconsciousness",
+      "action": "Report to the emergency department at once",
+      "source_line": "* Drowsiness or unconsciousness - report to the emergency department at once"
+    },
+    {
+      "trigger_condition": "blood sugar above 300 mg/dl on two readings",
+      "action": "Report to the emergency department at once",
+      "source_line": "* Blood sugar above 300 mg/dl on two readings - report to the emergency department at once"
+    },
+    {
+      "trigger_condition": "blood sugar below 70 mg/dl or sweating, shaking, confusion",
+      "action": "Report to the emergency department at once",
+      "source_line": "* Blood sugar below 70 mg/dl or sweating, shaking, confusion - report to the emergency department at once"
+    },
+    {
+      "trigger_condition": "fever, redness or pus from the foot wound",
+      "action": "Report to the emergency department at once",
+      "source_line": "* Fever, redness or pus from the foot wound - report to the emergency department at once"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "DIET",
+      "polarity": "AVOID",
+      "instruction": "Avoid sugar, sweets, jaggery and fruit juices",
+      "numeric_limit": null,
+      "source_line": "Diet: Avoid sugar, sweets, jaggery and fruit juices"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Walk for 30 minutes daily",
+      "numeric_limit": "30 minutes/day",
+      "source_line": "Activity: Walk for 30 minutes daily"
+    },
+    {
+      "category": "DIET",
+      "polarity": "LIMIT",
+      "instruction": "Limit rice to 1 small bowl per meal",
+      "numeric_limit": "1 bowl/meal",
+      "source_line": "Diet: Limit rice to 1 small bowl per meal"
+    },
+    {
+      "category": "DIET",
+      "polarity": "DO",
+      "instruction": "Eat small meals at regular times",
+      "numeric_limit": null,
+      "source_line": "Diet: Eat small meals at regular times"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "after 30 days",
+      "calendar_date": null,
+      "department_or_test": "Endocrinology OPD with FBS, PPBS",
+      "source_line": "Review in Endocrinology OPD with FBS, PPBS after 30 days."
+    }
+  ],
+  "notation": {
+    "freq_notation": "altcode",
+    "caps": false,
+    "show_generic": true
+  }
+}

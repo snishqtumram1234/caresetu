@@ -1,0 +1,46 @@
+Sevashram General Hospital, Patna
+DISCHARGE SUMMARY
+
+[IDENTIFICATION]
+Name: Radha Yadav
+Age/Sex: 45/F
+UHID: IP189041
+Ward: ICCU
+Date of admission: September 06, 2026
+Date of discharge: September 11, 2026
+Consultant: Dr. Ritu Malhotra (DM Cardiology)
+
+[Dx]
+NSTEMI, s/p PCI to RCA
+
+[HOSPITAL COURSE]
+Patient presented with chest pain of 4 hours duration. ECG showed ST changes. Treated with
+Inj. Tenecteplase 40 mg IV, Inj. Morphine 2 mg IV stat. Coronary angiography was done and
+the patient remained haemodynamically stable post procedure.
+
+[DISCHARGE MEDICATIONS]
+Rx 1: Tab. Atorva 40 (Atorvastatin) 1 tab HS long term
+Rx 2: Tab. Sorbitrate 5 (Isosorbide dinitrate) 1 tab sublingual PRN (for chest pain; keep under the tongue; may repeat after 5 minutes, max 3 tablets; if pain continues go to emergency)
+Rx 3: Tab. Met XL 25 (Metoprolol succinate) 1 tab OD long term
+Rx 4: Tab. Pan 40 (Pantoprazole) 1 tab OD on empty stomach x 3 months
+Rx 5: Tab. Lasix 40 (Furosemide) 1 tab OD x 7 days (morning dose; skip if feeling dizzy)
+Rx 6: Tab. Ecosprin 75 (Aspirin) 1 tab OD after food long term
+Rx 7: Tab. Aldactone 25 (Spironolactone) 1 tab OD long term
+Rx 8: Tab. Brilinta 90 (Ticagrelor) 1 tab BID x 1 year
+
+[RED FLAGS]
+* Chest pain lasting more than 10 minutes - contact the hospital immediately
+* Bleeding from gums, black stools or blood in urine - contact the hospital immediately
+* Fainting or giddiness - contact the hospital immediately
+
+[General advice]
+Activity: Avoid lifting weights more than 5 kg for 6 weeks
+Diet: Restrict salt to less than 5 g per day
+Diet: Fluid restriction 1.5 litres per day
+
+[Review]
+Visit Cardiology OPD with Lipid profile after 30 days.
+Revisit after 30 days - Cardiology OPD with ECG, 2D Echo.
+
+Signature of consultant
+Dr. Ritu Malhotra (DM Cardiology)

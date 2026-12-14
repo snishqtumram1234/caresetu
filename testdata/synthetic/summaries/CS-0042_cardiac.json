@@ -1,0 +1,92 @@
+{
+    "document_type": "discharge_summary",
+    "facility": "Prakash Nursing Home, Kanpur",
+    "demographics": {
+        "name": "Manoj Nair",
+        "age": 40,
+        "sex": "M",
+        "uhid": "MRD459381",
+        "ward": "CCU",
+        "admitted_on": "25.06.26",
+        "discharged_on": "03.07.26",
+        "consultant": "Dr. Ashwin Kulkarni (DM Cardiology)"
+    },
+    "dx": "Acute anterior wall STEMI, s/p PTCA to LAD",
+    "course": "Patient presented with chest pain of 10 hours duration. ECG showed ST changes. Treated with Inj. Morphine 2 mg IV stat, Inj. Tenecteplase 40 mg IV, Inj. Enoxaparin 60 mg SC BD. Coronary angiography was done and the patient remained haemodynamically stable post procedure.",
+    "medications": [
+        {
+            "name": "Tab. Pan 40",
+            "dose": "1 tab",
+            "frequency": "once daily",
+            "timing": "on empty stomach",
+            "duration": "x 1 month",
+            "remarks": "-"
+        },
+        {
+            "name": "Tab. Sorbitrate 5",
+            "dose": "1 tab",
+            "frequency": "if needed",
+            "timing": "-",
+            "duration": "-",
+            "remarks": "for chest pain; keep under the tongue; may repeat after 5 minutes, max 3 tablets; if pain continues go to emergency"
+        },
+        {
+            "name": "Tab. Rosuvas 20",
+            "dose": "1 tab",
+            "frequency": "at bedtime",
+            "timing": "-",
+            "duration": "long term",
+            "remarks": "-"
+        },
+        {
+            "name": "Tab. Met XL 25",
+            "dose": "½ tab",
+            "frequency": "once daily",
+            "timing": "-",
+            "duration": "long term",
+            "remarks": "-"
+        },
+        {
+            "name": "Tab. Cardace 2.5",
+            "dose": "1 tab",
+            "frequency": "once daily",
+            "timing": "-",
+            "duration": "long term",
+            "remarks": "-"
+        },
+        {
+            "name": "Tab. Clopilet 75",
+            "dose": "1 tab",
+            "frequency": "once daily",
+            "timing": "PC",
+            "duration": "x 1 year",
+            "remarks": "-"
+        },
+        {
+            "name": "Tab. Ecosprin 75",
+            "dose": "1 tab",
+            "frequency": "once daily",
+            "timing": "PC",
+            "duration": "long term",
+            "remarks": "-"
+        }
+    ],
+    "return_if": {
+        "action": "Come to casualty immediately",
+        "signs": [
+            "chest pain lasting more than 10 minutes",
+            "breathlessness at rest or while lying flat",
+            "bleeding from gums, black stools or blood in urine",
+            "swelling of feet or weight gain of more than 2 kg in 3 days",
+            "fainting or giddiness"
+        ]
+    },
+    "diet_activity": [
+        "Restrict salt to less than 5 g per day",
+        "Avoid lifting weights more than 5 kg for 6 weeks"
+    ],
+    "review": [
+        "Cardiology OPD with ECG, 2D Echo on 13.07.26",
+        "Anticoagulation clinic with PT-INR on 17.07.26"
+    ]
+}

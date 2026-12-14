@@ -1,0 +1,47 @@
+Arogya Sadan Hospital, Lucknow
+DISCHARGE SUMMARY
+
+Pt. details:
+Name: Swati Shaikh
+Age/Sex: 41/F
+UHID: IP571145
+Ward: Chest Ward
+Date of admission: 24-Jun-2026
+Date of discharge: 03-Jul-2026
+Consultant: Dr. Faisal Ahmed (MD Pulmonary Medicine)
+
+DIAGNOSIS:
+COPD with type 2 respiratory failure (resolved)
+
+Course in hospital:
+Patient came with breathlessness and cough with expectoration for 7 days. SpO2 at admission
+was 88% on room air. Treated with Inj. Methylprednisolone 40 mg IV BD, Inj. Piperacillin-
+Tazobactam 4.5 g IV Q8H, O2 via nasal prongs at 2 L/min. Symptoms improved and patient was
+weaned off oxygen.
+
+Discharge Rx:
++-----------------------------------------------------+--------------------------------------------------+-----------+--------+------------+------------------------------------------+
+| Medicine                                            | Dose                                             | Frequency | Timing | Duration   | Remarks                                  |
++-----------------------------------------------------+--------------------------------------------------+-----------+--------+------------+------------------------------------------+
+| Neb. Duolin Respules (Levosalbutamol + Ipratropium) | 1 respule                                        | QID       | -      | for 5 days | via nebuliser                            |
+| Inh. Foracort 200 (Formoterol + Budesonide)         | 2 puffs                                          | BD        | -      | continue   | -                                        |
+| Tab. Wysolone 10 mg (Prednisolone)                  | Day 1-3: 20 mg; Day 4-10: 10 mg; Day 11-15: 5 mg | OD        | PC     | 15 days    | tapering dose, then stop                 |
+| Inh. Asthalin (Salbutamol)                          | 2 puffs                                          | SOS       | -      | -          | for breathlessness; max 8 puffs in a day |
+| Tab. Augmentin 625 (Amoxicillin + Clavulanic acid)  | 1 tablet                                         | BD        | PC     | for 5 days | -                                        |
+| Tab. Doxolin 400 (Doxofylline)                      | 1 tablet                                         | BD        | PC     | continue   | -                                        |
++-----------------------------------------------------+--------------------------------------------------+-----------+--------+------------+------------------------------------------+
+
+WARNING SIGNS:
+* Drowsiness or confusion - come to casualty immediately
+* Lips or fingertips turning blue - come to casualty immediately
+* Coughing out blood - come to casualty immediately
+
+General advice:
+- Drink warm fluids
+- Do breathing exercises 3 times a day
+
+FOLLOW UP:
+Follow up on 08-Jul-2026 in Pulmonology OPD.
+
+Discharged in stable condition.
+Dr. Faisal Ahmed (MD Pulmonary Medicine)

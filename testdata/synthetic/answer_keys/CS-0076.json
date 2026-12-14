@@ -1,0 +1,207 @@
+{
+  "doc_id": "CS-0076",
+  "file": "CS-0076_diabetes.md",
+  "domain": "diabetes",
+  "format": "md",
+  "layout": "markdown",
+  "patient": {
+    "name": "Divya Fernandes",
+    "age": 38,
+    "sex": "F",
+    "uhid": "UH664566",
+    "hospital": "Ganga Healthcare, Varanasi",
+    "doctor": "Dr. Meera Kapoor (MD, DM Endocrinology)",
+    "adm": "24-Mar-2026",
+    "dis": "30-Mar-2026",
+    "dx": "Newly detected Type 2 DM with hypertension"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Telma 40",
+      "ingredients": [
+        {
+          "generic": "Telmisartan",
+          "strength": "40 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Telma 40 (Telmisartan) | 1 tablet | OD | - | continue | - |"
+    },
+    {
+      "drug_name_source": "Glycomet-GP 1",
+      "ingredients": [
+        {
+          "generic": "Metformin",
+          "strength": "500 mg"
+        },
+        {
+          "generic": "Glimepiride",
+          "strength": "1 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "AC",
+      "duration": {
+        "value": 1,
+        "unit": "month"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Glycomet-GP 1 (Metformin + Glimepiride) | 1 tablet | OD | AC | for 1 month | - |"
+    },
+    {
+      "drug_name_source": "Taxim-O 200",
+      "ingredients": [
+        {
+          "generic": "Cefixime",
+          "strength": "200 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 7,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Taxim-O 200 (Cefixime) | 1 tablet | BD | PC | for 7 days | - |"
+    },
+    {
+      "drug_name_source": "Lantus",
+      "ingredients": [
+        {
+          "generic": "Insulin glargine",
+          "strength": "100 IU/ml"
+        }
+      ],
+      "dose_form": "Injection",
+      "route": "Subcutaneous",
+      "dose_quantity": "14 units",
+      "slot_doses": null,
+      "frequency_code": "HS",
+      "frequency_expanded": "at bedtime",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Inj. Lantus (Insulin glargine) | 14 units | HS | - | continue | - |"
+    },
+    {
+      "drug_name_source": "Galvus 50",
+      "ingredients": [
+        {
+          "generic": "Vildagliptin",
+          "strength": "50 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": null,
+      "slot_doses": null,
+      "frequency_code": null,
+      "frequency_expanded": null,
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "HOLD",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": "until next review",
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Galvus 50 (Vildagliptin) | - | - | - | - | HOLD until next review |"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "IV fluids NS 100 ml/hr",
+    "Inj. Ceftriaxone 1 g IV BD",
+    "Inj. Pantoprazole 40 mg IV OD"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "drowsiness or unconsciousness",
+      "action": "Come to casualty immediately",
+      "source_line": "* Drowsiness or unconsciousness - come to casualty immediately"
+    },
+    {
+      "trigger_condition": "blood sugar below 70 mg/dl or sweating, shaking, confusion",
+      "action": "Come to casualty immediately",
+      "source_line": "* Blood sugar below 70 mg/dl or sweating, shaking, confusion - come to casualty immediately"
+    },
+    {
+      "trigger_condition": "blood sugar above 300 mg/dl on two readings",
+      "action": "Come to casualty immediately",
+      "source_line": "* Blood sugar above 300 mg/dl on two readings - come to casualty immediately"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Check feet daily for cuts or wounds",
+      "numeric_limit": null,
+      "source_line": "- Check feet daily for cuts or wounds"
+    },
+    {
+      "category": "DIET",
+      "polarity": "DO",
+      "instruction": "Eat small meals at regular times",
+      "numeric_limit": null,
+      "source_line": "- Eat small meals at regular times"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "after 15 days",
+      "calendar_date": null,
+      "department_or_test": "Diabetology clinic with HbA1c",
+      "source_line": "Revisit after 15 days - Diabetology clinic with HbA1c."
+    },
+    {
+      "when_text": "on 06-Apr-2026",
+      "calendar_date": "2026-04-06",
+      "department_or_test": "Endocrinology OPD with FBS, PPBS",
+      "source_line": "Follow up on 06-Apr-2026 in Endocrinology OPD with FBS, PPBS."
+    }
+  ],
+  "notation": {
+    "freq_notation": "code",
+    "caps": false,
+    "show_generic": true
+  }
+}

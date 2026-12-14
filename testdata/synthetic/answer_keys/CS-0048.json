@@ -1,0 +1,235 @@
+{
+  "doc_id": "CS-0048",
+  "file": "CS-0048_respiratory.txt",
+  "domain": "respiratory",
+  "format": "txt",
+  "layout": "caps_classic",
+  "patient": {
+    "name": "Jagdish Mishra",
+    "age": 40,
+    "sex": "M",
+    "uhid": "IP669868",
+    "hospital": "Ganga Healthcare, Varanasi",
+    "doctor": "Dr. Faisal Ahmed (MD Pulmonary Medicine)",
+    "adm": "28 Feb 2026",
+    "dis": "04 Mar 2026",
+    "dx": "Acute severe asthma"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Asthalin",
+      "ingredients": [
+        {
+          "generic": "Salbutamol",
+          "strength": "100 mcg"
+        }
+      ],
+      "dose_form": "Inhaler",
+      "route": "Inhalation",
+      "dose_quantity": "2 puffs",
+      "slot_doses": null,
+      "frequency_code": "SOS",
+      "frequency_expanded": "if needed",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "PRN_SOS",
+      "taper_phases": null,
+      "conditional_note": "for breathlessness; max 8 puffs in a day",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "INH ASTHALIN (SALBUTAMOL) 2 puffs p.r.n. - FOR BREATHLESSNESS; MAX 8 PUFFS IN A DAY"
+    },
+    {
+      "drug_name_source": "Azee 500",
+      "ingredients": [
+        {
+          "generic": "Azithromycin",
+          "strength": "500 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "TAB AZEE 500 (AZITHROMYCIN) 1 tab q.d. x 5D"
+    },
+    {
+      "drug_name_source": "Duolin Respules",
+      "ingredients": [
+        {
+          "generic": "Levosalbutamol",
+          "strength": "1.25 mg"
+        },
+        {
+          "generic": "Ipratropium",
+          "strength": "500 mcg"
+        }
+      ],
+      "dose_form": "Nebulisation",
+      "route": "Inhalation",
+      "dose_quantity": "1 respule",
+      "slot_doses": null,
+      "frequency_code": "TDS",
+      "frequency_expanded": "three times daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": "via nebuliser",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "NEB DUOLIN RESPULES (LEVOSALBUTAMOL + IPRATROPIUM) 1 respule t.i.d. x 5D - VIA NEBULISER"
+    },
+    {
+      "drug_name_source": "Wysolone",
+      "ingredients": [
+        {
+          "generic": "Prednisolone",
+          "strength": "10 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": null,
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 14,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": [
+        {
+          "days": "1-3",
+          "dose": "4 tablets",
+          "frequency": "OD"
+        },
+        {
+          "days": "4-8",
+          "dose": "3 tablets",
+          "frequency": "OD"
+        },
+        {
+          "days": "9-11",
+          "dose": "2 tablets",
+          "frequency": "OD"
+        },
+        {
+          "days": "12-14",
+          "dose": "1 tablet",
+          "frequency": "OD"
+        }
+      ],
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "TAB WYSOLONE 10 MG (PREDNISOLONE) - 4 tablets OD x 3 days, then 3 tablets OD x 5 days, then 2 tablets OD x 3 days, then 1 tablet OD x 3 days, then stop"
+    },
+    {
+      "drug_name_source": "Foracort 200",
+      "ingredients": [
+        {
+          "generic": "Formoterol",
+          "strength": "6 mcg"
+        },
+        {
+          "generic": "Budesonide",
+          "strength": "200 mcg"
+        }
+      ],
+      "dose_form": "Inhaler",
+      "route": "Inhalation",
+      "dose_quantity": "2 puffs",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": "rinse mouth after use",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "INH FORACORT 200 (FORMOTEROL + BUDESONIDE) 2 puffs b.i.d. till further advice - RINSE MOUTH AFTER USE"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Nebulisation with Duolin Q6H",
+    "O2 via nasal prongs at 2 L/min",
+    "Inj. Hydrocortisone 100 mg IV Q8H"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "drowsiness or confusion",
+      "action": "Contact the hospital immediately",
+      "source_line": "* Drowsiness or confusion - contact the hospital immediately"
+    },
+    {
+      "trigger_condition": "breathlessness not relieved by the inhaler",
+      "action": "Contact the hospital immediately",
+      "source_line": "* Breathlessness not relieved by the inhaler - contact the hospital immediately"
+    },
+    {
+      "trigger_condition": "lips or fingertips turning blue",
+      "action": "Contact the hospital immediately",
+      "source_line": "* Lips or fingertips turning blue - contact the hospital immediately"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Rinse mouth with water after using the inhaler",
+      "numeric_limit": null,
+      "source_line": "- Rinse mouth with water after using the inhaler"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "Stop smoking completely",
+      "numeric_limit": null,
+      "source_line": "- Stop smoking completely"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "on 09 Mar 2026",
+      "calendar_date": "2026-03-09",
+      "department_or_test": "Pulmonology OPD",
+      "source_line": "Review in Pulmonology OPD on 09 Mar 2026."
+    },
+    {
+      "when_text": "on 09 Mar 2026",
+      "calendar_date": "2026-03-09",
+      "department_or_test": "Pulmonology OPD with PFT",
+      "source_line": "Follow up on 09 Mar 2026 in Pulmonology OPD with PFT."
+    }
+  ],
+  "notation": {
+    "freq_notation": "latin",
+    "caps": true,
+    "show_generic": true
+  }
+}

@@ -1,0 +1,40 @@
+{
+    "document_type": "IPD_DISCHARGE",
+    "facility": "Aastha Women & Child Hospital, Bhopal",
+    "patient": {
+        "name": "Parvati D'Souza",
+        "age": 36,
+        "sex": "F",
+        "uhid": "UH480443",
+        "ward": "CCU",
+        "admitted_on": "23 Oct 2026",
+        "discharged_on": "01 Nov 2026",
+        "consultant": "Dr. Ashwin Kulkarni (DM Cardiology)"
+    },
+    "diagnosis": "Acute anterior wall STEMI, s/p PTCA to LAD",
+    "hospital_course": "Patient presented with chest pain of 6 hours duration. ECG showed ST changes. Treated with Inj. Tenecteplase 40 mg IV, Inj. Enoxaparin 60 mg SC BD. Coronary angiography was done and the patient remained haemodynamically stable post procedure.",
+    "discharge_medications": [
+        "Tab. Cardace 2.5 1 tab 1-0-0 continue",
+        "Tab. Atorva 40 1 tab HS continue",
+        "Tab. Pan 40 1 tab 1-0-0 on empty stomach for 3 months",
+        "Tab. Ecosprin 75 1 tab 1-0-0 after meals continue",
+        "Tab. Sorbitrate 5 1 tab sublingual SOS (for chest pain; keep under the tongue; may repeat after 5 minutes, max 3 tablets; if pain continues go to emergency)",
+        "Tab. Met XL 25 ½ tab ½-0-0 continue",
+        "Tab. Clopilet 75 1 tab 1-0-0 after meals for 1 year"
+    ],
+    "warning_signs": {
+        "action": "Return to hospital immediately",
+        "signs": [
+            "fainting or giddiness",
+            "swelling of feet or weight gain of more than 2 kg in 3 days",
+            "breathlessness at rest or while lying flat"
+        ]
+    },
+    "lifestyle": [
+        "Avoid fried and oily food",
+        "Fluid restriction 1.5 litres per day"
+    ],
+    "follow_up": [
+        "Cardiology OPD with Lipid profile after 5 days"
+    ]
+}

@@ -1,0 +1,39 @@
+{
+  "document_type": "IPD_DISCHARGE",
+  "facility": "City Care Institute of Medical Sciences, Pune",
+  "patientDetails": {
+    "name": "Divya Naidu",
+    "age": 25,
+    "sex": "F",
+    "uhid": "UH354854",
+    "ward": "Post-natal Ward",
+    "admitted_on": "09/03/2026",
+    "discharged_on": "16/03/2026",
+    "consultant": "Dr. Sheela George (MD OBG)"
+  },
+  "finalDiagnosis": "LSCS for pre-eclampsia - live male baby",
+  "clinicalSummary": "Patient was admitted in labour at 37+2 weeks of gestation. Received Inj. Diclofenac 75 mg IM SOS, Inj. Iron sucrose 200 mg IV. Post-partum period was uneventful. Baby is healthy, breastfeeding well, birth weight 2.6 kg.",
+  "rxOnDischarge": [
+    "Syp. Duphalac (Lactulose) 10 ml at bedtime x 7D",
+    "For baby: D-Vion Drops 1 ml once daily for 6 months",
+    "Tab. Shelcal 500 (Calcium carbonate + Vitamin D3) 1 tab once daily after food for 3 months",
+    "Tab. Dolo 650 (Paracetamol) 1 tab if needed (for pain or fever)",
+    "Cap. Droxyl 500 (Cefadroxil) 1 cap twice daily after food x 5D",
+    "Tab. Orofer XT (Ferrous ascorbate + Folic acid) 1 tab once daily after food for 3 months"
+  ],
+  "redFlags": {
+    "action": "Return to hospital immediately",
+    "signs": [
+      "severe headache, blurred vision or fits",
+      "pain, redness or pus from the stitches",
+      "baby not feeding, yellow skin or fever in the baby"
+    ]
+  },
+  "advice": [
+    "Sitz bath twice daily",
+    "Exclusive breastfeeding for 6 months"
+  ],
+  "nextVisit": [
+    "Obstetrics OPD with suture check on 23/03/2026"
+  ]
+}

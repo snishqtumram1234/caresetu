@@ -1,0 +1,46 @@
+Sunrise Institute of Medical Sciences, Kochi
+DISCHARGE SUMMARY
+
+PATIENT DETAILS:
+Name: Thomas Menon
+Age/Sex: 66/M
+UHID: REG971730
+Ward: Cardiac Ward 2
+Date of admission: 22 Jun 2026
+Date of discharge: 01 Jul 2026
+Consultant: Dr. Ashwin Kulkarni (DM Cardiology)
+
+Dx:
+Unstable angina, CAD - double vessel disease
+
+Course in hospital:
+Patient presented with chest pain of 9 hours duration. ECG showed ST changes. Treated with
+Inj. Lasix 40 mg IV BD, Inj. Morphine 2 mg IV stat. Coronary angiography was done and the
+patient remained haemodynamically stable post procedure.
+
+Rx at discharge:
+1. Tab. Lasix 40 1 tablet once daily x 7 days (morning dose; skip if feeling dizzy)
+2. Tab. Sorbitrate 5 1 tablet sublingual if needed (for chest pain; keep under the tongue; may repeat after 5 minutes, max 3 tablets; if pain continues go to emergency)
+3. Tab. Cardace 2.5 1 tablet once daily to continue
+4. Cap. Ecosprin AV 75/20 1 capsule at bedtime to continue
+5. Tab. Met XL 25 1 tablet once daily to continue
+6. Tab. Pan 40 1 tablet once daily on empty stomach x 1 month
+7. Tab. Brilinta 90 1 tablet twice daily x 1 year
+
+When to come back urgently:
+Report to the emergency department at once if any of the following:
+1. breathlessness at rest or while lying flat
+2. bleeding from gums, black stools or blood in urine
+3. chest pain lasting more than 10 minutes
+
+Diet / Activity:
+- Restrict salt to less than 5 g per day
+- Fluid restriction 1.5 litres per day
+- Avoid fried and oily food
+
+Follow-up appointment:
+Review in Cardiology OPD with ECG, 2D Echo after 5 days.
+Visit Cardiology OPD with Lipid profile on 15 Jul 2026.
+
+Discharged in stable condition.
+Dr. Ashwin Kulkarni (DM Cardiology)

@@ -1,0 +1,287 @@
+{
+  "doc_id": "CS-0039",
+  "file": "CS-0039_post_op.txt",
+  "domain": "post_op",
+  "format": "txt",
+  "layout": "caps_classic",
+  "patient": {
+    "name": "Sarita Yadav",
+    "age": 37,
+    "sex": "F",
+    "uhid": "REG786594",
+    "hospital": "Prakash Nursing Home, Kanpur",
+    "doctor": "Dr. P. K. Bose (MS Ortho)",
+    "adm": "19 Feb 2026",
+    "dis": "22 Feb 2026",
+    "dx": "Right total knee replacement"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Duphalac",
+      "ingredients": [
+        {
+          "generic": "Lactulose",
+          "strength": "10 g/15 ml"
+        }
+      ],
+      "dose_form": "Syrup",
+      "route": "Oral",
+      "dose_quantity": "15 ml",
+      "slot_doses": null,
+      "frequency_code": "HS",
+      "frequency_expanded": "at bedtime",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": "for constipation",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Syp. Duphalac 15 ml HS for 5 days (for constipation)"
+    },
+    {
+      "drug_name_source": "Zerodol-SP",
+      "ingredients": [
+        {
+          "generic": "Aceclofenac",
+          "strength": "100 mg"
+        },
+        {
+          "generic": "Paracetamol",
+          "strength": "325 mg"
+        },
+        {
+          "generic": "Serratiopeptidase",
+          "strength": "15 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": [
+        "morning",
+        "night"
+      ],
+      "timing": "PC",
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Zerodol-SP 1 tab 1-0-1 after food for 5 days"
+    },
+    {
+      "drug_name_source": "Dolo 650",
+      "ingredients": [
+        {
+          "generic": "Paracetamol",
+          "strength": "650 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "SOS",
+      "frequency_expanded": "if needed",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "PRN_SOS",
+      "taper_phases": null,
+      "conditional_note": "for pain or fever; minimum 6 hours gap; max 3 tablets in 24 hours",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Dolo 650 1 tab SOS (for pain or fever; minimum 6 hours gap; max 3 tablets in 24 hours)"
+    },
+    {
+      "drug_name_source": "Wysolone",
+      "ingredients": [
+        {
+          "generic": "Prednisolone",
+          "strength": "10 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": null,
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 12,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": [
+        {
+          "days": "1-3",
+          "dose": "40 mg",
+          "frequency": "OD"
+        },
+        {
+          "days": "4-6",
+          "dose": "30 mg",
+          "frequency": "OD"
+        },
+        {
+          "days": "7-9",
+          "dose": "20 mg",
+          "frequency": "OD"
+        },
+        {
+          "days": "10-12",
+          "dose": "10 mg",
+          "frequency": "OD"
+        }
+      ],
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Wysolone 10 mg - 40 mg OD x 3 days, then 30 mg OD x 3 days, then 20 mg OD x 3 days, then 10 mg OD x 3 days after food, then stop"
+    },
+    {
+      "drug_name_source": "Pan 40",
+      "ingredients": [
+        {
+          "generic": "Pantoprazole",
+          "strength": "40 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": [
+        "morning"
+      ],
+      "timing": "EMPTY_STOMACH",
+      "duration": {
+        "value": 10,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Pan 40 1 tab 1-0-0 on empty stomach for 10 days"
+    },
+    {
+      "drug_name_source": "Augmentin 625",
+      "ingredients": [
+        {
+          "generic": "Amoxicillin",
+          "strength": "500 mg"
+        },
+        {
+          "generic": "Clavulanic acid",
+          "strength": "125 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": [
+        "morning",
+        "night"
+      ],
+      "timing": "PC",
+      "duration": {
+        "value": 7,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Augmentin 625 1 tab 1-0-1 after food for 7 days"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Tramadol 50 mg IV TDS",
+    "Inj. Ondansetron 4 mg IV SOS"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "pain or swelling in the calf",
+      "action": "Come to casualty immediately",
+      "source_line": "* Pain or swelling in the calf - come to casualty immediately"
+    },
+    {
+      "trigger_condition": "fever above 100.4 F",
+      "action": "Come to casualty immediately",
+      "source_line": "* Fever above 100.4 F - come to casualty immediately"
+    },
+    {
+      "trigger_condition": "severe abdominal pain or vomiting",
+      "action": "Come to casualty immediately",
+      "source_line": "* Severe abdominal pain or vomiting - come to casualty immediately"
+    },
+    {
+      "trigger_condition": "redness, swelling or discharge from the wound",
+      "action": "Come to casualty immediately",
+      "source_line": "* Redness, swelling or discharge from the wound - come to casualty immediately"
+    },
+    {
+      "trigger_condition": "bleeding that soaks the dressing",
+      "action": "Come to casualty immediately",
+      "source_line": "* Bleeding that soaks the dressing - come to casualty immediately"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Keep the wound clean and dry",
+      "numeric_limit": null,
+      "source_line": "- Keep the wound clean and dry"
+    },
+    {
+      "category": "DIET",
+      "polarity": "AVOID",
+      "instruction": "Avoid fatty foods for 4 weeks",
+      "numeric_limit": "4 weeks",
+      "source_line": "- Avoid fatty foods for 4 weeks"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "No heavy lifting (more than 5 kg) for 6 weeks",
+      "numeric_limit": "5 kg / 6 weeks",
+      "source_line": "- No heavy lifting (more than 5 kg) for 6 weeks"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "on 04 Mar 2026",
+      "calendar_date": "2026-03-04",
+      "department_or_test": "Surgery OPD with wound check",
+      "source_line": "Follow up on 04 Mar 2026 in Surgery OPD with wound check."
+    }
+  ],
+  "notation": {
+    "freq_notation": "dash",
+    "caps": false,
+    "show_generic": false
+  }
+}

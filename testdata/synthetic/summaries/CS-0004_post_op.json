@@ -1,0 +1,43 @@
+{
+    "document_type": "discharge_summary",
+    "facility": "Deccan Heart & General Hospital, Hyderabad",
+    "patient": {
+        "name": "Arjun Solanki",
+        "age": 58,
+        "sex": "M",
+        "uhid": "MRD852470",
+        "ward": "Male Surgical Ward",
+        "admitted_on": "15/09/2026",
+        "discharged_on": "19/09/2026",
+        "consultant": "Dr. Vivek Arora (MS, MCh Surgical Gastro)"
+    },
+    "diagnosis": "Laparoscopic cholecystectomy for symptomatic cholelithiasis",
+    "hospital_course": "Patient underwent the procedure under spinal anaesthesia. Post-operative period was uneventful. Received Inj. Paracetamol 1 g IV Q8H, Inj. Cefuroxime 1.5 g IV BD. Drain was removed on POD 1 and patient was mobilised.",
+    "discharge_medications": [
+        "Tab. Shelcal 500 1 tablet q.d. after food for 3 months",
+        "Tab. Augmentin 625 1 tablet b.i.d. after food for 7 days",
+        "Oint. T-Bact b.i.d. for 5 days (apply on the wound edges)",
+        "Tab. Pan 40 1 tablet q.d. on empty stomach for 10 days",
+        "Tab. Dolo 650 1 tablet p.r.n. (for pain or fever; minimum 6 hours gap; max 3 tablets in 24 hours)",
+        "Tab. Ultracet 1 tablet b.i.d. after food for 5 days"
+    ],
+    "warning_signs": {
+        "action": "Come to casualty immediately",
+        "signs": [
+            "redness, swelling or discharge from the wound",
+            "pain or swelling in the calf",
+            "severe abdominal pain or vomiting",
+            "bleeding that soaks the dressing"
+        ]
+    },
+    "lifestyle": [
+        "Avoid fatty foods for 4 weeks",
+        "Walk inside the house every 2 hours",
+        "No heavy lifting (more than 5 kg) for 6 weeks",
+        "Do not take bath until stitches are removed"
+    ],
+    "follow_up": [
+        "Surgery OPD with wound check on 26/09/2026",
+        "Surgery OPD with suture removal after 5 days"
+    ]
+}

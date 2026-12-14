@@ -1,0 +1,94 @@
+{
+    "document_type": "discharge_summary",
+    "facility": "Vatsalya Hospital, Raipur",
+    "patientDetails": {
+        "name": "Gurpreet Parmar",
+        "age": 39,
+        "sex": "M",
+        "uhid": "UH587339",
+        "ward": "MICU",
+        "admitted_on": "May 01, 2026",
+        "discharged_on": "May 08, 2026",
+        "consultant": "Dr. Sunil Chandra (MD Medicine)"
+    },
+    "finalDiagnosis": "Acute exacerbation of bronchial asthma with LRTI",
+    "clinicalSummary": "Patient came with breathlessness and cough with expectoration for 9 days. SpO2 at admission was 88% on room air. Treated with Inj. Piperacillin-Tazobactam 4.5 g IV Q8H, Inj. Methylprednisolone 40 mg IV BD, Nebulisation with Duolin Q6H. Symptoms improved and patient was weaned off oxygen.",
+    "rxOnDischarge": [
+        {
+            "name": "Inh. Asthalin",
+            "dose": "2 puffs",
+            "frequency": "SOS",
+            "timing": "-",
+            "duration": "-",
+            "remarks": "for breathlessness; max 8 puffs in a day"
+        },
+        {
+            "name": "Tab. Wysolone 10mg",
+            "dose": "Day 1-3: 3 tablets; Day 4-8: 2 tablets; Day 9-11: 1 tablet",
+            "frequency": "OD",
+            "timing": "-",
+            "duration": "11 days",
+            "remarks": "tapering dose, then stop"
+        },
+        {
+            "name": "Tab. Montair LC",
+            "dose": "1 tab",
+            "frequency": "HS",
+            "timing": "-",
+            "duration": "x 14D",
+            "remarks": "-"
+        },
+        {
+            "name": "Tab. Azee 500",
+            "dose": "1 tab",
+            "frequency": "1-0-0",
+            "timing": "-",
+            "duration": "x 5D",
+            "remarks": "-"
+        },
+        {
+            "name": "Inh. Foracort 200",
+            "dose": "2 puffs",
+            "frequency": "1-0-1",
+            "timing": "-",
+            "duration": "till further advice",
+            "remarks": "rinse mouth after use"
+        },
+        {
+            "name": "Inj. Human Actrapid",
+            "dose": "6 U",
+            "frequency": "1-1-1",
+            "timing": "before food",
+            "duration": "-",
+            "remarks": "only if blood sugar above 200 mg/dl while on steroids"
+        },
+        {
+            "name": "Neb. Duolin Respules",
+            "dose": "1 respule",
+            "frequency": "1-1-1-1",
+            "timing": "-",
+            "duration": "x 5D",
+            "remarks": "via nebuliser"
+        }
+    ],
+    "redFlags": {
+        "action": "Report to the emergency department at once",
+        "signs": [
+            "breathlessness not relieved by the inhaler",
+            "coughing out blood",
+            "fever above 101 F for more than 2 days",
+            "lips or fingertips turning blue",
+            "drowsiness or confusion"
+        ]
+    },
+    "advice": [
+        "Do breathing exercises 3 times a day",
+        "Rinse mouth with water after using the inhaler",
+        "Avoid smoke, dust and cold air",
+        "Drink warm fluids"
+    ],
+    "nextVisit": [
+        "Pulmonology OPD on May 13, 2026",
+        "Chest medicine OPD with Chest X-ray after 10 days"
+    ]
+}

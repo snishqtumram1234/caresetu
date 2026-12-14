@@ -1,0 +1,315 @@
+{
+  "doc_id": "CS-0175",
+  "file": "CS-0175_maternity.txt",
+  "domain": "maternity",
+  "format": "txt",
+  "layout": "keyvalue",
+  "patient": {
+    "name": "Radha Qureshi",
+    "age": 35,
+    "sex": "F",
+    "uhid": "IP948875",
+    "hospital": "Arogya Sadan Hospital, Lucknow",
+    "doctor": "Dr. Sheela George (MD OBG)",
+    "adm": "09.10.26",
+    "dis": "15.10.26",
+    "dx": "Emergency LSCS for foetal distress - live female baby"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Shelcal 500",
+      "ingredients": [
+        {
+          "generic": "Calcium carbonate",
+          "strength": "1250 mg"
+        },
+        {
+          "generic": "Vitamin D3",
+          "strength": "250 IU"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 3,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Shelcal 500 (Calcium carbonate + Vitamin D3) 1 tab b.i.d. after food for 3 months"
+    },
+    {
+      "drug_name_source": "Meftal Spas",
+      "ingredients": [
+        {
+          "generic": "Mefenamic acid",
+          "strength": "250 mg"
+        },
+        {
+          "generic": "Dicyclomine",
+          "strength": "10 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "SOS",
+      "frequency_expanded": "if needed",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "PRN_SOS",
+      "taper_phases": null,
+      "conditional_note": "for abdominal pain; max 3 tablets in a day",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Meftal Spas (Mefenamic acid + Dicyclomine) 1 tab p.r.n. (for abdominal pain; max 3 tablets in a day)"
+    },
+    {
+      "drug_name_source": "Taxim-O 200",
+      "ingredients": [
+        {
+          "generic": "Cefixime",
+          "strength": "200 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Taxim-O 200 (Cefixime) 1 tab b.i.d. after food for 5 days"
+    },
+    {
+      "drug_name_source": "Labebet 100",
+      "ingredients": [
+        {
+          "generic": "Labetalol",
+          "strength": "100 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": "check BP daily; stop only on doctor's advice",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Labebet 100 (Labetalol) 1 tab b.i.d. continue (check BP daily; stop only on doctor's advice)"
+    },
+    {
+      "drug_name_source": "Orofer XT",
+      "ingredients": [
+        {
+          "generic": "Ferrous ascorbate",
+          "strength": "100 mg"
+        },
+        {
+          "generic": "Folic acid",
+          "strength": "1.5 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 3,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Orofer XT (Ferrous ascorbate + Folic acid) 1 tab q.d. after food for 3 months"
+    },
+    {
+      "drug_name_source": "Duphalac",
+      "ingredients": [
+        {
+          "generic": "Lactulose",
+          "strength": "10 g/15 ml"
+        }
+      ],
+      "dose_form": "Syrup",
+      "route": "Oral",
+      "dose_quantity": "10 ml",
+      "slot_doses": null,
+      "frequency_code": "HS",
+      "frequency_expanded": "at bedtime",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 7,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Syp. Duphalac (Lactulose) 10 ml h.s. for 7 days"
+    },
+    {
+      "drug_name_source": "Folvite 5",
+      "ingredients": [
+        {
+          "generic": "Folic acid",
+          "strength": "5 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": null,
+      "slot_doses": null,
+      "frequency_code": null,
+      "frequency_expanded": null,
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "STOP",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Do not take Tab. Folvite 5 (Folic acid) anymore"
+    },
+    {
+      "drug_name_source": "D-Vion Drops",
+      "ingredients": [
+        {
+          "generic": "Cholecalciferol",
+          "strength": "400 IU/ml"
+        }
+      ],
+      "dose_form": "Drops",
+      "route": "Oral",
+      "dose_quantity": "1 ml",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 6,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "NEWBORN",
+      "source_line": "D-Vion Drops 1 ml q.d. for 6 months"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Cefazolin 2 g IV stat",
+    "Inj. Oxytocin 10 IU IM",
+    "Inj. Magnesium sulphate 4 g IV loading"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "fever or foul-smelling discharge",
+      "action": "Report to the emergency department at once",
+      "source_line": "* Fever or foul-smelling discharge - report to the emergency department at once"
+    },
+    {
+      "trigger_condition": "baby not feeding, yellow skin or fever in the baby",
+      "action": "Report to the emergency department at once",
+      "source_line": "* Baby not feeding, yellow skin or fever in the baby - report to the emergency department at once"
+    },
+    {
+      "trigger_condition": "heavy vaginal bleeding (soaking more than 1 pad per hour)",
+      "action": "Report to the emergency department at once",
+      "source_line": "* Heavy vaginal bleeding (soaking more than 1 pad per hour) - report to the emergency department at once"
+    },
+    {
+      "trigger_condition": "pain, redness or pus from the stitches",
+      "action": "Report to the emergency department at once",
+      "source_line": "* Pain, redness or pus from the stitches - report to the emergency department at once"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "Avoid lifting heavy weights for 6 weeks",
+      "numeric_limit": "6 weeks",
+      "source_line": "Activity: Avoid lifting heavy weights for 6 weeks"
+    },
+    {
+      "category": "DIET",
+      "polarity": "DO",
+      "instruction": "High protein diet with green leafy vegetables",
+      "numeric_limit": null,
+      "source_line": "Diet: High protein diet with green leafy vegetables"
+    },
+    {
+      "category": "DIET",
+      "polarity": "DO",
+      "instruction": "Exclusive breastfeeding for 6 months",
+      "numeric_limit": "6 months",
+      "source_line": "Diet: Exclusive breastfeeding for 6 months"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "Avoid intercourse for 6 weeks",
+      "numeric_limit": "6 weeks",
+      "source_line": "Activity: Avoid intercourse for 6 weeks"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "on 29.10.26",
+      "calendar_date": "2026-10-29",
+      "department_or_test": "Obstetrics OPD with suture check",
+      "source_line": "Review in Obstetrics OPD with suture check on 29.10.26."
+    },
+    {
+      "when_text": "after 15 days",
+      "calendar_date": null,
+      "department_or_test": "Obstetrics OPD with Hb, BP check",
+      "source_line": "Review in Obstetrics OPD with Hb, BP check after 15 days."
+    }
+  ],
+  "notation": {
+    "freq_notation": "latin",
+    "caps": false,
+    "show_generic": true
+  }
+}

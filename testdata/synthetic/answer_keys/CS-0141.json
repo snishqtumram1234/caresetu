@@ -1,0 +1,164 @@
+{
+  "doc_id": "CS-0141",
+  "file": "CS-0141_diabetes.md",
+  "domain": "diabetes",
+  "format": "md",
+  "layout": "markdown",
+  "patient": {
+    "name": "Simran Tiwari",
+    "age": 36,
+    "sex": "F",
+    "uhid": "REG450971",
+    "hospital": "Lotus Superspeciality Hospital, Jaipur",
+    "doctor": "Dr. Kavya Shetty (DM Endocrinology)",
+    "adm": "2026-10-17",
+    "dis": "2026-10-24",
+    "dx": "Newly detected Type 2 DM with hypertension"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Janumet 50/500",
+      "ingredients": [
+        {
+          "generic": "Sitagliptin",
+          "strength": "50 mg"
+        },
+        {
+          "generic": "Metformin",
+          "strength": "500 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Janumet 50/500 (Sitagliptin + Metformin) | 1 tab | BD | PC | long term | - |"
+    },
+    {
+      "drug_name_source": "Lantus",
+      "ingredients": [
+        {
+          "generic": "Insulin glargine",
+          "strength": "100 IU/ml"
+        }
+      ],
+      "dose_form": "Injection",
+      "route": "Subcutaneous",
+      "dose_quantity": "12 units",
+      "slot_doses": null,
+      "frequency_code": "HS",
+      "frequency_expanded": "at bedtime",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Inj. Lantus (Insulin glargine) | 12 U | HS | - | long term | - |"
+    },
+    {
+      "drug_name_source": "Telma 40",
+      "ingredients": [
+        {
+          "generic": "Telmisartan",
+          "strength": "40 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Telma 40 (Telmisartan) | 1 tab | OD | - | long term | - |"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "IV fluids NS 100 ml/hr",
+    "Inj. Pantoprazole 40 mg IV OD"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "blood sugar below 70 mg/dl or sweating, shaking, confusion",
+      "action": "Return to hospital immediately",
+      "source_line": "* Blood sugar below 70 mg/dl or sweating, shaking, confusion - return to hospital immediately"
+    },
+    {
+      "trigger_condition": "drowsiness or unconsciousness",
+      "action": "Return to hospital immediately",
+      "source_line": "* Drowsiness or unconsciousness - return to hospital immediately"
+    },
+    {
+      "trigger_condition": "vomiting, abdominal pain or fast breathing",
+      "action": "Return to hospital immediately",
+      "source_line": "* Vomiting, abdominal pain or fast breathing - return to hospital immediately"
+    },
+    {
+      "trigger_condition": "fever, redness or pus from the foot wound",
+      "action": "Return to hospital immediately",
+      "source_line": "* Fever, redness or pus from the foot wound - return to hospital immediately"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "DIET",
+      "polarity": "DO",
+      "instruction": "Eat small meals at regular times",
+      "numeric_limit": null,
+      "source_line": "- Eat small meals at regular times"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Check feet daily for cuts or wounds",
+      "numeric_limit": null,
+      "source_line": "- Check feet daily for cuts or wounds"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Walk for 30 minutes daily",
+      "numeric_limit": "30 minutes/day",
+      "source_line": "- Walk for 30 minutes daily"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "on 2026-10-29",
+      "calendar_date": "2026-10-29",
+      "department_or_test": "Diabetology clinic with HbA1c",
+      "source_line": "Revisit on 2026-10-29 - Diabetology clinic with HbA1c."
+    },
+    {
+      "when_text": "after 5 days",
+      "calendar_date": null,
+      "department_or_test": "Podiatry / dressing clinic",
+      "source_line": "Revisit after 5 days - Podiatry / dressing clinic."
+    }
+  ],
+  "notation": {
+    "freq_notation": "code",
+    "caps": false,
+    "show_generic": true
+  }
+}

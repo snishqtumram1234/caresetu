@@ -1,0 +1,297 @@
+{
+  "doc_id": "CS-0049",
+  "file": "CS-0049_post_op.md",
+  "domain": "post_op",
+  "format": "md",
+  "layout": "markdown",
+  "patient": {
+    "name": "Ravi Khan",
+    "age": 39,
+    "sex": "M",
+    "uhid": "UH604906",
+    "hospital": "Prakash Nursing Home, Kanpur",
+    "doctor": "Dr. P. K. Bose (MS Ortho)",
+    "adm": "17 Oct 2026",
+    "dis": "21 Oct 2026",
+    "dx": "Right total knee replacement"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Augmentin 625",
+      "ingredients": [
+        {
+          "generic": "Amoxicillin",
+          "strength": "500 mg"
+        },
+        {
+          "generic": "Clavulanic acid",
+          "strength": "125 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 7,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Augmentin 625 (Amoxicillin + Clavulanic acid) | 1 tab | BID | after food | x 7 days | - |"
+    },
+    {
+      "drug_name_source": "Duphalac",
+      "ingredients": [
+        {
+          "generic": "Lactulose",
+          "strength": "10 g/15 ml"
+        }
+      ],
+      "dose_form": "Syrup",
+      "route": "Oral",
+      "dose_quantity": "15 ml",
+      "slot_doses": null,
+      "frequency_code": "HS",
+      "frequency_expanded": "at bedtime",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 7,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": "for constipation",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Syp. Duphalac (Lactulose) | 15 ml | HS | - | x 7 days | for constipation |"
+    },
+    {
+      "drug_name_source": "Pan 40",
+      "ingredients": [
+        {
+          "generic": "Pantoprazole",
+          "strength": "40 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "EMPTY_STOMACH",
+      "duration": {
+        "value": 10,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Pan 40 (Pantoprazole) | 1 tab | OD | on empty stomach | x 10 days | - |"
+    },
+    {
+      "drug_name_source": "Zerodol-SP",
+      "ingredients": [
+        {
+          "generic": "Aceclofenac",
+          "strength": "100 mg"
+        },
+        {
+          "generic": "Paracetamol",
+          "strength": "325 mg"
+        },
+        {
+          "generic": "Serratiopeptidase",
+          "strength": "15 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Zerodol-SP (Aceclofenac + Paracetamol + Serratiopeptidase) | 1 tab | BID | after food | x 5 days | - |"
+    },
+    {
+      "drug_name_source": "Metrogyl 400",
+      "ingredients": [
+        {
+          "generic": "Metronidazole",
+          "strength": "400 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "TDS",
+      "frequency_expanded": "three times daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Metrogyl 400 (Metronidazole) | 1 tab | TID | after food | x 5 days | - |"
+    },
+    {
+      "drug_name_source": "Shelcal 500",
+      "ingredients": [
+        {
+          "generic": "Calcium carbonate",
+          "strength": "1250 mg"
+        },
+        {
+          "generic": "Vitamin D3",
+          "strength": "250 IU"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 3,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Shelcal 500 (Calcium carbonate + Vitamin D3) | 1 tab | OD | after food | x 3 months | - |"
+    },
+    {
+      "drug_name_source": "Dolo 650",
+      "ingredients": [
+        {
+          "generic": "Paracetamol",
+          "strength": "650 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "SOS",
+      "frequency_expanded": "if needed",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "PRN_SOS",
+      "taper_phases": null,
+      "conditional_note": "for pain or fever; minimum 6 hours gap; max 3 tablets in 24 hours",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "| Tab. Dolo 650 (Paracetamol) | 1 tab | PRN | - | - | for pain or fever; minimum 6 hours gap; max 3 tablets in 24 hours |"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Metronidazole 500 mg IV TDS",
+    "Inj. Cefuroxime 1.5 g IV BD",
+    "Inj. Ondansetron 4 mg IV SOS"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "redness, swelling or discharge from the wound",
+      "action": "Report to the emergency department at once",
+      "source_line": "Report to the emergency department at once if you have: redness, swelling or discharge from the wound; pain or swelling in the calf; fever above 100.4 F; severe abdominal pain or vomiting; bleeding that soaks the dressing."
+    },
+    {
+      "trigger_condition": "pain or swelling in the calf",
+      "action": "Report to the emergency department at once",
+      "source_line": "Report to the emergency department at once if you have: redness, swelling or discharge from the wound; pain or swelling in the calf; fever above 100.4 F; severe abdominal pain or vomiting; bleeding that soaks the dressing."
+    },
+    {
+      "trigger_condition": "fever above 100.4 F",
+      "action": "Report to the emergency department at once",
+      "source_line": "Report to the emergency department at once if you have: redness, swelling or discharge from the wound; pain or swelling in the calf; fever above 100.4 F; severe abdominal pain or vomiting; bleeding that soaks the dressing."
+    },
+    {
+      "trigger_condition": "severe abdominal pain or vomiting",
+      "action": "Report to the emergency department at once",
+      "source_line": "Report to the emergency department at once if you have: redness, swelling or discharge from the wound; pain or swelling in the calf; fever above 100.4 F; severe abdominal pain or vomiting; bleeding that soaks the dressing."
+    },
+    {
+      "trigger_condition": "bleeding that soaks the dressing",
+      "action": "Report to the emergency department at once",
+      "source_line": "Report to the emergency department at once if you have: redness, swelling or discharge from the wound; pain or swelling in the calf; fever above 100.4 F; severe abdominal pain or vomiting; bleeding that soaks the dressing."
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "DIET",
+      "polarity": "AVOID",
+      "instruction": "Avoid fatty foods for 4 weeks",
+      "numeric_limit": "4 weeks",
+      "source_line": "- Avoid fatty foods for 4 weeks"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "Do not take bath until stitches are removed",
+      "numeric_limit": null,
+      "source_line": "- Do not take bath until stitches are removed"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Keep the wound clean and dry",
+      "numeric_limit": null,
+      "source_line": "- Keep the wound clean and dry"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "No heavy lifting (more than 5 kg) for 6 weeks",
+      "numeric_limit": "5 kg / 6 weeks",
+      "source_line": "- No heavy lifting (more than 5 kg) for 6 weeks"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "after 30 days",
+      "calendar_date": null,
+      "department_or_test": "Surgery OPD with suture removal",
+      "source_line": "Follow up after 30 days in Surgery OPD with suture removal."
+    }
+  ],
+  "notation": {
+    "freq_notation": "altcode",
+    "caps": false,
+    "show_generic": true
+  }
+}

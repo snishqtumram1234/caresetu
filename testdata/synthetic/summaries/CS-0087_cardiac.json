@@ -1,0 +1,41 @@
+{
+  "document_type": "DischargeSummary",
+  "facility": "Kaveri Valley Hospital, Mysuru",
+  "patient": {
+    "name": "Yogesh Sandhu",
+    "age": 54,
+    "sex": "M",
+    "uhid": "MRD217348",
+    "ward": "Cardiac Ward 2",
+    "admitted_on": "18 Feb 2026",
+    "discharged_on": "27 Feb 2026",
+    "consultant": "Dr. Ritu Malhotra (DM Cardiology)"
+  },
+  "diagnosis": "Atrial fibrillation with rapid ventricular rate",
+  "hospital_course": "Patient presented with palpitations and giddiness. ECG showed AF with fast ventricular rate. Treated with Inj. Enoxaparin 60 mg SC BD, Inj. Heparin 5000 IU IV bolus. Rate was controlled and the patient remained stable.",
+  "discharge_medications": [
+    "Tab. Sorbitrate 5 1 tablet PRN (for chest pain; keep under the tongue; may repeat after 5 minutes, max 3 tablets; if pain continues go to emergency)",
+    "Cap. Ecosprin AV 75/20 1 capsule HS long term",
+    "Tab. Clopilet 75 1 tablet OD after meals x 1 year",
+    "Tab. Met XL 25 1 tablet OD long term",
+    "Tab. Lasix 40 1 tablet OD x 7 days (morning dose; skip if feeling dizzy)",
+    "Tab. Pan 40 1 tablet OD on empty stomach x 3 months"
+  ],
+  "warning_signs": {
+    "action": "Report to the emergency department at once",
+    "signs": [
+      "chest pain lasting more than 10 minutes",
+      "breathlessness at rest or while lying flat",
+      "fainting or giddiness"
+    ]
+  },
+  "lifestyle": [
+    "Avoid lifting weights more than 5 kg for 6 weeks",
+    "Stop smoking completely",
+    "Avoid fried and oily food"
+  ],
+  "follow_up": [
+    "Anticoagulation clinic with PT-INR on 13 Mar 2026",
+    "Cardiology OPD with Lipid profile on 04 Mar 2026"
+  ]
+}

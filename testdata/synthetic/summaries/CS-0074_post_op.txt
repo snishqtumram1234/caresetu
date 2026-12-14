@@ -1,0 +1,45 @@
+Sunrise Institute of Medical Sciences, Kochi
+DISCHARGE SUMMARY
+
+Patient Information:
+Name: Asha Gill
+Age/Sex: 28/F
+UHID: REG251981
+Ward: Private Room 211
+Date of admission: 13-Oct-2026
+Date of discharge: 18-Oct-2026
+Consultant: Dr. S. Venkataraman (MS General Surgery)
+
+Dx:
+Open appendicectomy for acute appendicitis
+
+Brief clinical summary:
+Patient underwent the procedure under general anaesthesia. Post-operative period was
+uneventful. Received Inj. Metronidazole 500 mg IV TDS, Inj. Cefuroxime 1.5 g IV BD, Inj.
+Paracetamol 1 g IV Q8H. Drain was removed on POD 3 and patient was mobilised.
+
+Medications on discharge:
++-----------------------------------------------------------------+----------+-----------+------------------+------------+-------------------------------------------------------------------+
+| Medicine                                                        | Dose     | Frequency | Timing           | Duration   | Remarks                                                           |
++-----------------------------------------------------------------+----------+-----------+------------------+------------+-------------------------------------------------------------------+
+| Tab. Pan 40 (Pantoprazole)                                      | 1 tablet | OD        | on empty stomach | x 7 days   | -                                                                 |
+| Tab. Dolo 650 (Paracetamol)                                     | 1 tablet | SOS       | -                | -          | for pain or fever; minimum 6 hours gap; max 3 tablets in 24 hours |
+| Syp. Duphalac (Lactulose)                                       | 15 ml    | HS        | -                | x 5 days   | for constipation                                                  |
+| Tab. Zerodol-SP (Aceclofenac + Paracetamol + Serratiopeptidase) | 1 tablet | BD        | after food       | x 7 days   | -                                                                 |
+| Tab. Xarelto 10 (Rivaroxaban)                                   | 1 tablet | OD        | -                | x 35 days  | -                                                                 |
+| Tab. Shelcal 500 (Calcium carbonate + Vitamin D3)               | 1 tablet | OD        | after food       | x 3 months | -                                                                 |
+| Tab. Taxim-O 200 (Cefixime)                                     | 1 tablet | BD        | after food       | x 5 days   | -                                                                 |
++-----------------------------------------------------------------+----------+-----------+------------------+------------+-------------------------------------------------------------------+
+
+Return immediately if:
+Contact the hospital immediately if you have: severe abdominal pain or vomiting; redness, swelling or discharge from the wound; fever above 100.4 F.
+
+Diet / Activity:
+- Avoid fatty foods for 4 weeks
+- Soft diet for 3 days, then normal diet
+
+Next visit:
+Review in Orthopaedics OPD with X-ray on 23-Oct-2026.
+
+Signature of consultant
+Dr. S. Venkataraman (MS General Surgery)

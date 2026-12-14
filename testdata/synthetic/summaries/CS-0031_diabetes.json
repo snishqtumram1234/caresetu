@@ -1,0 +1,75 @@
+{
+    "document_type": "DischargeSummary",
+    "facility": "Vatsalya Hospital, Raipur",
+    "demographics": {
+        "name": "Gopal Mehta",
+        "age": 65,
+        "sex": "M",
+        "uhid": "REG207391",
+        "ward": "MICU",
+        "admitted_on": "February 13, 2026",
+        "discharged_on": "February 17, 2026",
+        "consultant": "Dr. A. K. Saxena (MD Medicine)"
+    },
+    "dx": "Type 2 diabetes mellitus with diabetic foot ulcer (left great toe)",
+    "course": "Patient was admitted with a non-healing ulcer over the left great toe and high sugars (RBS 501 mg/dl). Wound debridement was done. Received Inj. Pantoprazole 40 mg IV OD, IV fluids NS 100 ml/hr, Inj. Ceftriaxone 1 g IV BD. Wound is healthy at discharge.",
+    "medications": [
+        {
+            "name": "Inj. Lantus (Insulin glargine)",
+            "dose": "12 units",
+            "frequency": "HS",
+            "timing": "-",
+            "duration": "long term",
+            "remarks": "-"
+        },
+        {
+            "name": "Tab. Telma 40 (Telmisartan)",
+            "dose": "1 tablet",
+            "frequency": "OD",
+            "timing": "-",
+            "duration": "long term",
+            "remarks": "-"
+        },
+        {
+            "name": "Tab. Taxim-O 200 (Cefixime)",
+            "dose": "1 tablet",
+            "frequency": "BD",
+            "timing": "PC",
+            "duration": "x 7 days",
+            "remarks": "-"
+        },
+        {
+            "name": "Tab. Amaryl 2 (Glimepiride)",
+            "dose": "-",
+            "frequency": "-",
+            "timing": "-",
+            "duration": "-",
+            "remarks": "STOPPED",
+            "status": "stop"
+        },
+        {
+            "name": "Tab. Glycomet 500 mg (Metformin)",
+            "dose": "1 tablet",
+            "frequency": "BD",
+            "timing": "PC",
+            "duration": "x 1 month",
+            "remarks": "-"
+        }
+    ],
+    "return_if": {
+        "action": "Return to hospital immediately",
+        "signs": [
+            "blood sugar below 70 mg/dl or sweating, shaking, confusion",
+            "vomiting, abdominal pain or fast breathing",
+            "drowsiness or unconsciousness",
+            "blood sugar above 300 mg/dl on two readings"
+        ]
+    },
+    "diet_activity": [
+        "Check feet daily for cuts or wounds",
+        "Limit rice to 1 small bowl per meal"
+    ],
+    "review": [
+        "Podiatry / dressing clinic after 15 days"
+    ]
+}

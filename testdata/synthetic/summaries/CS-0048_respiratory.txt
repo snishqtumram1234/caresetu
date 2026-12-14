@@ -1,0 +1,50 @@
+GANGA HEALTHCARE, VARANASI
+DISCHARGE SUMMARY
+
+PATIENT INFORMATION
+===================
+Name: Jagdish Mishra
+Age/Sex: 40/M
+UHID: IP669868
+Ward: Private Room 377
+Date of admission: 28 Feb 2026
+Date of discharge: 04 Mar 2026
+Consultant: Dr. Faisal Ahmed (MD Pulmonary Medicine)
+
+DIAGNOSIS AT DISCHARGE
+======================
+Acute severe asthma
+
+SUMMARY OF STAY
+===============
+Patient came with breathlessness and cough with expectoration for 10 days. SpO2 at admission
+was 89% on room air. Treated with Nebulisation with Duolin Q6H, O2 via nasal prongs at 2
+L/min, Inj. Hydrocortisone 100 mg IV Q8H. Symptoms improved and patient was weaned off
+oxygen.
+
+MEDICATIONS ON DISCHARGE
+========================
+1. INH ASTHALIN (SALBUTAMOL) 2 puffs p.r.n. - FOR BREATHLESSNESS; MAX 8 PUFFS IN A DAY
+2. TAB AZEE 500 (AZITHROMYCIN) 1 tab q.d. x 5D
+3. NEB DUOLIN RESPULES (LEVOSALBUTAMOL + IPRATROPIUM) 1 respule t.i.d. x 5D - VIA NEBULISER
+4. TAB WYSOLONE 10 MG (PREDNISOLONE) - 4 tablets OD x 3 days, then 3 tablets OD x 5 days, then 2 tablets OD x 3 days, then 1 tablet OD x 3 days, then stop
+5. INH FORACORT 200 (FORMOTEROL + BUDESONIDE) 2 puffs b.i.d. till further advice - RINSE MOUTH AFTER USE
+
+DANGER SIGNS - REPORT TO EMERGENCY
+==================================
+* Drowsiness or confusion - contact the hospital immediately
+* Breathlessness not relieved by the inhaler - contact the hospital immediately
+* Lips or fingertips turning blue - contact the hospital immediately
+
+DO'S AND DON'TS
+===============
+- Rinse mouth with water after using the inhaler
+- Stop smoking completely
+
+REVISIT
+=======
+Review in Pulmonology OPD on 09 Mar 2026.
+Follow up on 09 Mar 2026 in Pulmonology OPD with PFT.
+
+(Sd/-) Treating doctor
+Dr. Faisal Ahmed (MD Pulmonary Medicine)

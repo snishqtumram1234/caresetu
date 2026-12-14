@@ -1,0 +1,235 @@
+{
+  "doc_id": "CS-0155",
+  "file": "CS-0155_maternity.txt",
+  "domain": "maternity",
+  "format": "txt",
+  "layout": "loose",
+  "patient": {
+    "name": "Shabnam Gupta",
+    "age": 33,
+    "sex": "F",
+    "uhid": "REG993631",
+    "hospital": "Sanjeevani Medical Centre, Nagpur",
+    "doctor": "Dr. Harpreet Kaur (DNB OBG)",
+    "adm": "11 May 2026",
+    "dis": "14 May 2026",
+    "dx": "Normal vaginal delivery - live female baby, GDM on diet"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Orofer XT",
+      "ingredients": [
+        {
+          "generic": "Ferrous ascorbate",
+          "strength": "100 mg"
+        },
+        {
+          "generic": "Folic acid",
+          "strength": "1.5 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 3,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Orofer XT 1 tab once daily after food for 3 months"
+    },
+    {
+      "drug_name_source": "Dolo 650",
+      "ingredients": [
+        {
+          "generic": "Paracetamol",
+          "strength": "650 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "SOS",
+      "frequency_expanded": "if needed",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "PRN_SOS",
+      "taper_phases": null,
+      "conditional_note": "for pain or fever",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Dolo 650 1 tab if needed (for pain or fever)"
+    },
+    {
+      "drug_name_source": "Shelcal 500",
+      "ingredients": [
+        {
+          "generic": "Calcium carbonate",
+          "strength": "1250 mg"
+        },
+        {
+          "generic": "Vitamin D3",
+          "strength": "250 IU"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 3,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Shelcal 500 1 tab twice daily after food for 3 months"
+    },
+    {
+      "drug_name_source": "Taxim-O 200",
+      "ingredients": [
+        {
+          "generic": "Cefixime",
+          "strength": "200 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Taxim-O 200 1 tab twice daily after food for 5 days"
+    },
+    {
+      "drug_name_source": "D-Vion Drops",
+      "ingredients": [
+        {
+          "generic": "Cholecalciferol",
+          "strength": "400 IU/ml"
+        }
+      ],
+      "dose_form": "Drops",
+      "route": "Oral",
+      "dose_quantity": "1 ml",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 12,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "NEWBORN",
+      "source_line": "D-Vion Drops 1 ml once daily for 12 months"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Oxytocin 10 IU IM",
+    "Inj. Iron sucrose 200 mg IV",
+    "Inj. Diclofenac 75 mg IM SOS"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "pain, redness or pus from the stitches",
+      "action": "Contact the hospital immediately",
+      "source_line": "1. pain, redness or pus from the stitches"
+    },
+    {
+      "trigger_condition": "baby not feeding, yellow skin or fever in the baby",
+      "action": "Contact the hospital immediately",
+      "source_line": "2. baby not feeding, yellow skin or fever in the baby"
+    },
+    {
+      "trigger_condition": "severe headache, blurred vision or fits",
+      "action": "Contact the hospital immediately",
+      "source_line": "3. severe headache, blurred vision or fits"
+    },
+    {
+      "trigger_condition": "fever or foul-smelling discharge",
+      "action": "Contact the hospital immediately",
+      "source_line": "4. fever or foul-smelling discharge"
+    },
+    {
+      "trigger_condition": "heavy vaginal bleeding (soaking more than 1 pad per hour)",
+      "action": "Contact the hospital immediately",
+      "source_line": "5. heavy vaginal bleeding (soaking more than 1 pad per hour)"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "DIET",
+      "polarity": "DO",
+      "instruction": "Exclusive breastfeeding for 6 months",
+      "numeric_limit": "6 months",
+      "source_line": "- Exclusive breastfeeding for 6 months"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "Avoid intercourse for 6 weeks",
+      "numeric_limit": "6 weeks",
+      "source_line": "- Avoid intercourse for 6 weeks"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "Avoid lifting heavy weights for 6 weeks",
+      "numeric_limit": "6 weeks",
+      "source_line": "- Avoid lifting heavy weights for 6 weeks"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Sitz bath twice daily",
+      "numeric_limit": "2 times/day",
+      "source_line": "- Sitz bath twice daily"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "after 30 days",
+      "calendar_date": null,
+      "department_or_test": "Obstetrics OPD with suture check",
+      "source_line": "Revisit after 30 days - Obstetrics OPD with suture check."
+    }
+  ],
+  "notation": {
+    "freq_notation": "words",
+    "caps": false,
+    "show_generic": false
+  }
+}

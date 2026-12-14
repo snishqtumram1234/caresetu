@@ -1,0 +1,275 @@
+{
+  "doc_id": "CS-0199",
+  "file": "CS-0199_post_op.json",
+  "domain": "post_op",
+  "format": "json",
+  "layout": "json",
+  "patient": {
+    "name": "Kishore Gupta",
+    "age": 66,
+    "sex": "M",
+    "uhid": "MRD815484",
+    "hospital": "Shree Narayan Multispeciality Hospital, Indore",
+    "doctor": "Dr. P. K. Bose (MS Ortho)",
+    "adm": "28 Apr 2026",
+    "dis": "06 May 2026",
+    "dx": "Right total knee replacement"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Augmentin 625",
+      "ingredients": [
+        {
+          "generic": "Amoxicillin",
+          "strength": "500 mg"
+        },
+        {
+          "generic": "Clavulanic acid",
+          "strength": "125 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 7,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "{\"name\": \"Tab. Augmentin 625 (Amoxicillin + Clavulanic acid)\", \"dose\": \"1 tablet\", \"frequency\": \"b.i.d.\", \"timing\": \"after meals\", \"duration\": \"x 7 days\", \"remarks\": \"-\"}"
+    },
+    {
+      "drug_name_source": "Dolo 650",
+      "ingredients": [
+        {
+          "generic": "Paracetamol",
+          "strength": "650 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "SOS",
+      "frequency_expanded": "if needed",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "PRN_SOS",
+      "taper_phases": null,
+      "conditional_note": "for pain or fever; minimum 6 hours gap; max 3 tablets in 24 hours",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "{\"name\": \"Tab. Dolo 650 (Paracetamol)\", \"dose\": \"1 tablet\", \"frequency\": \"p.r.n.\", \"timing\": \"-\", \"duration\": \"-\", \"remarks\": \"for pain or fever; minimum 6 hours gap; max 3 tablets in 24 hours\"}"
+    },
+    {
+      "drug_name_source": "T-Bact",
+      "ingredients": [
+        {
+          "generic": "Mupirocin",
+          "strength": "2% w/w"
+        }
+      ],
+      "dose_form": "Ointment",
+      "route": "Topical",
+      "dose_quantity": null,
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": "apply on the wound edges",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "{\"name\": \"Oint. T-Bact (Mupirocin)\", \"dose\": \"-\", \"frequency\": \"b.i.d.\", \"timing\": \"-\", \"duration\": \"x 5 days\", \"remarks\": \"apply on the wound edges\"}"
+    },
+    {
+      "drug_name_source": "Pan 40",
+      "ingredients": [
+        {
+          "generic": "Pantoprazole",
+          "strength": "40 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "EMPTY_STOMACH",
+      "duration": {
+        "value": 10,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "{\"name\": \"Tab. Pan 40 (Pantoprazole)\", \"dose\": \"1 tablet\", \"frequency\": \"q.d.\", \"timing\": \"on empty stomach\", \"duration\": \"x 10 days\", \"remarks\": \"-\"}"
+    },
+    {
+      "drug_name_source": "Duphalac",
+      "ingredients": [
+        {
+          "generic": "Lactulose",
+          "strength": "10 g/15 ml"
+        }
+      ],
+      "dose_form": "Syrup",
+      "route": "Oral",
+      "dose_quantity": "15 ml",
+      "slot_doses": null,
+      "frequency_code": "HS",
+      "frequency_expanded": "at bedtime",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 7,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": "for constipation",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "{\"name\": \"Syp. Duphalac (Lactulose)\", \"dose\": \"15 ml\", \"frequency\": \"h.s.\", \"timing\": \"-\", \"duration\": \"x 7 days\", \"remarks\": \"for constipation\"}"
+    },
+    {
+      "drug_name_source": "Zerodol-SP",
+      "ingredients": [
+        {
+          "generic": "Aceclofenac",
+          "strength": "100 mg"
+        },
+        {
+          "generic": "Paracetamol",
+          "strength": "325 mg"
+        },
+        {
+          "generic": "Serratiopeptidase",
+          "strength": "15 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "{\"name\": \"Tab. Zerodol-SP (Aceclofenac + Paracetamol + Serratiopeptidase)\", \"dose\": \"1 tablet\", \"frequency\": \"b.i.d.\", \"timing\": \"after meals\", \"duration\": \"x 5 days\", \"remarks\": \"-\"}"
+    },
+    {
+      "drug_name_source": "Voveran 50",
+      "ingredients": [
+        {
+          "generic": "Diclofenac",
+          "strength": "50 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": null,
+      "slot_doses": null,
+      "frequency_code": null,
+      "frequency_expanded": null,
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "STOP",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "{\"name\": \"Tab. Voveran 50 (Diclofenac)\", \"dose\": \"-\", \"frequency\": \"-\", \"timing\": \"-\", \"duration\": \"-\", \"remarks\": \"STOPPED\", \"status\": \"stop\"}"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Cefuroxime 1.5 g IV BD",
+    "Inj. Paracetamol 1 g IV Q8H"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "redness, swelling or discharge from the wound",
+      "action": "Come to casualty immediately",
+      "source_line": "redness, swelling or discharge from the wound"
+    },
+    {
+      "trigger_condition": "pain or swelling in the calf",
+      "action": "Come to casualty immediately",
+      "source_line": "pain or swelling in the calf"
+    },
+    {
+      "trigger_condition": "severe abdominal pain or vomiting",
+      "action": "Come to casualty immediately",
+      "source_line": "severe abdominal pain or vomiting"
+    },
+    {
+      "trigger_condition": "bleeding that soaks the dressing",
+      "action": "Come to casualty immediately",
+      "source_line": "bleeding that soaks the dressing"
+    },
+    {
+      "trigger_condition": "fever above 100.4 F",
+      "action": "Come to casualty immediately",
+      "source_line": "fever above 100.4 F"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "Do not take bath until stitches are removed",
+      "numeric_limit": null,
+      "source_line": "Do not take bath until stitches are removed"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Walk inside the house every 2 hours",
+      "numeric_limit": null,
+      "source_line": "Walk inside the house every 2 hours"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "on 11 May 2026",
+      "calendar_date": "2026-05-11",
+      "department_or_test": "Orthopaedics OPD with X-ray",
+      "source_line": "Orthopaedics OPD with X-ray on 11 May 2026"
+    }
+  ],
+  "notation": {
+    "freq_notation": "latin",
+    "caps": false,
+    "show_generic": true
+  }
+}

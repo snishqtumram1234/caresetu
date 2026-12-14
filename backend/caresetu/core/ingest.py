@@ -282,7 +282,7 @@ def ingest_file(path: Path) -> Document:
     suffix = path.suffix.lower()
     if suffix == ".pdf":
         return ingest_pdf(path)
-    if suffix == ".txt":
+    if suffix in (".txt", ".md"):
         return ingest_text(path.read_text(encoding="utf-8"))
     raise ValueError(f"unsupported input type: {path.name}")
 

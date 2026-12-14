@@ -1,0 +1,50 @@
+Aastha Women & Child Hospital, Bhopal
+DISCHARGE SUMMARY
+
+Pt. details:
+Name: Sanjay Thakur
+Age/Sex: 50/M
+UHID: UH615346
+Ward: CCU
+Date of admission: 2026-02-04
+Date of discharge: 2026-02-06
+Consultant: Dr. Rajiv Menon (DM Cardiology)
+
+Final Diagnosis:
+Atrial fibrillation with rapid ventricular rate
+
+Summary of stay:
+Patient presented with palpitations and giddiness. ECG showed AF with fast ventricular rate.
+Treated with Inj. Heparin 5000 IU IV bolus, Inj. Lasix 40 mg IV BD. Rate was controlled and
+the patient remained stable.
+
+DISCHARGE MEDICATIONS:
++-------------------+-------+-------------+------------------+---------------------+---------------------------------------------------------------------------------------------------------------------+
+| Medicine          | Dose  | Frequency   | Timing           | Duration            | Remarks                                                                                                             |
++-------------------+-------+-------------+------------------+---------------------+---------------------------------------------------------------------------------------------------------------------+
+| Tab. Brilinta 90  | 1 tab | twice daily | -                | for 1 year          | -                                                                                                                   |
+| Tab. Pan 40       | 1 tab | once daily  | on empty stomach | for 3 months        | -                                                                                                                   |
+| Tab. Sorbitrate 5 | 1 tab | if needed   | -                | -                   | for chest pain; keep under the tongue; may repeat after 5 minutes, max 3 tablets; if pain continues go to emergency |
+| Tab. Rosuvas 20   | 1 tab | at bedtime  | -                | till further advice | -                                                                                                                   |
+| Tab. Met XL 25    | ½ tab | once daily  | -                | till further advice | -                                                                                                                   |
+| Tab. Ecosprin 75  | 1 tab | once daily  | after meals      | till further advice | -                                                                                                                   |
+| Tab. Cardace 2.5  | 1 tab | once daily  | -                | till further advice | -                                                                                                                   |
+| Tab. Aldactone 25 | 1 tab | once daily  | -                | till further advice | -                                                                                                                   |
++-------------------+-------+-------------+------------------+---------------------+---------------------------------------------------------------------------------------------------------------------+
+
+When to come back urgently:
+Return to hospital immediately if any of the following:
+1. bleeding from gums, black stools or blood in urine
+2. chest pain lasting more than 10 minutes
+3. swelling of feet or weight gain of more than 2 kg in 3 days
+4. fainting or giddiness
+
+DIET AND ACTIVITY:
+- No driving for 2 weeks
+- Fluid restriction 1.5 litres per day
+
+FOLLOW UP:
+Follow up on 2026-02-20 in Anticoagulation clinic with PT-INR.
+
+Doctor's signature & seal
+Dr. Rajiv Menon (DM Cardiology)

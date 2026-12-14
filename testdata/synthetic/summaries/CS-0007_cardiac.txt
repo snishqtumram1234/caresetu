@@ -1,0 +1,48 @@
+Sunrise Institute of Medical Sciences, Kochi
+DISCHARGE SUMMARY
+
+[Pt. details]
+Name: Chandan Chauhan
+Age/Sex: 82/M
+UHID: IP557007
+Ward: ICCU
+Date of admission: 04-Mar-2026
+Date of discharge: 13-Mar-2026
+Consultant: Dr. Ritu Malhotra (DM Cardiology)
+
+[Diagnosis at discharge]
+NSTEMI, s/p PCI to RCA
+
+[Summary of stay]
+Patient presented with chest pain of 4 hours duration. ECG showed ST changes. Treated with
+Inj. Enoxaparin 60 mg SC BD, Inj. Tenecteplase 40 mg IV. Coronary angiography was done and
+the patient remained haemodynamically stable post procedure.
+
+[Take-home medicines]
+Rx 1: Tab. Sorbitrate 5 1 tab if needed (for chest pain; keep under the tongue; may repeat after 5 minutes, max 3 tablets; if pain continues go to emergency)
+Rx 2: Tab. Aldactone 25 1 tab once daily till further advice
+Rx 3: Tab. Brilinta 90 1 tab twice daily for 1 year
+Rx 4: Tab. Met XL 25 ½ tab once daily till further advice
+Rx 5: Tab. Pan 40 1 tab once daily on empty stomach for 3 months
+Rx 6: Cap. Ecosprin AV 75/20 1 cap at bedtime till further advice
+
+[Discontinued medications]
+Rx 1: Tab. Voveran 50: stopped
+
+[Return immediately if]
+* Chest pain lasting more than 10 minutes - report to the emergency department at once
+* Breathlessness at rest or while lying flat - report to the emergency department at once
+* Swelling of feet or weight gain of more than 2 kg in 3 days - report to the emergency department at once
+* Fainting or giddiness - report to the emergency department at once
+
+[Do's and Don'ts]
+Activity: Stop smoking completely
+Diet: Restrict salt to less than 5 g per day
+Activity: Avoid lifting weights more than 5 kg for 6 weeks
+Diet: Fluid restriction 1.5 litres per day
+
+[Revisit]
+Review in Cardiology OPD with Lipid profile after 2 weeks.
+
+Signature of consultant
+Dr. Ritu Malhotra (DM Cardiology)

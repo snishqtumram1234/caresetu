@@ -1,0 +1,52 @@
+Shree Narayan Multispeciality Hospital, Indore
+DISCHARGE SUMMARY
+
+Pt. details:
+Name: Anita Qureshi
+Age/Sex: 42/F
+UHID: REG686149
+Ward: CCU
+Date of admission: 23-Apr-2026
+Date of discharge: 28-Apr-2026
+Consultant: Dr. Ashwin Kulkarni (DM Cardiology)
+
+Final Diagnosis:
+Acute anterior wall STEMI, s/p PTCA to LAD
+
+HOSPITAL COURSE:
+Patient presented with chest pain of 4 hours duration. ECG showed ST changes. Treated with
+Inj. Lasix 40 mg IV BD, Inj. Tenecteplase 40 mg IV. Coronary angiography was done and the
+patient remained haemodynamically stable post procedure.
+
+Take-home medicines:
++-------------------------------------------------+-----------+-------------+------------------+--------------+---------------------------------------------------------------------------------------------------------------------+
+| Medicine                                        | Dose      | Frequency   | Timing           | Duration     | Remarks                                                                                                             |
++-------------------------------------------------+-----------+-------------+------------------+--------------+---------------------------------------------------------------------------------------------------------------------+
+| Cap. Ecosprin AV 75/20 (Aspirin + Atorvastatin) | 1 capsule | at bedtime  | -                | continue     | -                                                                                                                   |
+| Tab. Sorbitrate 5 (Isosorbide dinitrate)        | 1 tablet  | if needed   | -                | -            | for chest pain; keep under the tongue; may repeat after 5 minutes, max 3 tablets; if pain continues go to emergency |
+| Tab. Brilinta 90 (Ticagrelor)                   | 1 tablet  | twice daily | -                | for 1 year   | -                                                                                                                   |
+| Tab. Cardace 2.5 (Ramipril)                     | 1 tablet  | once daily  | -                | continue     | -                                                                                                                   |
+| Tab. Pan 40 (Pantoprazole)                      | 1 tablet  | once daily  | on empty stomach | for 3 months | -                                                                                                                   |
+| Tab. Met XL 25 (Metoprolol succinate)           | 1 tablet  | once daily  | -                | continue     | -                                                                                                                   |
++-------------------------------------------------+-----------+-------------+------------------+--------------+---------------------------------------------------------------------------------------------------------------------+
+
+When to come back urgently:
+Report to the emergency department at once if any of the following:
+1. swelling of feet or weight gain of more than 2 kg in 3 days
+2. fainting or giddiness
+3. chest pain lasting more than 10 minutes
+4. bleeding from gums, black stools or blood in urine
+5. breathlessness at rest or while lying flat
+
+Do's and Don'ts:
+- Stop smoking completely
+- Avoid fried and oily food
+- Fluid restriction 1.5 litres per day
+- Avoid lifting weights more than 5 kg for 6 weeks
+
+Next visit:
+Review in Anticoagulation clinic with PT-INR after 2 weeks.
+Revisit on 03-May-2026 - Cardiology OPD with ECG, 2D Echo.
+
+Discharged in stable condition.
+Dr. Ashwin Kulkarni (DM Cardiology)

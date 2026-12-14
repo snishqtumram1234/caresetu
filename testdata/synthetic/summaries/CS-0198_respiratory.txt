@@ -1,0 +1,47 @@
+Kaveri Valley Hospital, Mysuru
+DISCHARGE SUMMARY
+
+IDENTIFICATION:
+Name: Ayesha Rathore
+Age/Sex: 62/F
+UHID: REG578911
+Ward: MICU
+Date of admission: 24 Jun 2026
+Date of discharge: 03 Jul 2026
+Consultant: Dr. Sunil Chandra (MD Medicine)
+
+Provisional / Final Diagnosis:
+Acute exacerbation of COPD
+
+Treatment given:
+Patient came with breathlessness and cough with expectoration for 5 days. SpO2 at admission
+was 83% on room air. Treated with Inj. Hydrocortisone 100 mg IV Q8H, Nebulisation with
+Duolin Q6H. Symptoms improved and patient was weaned off oxygen.
+
+Discharge Rx:
+1. Tab. Wysolone 10 mg - 40 mg OD x 7 days, then 30 mg OD x 7 days, then 20 mg OD x 5 days, then 10 mg OD x 5 days after food, then stop
+2. Inh. Asthalin 2 puffs PRN (for breathlessness; max 8 puffs in a day)
+3. Tab. Pan 40 1 tab OD on empty stomach for 2 weeks
+4. Neb. Duolin Respules 1 respule QID for 5 days (via nebuliser)
+5. Tab. Azee 500 1 tab OD for 3 days
+6. Inh. Foracort 200 2 puffs BID continue
+
+Danger signs - report to emergency:
+Return to hospital immediately if any of the following:
+1. fever above 101 F for more than 2 days
+2. drowsiness or confusion
+3. coughing out blood
+4. breathlessness not relieved by the inhaler
+5. lips or fingertips turning blue
+
+Do's and Don'ts:
+- Do breathing exercises 3 times a day
+- Avoid smoke, dust and cold air
+- Stop smoking completely
+
+Revisit:
+Review in Pulmonology OPD with PFT after 7 days.
+Follow up on 10 Jul 2026 in Chest medicine OPD with Chest X-ray.
+
+(Sd/-) Treating doctor
+Dr. Sunil Chandra (MD Medicine)

@@ -1,0 +1,271 @@
+{
+  "doc_id": "CS-0075",
+  "file": "CS-0075_maternity.pdf",
+  "domain": "maternity",
+  "format": "pdf",
+  "layout": "scanned",
+  "patient": {
+    "name": "Shabnam Nair",
+    "age": 24,
+    "sex": "F",
+    "uhid": "UH576935",
+    "hospital": "Vatsalya Hospital, Raipur",
+    "doctor": "Dr. Sheela George (MD OBG)",
+    "adm": "2026-08-27",
+    "dis": "2026-09-05",
+    "dx": "Normal vaginal delivery - live female baby, GDM on diet"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Orofer XT",
+      "ingredients": [
+        {
+          "generic": "Ferrous ascorbate",
+          "strength": "100 mg"
+        },
+        {
+          "generic": "Folic acid",
+          "strength": "1.5 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 3,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Orofer XT 1 tablet OD after meals for 3 months"
+    },
+    {
+      "drug_name_source": "Betadine Sitz Bath",
+      "ingredients": [
+        {
+          "generic": "Povidone iodine",
+          "strength": "5% w/v"
+        }
+      ],
+      "dose_form": "Solution",
+      "route": "Topical",
+      "dose_quantity": null,
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 7,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": "add to warm water for sitz bath",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Sol. Betadine Sitz Bath BD for 7 days (add to warm water for sitz bath)"
+    },
+    {
+      "drug_name_source": "Meftal Spas",
+      "ingredients": [
+        {
+          "generic": "Mefenamic acid",
+          "strength": "250 mg"
+        },
+        {
+          "generic": "Dicyclomine",
+          "strength": "10 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "SOS",
+      "frequency_expanded": "if needed",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "PRN_SOS",
+      "taper_phases": null,
+      "conditional_note": "for abdominal pain; max 3 tablets in a day",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Meftal Spas 1 tablet SOS (for abdominal pain; max 3 tablets in a day)"
+    },
+    {
+      "drug_name_source": "Taxim-O 200",
+      "ingredients": [
+        {
+          "generic": "Cefixime",
+          "strength": "200 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 5,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Taxim-O 200 1 tablet BD after meals for 5 days"
+    },
+    {
+      "drug_name_source": "Shelcal 500",
+      "ingredients": [
+        {
+          "generic": "Calcium carbonate",
+          "strength": "1250 mg"
+        },
+        {
+          "generic": "Vitamin D3",
+          "strength": "250 IU"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 3,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Shelcal 500 1 tablet OD after meals for 3 months"
+    },
+    {
+      "drug_name_source": "D-Vion Drops",
+      "ingredients": [
+        {
+          "generic": "Cholecalciferol",
+          "strength": "400 IU/ml"
+        }
+      ],
+      "dose_form": "Drops",
+      "route": "Oral",
+      "dose_quantity": "1 ml",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 6,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "NEWBORN",
+      "source_line": "D-Vion Drops 1 ml OD for 6 months"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Iron sucrose 200 mg IV",
+    "Inj. Oxytocin 10 IU IM"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "heavy vaginal bleeding (soaking more than 1 pad per hour)",
+      "action": "Report to the emergency department at once",
+      "source_line": "* Heavy vaginal bleeding (soaking more than 1 pad per hour) - report to the emergency department at once"
+    },
+    {
+      "trigger_condition": "pain, redness or pus from the stitches",
+      "action": "Report to the emergency department at once",
+      "source_line": "* Pain, redness or pus from the stitches - report to the emergency department at once"
+    },
+    {
+      "trigger_condition": "fever or foul-smelling discharge",
+      "action": "Report to the emergency department at once",
+      "source_line": "* Fever or foul-smelling discharge - report to the emergency department at once"
+    },
+    {
+      "trigger_condition": "baby not feeding, yellow skin or fever in the baby",
+      "action": "Report to the emergency department at once",
+      "source_line": "* Baby not feeding, yellow skin or fever in the baby - report to the emergency department at once"
+    },
+    {
+      "trigger_condition": "severe headache, blurred vision or fits",
+      "action": "Report to the emergency department at once",
+      "source_line": "* Severe headache, blurred vision or fits - report to the emergency department at once"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "DIET",
+      "polarity": "DO",
+      "instruction": "Exclusive breastfeeding for 6 months",
+      "numeric_limit": "6 months",
+      "source_line": "- Exclusive breastfeeding for 6 months"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Sitz bath twice daily",
+      "numeric_limit": "2 times/day",
+      "source_line": "- Sitz bath twice daily"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "Avoid intercourse for 6 weeks",
+      "numeric_limit": "6 weeks",
+      "source_line": "- Avoid intercourse for 6 weeks"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "Avoid lifting heavy weights for 6 weeks",
+      "numeric_limit": "6 weeks",
+      "source_line": "- Avoid lifting heavy weights for 6 weeks"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "on 2026-09-10",
+      "calendar_date": "2026-09-10",
+      "department_or_test": "Paediatrics OPD with baby vaccination (BCG, OPV, Hep B)",
+      "source_line": "Review in Paediatrics OPD with baby vaccination (BCG, OPV, Hep B) on 2026-09-10."
+    },
+    {
+      "when_text": "after 30 days",
+      "calendar_date": null,
+      "department_or_test": "Obstetrics OPD with suture check",
+      "source_line": "Visit Obstetrics OPD with suture check after 30 days."
+    }
+  ],
+  "notation": {
+    "freq_notation": "code",
+    "caps": false,
+    "show_generic": false
+  }
+}

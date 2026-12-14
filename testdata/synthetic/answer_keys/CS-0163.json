@@ -1,0 +1,226 @@
+{
+  "doc_id": "CS-0163",
+  "file": "CS-0163_respiratory.json",
+  "domain": "respiratory",
+  "format": "json",
+  "layout": "json",
+  "patient": {
+    "name": "Deepak Rao",
+    "age": 58,
+    "sex": "M",
+    "uhid": "UH870327",
+    "hospital": "Kaveri Valley Hospital, Mysuru",
+    "doctor": "Dr. Anjali Deshpande (MD Respiratory Medicine)",
+    "adm": "14-Jul-2026",
+    "dis": "23-Jul-2026",
+    "dx": "Community acquired pneumonia (right lower lobe)"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Augmentin 625",
+      "ingredients": [
+        {
+          "generic": "Amoxicillin",
+          "strength": "500 mg"
+        },
+        {
+          "generic": "Clavulanic acid",
+          "strength": "125 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": {
+        "value": 7,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Augmentin 625 (Amoxicillin + Clavulanic acid) 1 tab BD after meals x 7D"
+    },
+    {
+      "drug_name_source": "Wysolone",
+      "ingredients": [
+        {
+          "generic": "Prednisolone",
+          "strength": "10 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": null,
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 14,
+        "unit": "days"
+      },
+      "med_action": "START",
+      "taper_phases": [
+        {
+          "days": "1-5",
+          "dose": "40 mg",
+          "frequency": "OD"
+        },
+        {
+          "days": "6-8",
+          "dose": "30 mg",
+          "frequency": "OD"
+        },
+        {
+          "days": "9-11",
+          "dose": "20 mg",
+          "frequency": "OD"
+        },
+        {
+          "days": "12-14",
+          "dose": "10 mg",
+          "frequency": "OD"
+        }
+      ],
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Wysolone 10mg (Prednisolone) - 40 mg OD x 5 days, then 30 mg OD x 3 days, then 20 mg OD x 3 days, then 10 mg OD x 3 days, then stop"
+    },
+    {
+      "drug_name_source": "Asthalin",
+      "ingredients": [
+        {
+          "generic": "Salbutamol",
+          "strength": "100 mcg"
+        }
+      ],
+      "dose_form": "Inhaler",
+      "route": "Inhalation",
+      "dose_quantity": "2 puffs",
+      "slot_doses": null,
+      "frequency_code": "SOS",
+      "frequency_expanded": "if needed",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "PRN_SOS",
+      "taper_phases": null,
+      "conditional_note": "for breathlessness; max 8 puffs in a day",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Inh. Asthalin (Salbutamol) 2 puffs SOS (for breathlessness; max 8 puffs in a day)"
+    },
+    {
+      "drug_name_source": "Foracort 200",
+      "ingredients": [
+        {
+          "generic": "Formoterol",
+          "strength": "6 mcg"
+        },
+        {
+          "generic": "Budesonide",
+          "strength": "200 mcg"
+        }
+      ],
+      "dose_form": "Inhaler",
+      "route": "Inhalation",
+      "dose_quantity": "2 puffs",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": "rinse mouth after use",
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Inh. Foracort 200 (Formoterol + Budesonide) 2 puffs BD till further advice (rinse mouth after use)"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "O2 via nasal prongs at 2 L/min",
+    "Inj. Methylprednisolone 40 mg IV BD"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "lips or fingertips turning blue",
+      "action": "Return to hospital immediately",
+      "source_line": "lips or fingertips turning blue"
+    },
+    {
+      "trigger_condition": "breathlessness not relieved by the inhaler",
+      "action": "Return to hospital immediately",
+      "source_line": "breathlessness not relieved by the inhaler"
+    },
+    {
+      "trigger_condition": "fever above 101 F for more than 2 days",
+      "action": "Return to hospital immediately",
+      "source_line": "fever above 101 F for more than 2 days"
+    },
+    {
+      "trigger_condition": "coughing out blood",
+      "action": "Return to hospital immediately",
+      "source_line": "coughing out blood"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Do breathing exercises 3 times a day",
+      "numeric_limit": "3 times/day",
+      "source_line": "Do breathing exercises 3 times a day"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Rinse mouth with water after using the inhaler",
+      "numeric_limit": null,
+      "source_line": "Rinse mouth with water after using the inhaler"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "AVOID",
+      "instruction": "Stop smoking completely",
+      "numeric_limit": null,
+      "source_line": "Stop smoking completely"
+    },
+    {
+      "category": "DIET",
+      "polarity": "DO",
+      "instruction": "Drink warm fluids",
+      "numeric_limit": null,
+      "source_line": "Drink warm fluids"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "on 06-Aug-2026",
+      "calendar_date": "2026-08-06",
+      "department_or_test": "Pulmonology OPD with PFT",
+      "source_line": "Pulmonology OPD with PFT on 06-Aug-2026"
+    },
+    {
+      "when_text": "on 02-Aug-2026",
+      "calendar_date": "2026-08-02",
+      "department_or_test": "Chest medicine OPD with Chest X-ray",
+      "source_line": "Chest medicine OPD with Chest X-ray on 02-Aug-2026"
+    }
+  ],
+  "notation": {
+    "freq_notation": "code",
+    "caps": false,
+    "show_generic": true
+  }
+}

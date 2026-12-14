@@ -1,0 +1,42 @@
+Sunrise Institute of Medical Sciences, Kochi
+DISCHARGE SUMMARY
+
+[PATIENT DETAILS]
+Name: Geeta Gill
+Age/Sex: 66/F
+UHID: IP239093
+Ward: General Ward 5
+Date of admission: May 23, 2026
+Date of discharge: May 30, 2026
+Consultant: Dr. A. K. Saxena (MD Medicine)
+
+[Final Diagnosis]
+Newly detected Type 2 DM with hypertension
+
+[Treatment given]
+Patient was admitted with high blood sugars (RBS 478 mg/dl) and polyuria. Managed with Inj.
+Ceftriaxone 1 g IV BD, Inj. Human Actrapid infusion as per sliding scale. Sugars gradually
+came under control and oral agents were optimised.
+
+[Advice on discharge - medicines]
+Rx 1: Tab. Janumet 50/500 (Sitagliptin + Metformin) 1 tab BID after food x 30 days
+Rx 2: Inj. Lantus (Insulin glargine) 10 U HS long term
+Rx 3: Hold Tab. Galvus 50 (Vildagliptin) until next review
+
+[RED FLAGS]
+* Drowsiness or unconsciousness - report to the emergency department at once
+* Blood sugar above 300 mg/dl on two readings - report to the emergency department at once
+* Blood sugar below 70 mg/dl or sweating, shaking, confusion - report to the emergency department at once
+* Fever, redness or pus from the foot wound - report to the emergency department at once
+
+[General advice]
+Diet: Avoid sugar, sweets, jaggery and fruit juices
+Activity: Walk for 30 minutes daily
+Diet: Limit rice to 1 small bowl per meal
+Diet: Eat small meals at regular times
+
+[Review]
+Review in Endocrinology OPD with FBS, PPBS after 30 days.
+
+Doctor's signature & seal
+Dr. A. K. Saxena (MD Medicine)

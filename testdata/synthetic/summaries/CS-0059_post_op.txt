@@ -1,0 +1,51 @@
+Nirmal Hospital & Research Centre, Surat
+DISCHARGE SUMMARY
+
+Demographics:
+Name: Bhavna Gill
+Age/Sex: 76/F
+UHID: UH764678
+Ward: Female Surgical Ward
+Date of admission: 09.08.26
+Date of discharge: 16.08.26
+Consultant: Dr. Vivek Arora (MS, MCh Surgical Gastro)
+
+Provisional / Final Diagnosis:
+Right total knee replacement
+
+HOSPITAL COURSE:
+Patient underwent the procedure under general anaesthesia. Post-operative period was
+uneventful. Received Inj. Tramadol 50 mg IV TDS, Inj. Ondansetron 4 mg IV SOS. Drain was
+removed on POD 3 and patient was mobilised.
+
+Rx at discharge:
+1. Tab. Ultracet (Tramadol + Paracetamol) 1 tab BD PC x 5D
+2. Syp. Duphalac (Lactulose) 15 ml HS x 5D (for constipation)
+3. Tab. Xarelto 10 (Rivaroxaban) 1 tab OD x 35D
+4. Tab. Pan 40 (Pantoprazole) 1 tab OD on empty stomach x 10D
+5. Tab. Shelcal 500 (Calcium carbonate + Vitamin D3) 1 tab OD PC for 3 months
+6. Tab. Ceftum 500 (Cefuroxime) 1 tab BD PC x 5D
+7. Tab. Dolo 650 (Paracetamol) 1 tab SOS (for pain or fever; minimum 6 hours gap; max 3 tablets in 24 hours)
+
+Discontinued medications:
+1. Do not take Tab. Voveran 50 (Diclofenac) anymore
+
+RED FLAGS:
+Return to hospital immediately if any of the following:
+1. redness, swelling or discharge from the wound
+2. pain or swelling in the calf
+3. severe abdominal pain or vomiting
+4. fever above 100.4 F
+
+Lifestyle advice:
+- Avoid fatty foods for 4 weeks
+- Do not take bath until stitches are removed
+- No heavy lifting (more than 5 kg) for 6 weeks
+- Walk inside the house every 2 hours
+
+Review:
+Revisit on 26.08.26 - Surgery OPD with suture removal.
+Revisit after 2 weeks - Surgery OPD with wound check.
+
+Signature of consultant
+Dr. Vivek Arora (MS, MCh Surgical Gastro)

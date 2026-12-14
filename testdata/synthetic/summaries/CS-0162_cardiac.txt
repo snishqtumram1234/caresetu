@@ -1,0 +1,39 @@
+Vatsalya Hospital, Raipur
+DISCHARGE SUMMARY
+
+Demographics:
+Name: Geeta Naidu
+Age/Sex: 37/F
+UHID: IP837781
+Ward: CCU
+Date of admission: 29.08.26
+Date of discharge: 01.09.26
+Consultant: Dr. Rajiv Menon (DM Cardiology)
+
+DIAGNOSIS:
+Unstable angina, CAD - double vessel disease
+
+Treatment given:
+Patient presented with chest pain of 4 hours duration. ECG showed ST changes. Treated with
+Inj. Morphine 2 mg IV stat, Inj. Lasix 40 mg IV BD. Coronary angiography was done and the
+patient remained haemodynamically stable post procedure.
+
+Medications on discharge:
+Take Tab. Pan 40 (Pantoprazole) 1 tab OD on empty stomach x 1 month. To take Cap. Ecosprin AV 75/20 (Aspirin + Atorvastatin) 1 cap HS long term. Take Tab. Met XL 25 (Metoprolol succinate) 1 tab OD long term. Tab. Lasix 40 (Furosemide) 1 tab OD x 5 days (morning dose; skip if feeling dizzy). To take Tab. Brilinta 90 (Ticagrelor) 1 tab BID x 1 year. Advised Tab. Sorbitrate 5 (Isosorbide dinitrate) 1 tab sublingual PRN (for chest pain; keep under the tongue; may repeat after 5 minutes, max 3 tablets; if pain continues go to emergency).
+
+Danger signs - report to emergency:
+Come to casualty immediately if any of the following:
+1. chest pain lasting more than 10 minutes
+2. bleeding from gums, black stools or blood in urine
+3. swelling of feet or weight gain of more than 2 kg in 3 days
+
+DIET AND ACTIVITY:
+- No driving for 2 weeks
+- Restrict salt to less than 5 g per day
+
+Revisit:
+Follow up on 08.09.26 in Cardiology OPD with Lipid profile.
+Revisit after 5 days - Cardiology OPD with ECG, 2D Echo.
+
+Signature of consultant
+Dr. Rajiv Menon (DM Cardiology)

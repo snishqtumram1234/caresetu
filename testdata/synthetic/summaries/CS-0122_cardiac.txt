@@ -1,0 +1,51 @@
+NIRMAL HOSPITAL & RESEARCH CENTRE, SURAT
+DISCHARGE SUMMARY
+
+PT. DETAILS
+===========
+Name: Dinesh Pandey
+Age/Sex: 66/M
+UHID: UH245473
+Ward: CCU
+Date of admission: 19/04/2026
+Date of discharge: 24/04/2026
+Consultant: Dr. Ritu Malhotra (DM Cardiology)
+
+FINAL DIAGNOSIS
+===============
+Acute anterior wall STEMI, s/p PTCA to LAD
+
+COURSE IN HOSPITAL
+==================
+Patient presented with chest pain of 9 hours duration. ECG showed ST changes. Treated with
+Inj. Heparin 5000 IU IV bolus, Inj. Tenecteplase 40 mg IV, Inj. Enoxaparin 60 mg SC BD.
+Coronary angiography was done and the patient remained haemodynamically stable post
+procedure.
+
+DISCHARGE MEDICATIONS
+=====================
+1. Tab. Lasix 40 (Furosemide) 1 tablet q.d. x 5 days (morning dose; skip if feeling dizzy)
+2. Tab. Pan 40 (Pantoprazole) 1 tablet q.d. on empty stomach x 3 months
+3. Tab. Brilinta 90 (Ticagrelor) 1 tablet b.i.d. x 1 year
+4. Tab. Sorbitrate 5 (Isosorbide dinitrate) 1 tablet sublingual p.r.n. (for chest pain; keep under the tongue; may repeat after 5 minutes, max 3 tablets; if pain continues go to emergency)
+5. Tab. Met XL 25 (Metoprolol succinate) 1 tablet q.d. to continue
+6. Cap. Ecosprin AV 75/20 (Aspirin + Atorvastatin) 1 capsule h.s. to continue
+7. Tab. Voveran 50 (Diclofenac): stopped
+
+WHEN TO COME BACK URGENTLY
+==========================
+Return to hospital immediately if you have: swelling of feet or weight gain of more than 2 kg in 3 days; chest pain lasting more than 10 minutes; fainting or giddiness; breathlessness at rest or while lying flat.
+
+DO'S AND DON'TS
+===============
+- Avoid fried and oily food
+- Restrict salt to less than 5 g per day
+- Avoid lifting weights more than 5 kg for 6 weeks
+
+FOLLOW UP
+=========
+Visit Anticoagulation clinic with PT-INR after 30 days.
+Review in Cardiology OPD with Lipid profile on 29/04/2026.
+
+Signature of consultant
+Dr. Ritu Malhotra (DM Cardiology)

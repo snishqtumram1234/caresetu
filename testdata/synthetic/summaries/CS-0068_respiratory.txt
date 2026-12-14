@@ -1,0 +1,47 @@
+Sevashram General Hospital, Patna
+DISCHARGE SUMMARY
+
+Patient Information:
+Name: Parvati Chauhan
+Age/Sex: 39/F
+UHID: REG556329
+Ward: Chest Ward
+Date of admission: 09/02/2026
+Date of discharge: 18/02/2026
+Consultant: Dr. Sunil Chandra (MD Medicine)
+
+Dx:
+Acute severe asthma
+
+Course in hospital:
+Patient came with breathlessness and cough with expectoration for 3 days. SpO2 at admission
+was 91% on room air. Treated with Nebulisation with Duolin Q6H, O2 via nasal prongs at 2
+L/min, Inj. Piperacillin-Tazobactam 4.5 g IV Q8H. Symptoms improved and patient was weaned
+off oxygen.
+
+Medications on discharge:
+1. Inh. Asthalin 2 puffs p.r.n. (for breathlessness; max 8 puffs in a day)
+2. Tab. Pan 40 1 tab q.d. on empty stomach x 2 weeks
+3. Inh. Foracort 200 2 puffs b.i.d. long term
+4. Inj. Human Actrapid 6 U t.i.d. ½ hr before food (only if blood sugar above 200 mg/dl while on steroids)
+5. Tab. Augmentin 625 1 tab b.i.d. after food x 5 days
+6. Tab. Wysolone 10 mg - 20 mg OD x 5 days, then 10 mg OD x 5 days, then 5 mg OD x 5 days after food, then stop
+7. Tab. Doxolin 400 1 tab b.i.d. after food long term
+
+Danger signs - report to emergency:
+Come to casualty immediately if any of the following:
+1. fever above 101 F for more than 2 days
+2. breathlessness not relieved by the inhaler
+3. coughing out blood
+
+Lifestyle advice:
+- Rinse mouth with water after using the inhaler
+- Do breathing exercises 3 times a day
+- Avoid smoke, dust and cold air
+- Stop smoking completely
+
+Next visit:
+Follow up after 15 days in Pulmonology OPD with PFT.
+
+(Sd/-) Treating doctor
+Dr. Sunil Chandra (MD Medicine)

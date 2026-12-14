@@ -1,0 +1,169 @@
+{
+  "doc_id": "CS-0066",
+  "file": "CS-0066_diabetes.txt",
+  "domain": "diabetes",
+  "format": "txt",
+  "layout": "caps_classic",
+  "patient": {
+    "name": "Kavita Joshi",
+    "age": 33,
+    "sex": "F",
+    "uhid": "IP248433",
+    "hospital": "Medilink Hospital, Ahmedabad",
+    "doctor": "Dr. Sunil Chandra (MD Medicine)",
+    "adm": "2026-08-16",
+    "dis": "2026-08-18",
+    "dx": "Type 2 diabetes mellitus with uncontrolled hyperglycaemia"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Jardiance 10",
+      "ingredients": [
+        {
+          "generic": "Empagliflozin",
+          "strength": "10 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 3,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Jardiance 10 1 tab q.d. for 3 months"
+    },
+    {
+      "drug_name_source": "Human Mixtard 30/70",
+      "ingredients": [
+        {
+          "generic": "Biphasic isophane insulin",
+          "strength": "40 IU/ml"
+        }
+      ],
+      "dose_form": "Injection",
+      "route": "Subcutaneous",
+      "dose_quantity": null,
+      "slot_doses": {
+        "morning": "16 units",
+        "night": "12 units"
+      },
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": [
+        "morning",
+        "night"
+      ],
+      "timing": "AC",
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Inj. Human Mixtard 30/70 16 units before breakfast and 12 units before dinner b.i.d. AC continue"
+    },
+    {
+      "drug_name_source": "Glycomet-GP 1",
+      "ingredients": [
+        {
+          "generic": "Metformin",
+          "strength": "500 mg"
+        },
+        {
+          "generic": "Glimepiride",
+          "strength": "1 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": "AC",
+      "duration": {
+        "value": 1,
+        "unit": "month"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Glycomet-GP 1 1 tab q.d. AC for 1 month"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Human Actrapid infusion as per sliding scale",
+    "Inj. Pantoprazole 40 mg IV OD",
+    "Inj. Ceftriaxone 1 g IV BD"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "vomiting, abdominal pain or fast breathing",
+      "action": "Report to the emergency department at once",
+      "source_line": "1. vomiting, abdominal pain or fast breathing"
+    },
+    {
+      "trigger_condition": "fever, redness or pus from the foot wound",
+      "action": "Report to the emergency department at once",
+      "source_line": "2. fever, redness or pus from the foot wound"
+    },
+    {
+      "trigger_condition": "drowsiness or unconsciousness",
+      "action": "Report to the emergency department at once",
+      "source_line": "3. drowsiness or unconsciousness"
+    },
+    {
+      "trigger_condition": "blood sugar below 70 mg/dl or sweating, shaking, confusion",
+      "action": "Report to the emergency department at once",
+      "source_line": "4. blood sugar below 70 mg/dl or sweating, shaking, confusion"
+    },
+    {
+      "trigger_condition": "blood sugar above 300 mg/dl on two readings",
+      "action": "Report to the emergency department at once",
+      "source_line": "5. blood sugar above 300 mg/dl on two readings"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "DIET",
+      "polarity": "DO",
+      "instruction": "Eat small meals at regular times",
+      "numeric_limit": null,
+      "source_line": "- Eat small meals at regular times"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Walk for 30 minutes daily",
+      "numeric_limit": "30 minutes/day",
+      "source_line": "- Walk for 30 minutes daily"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "on 2026-08-23",
+      "calendar_date": "2026-08-23",
+      "department_or_test": "Endocrinology OPD with FBS, PPBS",
+      "source_line": "Review in Endocrinology OPD with FBS, PPBS on 2026-08-23."
+    }
+  ],
+  "notation": {
+    "freq_notation": "latin",
+    "caps": false,
+    "show_generic": false
+  }
+}

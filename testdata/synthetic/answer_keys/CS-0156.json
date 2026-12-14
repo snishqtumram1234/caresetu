@@ -1,0 +1,162 @@
+{
+  "doc_id": "CS-0156",
+  "file": "CS-0156_diabetes.pdf",
+  "domain": "diabetes",
+  "format": "pdf",
+  "layout": "pdf_table",
+  "patient": {
+    "name": "Asha Pillai",
+    "age": 43,
+    "sex": "F",
+    "uhid": "IP516029",
+    "hospital": "Kaveri Valley Hospital, Mysuru",
+    "doctor": "Dr. Sunil Chandra (MD Medicine)",
+    "adm": "22/05/2026",
+    "dis": "31/05/2026",
+    "dx": "Type 2 diabetes mellitus with diabetic foot ulcer (left great toe)"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Human Mixtard 30/70",
+      "ingredients": [
+        {
+          "generic": "Biphasic isophane insulin",
+          "strength": "40 IU/ml"
+        }
+      ],
+      "dose_form": "Injection",
+      "route": "Subcutaneous",
+      "dose_quantity": null,
+      "slot_doses": {
+        "morning": "16 units",
+        "night": "12 units"
+      },
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": [
+        "morning",
+        "night"
+      ],
+      "timing": "AC",
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Inj. Human Mixtard 30/70 (Biphasic isophane insulin) | 16 units before breakfast and 12 units before dinner | - | ½ hr before food | long term | -"
+    },
+    {
+      "drug_name_source": "Janumet 50/500",
+      "ingredients": [
+        {
+          "generic": "Sitagliptin",
+          "strength": "50 mg"
+        },
+        {
+          "generic": "Metformin",
+          "strength": "500 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": [
+        "morning",
+        "night"
+      ],
+      "timing": "PC",
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Janumet 50/500 (Sitagliptin + Metformin) | 1 tablet | 1-0-1 | after food | long term | -"
+    },
+    {
+      "drug_name_source": "Galvus 50",
+      "ingredients": [
+        {
+          "generic": "Vildagliptin",
+          "strength": "50 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": null,
+      "slot_doses": null,
+      "frequency_code": null,
+      "frequency_expanded": null,
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": null,
+      "med_action": "HOLD",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": "until next review",
+      "patient_subject": "PATIENT",
+      "source_line": "Tab. Galvus 50 (Vildagliptin) | - | - | - | - | HOLD until next review"
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "Inj. Pantoprazole 40 mg IV OD",
+    "IV fluids NS 100 ml/hr",
+    "Inj. Human Actrapid infusion as per sliding scale"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "vomiting, abdominal pain or fast breathing",
+      "action": "Come to casualty immediately",
+      "source_line": "vomiting, abdominal pain or fast breathing"
+    },
+    {
+      "trigger_condition": "blood sugar below 70 mg/dl or sweating, shaking, confusion",
+      "action": "Come to casualty immediately",
+      "source_line": "blood sugar below 70 mg/dl or sweating, shaking, confusion"
+    },
+    {
+      "trigger_condition": "fever, redness or pus from the foot wound",
+      "action": "Come to casualty immediately",
+      "source_line": "fever, redness or pus from the foot wound"
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "DIET",
+      "polarity": "LIMIT",
+      "instruction": "Limit rice to 1 small bowl per meal",
+      "numeric_limit": "1 bowl/meal",
+      "source_line": "Limit rice to 1 small bowl per meal"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Walk for 30 minutes daily",
+      "numeric_limit": "30 minutes/day",
+      "source_line": "Walk for 30 minutes daily"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "after 30 days",
+      "calendar_date": null,
+      "department_or_test": "Podiatry / dressing clinic",
+      "source_line": "Podiatry / dressing clinic after 30 days"
+    },
+    {
+      "when_text": "after 5 days",
+      "calendar_date": null,
+      "department_or_test": "Endocrinology OPD with FBS, PPBS",
+      "source_line": "Endocrinology OPD with FBS, PPBS after 5 days"
+    }
+  ],
+  "notation": {
+    "freq_notation": "dash",
+    "caps": false,
+    "show_generic": true
+  }
+}

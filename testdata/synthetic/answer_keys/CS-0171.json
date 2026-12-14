@@ -1,0 +1,156 @@
+{
+  "doc_id": "CS-0171",
+  "file": "CS-0171_diabetes.txt",
+  "domain": "diabetes",
+  "format": "txt",
+  "layout": "narrative",
+  "patient": {
+    "name": "Suresh Pandey",
+    "age": 35,
+    "sex": "M",
+    "uhid": "MRD732929",
+    "hospital": "Sevashram General Hospital, Patna",
+    "doctor": "Dr. Sunil Chandra (MD Medicine)",
+    "adm": "17 Apr 2026",
+    "dis": "21 Apr 2026",
+    "dx": "Type 2 diabetes mellitus with diabetic foot ulcer (left great toe)"
+  },
+  "medicines": [
+    {
+      "drug_name_source": "Jardiance 10",
+      "ingredients": [
+        {
+          "generic": "Empagliflozin",
+          "strength": "10 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "OD",
+      "frequency_expanded": "once daily",
+      "time_slots_stated": null,
+      "timing": null,
+      "duration": {
+        "value": 3,
+        "unit": "months"
+      },
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "To take Tab. Jardiance 10 1 tab OD x 3 months."
+    },
+    {
+      "drug_name_source": "Human Mixtard 30/70",
+      "ingredients": [
+        {
+          "generic": "Biphasic isophane insulin",
+          "strength": "40 IU/ml"
+        }
+      ],
+      "dose_form": "Injection",
+      "route": "Subcutaneous",
+      "dose_quantity": null,
+      "slot_doses": {
+        "morning": "16 units",
+        "night": "10 units"
+      },
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": [
+        "morning",
+        "night"
+      ],
+      "timing": "AC",
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Advised Inj. Human Mixtard 30/70 16 units before breakfast and 10 units before dinner BD before food long term."
+    },
+    {
+      "drug_name_source": "Janumet 50/500",
+      "ingredients": [
+        {
+          "generic": "Sitagliptin",
+          "strength": "50 mg"
+        },
+        {
+          "generic": "Metformin",
+          "strength": "500 mg"
+        }
+      ],
+      "dose_form": "Tablet",
+      "route": "Oral",
+      "dose_quantity": "1 tablet",
+      "slot_doses": null,
+      "frequency_code": "BD",
+      "frequency_expanded": "twice daily",
+      "time_slots_stated": null,
+      "timing": "PC",
+      "duration": "CONTINUE",
+      "med_action": "START",
+      "taper_phases": null,
+      "conditional_note": null,
+      "hold_condition": null,
+      "patient_subject": "PATIENT",
+      "source_line": "Take Tab. Janumet 50/500 1 tab BD after food long term."
+    }
+  ],
+  "must_not_appear_as_take_home": [
+    "IV fluids NS 100 ml/hr",
+    "Inj. Human Actrapid infusion as per sliding scale",
+    "Inj. Ceftriaxone 1 g IV BD"
+  ],
+  "warning_signs": [
+    {
+      "trigger_condition": "fever, redness or pus from the foot wound",
+      "action": "Contact the hospital immediately",
+      "source_line": "Contact the hospital immediately if you have: fever, redness or pus from the foot wound; blood sugar below 70 mg/dl or sweating, shaking, confusion; blood sugar above 300 mg/dl on two readings."
+    },
+    {
+      "trigger_condition": "blood sugar below 70 mg/dl or sweating, shaking, confusion",
+      "action": "Contact the hospital immediately",
+      "source_line": "Contact the hospital immediately if you have: fever, redness or pus from the foot wound; blood sugar below 70 mg/dl or sweating, shaking, confusion; blood sugar above 300 mg/dl on two readings."
+    },
+    {
+      "trigger_condition": "blood sugar above 300 mg/dl on two readings",
+      "action": "Contact the hospital immediately",
+      "source_line": "Contact the hospital immediately if you have: fever, redness or pus from the foot wound; blood sugar below 70 mg/dl or sweating, shaking, confusion; blood sugar above 300 mg/dl on two readings."
+    }
+  ],
+  "diet_activity": [
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Check feet daily for cuts or wounds",
+      "numeric_limit": null,
+      "source_line": "- Check feet daily for cuts or wounds"
+    },
+    {
+      "category": "ACTIVITY",
+      "polarity": "DO",
+      "instruction": "Walk for 30 minutes daily",
+      "numeric_limit": "30 minutes/day",
+      "source_line": "- Walk for 30 minutes daily"
+    }
+  ],
+  "follow_ups": [
+    {
+      "when_text": "after 30 days",
+      "calendar_date": null,
+      "department_or_test": "Endocrinology OPD with FBS, PPBS",
+      "source_line": "Follow up after 30 days in Endocrinology OPD with FBS, PPBS."
+    }
+  ],
+  "notation": {
+    "freq_notation": "code",
+    "caps": false,
+    "show_generic": false
+  }
+}

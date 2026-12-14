@@ -1,0 +1,43 @@
+Nirmal Hospital & Research Centre, Surat
+DISCHARGE SUMMARY
+
+[IDENTIFICATION]
+Name: Farida Patel
+Age/Sex: 61/F
+UHID: UH814511
+Ward: Ortho Ward 2
+Date of admission: 2026-07-06
+Date of discharge: 2026-07-09
+Consultant: Dr. P. K. Bose (MS Ortho)
+
+[Final Diagnosis]
+Laparoscopic cholecystectomy for symptomatic cholelithiasis
+
+[Summary of stay]
+Patient underwent the procedure under general anaesthesia. Post-operative period was
+uneventful. Received Inj. Cefuroxime 1.5 g IV BD, Inj. Tramadol 50 mg IV TDS, Inj.
+Metronidazole 500 mg IV TDS. Drain was removed on POD 2 and patient was mobilised.
+
+[TREATMENT ADVISED]
+Rx 1: Syp. Duphalac (Lactulose) 15 ml HS x 7D (for constipation)
+Rx 2: Tab. Wysolone 10mg (Prednisolone) - 3 tablets OD x 3 days, then 2 tablets OD x 5 days, then 1 tablet OD x 5 days after meals, then stop
+Rx 3: Tab. Shelcal 500 (Calcium carbonate + Vitamin D3) 1 tab 1-0-0 after meals for 3 months
+Rx 4: Oint. T-Bact (Mupirocin) 1-0-1 x 5D (apply on the wound edges)
+Rx 5: Tab. Dolo 650 (Paracetamol) 1 tab SOS (for pain or fever; minimum 6 hours gap; max 3 tablets in 24 hours)
+Rx 6: Tab. Augmentin 625 (Amoxicillin + Clavulanic acid) 1 tab 1-0-1 after meals x 7D
+Rx 7: Tab. Pan 40 (Pantoprazole) 1 tab 1-0-0 on empty stomach x 7D
+Rx 8: Tab. Zerodol-SP (Aceclofenac + Paracetamol + Serratiopeptidase) 1 tab 1-0-1 after meals x 5D
+
+[Danger signs - report to emergency]
+Report to the emergency department at once if you have: fever above 100.4 F; severe abdominal pain or vomiting; bleeding that soaks the dressing; pain or swelling in the calf; redness, swelling or discharge from the wound.
+
+[Lifestyle advice]
+Activity: Keep the wound clean and dry
+Diet: Avoid fatty foods for 4 weeks
+Activity: No heavy lifting (more than 5 kg) for 6 weeks
+
+[Revisit]
+Visit Orthopaedics OPD with X-ray after 30 days.
+
+Doctor's signature & seal
+Dr. P. K. Bose (MS Ortho)

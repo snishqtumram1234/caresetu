@@ -1,0 +1,52 @@
+Kaveri Valley Hospital, Mysuru
+DISCHARGE SUMMARY
+
+Demographics:
+Name: Farida Mehta
+Age/Sex: 21/F
+UHID: IP699268
+Ward: Labour Ward
+Date of admission: 13-Oct-2026
+Date of discharge: 22-Oct-2026
+Consultant: Dr. Nandini Rao (MS OBG)
+
+Final Diagnosis:
+Emergency LSCS for foetal distress - live female baby
+
+Brief clinical summary:
+Patient was admitted in labour at 40+0 weeks of gestation. Received Inj. Diclofenac 75 mg IM
+SOS, Inj. Oxytocin 10 IU IM, Inj. Iron sucrose 200 mg IV. Post-partum period was uneventful.
+Baby is healthy, breastfeeding well, birth weight 2.6 kg.
+
+Advice on discharge - medicines:
++------------------+-------+-------------+------------+--------------+--------------------------------------------+
+| Medicine         | Dose  | Frequency   | Timing     | Duration     | Remarks                                    |
++------------------+-------+-------------+------------+--------------+--------------------------------------------+
+| Cap. Droxyl 500  | 1 cap | twice daily | after food | x 5D         | -                                          |
+| Tab. Meftal Spas | 1 tab | if needed   | -          | -            | for abdominal pain; max 3 tablets in a day |
+| Tab. Shelcal 500 | 1 tab | twice daily | after food | for 3 months | -                                          |
+| Tab. Orofer XT   | 1 tab | once daily  | after food | for 3 months | -                                          |
+| Syp. Duphalac    | 10 ml | at bedtime  | -          | x 7D         | -                                          |
++------------------+-------+-------------+------------+--------------+--------------------------------------------+
+
+ADVICE FOR BABY:
++--------------+------+------------+--------+--------------+---------+
+| Medicine     | Dose | Frequency  | Timing | Duration     | Remarks |
++--------------+------+------------+--------+--------------+---------+
+| D-Vion Drops | 1 ml | once daily | -      | for 6 months | -       |
++--------------+------+------------+--------+--------------+---------+
+
+RED FLAGS:
+Return to hospital immediately if you have: fever or foul-smelling discharge; pain, redness or pus from the stitches; severe headache, blurred vision or fits; baby not feeding, yellow skin or fever in the baby; heavy vaginal bleeding (soaking more than 1 pad per hour).
+
+Diet / Activity:
+- Sitz bath twice daily
+- Avoid intercourse for 6 weeks
+- High protein diet with green leafy vegetables
+- Avoid lifting heavy weights for 6 weeks
+
+Revisit:
+Review in Obstetrics OPD with suture check after 2 weeks.
+
+(Sd/-) Treating doctor
+Dr. Nandini Rao (MS OBG)
