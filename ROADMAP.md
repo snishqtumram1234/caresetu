@@ -272,7 +272,7 @@ medicines correct and silent failures (missing and not named for the doctor).
 **Done when:** rules-only baseline per layout in `docs/scores.md`; the template
 layout still scores 151/163.
 
-### [ ] Chunk 21 — Headings by shape
+### [x] Chunk 21 — Headings by shape
 **Goal:** a heading is found by its shape (short line ending ":", capitals on
 its own, between ---/=== rules, "#") and its name mapped through a synonym
 table; unknown headings are listed for the doctor.

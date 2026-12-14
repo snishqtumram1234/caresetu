@@ -34,6 +34,9 @@ class SectionTag(StrEnum):
 
 # Table cells may be shifted by the PDF itself; a human must check the row.
 LAYOUT_UNCERTAIN = "LAYOUT_UNCERTAIN"
+# Shaped like a heading, but its name is not in HEADINGS or SYNONYMS. It does
+# not change the section (it may be a sub-heading such as "Antibiotics:").
+UNKNOWN_HEADING = "UNKNOWN_HEADING"
 
 MEDS_HEADING = "ADVICE ON DISCHARGE MEDICINE"
 
@@ -54,6 +57,133 @@ HEADINGS: dict[str, SectionTag] = {
     "WHEN AND HOW TO OBTAIN EMERGENCY CARE": SectionTag.WARNING_SIGNS,
     "INVESTIGATION": SectionTag.UNCLASSIFIED,
     MEDS_HEADING: SectionTag.DISCHARGE_MEDS,
+    # Not in our template; they end the section before them.
+    "PATIENT INFORMATION": SectionTag.UNCLASSIFIED,
+    "DISCHARGE SUMMARY": SectionTag.UNCLASSIFIED,
+    "ADMITTING DIAGNOSIS": SectionTag.UNCLASSIFIED,
+    "ALLERGIES": SectionTag.UNCLASSIFIED,
+    "PREPARED BY": SectionTag.UNCLASSIFIED,
+}
+
+# Other names for the headings above (Chunk 21). A name is matched whole, after
+# upper case, "&" -> "AND" and punctuation -> space; never by part, so
+# "MEDICATIONS BEFORE ADMISSION" is not the discharge list.
+# ASSUMPTION: common English heading names, not taken from the official data.
+SYNONYMS: dict[str, str] = {
+    **dict.fromkeys(
+        ["DIAGNOSIS", "DIAGNOSES", "DISCHARGE DIAGNOSIS", "DISCHARGE DIAGNOSES"],
+        "FINAL DIAGNOSIS",
+    ),
+    **dict.fromkeys(
+        ["PROVISIONAL DIAGNOSIS", "ADMISSION DIAGNOSIS"], "ADMITTING DIAGNOSIS"
+    ),
+    **dict.fromkeys(
+        [
+            "CHIEF COMPLAINT",
+            "CHIEF COMPLAINTS",
+            "PRESENTING COMPLAINTS",
+            "REASON FOR ADMISSION",
+        ],
+        "CHIEF COMPLAINTS & REASON FOR ADMISSION",
+    ),
+    **dict.fromkeys(
+        [
+            "PAST HISTORY",
+            "PAST MEDICAL HISTORY",
+            "HISTORY OF PRESENT ILLNESS",
+            "SOCIAL HISTORY",
+            "FAMILY HISTORY",
+        ],
+        "HISTORY",
+    ),
+    **dict.fromkeys(
+        [
+            "EXAMINATION",
+            "CLINICAL EXAMINATION",
+            "PHYSICAL EXAMINATION",
+            "GENERAL EXAMINATION",
+            "EXAMINATION ON ADMISSION",
+            "ON EXAMINATION",
+        ],
+        "LOCAL EXAMINATION",
+    ),
+    **dict.fromkeys(
+        [
+            "HOSPITAL COURSE",
+            "COURSE IN HOSPITAL",
+            "COURSE IN THE HOSPITAL",
+            "TREATMENT GIVEN",
+            "HOSPITAL COURSE AND TREATMENT",
+        ],
+        "HOSPITAL COURSE & TREATMENT GIVEN",
+    ),
+    **dict.fromkeys(
+        ["PROCEDURE", "PROCEDURES", "PROCEDURE DONE", "OPERATIVE DETAILS"],
+        "SURGERY DETAILS",
+    ),
+    **dict.fromkeys(
+        ["CONDITION ON DISCHARGE", "DISCHARGE CONDITION"], "CONDITION AT DISCHARGE"
+    ),
+    **dict.fromkeys(
+        [
+            "ADVICE ON DISCHARGE",
+            "DISCHARGE ADVICE",
+            "DISCHARGE INSTRUCTIONS",
+            "INSTRUCTIONS",
+            "ADVICE",
+            "DIET",
+            "ACTIVITY",
+            "DIET AND ACTIVITY",
+        ],
+        "ADVISE ON DISCHARGE",
+    ),
+    **dict.fromkeys(
+        [
+            "FOLLOW UP",
+            "FOLLOWUP",
+            "FOLLOW UP DETAILS",
+            "FOLLOW UP ADVICE",
+            "FOLLOW UP PLAN",
+            "FOLLOW UP APPOINTMENTS",
+            "NEXT REVIEW",
+        ],
+        "FOLLOW UP DETAIL",
+    ),
+    **dict.fromkeys(
+        [
+            "RETURN TO HOSPITAL IMMEDIATELY IF",
+            "WARNING SIGNS",
+            "DANGER SIGNS",
+            "RED FLAG SIGNS",
+            "WHEN TO SEEK EMERGENCY CARE",
+            "SEEK MEDICAL ATTENTION IF",
+        ],
+        "WHEN AND HOW TO OBTAIN EMERGENCY CARE",
+    ),
+    **dict.fromkeys(
+        [
+            "INVESTIGATIONS",
+            "LAB INVESTIGATIONS",
+            "LABORATORY INVESTIGATIONS",
+            "MICROBIOLOGY",
+            "IMAGING",
+        ],
+        "INVESTIGATION",
+    ),
+    **dict.fromkeys(
+        [
+            "DISCHARGE MEDICATIONS",
+            "DISCHARGE MEDICATION",
+            "DISCHARGE MEDICINES",
+            "DISCHARGE MEDICINE",
+            "MEDICATIONS ON DISCHARGE",
+            "MEDICINES ON DISCHARGE",
+            "MEDICATIONS AT DISCHARGE",
+            "DISCHARGE PRESCRIPTION",
+        ],
+        MEDS_HEADING,
+    ),
+    **dict.fromkeys(["SIGNATURE", "SIGNED BY"], "PREPARED BY"),
 }
 
 # Medicine-table column labels -> cell keys. The drug-name column has no label
@@ -157,17 +287,100 @@ def ingest_pdf(path: Path) -> Document:
 # --- shared: lines -> blocks --------------------------------------------------
 
 
-def _match_heading(text: str) -> str | None:
-    upper = text.strip().upper()
-    for heading in sorted(HEADINGS, key=len, reverse=True):
-        if not upper.startswith(heading):
-            continue
-        rest = upper[len(heading) :].lstrip()
-        if rest.startswith(":") or (
-            heading == MEDS_HEADING and (rest == "" or "DOSE" in rest)
-        ):
-            return heading
+def _name_key(name: str) -> str:
+    name = name.upper().replace("&", " AND ")
+    return " ".join(re.sub(r"[^A-Z0-9]+", " ", name).split())
+
+
+_NAMES = {_name_key(h): h for h in HEADINGS} | {
+    _name_key(s): h for s, h in SYNONYMS.items()
+}
+_BULLET = re.compile(r"[-\u2022*+\u2013]\s")
+_NUMBER = re.compile(r"(?:\d{1,2}|[A-Z]|[IVX]{1,4})[.)]\s+")
+_MARKDOWN = re.compile(r"#{1,6} (?! )")  # "#  Medication" is a table header
+_RULE = re.compile(r"[-=_*\s]{3,}")
+# An unknown heading is short: a name, not a sentence.
+UNKNOWN_MAX_WORDS = 6
+
+
+@dataclass
+class _Heading:
+    name: str | None  # a HEADINGS key; None when unknown
+    rest: str  # text after the heading on the same line
+    strong: bool  # marked as a heading (#, bold, ends ":"), not only by its name
+
+
+def _parse_heading(text: str) -> _Heading | None:
+    """The heading this line starts with, by shape and name; None for body text.
+
+    Shapes: "## Name", "**Name**", "Name:", "Name: text", "3. Name:", or a
+    line that is only a known name. A bullet is never a heading.
+    """
+    line = text.strip()
+    upper = line.upper()
+    if upper.startswith(MEDS_HEADING):  # also with the table's column labels
+        rest = upper[len(MEDS_HEADING) :].lstrip()
+        if rest == "" or rest.startswith(":") or "DOSE" in rest:
+            return _Heading(MEDS_HEADING, line[len(MEDS_HEADING) :].lstrip(" :"), True)
+    if _BULLET.match(line):
+        return None
+    strong = False
+    if m := _MARKDOWN.match(line):
+        line, strong = line[m.end() :], True
+    if line.startswith(("**", "__")):
+        line, strong = line.replace("**", "").replace("__", ""), True
+    numbered = _NUMBER.match(line)
+    if numbered:
+        line = line[numbered.end() :]
+    name, colon, rest = line.partition(":")
+    known = _NAMES.get(_name_key(name))
+    if known is not None:
+        return _Heading(known, rest.strip(), strong or bool(colon))
+    if (strong or colon) and not rest.strip() and not numbered:
+        return _Heading(None, "", True)
     return None
+
+
+def match_heading(text: str) -> tuple[str, str] | None:
+    """(HEADINGS key, text after the heading) for a line with a known heading."""
+    found = _parse_heading(text)
+    return (found.name, found.rest) if found and found.name else None
+
+
+def _is_rule(text: str) -> bool:
+    return bool(_RULE.fullmatch(text.strip()))
+
+
+def _unknown_heading(texts: list[str], i: int) -> bool:
+    """Shaped like a heading, with a short name that is not known.
+
+    Shapes: marked ("## Name", "**Name**", "Name:") or boxed (a rule line
+    above and below, and a blank line before the box: a one-line section body
+    also sits between two rules). It must head some text: an empty field such
+    as "Doctor Incharge :" is followed straight away by the next heading.
+    """
+    line = texts[i].strip()
+    found = _parse_heading(line)
+    if found is None:
+        boxed = (
+            0 < i < len(texts) - 1
+            and not _is_rule(line)
+            and _is_rule(texts[i - 1])
+            and _is_rule(texts[i + 1])
+            and (i < 2 or not texts[i - 2].strip())
+        )
+        if not boxed:
+            return False
+    elif found.name is not None:
+        return False
+    after = next((t for t in texts[i + 1 :] if t.strip() and not _is_rule(t)), "")
+    words = line.strip("#*_: ").split()
+    return (
+        0 < len(words) <= UNKNOWN_MAX_WORDS
+        and not any(c.isdigit() for c in line)
+        and bool(after)
+        and match_heading(after) is None
+    )
 
 
 def _build(text: str, lines: list[_Line], parse_tables: bool) -> Document:
@@ -175,19 +388,29 @@ def _build(text: str, lines: list[_Line], parse_tables: bool) -> Document:
     tag, heading = SectionTag.UNCLASSIFIED, None
     columns: list[tuple[str, float]] | None = None  # space-aligned table
     pipe_keys: list[str] | None = None  # pipe table
-    for line in lines:
+    texts = [line.text for line in lines]
+    for i, line in enumerate(lines):
         content = line.text.strip()
         if not content:
             continue
         start = line.start + len(line.text) - len(line.text.lstrip())
         cells = line.cells
+        flags = line.flags
         if PAGE_FURNITURE.fullmatch(content):
             block_tag, block_heading = SectionTag.UNCLASSIFIED, None
         else:
-            found = _match_heading(content)
+            known = match_heading(content)
+            found = known[0] if known else None
+            # Before the first known heading is the patient header (fields).
+            if found is None and heading is not None and _unknown_heading(texts, i):
+                flags = [*flags, UNKNOWN_HEADING]
             if found is not None:
                 tag, heading = HEADINGS[found], found
-                columns = _label_columns(line.text) if found == MEDS_HEADING else None
+                columns = (
+                    _label_columns(line.text)
+                    if MEDS_HEADING in line.text.upper()
+                    else None
+                )
                 pipe_keys = None
             elif parse_tables and tag == SectionTag.DISCHARGE_MEDS:
                 if "|" in content and not content[0].isdigit():
@@ -209,7 +432,7 @@ def _build(text: str, lines: list[_Line], parse_tables: bool) -> Document:
                 raw_text=content,
                 row_cells=cells,
                 row_cells_shifted=line.cells_shifted,
-                flags=line.flags,
+                flags=flags,
             )
         )
     return Document(text=text, blocks=blocks)

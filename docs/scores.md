@@ -233,3 +233,31 @@ table found").
   doctor would have to write every plan by hand.
 - Targets for Chunks 21-23: medicines, warning signs and follow-ups read in
   every layout except prose; still 0 silent; template unchanged at 151/163.
+
+## Chunk 21: headings by shape (2026-12-14)
+
+Headings are now found by their shape ("## Name", "**Name**", "Name:",
+"Name: text", "3. Name:", a boxed line, or a line that is only a known name)
+and their name is looked up whole in a synonym table (`SYNONYMS` in
+`core/ingest.py`). An unknown heading is flagged on its line for the doctor
+and does not change the section. Same run as the Chunk 20 baseline (rules
+only, dev 35, our scorer):
+
+| Layout | Key medicines correct | Warning signs | Follow-ups | Silent |
+|---|---|---|---|---|
+| template (ours) | 151/163 | 113/113 | 35/35 | 0 |
+| dashed headings + space table | 0/163 | 113/113 | 35/35 | 0 |
+| numbered list | 0/163 | 113/113 | 35/35 | 0 |
+| markdown | 0/163 | 113/113 | 35/35 | 0 |
+| prose (no table) | 0/163 | 113/113 | 35/35 | 0 |
+| sentence case + timing words | 0/163 | 113/113 | 35/35 | 0 |
+| outside sample (1 summary) | 0/6 | 5/5 | 4/4 | 0 |
+
+- The template, the 10 sample PDFs and the 3 fixtures give the same blocks
+  as before (section, heading and flags compared block by block), and no
+  unknown heading is flagged in any of them.
+- The synonym table includes the outside sample's headings, so that sample
+  is no longer a blind test of headings.
+- Medicines are still 0 outside the template: the sections are found, but
+  only our table shapes are read (Chunk 22). Every such plan is still blocked
+  by "no medicine table found", so 0 silent.
