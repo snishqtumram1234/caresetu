@@ -40,12 +40,19 @@ td.tick { text-align: center; font-size: 18pt; font-weight: 700; }
 table.bottom { page-break-inside: avoid; width: 100%; border-collapse: separate; border-spacing: 3mm 0; margin: 3mm -3mm 0 -3mm; }
 .bottom td { width: 50%; vertical-align: top; border: 1.5pt solid #333; border-radius: 2mm; padding: 0 3mm 1.5mm 3mm; }
 .label { font-weight: 700; margin-top: 1mm; }
+table.head { width: 100%; border-collapse: collapse; }
+.head td { vertical-align: top; padding: 0; }
+td.qr-cell { width: 34mm; text-align: center; }
+img.qr { width: 20mm; height: 20mm; }
+.scan { font-size: 11pt; line-height: 1.1; }
 </style>
 </head>
 <body>
 {% if draft %}<div class="draft">{{ t.draft }}</div>{% endif %}
+{% if qr %}<table class="head"><tr><td>{% endif %}
 <h1>{{ t.title }}</h1>
 <div class="who">{{ t.name }}: ______________________ · {{ t.discharged }}: ____________</div>
+{% if qr %}</td><td class="qr-cell"><img class="qr" src="{{ qr }}" alt=""><div class="scan">{{ t.scan }}</div></td></tr></table>{% endif %}
 
 <div class="warn">
   <h2>{{ t.warnings }}</h2>
