@@ -9,22 +9,34 @@ from simplify.py when given.
 
 import re
 
-from caresetu.core.english import DOSE_UNIT, TAPER_DAYS, THEN, mg_only
+from caresetu.core.english import (
+    DOSE_UNIT,
+    LENGTH,
+    PER_TIME,
+    TAPER_DAYS,
+    THEN,
+    mg_only,
+)
 from caresetu.core.hindi_phrases import (
     ACTION,
     AFTER_UNIT,
     FOLLOW_UP_HI,
     FREQUENCY,
+    KEEP_TAKING_HI,
     MG_ONLY_HI,
+    NOT_DAILY_HI,
     NOT_SPECIFIED_HI,
     NUMBER_WORD,
+    ROUTE_HI,
     SLOT,
     SUBJECT,
+    TIMES_HI,
     TIMING,
     TTS_UNIT,
     VERB,
     ZERO_DAYS_HI,
 )
+from caresetu.core.rules import NOT_DAILY, parse_frequency
 from caresetu.core.schema import CarePlan, FollowUp, MedAction, Medicine
 
 AFTER_N = re.compile(r"AFTER ([0-9]+) ([A-Z]+)")
@@ -53,9 +65,12 @@ def _copy(text: str, review: list[str]) -> str:
 
 def _when(m: Medicine, review: list[str]) -> str:
     parts = [p.strip() for p in (m.timing or "").split(",") if p.strip()]
+    upper = " ".join((m.frequency_text or "").upper().split())
     if m.frequency_code:
         freq: str | None = FREQUENCY[m.frequency_code]
-    elif m.frequency_text and m.frequency_text not in parts:
+    elif upper in NOT_DAILY:
+        freq = NOT_DAILY_HI[NOT_DAILY[upper]]
+    elif m.frequency_text and not parse_frequency(m.frequency_text).timing:
         freq = _copy(m.frequency_text, review)
     else:  # unstated, or the cell only gave a timing (shown below)
         freq = None
@@ -73,6 +88,11 @@ def _how_long(m: Medicine, review: list[str]) -> str:
         return f"{m.duration_days} दिन तक"
     if m.duration_text == "0":
         return ZERO_DAYS_HI
+    written = " ".join((m.duration_text or "").upper().split())
+    if written == "TO CONTINUE":
+        return KEEP_TAKING_HI
+    if found := LENGTH.fullmatch(written):
+        return f"{found[1]} {AFTER_UNIT[found[2]]} तक"
     return _copy(m.duration_text, review) if m.duration_text else NOT_SPECIFIED_HI
 
 
@@ -81,6 +101,8 @@ def _note(m: Medicine, simple_hi: dict[str, str], review: list[str]) -> str:
     if m.conditional_note:
         note = m.conditional_note
         parts.append(simple_hi.get(note) or _copy(note, review))
+    if m.route in ROUTE_HI:
+        parts.append(ROUTE_HI[m.route])
     for t in m.taper_phases:
         freq = FREQUENCY[t.frequency_code] if t.frequency_code else ""
         dose = dose_hi(t.dose)
@@ -96,6 +118,12 @@ def medicine_lines_hi(
         how_much = NOT_SPECIFIED_HI
     else:
         dose = dose_hi(m.dose_quantity)
+        if found := PER_TIME.fullmatch(m.dose_quantity.upper()):
+            dose = " और ".join(
+                f"{time} {dose_hi(f'{n} UNITS')}"
+                for n, time in zip(found.groups(), TIMES_HI, strict=True)
+                if n != "0"
+            )
         how_much = f"{dose} {verb}" if verb else dose
         if mg_only(m):
             how_much += " " + MG_ONLY_HI[m.dose_form or ""]

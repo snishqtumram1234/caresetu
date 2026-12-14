@@ -50,6 +50,24 @@ FORMS = {
     "DROPS": "drops",
 }
 SLOTS = ("morning", "noon", "evening", "night")
+# Understood, but not taken every day: never ticked in a daily box.
+NOT_DAILY = {
+    "ONCE WEEKLY": "WEEKLY",
+    "ONCE A WEEK": "WEEKLY",
+    "WEEKLY": "WEEKLY",
+    "ALTERNATE DAY": "ALTERNATE",
+    "ALTERNATE DAYS": "ALTERNATE",
+}
+MEALS = {"AC": "BEFORE MEAL", "PC": "AFTER MEAL"}
+ROUTE = re.compile(r"\bS/[CL]\b")  # under the skin / under the tongue
+# "1-0-1": morning-noon-night (four parts add evening). Only 0 and 1: unequal
+# counts would need a dose per time of day, which is not guessed.
+DASHES = re.compile(r"([01])-([01])-([01])(?:-([01]))?")
+# "OD X 3 DAYS THEN 30MG": once a day all along, the dose changes.
+TAPER = re.compile(
+    r"(OD|BD|TDS|QID) X ([0-9]+) DAYS? THEN ([0-9]+(?:\.[0-9]+)? ?(?:MG|MCG|ML))"
+)
+SEVENTHS = re.compile(r"(?:X ?)?([0-9]+)/7")  # "X 5/7" = for 5 days
 
 
 @dataclass
@@ -58,6 +76,7 @@ class ParsedFrequency:
     timing: str | None = None
     prn: bool = False
     condition: str | None = None
+    route: str | None = None
 
 
 def parse_frequency(text: str | None) -> ParsedFrequency:
@@ -66,19 +85,41 @@ def parse_frequency(text: str | None) -> ParsedFrequency:
     upper = " ".join(text.upper().split())
     notes = re.findall(r"\((.*?)\)", upper)
     base = " ".join(re.sub(r"\(.*?\)", " ", upper).split())
+    routed = ROUTE.search(base)
+    route = routed.group() if routed else None
+    base = " ".join(ROUTE.sub(" ", base).split())
     if PRN.search(base):
+        written = " ".join(ROUTE.sub(" ", text.upper()).split())
         return ParsedFrequency(
-            code=Frequency.SOS, prn=True, condition=notes[0] if notes else text.strip()
+            code=Frequency.SOS,
+            prn=True,
+            condition=notes[0] if notes else written if route else text.strip(),
+            route=route,
         )
+    if dashes := DASHES.fullmatch(base):
+        parts = [p for p in dashes.groups() if p is not None]
+        names = SLOTS if len(parts) == 4 else ("morning", "noon", "night")
+        times = [n.title() for n, p in zip(names, parts, strict=False) if p == "1"]
+        if not times:
+            return ParsedFrequency()
+        codes = [Frequency.OD, Frequency.BD, Frequency.TDS, Frequency.QID]
+        return ParsedFrequency(code=codes[len(times) - 1], timing=", ".join(times))
+    if taper := TAPER.fullmatch(base):
+        return ParsedFrequency(code=Frequency(taper[1]), route=route)
+    first, _, last = base.rpartition(" ")
+    if first and last in MEALS:
+        code = FREQUENCIES.get(first)
+        meal = ", ".join([MEALS[last], *notes])
+        return ParsedFrequency(code=code, timing=meal if code else None, route=route)
     timing = ", ".join(notes) or None
     found = TIMING.search(base)
     if found and base.endswith(found.group()):
         base = base[: found.start()].strip()
         timing = ", ".join([found.group(), *notes])
         if not base:
-            return ParsedFrequency(timing=timing)
+            return ParsedFrequency(timing=timing, route=route)
     code = FREQUENCIES.get(base)
-    return ParsedFrequency(code=code, timing=timing if code else None)
+    return ParsedFrequency(code=code, timing=timing if code else None, route=route)
 
 
 def _agreed(block: Block, key: str) -> str | None:
@@ -107,12 +148,25 @@ def table_medicines(doc: Document) -> tuple[list[Medicine], list[str]]:
         dose = _agreed(block, "dose")
         days = _agreed(block, "days")
         slots = [s.title() for s in SLOTS if (_agreed(block, s) or "").upper() == "YES"]
-        timing = ", ".join(t for t in [freq.timing, *slots] if t) or None
+        upper = " ".join((written or "").upper().split())
+        if DASHES.fullmatch(upper) and slots and freq.timing != ", ".join(slots):
+            freq = ParsedFrequency()  # the words and the ticks disagree
+        if (taper := TAPER.fullmatch(upper)) and dose:
+            dose = f"{dose} X {taper[2]} DAYS THEN {taper[3]}"
+        times = [t for t in [freq.timing, *slots] if t]
+        timing = ", ".join(dict.fromkeys(", ".join(times).split(", "))) or None
+        length = SEVENTHS.fullmatch(" ".join((days or "").upper().split()))
+        count = length[1] if length else days
         if LAYOUT_UNCERTAIN in block.flags:
             review.append(
                 f"{block.clause_id} {name}: table may be shifted, check the row"
             )
-        elif written and freq.code is None and freq.timing is None:
+        elif (
+            written
+            and freq.code is None
+            and freq.timing is None
+            and upper not in NOT_DAILY
+        ):
             review.append(f"{block.clause_id} {name}: unknown frequency {written!r}")
         first_word = name.upper().replace(".", " ").split()[0]
         medicines.append(
@@ -125,10 +179,11 @@ def table_medicines(doc: Document) -> tuple[list[Medicine], list[str]]:
                 frequency_code=freq.code,
                 frequency_text=written,
                 timing=timing,
-                duration_days=int(days)
-                if days and days.isdigit() and int(days)
+                duration_days=int(count)
+                if count and count.isdigit() and int(count)
                 else None,
                 duration_text=days,
+                route=freq.route,
                 med_action=MedAction.PRN_SOS if freq.prn else MedAction.START,
                 conditional_note=freq.condition,
                 patient_subject=Subject.BABY

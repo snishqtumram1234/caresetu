@@ -22,6 +22,7 @@ from weasyprint import HTML
 
 from caresetu.core import english, hindi_phrases
 from caresetu.core.repair import Result
+from caresetu.core.rules import parse_frequency
 from caresetu.core.schema import Frequency, MedAction, Medicine, Polarity
 from caresetu.core.simplify import as_read
 
@@ -125,11 +126,16 @@ def _row(m: Medicine, line: dict[str, str], lang: str, i: int) -> dict[str, obje
     brand, paren, rest = name.partition("(")
     subject = line["what"][: len(line["what"]) - len(m.drug_name_source)]
     parts = [p.strip() for p in (m.timing or "").split(",") if p.strip()]
-    ticks = [s in parts for s in SLOTS]
+    # Ticks mean "every day". Weekly, alternate-day or a frequency the code does
+    # not understand gets words instead, never a tick.
+    daily = bool(
+        m.frequency_code
+        or not m.frequency_text
+        or parse_frequency(m.frequency_text).timing
+    )
+    ticks = [daily and s in parts for s in SLOTS]
     freq_bank = hindi_phrases.FREQUENCY if hi else english.FREQUENCY
-    freq = freq_bank[m.frequency_code] if m.frequency_code else m.frequency_text
-    if not m.frequency_code and freq in parts:  # the cell only gave a timing
-        freq = None
+    freq = freq_bank[m.frequency_code] if m.frequency_code else None
     said_by_ticks = (
         m.frequency_code in PER_DAY and sum(ticks) == PER_DAY[m.frequency_code]
     )

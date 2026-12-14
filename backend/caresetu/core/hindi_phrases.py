@@ -111,3 +111,10 @@ MG_ONLY_HI = {
     "tablet": "(कितनी गोली, यह नहीं लिखा)",
     "capsule": "(कितने कैप्सूल, यह नहीं लिखा)",
 }
+
+# Added 2026-12-14 for hospital shorthand in the medicine table, checked by a
+# team member the same day (no changes).
+NOT_DAILY_HI = {"WEEKLY": "हफ़्ते में एक बार", "ALTERNATE": "एक दिन छोड़कर"}
+ROUTE_HI = {"S/C": "त्वचा के नीचे इंजेक्शन लगाएं", "S/L": "जीभ के नीचे रखें"}
+KEEP_TAKING_HI = "लेते रहें (कब तक, यह नहीं लिखा)"
+TIMES_HI = ("सुबह", "दोपहर", "रात को")
