@@ -12,7 +12,7 @@ import re
 from pydantic import BaseModel, ConfigDict
 
 from caresetu.core.extract import LLM
-from caresetu.core.ingest import UNKNOWN_HEADING, Document
+from caresetu.core.ingest import NOT_READ, UNKNOWN_HEADING, Document
 from caresetu.core.rules import follow_ups, table_medicines, warning_signs
 from caresetu.core.schema import (
     CarePlan,
@@ -165,6 +165,11 @@ def hybrid(doc: Document, llm: LLM | None) -> tuple[CarePlan, list[str]]:
         f"section above: {b.raw_text}"
         for b in doc.blocks
         if UNKNOWN_HEADING in b.flags
+    ]
+    review += [
+        f"{b.clause_id} medicine section line not read by code, check it: {b.raw_text}"
+        for b in doc.blocks
+        if NOT_READ in b.flags
     ]
     if not medicines:
         review.append(

@@ -5,7 +5,9 @@
 
 run writes <id>.json (a CarePlan) per document, <id>.out.json (the checked
 English and Hindi lines, simplified free text, problems found, readability) and
-<id>.review.json listing what a human must check. A document that fails gets
+<id>.review.json listing what a human must check, and <id>.report.json: the
+sections found, where each medicine was read from and the medicine-section
+lines the code did not read. A document that fails gets
 <id>.error.json and the batch keeps going. --no-llm uses the rules alone (no
 key, no limits; free text is shown as written). score compares <id>.json files
 with the synthetic answer keys (our scorer, not evaluate.py). --pdf also writes
@@ -26,6 +28,7 @@ from caresetu.core.hybrid import hybrid
 from caresetu.core.ingest import Document, ingest_file, ingest_text
 from caresetu.core.readability import EN_TARGET
 from caresetu.core.repair import SHORT_WORDS, Result, finish
+from caresetu.core.report import read_report
 from caresetu.core.schema import CarePlan
 from caresetu.core.simplify import free_texts
 from caresetu.score import score_doc, summarize
@@ -93,6 +96,7 @@ def run(
             "json",
             "out.json",
             "review.json",
+            "report.json",
             "error.json",
             "en.pdf",
             "hi.pdf",
@@ -115,6 +119,9 @@ def run(
             plan.model_dump_json(indent=2), encoding="utf-8"
         )
         (out / f"{doc_id}.out.json").write_text(lines_json(result), encoding="utf-8")
+        (out / f"{doc_id}.report.json").write_text(
+            json.dumps(read_report(doc, plan), indent=2), encoding="utf-8"
+        )
         if pdf:
             from caresetu.core.fridge import sheet_pdf  # needs WeasyPrint's libraries
 
