@@ -90,16 +90,15 @@ def get_store() -> Store:
 def get_llm() -> LLM | None:
     """Groq with the disk cache, or None (rules only, plan flagged) without a key
     or with CARESETU_NO_LLM=1 (the browser test uses that: no tokens)."""
-    from caresetu.core.llm import cached, groq_from_env
+    from caresetu.core.llm import groq_cached_from_env
 
     if os.environ.get("CARESETU_NO_LLM") == "1":
         return None
 
     try:
-        groq, model_id = groq_from_env()
+        return groq_cached_from_env(CACHE)
     except RuntimeError:
         return None
-    return cached(groq, model_id, CACHE)
 
 
 StoreDep = Annotated[Store, Depends(get_store)]
