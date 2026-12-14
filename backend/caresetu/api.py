@@ -15,6 +15,7 @@ import re
 import tempfile
 import uuid
 from collections import Counter
+from collections.abc import Callable
 from datetime import UTC, datetime
 from functools import lru_cache
 from pathlib import Path
@@ -467,6 +468,44 @@ def fridge_sheet(
 
     pdf = sheet_pdf(_result(store, plan_id), lang)
     return _pdf(pdf, f"caresetu-{plan_id}-{lang}.pdf", download)
+
+
+Speaker = Callable[[list[str], str], tuple[bytes, str]]
+
+
+def get_speaker() -> Speaker:
+    """ElevenLabs (key ELEVEN_LABS_API in .env) with Piper offline as fallback."""
+    from caresetu.core.audio import eleven_from_env, piper, speak
+
+    eleven = eleven_from_env()
+    return lambda sentences, lang: speak(sentences, lang, eleven, piper)
+
+
+@app.get("/api/care-plans/{plan_id}/audio")
+def audio(
+    plan_id: str,
+    lang: Literal["en", "hi"],
+    store: StoreDep,
+    speaker: Annotated[Speaker, Depends(get_speaker)],
+) -> Response:
+    """The plan read aloud. Only a published (doctor-approved) plan is read. The
+    file is stored under a hash of its script, so any change makes a new one."""
+    from caresetu.core.audio import AudioUnavailable, script
+
+    row = _one(store, "care_plans", "id", plan_id)
+    if row["status"] != "published":
+        raise HTTPException(409, "Audio is made only after the plan is published.")
+    sentences = script(_result(store, plan_id), lang)
+    said = json.dumps([lang, sentences], ensure_ascii=False).encode()
+    path = f"{plan_id}/{lang}-{hashlib.sha256(said).hexdigest()[:16]}"
+    stored = store.download("audio", path)
+    if stored is None:
+        try:
+            stored = speaker(sentences, lang)
+        except AudioUnavailable:
+            raise HTTPException(503, "Audio is not available right now.") from None
+        store.upload("audio", path, *stored)
+    return Response(stored[0], media_type=stored[1])
 
 
 @app.get("/api/care-plans/{plan_id}/timetable.pdf")

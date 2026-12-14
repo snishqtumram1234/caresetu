@@ -50,10 +50,21 @@ describe("Sheet", () => {
     expect(preview.src).toMatch(/fridge-sheet\.pdf\?lang=hi$/);
   });
 
-  it("says when the plan is still a draft", async () => {
+  it("says when the plan is still a draft, with no audio", async () => {
     mockPlan("needs_review");
     render(<Sheet planId="plan-1" />);
     expect(await screen.findByText(/Draft: not published yet/)).toBeTruthy();
+    expect(screen.queryByLabelText("Listen")).toBeNull();
+    expect(screen.getByText(/Audio is made only after a doctor publishes/)).toBeTruthy();
+  });
+
+  it("plays the published plan aloud in the chosen language", async () => {
+    mockPlan("published");
+    render(<Sheet planId="plan-1" />);
+    const player = (await screen.findByLabelText("Listen")) as HTMLAudioElement;
+    expect(player.src).toMatch(/\/api\/care-plans\/plan-1\/audio\?lang=en$/);
+    await userEvent.click(screen.getByRole("button", { name: "हिन्दी" }));
+    expect(player.src).toMatch(/\/audio\?lang=hi$/);
   });
 
   it("says when there is no such plan", async () => {

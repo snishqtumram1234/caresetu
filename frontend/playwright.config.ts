@@ -15,7 +15,8 @@ export default defineConfig({
       command: `${PYTHON} -m uvicorn caresetu.api:app --port 8000`,
       cwd: "..",
       url: "http://localhost:8000/health",
-      env: { CARESETU_NO_LLM: "1" },
+      // Rules only (no Groq tokens), and Piper audio (no ElevenLabs credits).
+      env: { CARESETU_NO_LLM: "1", ELEVEN_LABS_API: "" },
       reuseExistingServer: false,
       timeout: 120_000,
     },
