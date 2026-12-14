@@ -61,8 +61,7 @@ def test_under_a_discontinued_heading() -> None:
     "line",
     [
         "2. Do not take Ecosprin anymore",  # no Tab./Cap. form: not read
-        "2. Tab. Ecosprin 75 1 tab OD - stop after 5 days if no pain",
-        "2. Tab. Ecosprin 75 1 tab OD, withhold before surgery",
+        "2. Hold Ecosprin 75 mg 1 tab OD before surgery",
     ],
 )
 def test_a_stop_word_never_leaves_a_medicine_to_take(line: str) -> None:
@@ -76,6 +75,25 @@ def test_a_stop_word_never_leaves_a_medicine_to_take(line: str) -> None:
     # Named either as a stop line not read, or (no form or dose) as a line
     # the code did not read.
     assert any("Ecosprin" in n for n in review)
+
+
+@pytest.mark.parametrize(
+    ("line", "remark"),
+    [
+        ("2. Tab. Ecosprin 75 1 tab OD - stop after 5 days if no pain",
+         "stop after 5 days if no pain"),
+        ("2. Tab. Ecosprin 75 1 tab OD, withhold before surgery",
+         "withhold before surgery"),
+    ],
+)  # fmt: skip
+def test_a_stop_word_in_a_remark_is_shown_as_written_and_named(
+    line: str, remark: str
+) -> None:
+    """The remark is about a medicine to take: it stays, with the remark as
+    its note word for word, and the doctor checks it (Chunk 29)."""
+    found, review = meds(line + "\n")
+    assert (found[1].med_action, found[1].conditional_note) == (MedAction.START, remark)
+    assert any("Ecosprin" in n and "stop or hold" in n for n in review)
 
 
 def test_a_stop_condition_in_brackets_keeps_the_medicine() -> None:

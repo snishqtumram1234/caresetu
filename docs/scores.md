@@ -392,3 +392,21 @@ fixtures unchanged.
 Text list layouts (plain, caps, loose, keyvalue): 178/187 dev and 174/185
 holdout found. Still 0: markdown, ASCII and PDF tables (Chunk 29), JSON
 (Chunk 30), narrative and scanned (not planned).
+
+### Chunk 29: markdown, ASCII and PDF tables (2026-12-14)
+
+Pipe tables without a number column (rows numbered by the code), ASCII
+"+---+" borders, Timing and Remarks columns (also "Qty / When / Food / For /
+Notes"), and PDF tables whose labels are a printed row of their own, wrapped
+cells joined to their row. A Remarks cell "STOPPED" / "HOLD until ..." is the
+medicine's status, "FOR BABY" makes it the baby's; a remark that only
+mentions stopping ("stop only on doctor's advice") keeps the medicine, is
+shown as written and is flagged. Template, PDFs and fixtures unchanged.
+
+| Half | Found | Fully correct | Hard | Dose wrong | Stop/hold shown as take | Silent |
+|---|---|---|---|---|---|---|
+| dev | 423/611 | 400/611 (was 177) | 190 | 1 | 0 | 0 |
+| holdout | 402/589 | 371/589 (was 166) | 192 | 4 | 0 | 0 |
+
+Markdown, ASCII and PDF tables: 237/237 dev and 217/217 holdout found. Left:
+JSON (Chunk 30), narrative and scanned PDFs (not planned).

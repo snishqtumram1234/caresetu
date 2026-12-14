@@ -328,7 +328,7 @@ the medicine section ends where the next section starts.
 **Goal:** "Rx 1: ...", "1 tab BID after food x 7D", "q.d./b.i.d.", "1-0-1",
 "½ tab", "till further advice"; anything else flagged.
 
-### [ ] Chunk 29 — Markdown, ASCII and PDF tables
+### [x] Chunk 29 — Markdown, ASCII and PDF tables
 **Goal:** "+---+" tables, Timing/Remarks columns, PDF tables under any
 medicine heading.
 

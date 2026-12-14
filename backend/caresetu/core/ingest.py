@@ -288,6 +288,14 @@ COLUMNS: dict[str, str] = {
     "ROUTE": "route",
     "DURATION": "days",
     "STATUS": "status",
+    # Test set 2 (Chunk 29).
+    "TIMING": "timing",
+    "REMARKS": "remarks",
+    "QTY": "dose",
+    "WHEN": "frequency",
+    "FOOD": "timing",
+    "FOR": "days",
+    "NOTES": "remarks",
 }
 CELL_KEYS = [
     "sr_no",
@@ -532,10 +540,18 @@ def _build(text: str, lines: list[_Line], parse_tables: bool) -> Document:
                 header = None if values else _header_columns(line.text)
                 if values and all(_PIPE_RULE.fullmatch(v) for v in values):
                     read = True  # markdown's "|---|---|" under the labels
+                elif re.fullmatch(r"\+[-=+]+\+", content):
+                    read = True  # an ASCII table's "+----+----+" border
                 elif values and not values[0].isdigit():
                     keys = [_column_key(v) for v in values]
                     if "name" in keys:  # else a note, not the labels
-                        pipe_keys, read = keys, True
+                        pipe_keys, read, rows_seen = keys, True, 0
+                    elif pipe_keys is not None and "sr_no" not in pipe_keys:
+                        # A table with no number column: rows are numbered here.
+                        cells = _pipe_cells(content, pipe_keys)
+                        if cells is not None:
+                            rows_seen += 1
+                            cells["sr_no"] = str(rows_seen)
                 elif header is not None:
                     columns, last_row, rows_seen, centred = header, None, 0, False
                     read = True
@@ -582,6 +598,7 @@ def _build(text: str, lines: list[_Line], parse_tables: bool) -> Document:
                 and cells is None
                 and not read
                 and not _is_rule(content)
+                and not _labels_only(content)  # a table's own label row
                 and UNKNOWN_HEADING not in flags  # named as a heading already
             ):
                 flags = [*flags, NOT_READ]
@@ -976,16 +993,66 @@ def _pdf_page_lines(page: pymupdf.Page, page_no: int) -> list[_Line]:
     table: list[_Line] = []
     if header is not None:
         table, used = _pdf_table(pieces, header, page_no)
-        pieces = [p for p in pieces if id(p) not in used]
+        at = header[1]
+    else:
+        table, used, at = _pdf_label_table(pieces, page_no)
+    pieces = [p for p in pieces if id(p) not in used]
 
     rows = _group_rows(pieces)
     lines = [_Line(0, _join([p[3] for p in sorted(r)]).rstrip(), page_no) for r in rows]
-    if header is None:
+    if not table:
         return lines
     # table lines replace the header's printed line at its position
-    before = [ln for ln, r in zip(lines, rows, strict=True) if r[0][1] < header[1]]
-    after = [ln for ln, r in zip(lines, rows, strict=True) if r[0][1] >= header[1]]
+    before = [ln for ln, r in zip(lines, rows, strict=True) if r[0][1] < at]
+    after = [ln for ln, r in zip(lines, rows, strict=True) if r[0][1] >= at]
     return before + table + after
+
+
+def _pdf_label_table(
+    pieces: list[_Piece], page_no: int
+) -> tuple[list[_Line], set[int], float]:
+    """A table whose labels are a printed row of their own ("Medicine Dose
+    Frequency ...", test set 2, Chunk 29) and whose rows have no number.
+
+    A row starts where its frequency cell is printed; a line printed below it
+    in a column (a wrapped cell) joins that row's cell. The table ends at the
+    first line printed left of its first column (the next heading).
+    """
+    for row in _group_rows(pieces):
+        labels = sorted(row)
+        keys = [_LABELS.get(_label_key(p[3].strip())) for p in labels]
+        if len(labels) >= 3 and None not in keys and "name" in keys:
+            break
+    else:
+        return [], set(), 0.0
+    columns = [(str(k), p[0]) for k, p in zip(keys, labels, strict=True)]
+    first_x, top = columns[0][1], max(p[2] for p in labels)
+    body: list[_Piece] = []
+    for p in sorted((p for p in pieces if p[1] >= top - 1 and p not in labels),
+                    key=lambda p: p[1]):  # fmt: skip
+        if p[0] < first_x - COLUMN_TOLERANCE:
+            break
+        body.append(p)
+    starter = dict(columns).get("frequency", columns[1][1])
+    starts = sorted(
+        {round(p[1], 1) for p in body if abs(p[0] - starter) <= COLUMN_TOLERANCE}
+    )
+    texts: list[dict[str, list[str]]] = [{} for _ in starts]
+    for p in body:
+        row_at = [i for i, y in enumerate(starts) if y <= p[1] + 1]
+        if not row_at:
+            continue
+        key = _column_at(p[0], columns)
+        texts[row_at[-1]].setdefault(key, []).append(p[3].strip())
+    header_line = _join([p[3] for p in labels]).rstrip()
+    out = [_Line(0, header_line, page_no)]
+    for i, cells_text in enumerate(texts):
+        cells: Cells = dict.fromkeys(CELL_KEYS)
+        cells |= {k: " ".join(v) or None for k, v in cells_text.items()}
+        cells["sr_no"] = str(i + 1)
+        text = " | ".join(cells.get(k) or "" for k, _ in columns)
+        out.append(_Line(0, text, page_no, cells))
+    return out, {id(p) for p in [*labels, *body]}, labels[0][1]
 
 
 def _group_rows(pieces: list[_Piece]) -> list[list[_Piece]]:

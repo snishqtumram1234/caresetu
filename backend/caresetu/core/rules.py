@@ -198,6 +198,10 @@ def _agreed(block: Block, key: str) -> str | None:
     return value if block.row_cells_shifted.get(key) == value else None
 
 
+# A Remarks cell that says whose medicine it is ("FOR BABY").
+FOR_BABY = re.compile(r"\bFOR (?:THE )?(?:BABY|NEWBORN)\b")
+# A Remarks cell that holds the medicine (Chunk 29): its condition is the note.
+REMARK_HOLD = re.compile(r"(?:ON )?HOLD\s+((?:UNTIL|TILL)\s.+)", re.IGNORECASE)
 # Outside brackets, these words mean the line stops or holds a medicine.
 STOP_WORDS = re.compile(
     r"\b(?:STOP|STOPPED|DISCONTINUE|DISCONTINUED|DO NOT TAKE|DON'T TAKE|HOLD|"
@@ -222,13 +226,20 @@ def table_medicines(doc: Document) -> tuple[list[Medicine], list[str]]:
         days = _value(block, "days")
         action, status_note = _status(block, name, review)
         remarks = _value(block, "remarks")
+        if action is None and remarks:  # "STOPPED", "HOLD until review" (Chunk 29)
+            upper = " ".join(remarks.upper().split())
+            if said := STATUS.fullmatch(upper):
+                action, status_note, remarks = STATUS_ACTIONS[said[1]], said[2], None
+            elif held := REMARK_HOLD.fullmatch(" ".join(remarks.split())):
+                action, status_note, remarks = MedAction.HOLD, held[1], None
         if unread := block.row_cells.get("unread"):
             review.append(
                 f"{block.clause_id} {name}: could not read {unread!r}, check the line"
             )
         if action is None and block.heading == STOPPED_HEADING:
             action = MedAction.STOP  # "Stop the following:" says it
-        outside = re.sub(r"\([^)]*\)", " ", block.raw_text.upper())
+        main = block.raw_text.replace(remarks, " ") if remarks else block.raw_text
+        outside = re.sub(r"\([^)]*\)", " ", main.upper())
         outside = re.sub(r",?\s*THEN STOP\b", " ", outside)  # a taper's end
         if action not in (MedAction.STOP, MedAction.HOLD) and STOP_WORDS.search(
             outside
@@ -239,13 +250,22 @@ def table_medicines(doc: Document) -> tuple[list[Medicine], list[str]]:
                 "read as one, so it is not shown; check the line"
             )
             continue
+        stop_remark = remarks and STOP_WORDS.search(remarks.upper())
+        if action not in (MedAction.STOP, MedAction.HOLD) and stop_remark:
+            # A remark on a medicine to take: shown as written, and checked.
+            review.append(
+                f"{block.clause_id} {name}: the remark says stop or hold, shown "
+                f"as written: {remarks!r}; check it"
+            )
         slots = [s.title() for s in SLOTS if (_agreed(block, s) or "").upper() == "YES"]
         upper = " ".join((written or "").upper().split())
         if DASHES.fullmatch(upper) and slots and freq.timing != ", ".join(slots):
             freq = ParsedFrequency()  # the words and the ticks disagree
         if (taper := TAPER.fullmatch(upper)) and dose:
             dose = f"{dose} X {taper[2]} DAYS THEN {taper[3]}"
-        times = [t for t in [freq.timing, *slots] if t]
+        times = [
+            t for t in [freq.timing, _timing_cell(_value(block, "timing")), *slots] if t
+        ]
         timing = ", ".join(dict.fromkeys(", ".join(times).split(", "))) or None
         written_days = " ".join((days or "").upper().split())
         length = SEVENTHS.fullmatch(written_days) or DAY_COUNT.fullmatch(written_days)
@@ -286,18 +306,29 @@ def table_medicines(doc: Document) -> tuple[list[Medicine], list[str]]:
                 # A bare "PRN" is no condition: then the line's remark is.
                 conditional_note=(
                     freq.condition
-                    if freq.condition and not PRN.fullmatch(freq.condition.upper())
+                    if freq.condition
+                    and not PRN.fullmatch(freq.condition.upper().replace(".", ""))
                     else None
                 )
                 or status_note
                 or remarks
                 or freq.condition,
                 patient_subject=Subject.BABY
-                if "BABY" in name.upper() or block.heading == BABY_MEDS_HEADING
+                if "BABY" in name.upper()
+                or block.heading == BABY_MEDS_HEADING
+                or (remarks and FOR_BABY.search(remarks.upper()))
                 else Subject.PATIENT,
             )
         )
     return medicines, review
+
+
+def _timing_cell(written: str | None) -> str | None:
+    """A Timing column: "PC" -> "AFTER MEAL", "on empty stomach" -> "EMPTY STOMACH"."""
+    upper = " ".join((written or "").upper().split())
+    if not upper:
+        return None
+    return MEALS.get(upper) or re.sub(r"^ON (AN )?", "", upper)
 
 
 def _value(block: Block, key: str) -> str | None:
