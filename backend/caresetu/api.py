@@ -32,7 +32,7 @@ from pydantic import BaseModel, StringConstraints
 
 from caresetu.core.extract import LLM
 from caresetu.core.hindi import tts
-from caresetu.core.hybrid import hybrid
+from caresetu.core.hybrid import UNREAD, hybrid
 from caresetu.core.ingest import Document, ingest_pdf, ingest_text
 from caresetu.core.repair import Result, finish
 from caresetu.core.schema import CarePlan, MedAction
@@ -359,6 +359,8 @@ def _plan_view(store: Store, row: Row) -> Row:
         "status": row["status"],
         "needs_human_review": row["status"] == "needs_review",
         "review": results.get("review", []),
+        # Stop/hold medicines and advice written in sentences may be missing.
+        "unread_text": any(r.startswith(UNREAD) for r in results.get("review", [])),
         "general_flags": general,
         "lines": lines,
         "document": {"filename": document["filename"], "text": document["raw_text"]},
@@ -426,6 +428,7 @@ def edit_line(plan_id: str, line_id: str, edit: Edit, store: StoreDep) -> Row:
 class Publish(BaseModel):
     reviewer_name: Text
     acknowledge_flags: bool = False
+    read_text: bool = False  # "I read the paragraphs myself" (unread_text only)
     reason: str | None = None
 
 
@@ -437,6 +440,12 @@ def publish(plan_id: str, body: Publish, store: StoreDep) -> dict[str, str]:
     if row["status"] == "needs_review" and not body.acknowledge_flags:
         raise HTTPException(
             422, "This plan has review flags: confirm you checked them."
+        )
+    if _plan_view(store, row)["unread_text"] and not body.read_text:
+        raise HTTPException(
+            422,
+            "The model did not read this summary's paragraphs: confirm you read "
+            "them yourself for stop/hold medicines and advice.",
         )
     store.update("care_plans", {"status": "published"}, id=plan_id)
     store.insert(

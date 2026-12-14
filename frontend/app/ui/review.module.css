@@ -147,3 +147,12 @@
   padding: 8px 16px;
   margin-top: 8px;
 }
+
+.unread {
+  border: 2px solid #a30015;
+  background: #fdecee;
+  color: #7a0010;
+  padding: 0.75rem 1rem;
+  margin: 0 0 1rem 0;
+  border-radius: 6px;
+}

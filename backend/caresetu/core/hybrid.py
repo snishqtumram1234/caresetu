@@ -129,6 +129,10 @@ def _ask(doc: Document, llm: LLM) -> Leftovers:
         )
 
 
+# Starts the review note when the model did not read the sentences.
+UNREAD = "not read (no LLM)"
+
+
 def hybrid(doc: Document, llm: LLM | None) -> tuple[CarePlan, list[str]]:
     medicines, review = table_medicines(doc)
     plan = CarePlan(
@@ -137,7 +141,7 @@ def hybrid(doc: Document, llm: LLM | None) -> tuple[CarePlan, list[str]]:
         diet_activity=[],
         follow_ups=follow_ups(doc),
     )
-    unread = "not read (no LLM): STOP/HOLD medicines in text, tapers, diet and activity advice"
+    unread = f"{UNREAD}: STOP/HOLD medicines in text, tapers, diet and activity advice"
     if llm is None:
         return plan, [*review, unread]
     try:
