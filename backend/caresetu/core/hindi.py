@@ -15,6 +15,7 @@ from caresetu.core.english import (
     PER_TIME,
     TAPER_DAYS,
     THEN,
+    _what_then_when,
     mg_only,
 )
 from caresetu.core.hindi_phrases import (
@@ -153,8 +154,7 @@ def follow_up_line_hi(f: FollowUp, review: list[str]) -> str:
             when = _copy(f.when_text, review, f.clause_id)
     if f.calendar_date:
         when = f"{when} ({f.calendar_date})" if when else f.calendar_date
-    parts = [p for p in (when, f.department_or_test) if p]
-    return FOLLOW_UP_HI + (", ".join(parts) or NOT_SPECIFIED_HI)
+    return FOLLOW_UP_HI + _what_then_when(f.department_or_test, when, NOT_SPECIFIED_HI)
 
 
 def tts(text: str) -> str:

@@ -40,7 +40,7 @@ LABELS = {
         "off": "finished",
         "taper": "The dose changes: see the medicine sheet.",
         "stop": "Do not take these medicines",
-        "follow_up": "See the doctor again",
+        "follow_up": "Next check-ups",
         "none": "None written in the discharge summary.",
         "day_one": "Day 1 = your first day at home.",
         "page": "Page",
@@ -57,7 +57,7 @@ LABELS = {
         "off": "खत्म",
         "taper": "खुराक बदलती है: दवाई का पर्चा देखें।",
         "stop": "ये दवाइयाँ न लें",
-        "follow_up": "दोबारा दिखाना",
+        "follow_up": "अगली जाँच",  # 2026-12-14, NOT YET CHECKED
         "none": "डिस्चार्ज पर्चे में नहीं लिखा है।",
         "day_one": "दिन 1 = घर पर आपका पहला दिन।",
         "page": "पेज",
