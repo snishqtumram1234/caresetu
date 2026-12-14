@@ -309,3 +309,26 @@ def test_do_not_take_without_an_advice_line_is_kept_as_a_stop() -> None:
     text = reply(other_medicines=[_stop(cl, quote, "ASPIRIN")])
     plan, _ = hybrid(ingest_text(ADVICE), lambda _: text)
     assert [m.drug_name_source for m in plan.medicines] == ["ASPIRIN"]
+
+
+# A layout our reader does not know (headings between dashed lines, a table
+# aligned with spaces): no table rows are found.
+NO_TABLE = """DISCHARGE MEDICATIONS
+------------------------------------------
+#  Medication         Dose        Route  Frequency
+1  Levofloxacin       750 mg      Oral   Once daily
+6  Lisinopril         10 mg       Oral   Once daily   ON HOLD
+"""
+
+
+def test_no_medicine_table_is_said_loudly() -> None:
+    """Zero table medicines must never pass quietly: the plan may have none."""
+    for llm in (None, lambda _: reply()):
+        plan, review = hybrid(ingest_text(NO_TABLE), llm)
+        assert plan.medicines == []
+        assert [r for r in review if r.startswith("no medicine table found")]
+
+
+def test_a_found_table_raises_no_such_note() -> None:
+    _, review = hybrid(ingest_text(SUMMARY), None)
+    assert not [r for r in review if r.startswith("no medicine table found")]

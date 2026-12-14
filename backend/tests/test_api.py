@@ -209,7 +209,10 @@ def test_flags_are_attached_to_their_lines(api: TestClient, store: MemoryStore) 
     again = api.get(f"/api/care-plans/{plan['id']}").json()
     by_id = {ln["line_id"]: ln for ln in again["lines"]}
     assert by_id[medicine["line_id"]]["flags"] == ["DOSE_CHANGED: 75 vs 150"]
-    assert by_id[free["line_id"]]["flags"] == [results["review"][0]]
+    # the card shows its text: the flag gives only the reason
+    assert by_id[free["line_id"]]["flags"] == [
+        "not simplified (number changed), kept as written"
+    ]
     assert again["general_flags"] == [results["review"][1]]
     assert all("flags" in ln for ln in again["lines"])
 
@@ -619,3 +622,38 @@ def test_cors_allows_only_the_website_address(monkeypatch: pytest.MonkeyPatch) -
     monkeypatch.delenv("PUBLIC_URL")
     monkeypatch.setattr("caresetu.api.load_dotenv", lambda: None)
     assert public_url() == "http://localhost:3000"
+
+
+NO_TABLE_TEXT = b"""DISCHARGE MEDICATIONS
+------------------------------------------
+#  Medication         Dose        Route  Frequency
+1  Levofloxacin       750 mg      Oral   Once daily
+"""
+
+
+def test_no_medicine_table_blocks_publish_until_confirmed(api: TestClient) -> None:
+    r = upload(api, "other_layout.txt", NO_TABLE_TEXT)
+    assert r.status_code == 202, r.text
+    job = api.get(f"/api/jobs/{r.json()['job_id']}").json()
+    plan = api.get(f"/api/care-plans/{job['care_plan_id']}").json()
+    assert plan["no_table"] is True
+    url = f"/api/care-plans/{plan['id']}/publish"
+    r = api.post(url, json=PUBLISH)
+    assert r.status_code == 422 and "medicine table" in r.json()["detail"]
+    assert api.post(url, json=PUBLISH | {"no_medicines": True}).status_code == 200
+
+
+def test_a_plan_with_its_table_has_no_table_warning(api: TestClient) -> None:
+    assert processed(api)["no_table"] is False
+
+
+def test_a_flag_on_its_own_line_does_not_repeat_the_line() -> None:
+    from caresetu.api import _flag
+
+    text = "Very little urine passed in a day"
+    lines: list[dict[str, Any]] = [
+        {"clause_id": "CL140", "source_text": text, "kind": "free_text"}
+    ]
+    why = "kept as written, needs a human (not simplified (RateLimitError))"
+    general = _flag(lines, {"review": [f"{why}: {text}"]})
+    assert general == [] and lines[0]["flags"] == [why]

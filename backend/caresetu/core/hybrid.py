@@ -153,10 +153,18 @@ def _ask(doc: Document, llm: LLM) -> Leftovers:
 
 # Starts the review note when the model did not read the sentences.
 UNREAD = "not read (no LLM)"
+# Starts the review note when the code found no medicine table: the model is
+# told the table is copied by code, so the plan may have no medicines at all.
+NO_TABLE = "no medicine table found"
 
 
 def hybrid(doc: Document, llm: LLM | None) -> tuple[CarePlan, list[str]]:
     medicines, review = table_medicines(doc)
+    if not medicines:
+        review.append(
+            f"{NO_TABLE}: the medicines were not read; this plan may be missing "
+            "every medicine, check the summary"
+        )
     plan = CarePlan(
         medicines=medicines,
         warning_signs=warning_signs(doc),

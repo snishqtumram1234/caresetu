@@ -324,3 +324,21 @@ def test_taper_words_in_hindi() -> None:
     assert hi(med(dose_form=None, dose_quantity=dose))["how_much"] == (
         "30 मिलीग्राम 3 दिन तक, फिर 20 मिलीग्राम 3 दिन तक"
     )
+
+
+def test_a_phrase_bank_miss_names_its_line() -> None:
+    """The note carries the clause id, so the review page flags that line
+    instead of listing it as checked."""
+    from caresetu.core.hindi import follow_up_line_hi
+    from caresetu.core.schema import FollowUp
+
+    f = FollowUp(
+        clause_id="CL161",
+        raw_quote="DR. P. NAIR - NEXT TUESDAY - REVIEW BP",
+        when_text="NEXT TUESDAY",
+        calendar_date=None,
+        department_or_test="REVIEW BP",
+    )
+    review: list[str] = []
+    follow_up_line_hi(f, review)
+    assert review and review[0].startswith("CL161: not in Hindi phrase bank")

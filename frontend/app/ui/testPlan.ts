@@ -15,6 +15,7 @@ export function testPlan(): Plan {
     needs_human_review: true,
     review: ["not read (no LLM): STOP/HOLD medicines in text"],
     unread_text: true,
+    no_table: false,
     general_flags: ["not read (no LLM): STOP/HOLD medicines in text"],
     document: { filename: "FAKE01.txt", text },
     lines: [

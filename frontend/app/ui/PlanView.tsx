@@ -128,6 +128,7 @@ export default function PlanView({ initial }: { initial: Plan }) {
   const [reviewer, setReviewer] = useState("");
   const [ticked, setTicked] = useState(false);
   const [readText, setReadText] = useState(false);
+  const [noMedicines, setNoMedicines] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const mark = useRef<HTMLElement>(null);
 
@@ -139,7 +140,8 @@ export default function PlanView({ initial }: { initial: Plan }) {
     !published &&
     reviewer.trim() !== "" &&
     (!plan.needs_human_review || ticked) &&
-    (!plan.unread_text || readText);
+    (!plan.unread_text || readText) &&
+    (!plan.no_table || noMedicines);
 
   useEffect(() => {
     mark.current?.scrollIntoView?.({ block: "center" });
@@ -155,7 +157,7 @@ export default function PlanView({ initial }: { initial: Plan }) {
   async function onPublish() {
     setError(null);
     try {
-      await publish(plan.id, reviewer.trim(), ticked, readText);
+      await publish(plan.id, reviewer.trim(), ticked, readText, noMedicines);
       setPlan(await getPlan(plan.id));
     } catch (e) {
       setError(e instanceof Error ? e.message : "Could not publish.");
@@ -193,6 +195,15 @@ export default function PlanView({ initial }: { initial: Plan }) {
           </button>
         </span>
       </div>
+
+      {plan.no_table && !published && (
+        <div role="alert" className={styles.unread}>
+          <strong>No medicine table was found in this summary.</strong> CareSetu reads
+          medicines from the discharge medicine table, so this plan may be missing every
+          medicine. Do not publish it unless the summary really has no medicines to take at
+          home.
+        </div>
+      )}
 
       {plan.unread_text && !published && (
         <div role="alert" className={styles.unread}>
@@ -269,6 +280,16 @@ export default function PlanView({ initial }: { initial: Plan }) {
                   onChange={(e) => setReadText(e.target.checked)}
                 />
                 I read the paragraphs myself: no stop/hold medicine or advice is missing
+              </label>
+            )}
+            {plan.no_table && (
+              <label>
+                <input
+                  type="checkbox"
+                  checked={noMedicines}
+                  onChange={(e) => setNoMedicines(e.target.checked)}
+                />
+                I checked the summary: it has no medicines to take at home
               </label>
             )}
             <button type="button" disabled={!canPublish} onClick={onPublish}>

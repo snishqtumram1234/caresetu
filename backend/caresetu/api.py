@@ -32,7 +32,7 @@ from pydantic import BaseModel, StringConstraints
 
 from caresetu.core.extract import LLM
 from caresetu.core.hindi import tts
-from caresetu.core.hybrid import UNREAD, hybrid
+from caresetu.core.hybrid import NO_TABLE, UNREAD, hybrid
 from caresetu.core.ingest import Document, ingest_pdf, ingest_text
 from caresetu.core.repair import Result, finish
 from caresetu.core.schema import CarePlan, MedAction
@@ -333,7 +333,10 @@ def _flag(lines: list[Row], results: Row) -> list[str]:
             or (ln.get("source_text") and ln["source_text"] in note)
         ]
         for ln in hit:
-            ln["flags"].append(note)
+            # the card already shows its text: do not repeat it in the flag
+            source = ln.get("source_text")
+            short = note.removesuffix(f": {source}") if source else note
+            ln["flags"].append(short)
         if not hit:
             general.append(note)
     return general
@@ -360,6 +363,8 @@ def _plan_view(store: Store, row: Row) -> Row:
         "review": results.get("review", []),
         # Stop/hold medicines and advice written in sentences may be missing.
         "unread_text": any(r.startswith(UNREAD) for r in results.get("review", [])),
+        # No medicine table was read: the plan may have no medicines at all.
+        "no_table": any(r.startswith(NO_TABLE) for r in results.get("review", [])),
         "general_flags": general,
         "lines": lines,
         "document": {"filename": document["filename"], "text": document["raw_text"]},
@@ -428,6 +433,7 @@ class Publish(BaseModel):
     reviewer_name: Text
     acknowledge_flags: bool = False
     read_text: bool = False  # "I read the paragraphs myself" (unread_text only)
+    no_medicines: bool = False  # "this summary has no medicines" (no_table only)
     reason: str | None = None
 
 
@@ -440,7 +446,14 @@ def publish(plan_id: str, body: Publish, store: StoreDep) -> dict[str, str]:
         raise HTTPException(
             422, "This plan has review flags: confirm you checked them."
         )
-    if _plan_view(store, row)["unread_text"] and not body.read_text:
+    view = _plan_view(store, row)
+    if view["no_table"] and not body.no_medicines:
+        raise HTTPException(
+            422,
+            "No medicine table was found, so this plan may be missing every "
+            "medicine: publish only if the summary has no medicines to take at home.",
+        )
+    if view["unread_text"] and not body.read_text:
         raise HTTPException(
             422,
             "The model did not read this summary's paragraphs: confirm you read "

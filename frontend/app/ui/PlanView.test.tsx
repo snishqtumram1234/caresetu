@@ -114,6 +114,17 @@ describe("PlanView", () => {
     expect(alert.textContent).toMatch(/upload again/i);
   });
 
+  it("blocks publish when no medicine table was found, until confirmed", async () => {
+    render(<PlanView initial={{ ...testPlan(), unread_text: false, no_table: true }} />);
+    expect(screen.getByRole("alert").textContent).toMatch(/no medicine table/i);
+    await userEvent.type(screen.getByLabelText("Reviewer name"), "Dr Rao");
+    await userEvent.click(screen.getByLabelText("I checked every flag"));
+    const button = screen.getByRole("button", { name: "Publish" }) as HTMLButtonElement;
+    expect(button.disabled).toBe(true);
+    await userEvent.click(screen.getByLabelText(/has no medicines to take at home/));
+    expect(button.disabled).toBe(false);
+  });
+
   it("shows no such warning when the model read them", () => {
     render(<PlanView initial={{ ...testPlan(), unread_text: false }} />);
     expect(screen.queryByRole("alert")).toBeNull();
@@ -137,6 +148,7 @@ describe("PlanView", () => {
       reviewer_name: "Dr Rao",
       acknowledge_flags: true,
       read_text: true,
+      no_medicines: false,
     });
     const sheet = screen.getByRole("link", { name: /English sheet/ }) as HTMLAnchorElement;
     expect(sheet.href).toMatch(/\/api\/care-plans\/plan-1\/fridge-sheet\.pdf\?lang=en$/);
