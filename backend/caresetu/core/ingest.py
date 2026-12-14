@@ -13,6 +13,7 @@ table columns below come from the 10 sample PDFs, the FAKE fixtures and the
 synthetic batches only.
 """
 
+import json
 import re
 from dataclasses import dataclass, field
 from enum import StrEnum
@@ -20,6 +21,8 @@ from pathlib import Path
 
 import pymupdf
 from pydantic import BaseModel, ConfigDict
+
+from caresetu.core.emr_json import json_to_text
 
 
 class SectionTag(StrEnum):
@@ -363,6 +366,9 @@ def ingest_file(path: Path) -> Document:
     suffix = path.suffix.lower()
     if suffix == ".pdf":
         return ingest_pdf(path)
+    if suffix == ".json":  # an EMR export (Chunk 30)
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return ingest_text(json_to_text(data))
     if suffix in (".txt", ".md"):
         return ingest_text(path.read_text(encoding="utf-8"))
     raise ValueError(f"unsupported input type: {path.name}")
@@ -779,7 +785,7 @@ _FREQ_START = re.compile(
     r"|\b(?:OD|QD|BD|BID|TDS|TID|QID|HS|SOS|PRN|ONCE|TWICE|THRICE|THREE TIMES"
     r"|FOUR TIMES|EVERY|Q\d{1,2}H|AT BED ?TIME|AT NIGHT|IN THE MORNING|AS NEEDED"
     r"|IF NEEDED|IF REQUIRED|WHEN NEEDED|WHEN REQUIRED|BEFORE|AFTER|WITH|DAILY"
-    r"|WEEKLY|ALTERNATE|[01]-[01]-[01](?:-[01])?)\b",
+    r"|WEEKLY|ALTERNATE|[01\u00bd]-[01\u00bd]-[01\u00bd](?:-[01\u00bd])?)\b",
     re.IGNORECASE,
 )
 _DAYS = (
@@ -868,7 +874,7 @@ def _peel(text: str, name_first: bool) -> tuple[str, list[tuple[str, str | None]
 # A stopped or held medicine written as a sentence (Chunk 26). The name must
 # start with its form ("Tab.", "INJ"), so "Stop smoking" is never a medicine.
 _FORM = (
-    r"(?:TAB|CAP|INJ|INH|SYP|SYR|NEB|OINT|DROPS?|SUSP|GEL|CREAM|LOTION|SACHET|"
+    r"(?:TAB|CAP|INJ|INH|SYP|SYR|NEB|OINT|SOL|DROPS?|SUSP|GEL|CREAM|LOTION|SACHET|"
     r"PATCH|SUPP|(?:NASAL |EYE |EAR )?SPRAY|EYE DROPS|EAR DROPS)\b\.?\s+\S.*?"
 )
 _STOP_LINES = [
@@ -889,7 +895,7 @@ _HOLD_LINE = re.compile(
 # A list line is a medicine only with a form ("Tab.") or a dose in a medicine
 # unit (Chunk 27): "Sitz bath twice daily" under "Adv:" is advice, not a drug.
 _MEDICINE_HINT = re.compile(
-    rf"^{_FORM}|\b\d+(?:\.\d+)?\s*(?:MG|MCG|G|ML|IU|UNITS?|U|TABS?|TABLETS?|CAPS?|"
+    rf"^{_FORM}|\b\d+(?:\.\d+)?\s*(?:MG|MCG|ML|IU|UNITS?|U|TABS?|TABLETS?|CAPS?|"
     r"CAPSULES?|PUFFS?|DROPS?|RESPULES?|SPRAYS?|SACHETS?|PATCH(?:ES)?)\b",
     re.IGNORECASE,
 )

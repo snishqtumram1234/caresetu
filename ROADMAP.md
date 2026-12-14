@@ -332,7 +332,7 @@ the medicine section ends where the next section starts.
 **Goal:** "+---+" tables, Timing/Remarks columns, PDF tables under any
 medicine heading.
 
-### [ ] Chunk 30 — JSON input
+### [x] Chunk 30 — JSON input
 **Goal:** the EMR export (3 key schemas, medicines as objects or strings) read
 into the same plan.
 

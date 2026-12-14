@@ -410,3 +410,37 @@ shown as written and is flagged. Template, PDFs and fixtures unchanged.
 
 Markdown, ASCII and PDF tables: 237/237 dev and 217/217 holdout found. Left:
 JSON (Chunk 30), narrative and scanned PDFs (not planned).
+
+### Chunk 30: JSON input (2026-12-14)
+
+An EMR export in JSON (`core/emr_json.py`, the set's 3 key schemas) is
+written out as a text summary with known headings, then read by the same
+code: medicine strings as list lines, medicine objects as a pipe table,
+"For baby:" items and `"for": "baby"` objects under the baby heading,
+warning signs as the action line and one line per sign. Values are copied as
+written; an unknown key keeps its name as a heading, which is flagged.
+`cli run` reads `.json` files in a folder (a batch file is still a list).
+Also: a dose cell with two doses is shown as written and flagged (this adds
+one review note on the template, FAKE0002's "14 UNITS - 0 - 10 UNITS"; its
+reading is unchanged); "½-0-0" no longer blocks the dose; a bare "g" no
+longer marks a line as a medicine. Our Chunk 20 layouts score as before.
+
+| Half | Found | Fully correct | Hard | Dose wrong | Invented | Stop/hold shown as take | Silent |
+|---|---|---|---|---|---|---|---|
+| dev | 516/611 | 485/611 | 96 | 1 | 0 | 0 | 0 |
+| holdout | 496/589 | 456/589 | 98 | 4 | 1 | 0 | 0 |
+
+## Test set 2: where Phase F ends (2026-12-14)
+
+| | Found | Fully correct | Hard penalties |
+|---|---|---|---|
+| Baseline (Chunk 25), dev | 23/611 | 3/611 | 640 |
+| After Chunk 30, dev | 516/611 | 485/611 | 96 |
+| Baseline (Chunk 25), holdout | 41/589 | 7/589 | 619 |
+| After Chunk 30, holdout | 496/589 | 456/589 | 98 |
+
+Every layout the code reads finds every medicine (text lists, markdown,
+ASCII, PDF tables, JSON). The 188 still missing are the narrative layout
+(medicines in sentences, 93) and scanned PDFs (images, 96 with 1 overlap
+counted): both blocked as "no medicine table found", never silent. The
+holdout half was never read while tuning; it tracks dev within a few points.

@@ -42,15 +42,19 @@ CACHE = ROOT / ".cache" / "llm"
 
 
 def load_inputs(path: Path) -> list[tuple[str, Document]]:
-    """A folder of .pdf/.txt/.md files, one such file, or a synthetic batch .json."""
+    """A folder of .pdf/.txt/.md/.json files, one such file, or a synthetic
+    batch .json (a list; a single summary .json is an object)."""
     if path.is_dir():
         files = sorted(
-            p for p in path.iterdir() if p.suffix.lower() in (".pdf", ".txt", ".md")
+            p
+            for p in path.iterdir()
+            if p.suffix.lower() in (".pdf", ".txt", ".md", ".json")
         )
         return [(p.stem, ingest_file(p)) for p in files]
     if path.suffix.lower() == ".json":
         batch = json.loads(path.read_text(encoding="utf-8"))
-        return [(item["id"], ingest_text(item["summary_text"])) for item in batch]
+        if isinstance(batch, list):
+            return [(item["id"], ingest_text(item["summary_text"])) for item in batch]
     return [(path.stem, ingest_file(path))]
 
 

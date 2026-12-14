@@ -198,6 +198,8 @@ def _agreed(block: Block, key: str) -> str | None:
     return value if block.row_cells_shifted.get(key) == value else None
 
 
+# A dose count ("16 UNITS"); two in one dose cell are flagged (Chunk 30).
+COUNT = re.compile(r"\b\d+(?:\.\d+)?\s*(?:UNITS?|U|IU|TABS?|TABLETS?|CAPS?|ML)\b")
 # A Remarks cell that says whose medicine it is ("FOR BABY").
 FOR_BABY = re.compile(r"\bFOR (?:THE )?(?:BABY|NEWBORN)\b")
 # A Remarks cell that holds the medicine (Chunk 29): its condition is the note.
@@ -250,6 +252,11 @@ def table_medicines(doc: Document) -> tuple[list[Medicine], list[str]]:
                 "read as one, so it is not shown; check the line"
             )
             continue
+        if dose and len(COUNT.findall(dose.upper())) > 1:
+            review.append(
+                f"{block.clause_id} {name}: two doses in one cell, shown as written: "
+                f"{dose!r}; check it"
+            )
         stop_remark = remarks and STOP_WORDS.search(remarks.upper())
         if action not in (MedAction.STOP, MedAction.HOLD) and stop_remark:
             # A remark on a medicine to take: shown as written, and checked.
