@@ -14,13 +14,14 @@ from typing import cast
 import pytest
 from pypdf import PdfReader
 
+from caresetu.core import english, hindi_phrases
 from caresetu.core.hybrid import hybrid
 from caresetu.core.ingest import ingest_file
 from caresetu.core.repair import Result, finish
 from caresetu.core.schema import Frequency, MedAction, WarningSign
 
 try:
-    from caresetu.core.fridge import PREFIX, TEMPLATE, sheet_html, sheet_pdf
+    from caresetu.core.fridge import LABELS, PREFIX, TEMPLATE, sheet_html, sheet_pdf
 except OSError as exc:  # Pango/HarfBuzz native libraries not installed
     pytest.skip(f"WeasyPrint native libraries missing: {exc}", allow_module_level=True)
 
@@ -158,10 +159,15 @@ def test_every_line_of_every_medicine_is_on_the_sheet() -> None:
         else:
             hindi = cast(list[dict[str, dict[str, str]]], res.hindi["medicines"])
             lines = [m["display"] for m in hindi]
+        notes = (*english.MG_ONLY.values(), *hindi_phrases.MG_ONLY_HI.values())
         for line in lines:
             for key in ("how_much", "how_long", "note"):
-                for part in line[key].split(" ("):  # the mg note is on its own line
-                    assert part.replace("<", "&lt;") in html, (lang, key, line[key])
+                text = line[key]
+                for note in notes:  # shown as "*" and once under the table
+                    if text.endswith(" " + note):
+                        text = text[: -len(note) - 1] + "&nbsp;*"
+                        assert LABELS[lang]["not_written"] in html
+                assert text.replace("<", "&lt;") in html, (lang, key, line[key])
 
 
 def test_frequency_is_written_when_ticks_do_not_say_it() -> None:

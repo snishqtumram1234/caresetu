@@ -42,10 +42,10 @@ LABELS = {
         "medicines": "Medicines",
         "medicine": "Medicine",
         "how_much": "How much",
-        "food": "Food / note",
         "how_long": "Days",
         "legend_on": "take the medicine at this time",
         "legend_off": "empty box = not at this time",
+        "not_written": "* = number of tablets or capsules not written: ask your doctor",
         "stop": "Stop these medicines",
         "diet": "Food and daily activity",
         "do": "Do",
@@ -66,10 +66,11 @@ LABELS = {
         "medicines": "दवाइयाँ",
         "medicine": "दवाई",
         "how_much": "कितनी",
-        "food": "खाना / ध्यान दें",
         "how_long": "कितने दिन",
         "legend_on": "इस समय दवाई लें",
         "legend_off": "खाली = इस समय नहीं",
+        # Added 2026-12-14. NOT YET CHECKED by a team member.
+        "not_written": "* = कितनी गोली या कैप्सूल, यह नहीं लिखा: डॉक्टर से पूछें",
         "stop": "ये दवाइयाँ बंद करें",
         "diet": "खाना और रोज़ का काम",
         "do": "करें",
@@ -160,6 +161,8 @@ def _row(m: Medicine, line: dict[str, str], lang: str, i: int) -> dict[str, obje
     return {
         "subject": subject,
         "brand": brand.strip(),
+        # A very long word would run into the next column at the big size.
+        "long": max((len(w) for w in brand.split()), default=0) > 11,
         "detail": (paren + rest).strip(),
         "form": form or "",
         "action": action if m.med_action == MedAction.CONTINUE else "",
