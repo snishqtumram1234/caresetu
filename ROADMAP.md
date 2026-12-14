@@ -252,7 +252,7 @@ regenerated after any edit.
 **Done when:** tests prove a bare GET shows no patient data and too many wrong
 PINs is blocked (429).
 
-### [ ] Chunk 19 — Harden + deploy
+### [x] Chunk 19 — Harden + deploy
 **Plan:** Sentry → friendly error messages → deploy (Vercel + backend host) →
 run blind holdout → rehearse 5-minute demo.
 **Done when:** deployed URL works end-to-end; holdout score in `docs/scores.md`.
