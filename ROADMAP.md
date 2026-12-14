@@ -244,7 +244,7 @@ bank must be checked by a native speaker on the team.
 **Done when:** tests pass for BD → 2 boxes/day, 5-day course greyed from day 6,
 taper shown per day, no invented clock times.
 
-### [ ] Chunk 17 — Audio
+### [x] Chunk 17 — Audio
 **Done when:** tests prove audio is built only from approved `tts_text` and is
 regenerated after any edit.
 
