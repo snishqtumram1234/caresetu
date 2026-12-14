@@ -13,8 +13,12 @@ table columns below come from the 10 sample PDFs, the FAKE fixtures and the
 synthetic batches only.
 """
 
+import csv
+import io
 import json
 import re
+import shutil
+import subprocess
 from dataclasses import dataclass, field
 from enum import StrEnum
 from pathlib import Path
@@ -43,6 +47,15 @@ UNKNOWN_HEADING = "UNKNOWN_HEADING"
 # A line in the medicine section the code did not read: not a heading, rule,
 # label line or row, and not joined to a row (Chunk 23). A doctor must read it.
 NOT_READ = "NOT_READ"
+# A line read by OCR from a scanned page (Chunk 33): a doctor checks it
+# against the scan. OCR_UNSURE: OCR was unsure of a word in it.
+OCR = "OCR"
+OCR_UNSURE = "OCR_UNSURE"
+OCR_DPI = 300
+# Tesseract's word confidence (0-100) below which a word is "unsure". Chosen
+# on one clean scan (CS-0010), where every real word scored above it.
+OCR_MIN_CONFIDENCE = 85
+WINDOWS_TESSERACT = Path("C:/Program Files/Tesseract-OCR/tesseract.exe")
 
 MEDS_HEADING = "ADVICE ON DISCHARGE MEDICINE"
 # Medicine lists whose heading says what they are (Chunk 27): every medicine
@@ -392,7 +405,9 @@ def ingest_pdf(path: Path) -> Document:
     for line in lines:
         line.start = pos
         pos += len(line.text) + 1
-    return _build("\n".join(line.text for line in lines), lines, parse_tables=False)
+    # A scan's OCR text is plain lines: read them like a text file's.
+    scanned = any(OCR in line.flags for line in lines)
+    return _build("\n".join(line.text for line in lines), lines, parse_tables=scanned)
 
 
 # --- shared: lines -> blocks --------------------------------------------------
@@ -1045,6 +1060,47 @@ def _join(pieces: list[str]) -> str:
 _Piece = tuple[float, float, float, str]  # x0, y0, y1, text
 
 
+def tesseract() -> str | None:
+    """The Tesseract program, or None: then a scanned page stays unread."""
+    if found := shutil.which("tesseract"):
+        return found
+    return str(WINDOWS_TESSERACT) if WINDOWS_TESSERACT.exists() else None
+
+
+def _tsv_pieces(tsv: str, scale: float) -> tuple[list[_Piece], set[str]]:
+    """Tesseract's TSV words -> one piece per OCR line (PDF points), and the
+    words it was unsure of."""
+    lines: dict[tuple[str, str, str], list[dict[str, str]]] = {}
+    for row in csv.DictReader(io.StringIO(tsv), delimiter="\t", quoting=csv.QUOTE_NONE):
+        if row["level"] == "5" and row["text"].strip():
+            key = (row["block_num"], row["par_num"], row["line_num"])
+            lines.setdefault(key, []).append(row)
+    pieces: list[_Piece] = []
+    unsure: set[str] = set()
+    for words in lines.values():
+        x0 = min(int(w["left"]) for w in words) * scale
+        y0 = min(int(w["top"]) for w in words) * scale
+        y1 = max(int(w["top"]) + int(w["height"]) for w in words) * scale
+        pieces.append((x0, y0, y1, " ".join(w["text"] for w in words)))
+        unsure |= {w["text"] for w in words if float(w["conf"]) < OCR_MIN_CONFIDENCE}
+    return pieces, unsure
+
+
+def _ocr_pieces(page: pymupdf.Page) -> tuple[list[_Piece], set[str]]:
+    exe = tesseract()
+    if exe is None:
+        return [], set()
+    png = page.get_pixmap(dpi=OCR_DPI).tobytes("png")  # type: ignore[no-untyped-call]
+    tsv = subprocess.run(
+        [exe, "stdin", "stdout", "--psm", "6", "tsv"],
+        input=png,
+        capture_output=True,
+        check=True,
+        timeout=120,
+    ).stdout.decode("utf-8")
+    return _tsv_pieces(tsv, scale=72 / OCR_DPI)
+
+
 def _pdf_page_lines(page: pymupdf.Page, page_no: int) -> list[_Line]:
     pieces: list[_Piece] = []
     for block in page.get_text("dict")["blocks"]:  # type: ignore[no-untyped-call]
@@ -1053,6 +1109,18 @@ def _pdf_page_lines(page: pymupdf.Page, page_no: int) -> list[_Line]:
             if text.strip():
                 x0, y0, _, y1 = line["bbox"]
                 pieces.append((x0, y0, y1, text))
+    if pieces or not page.get_images():  # type: ignore[no-untyped-call]
+        return _piece_lines(pieces, page_no)
+    # A scanned page: only an image, no text.
+    pieces, unsure = _ocr_pieces(page)
+    lines = _piece_lines(pieces, page_no)
+    for line in lines:
+        words = set(line.text.split())
+        line.flags = [*line.flags, OCR, *([OCR_UNSURE] if words & unsure else [])]
+    return lines
+
+
+def _piece_lines(pieces: list[_Piece], page_no: int) -> list[_Line]:
 
     header = next(
         (p for p in pieces if p[3].strip().upper().startswith(MEDS_HEADING)), None

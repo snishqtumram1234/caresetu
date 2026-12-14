@@ -348,7 +348,11 @@ Tab. Y ...") is split into one line per sentence, as printed, and each is read
 like a list line. A sentence needs a form ("Tab.", "Drops") in its first words;
 anything else stays NOT_READ. A taper's first dose is never shown as the dose.
 
-Not planned unless the team decides: scanned PDFs (OCR).
+### [x] Chunk 33 — Scanned PDFs (OCR)
+**Goal:** a PDF page that is only an image is read by Tesseract (local, free,
+no Docker) and its text read like a text file. Every medicine from a scan, a
+line with a word OCR is unsure of, a gap in a medicine list's numbers and the
+scanned document itself are named for a doctor to check against the scan.
 
 ---
 
