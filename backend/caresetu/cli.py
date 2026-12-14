@@ -1,7 +1,7 @@
 """Command line: run the pipeline over many summaries, then score the results.
 
     python -m caresetu.cli run --input <dir|file|batch.json> ... --out <dir> [--ids dev] [--no-llm] [--pdf]
-    python -m caresetu.cli score --pred <dir> [--ids dev] [--verbose]
+    python -m caresetu.cli score --pred <dir> [--ids dev] [--keys file.json ...] [--verbose]
 
 run writes <id>.json (a CarePlan) per document, <id>.out.json (the checked
 English and Hindi lines, simplified free text, problems found, readability) and
@@ -148,9 +148,11 @@ def run(
     return 1 if failed else 0
 
 
-def score(pred: Path, ids: str | None, verbose: bool) -> int:
+def score(
+    pred: Path, ids: str | None, verbose: bool, key_files: list[Path] | None = None
+) -> int:
     keys = {}
-    for path in sorted(SYNTHETIC.glob("batch_*.json")):
+    for path in key_files or sorted(SYNTHETIC.glob("batch_*.json")):
         for item in json.loads(path.read_text(encoding="utf-8")):
             keys[item["id"]] = item["answer_key"]
     wanted = sorted(split_ids(ids) if ids is not None else keys)
@@ -162,7 +164,9 @@ def score(pred: Path, ids: str | None, verbose: bool) -> int:
             if path.exists()
             else None
         )
-        scores.append(score_doc(doc_id, keys[doc_id], plan))
+        notes = pred / f"{doc_id}.review.json"
+        review = json.loads(notes.read_text(encoding="utf-8")) if notes.exists() else []
+        scores.append(score_doc(doc_id, keys[doc_id], plan, review))
     print(summarize(scores))
     if verbose:
         for s in scores:
@@ -189,10 +193,13 @@ def main(argv: Sequence[str] | None = None, llm: LLM | None = None) -> int:
     score_cmd.add_argument("--pred", type=Path, required=True)
     score_cmd.add_argument("--ids", choices=["dev", "holdout"])
     score_cmd.add_argument("--verbose", action="store_true")
+    score_cmd.add_argument(
+        "--keys", type=Path, nargs="+", help="answer keys (default: synthetic batches)"
+    )
     args = parser.parse_args(argv)
 
     if args.command == "score":
-        return score(args.pred, args.ids, args.verbose)
+        return score(args.pred, args.ids, args.verbose, args.keys)
     if args.no_llm:
         llm = None
     elif llm is None:

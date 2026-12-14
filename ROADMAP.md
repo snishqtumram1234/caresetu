@@ -257,6 +257,44 @@ PINs is blocked (429).
 run blind holdout → rehearse 5-minute demo.
 **Done when:** deployed URL works end-to-end; holdout score in `docs/scores.md`.
 
+## Phase E — Any summary layout
+
+The engine reads one hospital template; real summaries come in many layouts.
+Goal: common layouts read by code (no API, no quota), anything else flagged for
+a human, never silently wrong. Decided 2026-12-14: code + flags, no model
+fallback for medicines; a small line classifier only if the numbers show a need.
+
+### [x] Chunk 20 — Format test set (measure first)
+**Goal:** the 50 synthetic summaries rewritten by code into 6 layouts (template,
+dashed headings + space table, numbered list, markdown, prose, Title Case +
+timing words) + one outside sample with a hand-written key. Per layout: key
+medicines correct and silent failures (missing and not named for the doctor).
+**Done when:** rules-only baseline per layout in `docs/scores.md`; the template
+layout still scores 151/163.
+
+### [ ] Chunk 21 — Headings by shape
+**Goal:** a heading is found by its shape (short line ending ":", capitals on
+its own, between ---/=== rules, "#") and its name mapped through a synonym
+table; unknown headings are listed for the doctor.
+**Done when:** Chunk 20 layouts find their sections; template score unchanged.
+
+### [ ] Chunk 22 — Medicines by code
+**Goal:** tables (pipe, markdown, space-aligned, wrapped cells), one-per-line
+lists, timing words (once daily, BID, q8h, at bedtime, as needed) and status
+words (NEW, CONTINUED, STOPPED, ON HOLD). Unclear → both readings + flag.
+**Done when:** Chunk 20 medicine scores rise, 0 silent failures; template unchanged.
+
+### [ ] Chunk 23 — Read report + safety gate
+**Goal:** per summary: sections found, where medicines came from, lines in the
+medicine section not understood (each flagged on its line).
+**Done when:** tests + Chunk 20 re-run show every unread medicine line flagged.
+
+### [ ] Chunk 24 — Line classifier (only if needed)
+**Goal:** a small scikit-learn classifier (heading / medicine / warning /
+advice / follow-up / other) as a second opinion for lines the rules could not
+place; it never writes text, a disagreement is flagged.
+**Build only if** the Chunk 20 re-run after 21–23 still shows unplaced lines.
+
 ---
 
 **If short on time:** protect Chunks 0–10. Cut Phase D first, then simplify Page 3.

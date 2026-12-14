@@ -208,3 +208,35 @@ def test_summary_headline_is_share_of_fully_correct_medicines() -> None:
     text = summarize([perfect, failed])
     assert "4/8 key medicines fully correct (50.0%)" in text
     assert "missing_medicine: 4" in text
+
+
+# --- silent failures (Chunk 20) -------------------------------------------------
+
+
+def test_a_missing_medicine_nobody_is_told_about_is_silent() -> None:
+    plan = plan_with(lambda d: d["medicines"].pop(0))  # TAB. CLOPIDOGREL
+    assert score_doc("X", KEY, plan, review=[]).silent == 1
+    generic = ["not read (no LLM): STOP/HOLD medicines in text"]
+    assert score_doc("X", KEY, plan, review=generic).silent == 1
+
+
+def test_a_missing_medicine_named_for_the_doctor_is_not_silent() -> None:
+    plan = plan_with(lambda d: d["medicines"].pop(0))
+    named = ["CL009 CLOPIDOGREL: a sentence says STOP, but the plan does not have it"]
+    assert score_doc("X", KEY, plan, review=named).silent == 0
+    no_table = ["no medicine table found: the medicines were not read"]
+    assert score_doc("X", KEY, plan, review=no_table).silent == 0
+
+
+def test_summary_counts_silent_failures() -> None:
+    plan = plan_with(lambda d: d["medicines"].pop(0))
+    assert "silent (missing, not named for the doctor): 1" in summarize(
+        [score_doc("X", KEY, plan, review=[])]
+    )
+
+
+def test_written_frequency_words_map_to_codes() -> None:
+    from caresetu.score import FREQUENCY_CODES
+
+    assert FREQUENCY_CODES["ONCE DAILY"] == "OD"
+    assert FREQUENCY_CODES["TWICE DAILY"] == "BD"

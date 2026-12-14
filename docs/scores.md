@@ -203,3 +203,33 @@ Code: `main` at `8c84520` (stop/hold scan, condition words, short lines +
   does not have it".
 - Most remaining "invented word" flags are harmless plain words the checker
   does not know yet ("drink" for LIQUIDS, "blood pressure" for BP).
+
+## Chunk 20: format test set — baseline (2026-12-14)
+
+The 50 synthetic summaries rewritten by code (`python -m caresetu.layouts`)
+into 6 layouts with the same content, so the same answer keys apply. The
+layouts are our guesses at common styles, not real hospital formats. Plus one
+outside sample (`synthetic/outside/riverbend.json`, a team member's fictional
+summary, key written by hand from its table). Rules only (no model, no
+tokens), dev 35, our scorer. "Silent" = a key medicine missing from the plan
+and not named in any review note (and the plan not blocked as "no medicine
+table found").
+
+| Layout | Key medicines correct | Warning signs | Follow-ups | Silent |
+|---|---|---|---|---|
+| template (ours) | 151/163 | 113/113 | 35/35 | 0 |
+| dashed headings + space table (wrapped cells) | 0/163 | 0/113 | 0/35 | 0 |
+| numbered list | 0/163 | 0/113 | 0/35 | 0 |
+| markdown | 0/163 | 0/113 | 0/35 | 0 |
+| prose (no table) | 0/163 | 0/113 | 0/35 | 0 |
+| sentence case + timing words | 0/163 | 0/113 | 0/35 | 0 |
+| outside sample (1 summary) | 0/6 | 0/5 | 0/4 | 0 |
+
+- Outside our template the code reads nothing: no heading is recognised, so
+  no medicine table, warning sign or follow-up is found. Advice is never read
+  by rules (the model reads it), so it is not in this table.
+- 0 silent failures everywhere: every one of these plans is blocked by the
+  "no medicine table found" gate (PR for the no-table guard). Safe, but a
+  doctor would have to write every plan by hand.
+- Targets for Chunks 21-23: medicines, warning signs and follow-ups read in
+  every layout except prose; still 0 silent; template unchanged at 151/163.

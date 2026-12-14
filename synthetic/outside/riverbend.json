@@ -1,0 +1,118 @@
+[
+ {
+  "id": "RIVERBEND01",
+  "summary_text": "==========================================================================\n SYNTHETIC TEST DATA - FICTIONAL PATIENT - NOT FOR CLINICAL USE\n==========================================================================\n\n                     RIVERBEND GENERAL HOSPITAL (fictional)\n                       Department of Internal Medicine\n                            DISCHARGE SUMMARY\n\n--------------------------------------------------------------------------\nPATIENT INFORMATION\n--------------------------------------------------------------------------\nPatient Name      : Rohan Verma (synthetic)\nMRN               : TEST-000123\nDate of Birth     : 12-Mar-1964\nAge / Sex         : 62 years / Male\nAdmission Date    : 02-Dec-2026\nDischarge Date    : 08-Dec-2026\nLength of Stay    : 6 days\nWard / Bed        : Medical Ward 3B / Bed 14\nAttending Doctor  : Dr. A. Sharma, MD (Internal Medicine)\nReferring Doctor  : Dr. P. Nair (Primary Care)\n\n--------------------------------------------------------------------------\nDIAGNOSES\n--------------------------------------------------------------------------\nAdmitting Diagnosis:\n  Community-acquired pneumonia, right lower lobe\n\nDischarge Diagnoses:\n  1. Lobar pneumonia, right lower lobe, organism unspecified  (ICD-10: J18.1)  - Principal\n  2. Type 2 diabetes mellitus with hyperglycemia              (ICD-10: E11.65)\n  3. Essential hypertension                                   (ICD-10: I10)\n  4. Acute kidney injury, resolved                            (ICD-10: N17.9)\n\n--------------------------------------------------------------------------\nALLERGIES\n--------------------------------------------------------------------------\n  Penicillin - skin rash (mild)\n\n--------------------------------------------------------------------------\nCHIEF COMPLAINT\n--------------------------------------------------------------------------\n  Fever, productive cough and shortness of breath for 4 days.\n\n--------------------------------------------------------------------------\nHISTORY OF PRESENT ILLNESS\n--------------------------------------------------------------------------\n62-year-old man with type 2 diabetes and hypertension presented with\n4 days of fever up to 39 C, cough with yellow sputum, right-sided\npleuritic chest pain and worsening breathlessness. He reported reduced\noral intake for 2 days. No recent travel or hospitalisation.\n\n--------------------------------------------------------------------------\nPAST MEDICAL HISTORY\n--------------------------------------------------------------------------\n  - Type 2 diabetes mellitus (diagnosed 2015)\n  - Essential hypertension (diagnosed 2018)\n  - No prior surgeries\n\nSocial History : Ex-smoker (quit 2019, 20 pack-years). Occasional alcohol.\nFamily History : Father - coronary artery disease.\n\n--------------------------------------------------------------------------\nEXAMINATION ON ADMISSION\n--------------------------------------------------------------------------\nVitals : Temp 38.9 C | HR 108/min | BP 148/92 mmHg | RR 24/min\n         | SpO2 89% on room air | Weight 78 kg\nChest  : Reduced air entry and crackles, right lower zone.\nOther  : Mildly dehydrated. Cardiac and abdominal exams unremarkable.\n\n--------------------------------------------------------------------------\nINVESTIGATIONS\n--------------------------------------------------------------------------\nTest                  Admission (02-Dec)   Discharge (08-Dec)   Unit\n--------------------  ------------------   ------------------   ----------\nWBC                   16.2                 8.4                  x10^9/L\nHaemoglobin           13.1                 12.8                 g/dL\nPlatelets             245                  260                  x10^9/L\nCreatinine            1.8                  1.1                  mg/dL\nSodium                133                  138                  mmol/L\nPotassium             4.9                  4.2                  mmol/L\nRandom Glucose        312                  148                  mg/dL\nCRP                   142                  18                   mg/L\nProcalcitonin         1.4                  -                    ng/mL\nHbA1c                 9.2                  -                    %\n\nMicrobiology:\n  Blood cultures x2 (02-Dec) : No growth at 5 days.\n  Sputum culture (02-Dec)    : Normal respiratory flora.\n\nImaging:\n  Chest X-ray (02-Dec) : Right lower lobe consolidation. No effusion.\n  Chest X-ray (07-Dec) : Partial resolution of right lower lobe consolidation.\n\n--------------------------------------------------------------------------\nHOSPITAL COURSE\n--------------------------------------------------------------------------\nAdmitted with right lower lobe community-acquired pneumonia. Because of\nthe penicillin allergy he was started on IV levofloxacin 750 mg once\ndaily, with oxygen by nasal cannula (2 L/min) and IV fluids.\n\nCreatinine was 1.8 mg/dL on admission, consistent with pre-renal acute\nkidney injury from dehydration. Metformin and lisinopril were held. With\nIV fluids, creatinine improved to 1.1 mg/dL by 06-Dec. Metformin was\nrestarted on 07-Dec. Lisinopril remains on hold until outpatient review.\n\nBlood glucose was high (HbA1c 9.2%). Basal insulin glargine was started\nand titrated to 14 units at bedtime, with acceptable readings of\n120-180 mg/dL by discharge.\n\nFever settled by day 3. Oxygen was stopped on 05-Dec. He was switched to\noral levofloxacin on 06-Dec. At discharge: afebrile for 72 hours, SpO2\n96% on room air, eating and walking independently.\n\nProcedures: None.\nComplications: Acute kidney injury (resolved).\n\n--------------------------------------------------------------------------\nCONDITION AT DISCHARGE\n--------------------------------------------------------------------------\nStable. Vitals: Temp 36.8 C | HR 82/min | BP 132/80 mmHg | RR 16/min\n| SpO2 96% on room air.\n\nDisposition: Discharged home with family.\n\n--------------------------------------------------------------------------\nDISCHARGE MEDICATIONS\n--------------------------------------------------------------------------\n#  Medication         Dose        Route  Frequency            Duration  Status\n-  -----------------  ----------  -----  -------------------  --------  -----------\n1  Levofloxacin       750 mg      Oral   Once daily           2 days    NEW\n2  Insulin glargine   14 units    SC     Once daily at bedtime Ongoing  NEW\n3  Paracetamol        650 mg      Oral   Every 6 hours as     As needed NEW\n                                         needed for fever\n                                         (max 3 g/day)\n4  Metformin          1000 mg     Oral   Twice daily with     Ongoing   CONTINUED\n                                         meals\n5  Amlodipine         5 mg        Oral   Once daily           Ongoing   CONTINUED\n6  Lisinopril         10 mg       Oral   Once daily           -         ON HOLD\n                                                                        (do not take\n                                                                        until doctor\n                                                                        review)\n\n--------------------------------------------------------------------------\nDISCHARGE INSTRUCTIONS\n--------------------------------------------------------------------------\nDiet     : Diabetic diet. Drink 2-2.5 L of fluid per day unless told otherwise.\nActivity : Gradual return to normal activity. Avoid heavy exertion for 2 weeks.\nGlucose  : Check blood sugar before breakfast and at bedtime; keep a log.\n\nReturn to hospital immediately if:\n  - Fever above 38.5 C returns\n  - Breathlessness worsens or SpO2 below 92%\n  - Chest pain, confusion, or blood in sputum\n  - Blood sugar below 70 mg/dL or above 300 mg/dL\n  - Very little urine passed in a day\n\n--------------------------------------------------------------------------\nFOLLOW-UP\n--------------------------------------------------------------------------\n  1. Dr. P. Nair (Primary Care)  - 15-Dec-2026 - review BP, restart lisinopril\n  2. Blood tests (creatinine, electrolytes) - 11-Dec-2026\n  3. Diabetes clinic             - 22-Dec-2026 - insulin titration\n  4. Repeat chest X-ray          - 19-Jan-2027 - confirm resolution\n\n--------------------------------------------------------------------------\nPrepared by : Dr. A. Sharma, MD (fictional)\nDate / Time : 08-Dec-2026, 11:30\n==========================================================================\n END OF SYNTHETIC DOCUMENT\n==========================================================================\n",
+  "answer_key": {
+   "discharge_medicines": [
+    {
+     "name_as_written": "Levofloxacin",
+     "dose_quantity": "750 mg",
+     "frequency_as_written": "ONCE DAILY",
+     "timing": null,
+     "duration_days": 2,
+     "action": "START",
+     "condition_if_prn": null,
+     "taper_phases": [],
+     "for_whom": "PATIENT"
+    },
+    {
+     "name_as_written": "Insulin glargine",
+     "dose_quantity": "14 units",
+     "frequency_as_written": "ONCE DAILY",
+     "timing": "AT BEDTIME",
+     "duration_days": null,
+     "action": "START",
+     "condition_if_prn": null,
+     "taper_phases": [],
+     "for_whom": "PATIENT"
+    },
+    {
+     "name_as_written": "Paracetamol",
+     "dose_quantity": "650 mg",
+     "frequency_as_written": "SOS",
+     "timing": null,
+     "duration_days": null,
+     "action": "PRN_SOS",
+     "condition_if_prn": "Every 6 hours as needed for fever (max 3 g/day)",
+     "taper_phases": [],
+     "for_whom": "PATIENT"
+    },
+    {
+     "name_as_written": "Metformin",
+     "dose_quantity": "1000 mg",
+     "frequency_as_written": "TWICE DAILY",
+     "timing": "WITH MEALS",
+     "duration_days": null,
+     "action": "CONTINUE",
+     "condition_if_prn": null,
+     "taper_phases": [],
+     "for_whom": "PATIENT"
+    },
+    {
+     "name_as_written": "Amlodipine",
+     "dose_quantity": "5 mg",
+     "frequency_as_written": "ONCE DAILY",
+     "timing": null,
+     "duration_days": null,
+     "action": "CONTINUE",
+     "condition_if_prn": null,
+     "taper_phases": [],
+     "for_whom": "PATIENT"
+    },
+    {
+     "name_as_written": "Lisinopril",
+     "dose_quantity": "10 mg",
+     "frequency_as_written": "ONCE DAILY",
+     "timing": null,
+     "duration_days": null,
+     "action": "HOLD",
+     "condition_if_prn": null,
+     "taper_phases": [],
+     "for_whom": "PATIENT"
+    }
+   ],
+   "in_hospital_only_medicines": [
+    "IV levofloxacin 750 mg once daily"
+   ],
+   "warning_signs": [
+    "Fever above 38.5 C returns",
+    "Breathlessness worsens or SpO2 below 92%",
+    "Chest pain, confusion, or blood in sputum",
+    "Blood sugar below 70 mg/dL or above 300 mg/dL",
+    "Very little urine passed in a day"
+   ],
+   "diet_activity": [
+    {
+     "instruction": "Diabetic diet. Drink 2-2.5 L of fluid per day unless told otherwise.",
+     "polarity": "DO"
+    },
+    {
+     "instruction": "Gradual return to normal activity. Avoid heavy exertion for 2 weeks.",
+     "polarity": "DO"
+    },
+    {
+     "instruction": "Check blood sugar before breakfast and at bedtime; keep a log.",
+     "polarity": "DO"
+    }
+   ],
+   "follow_ups": [
+    {
+     "when": "15-Dec-2026",
+     "where_or_test": "Dr. P. Nair (Primary Care)"
+    },
+    {
+     "when": "11-Dec-2026",
+     "where_or_test": "Blood tests (creatinine, electrolytes)"
+    },
+    {
+     "when": "22-Dec-2026",
+     "where_or_test": "Diabetes clinic"
+    },
+    {
+     "when": "19-Jan-2027",
+     "where_or_test": "Repeat chest X-ray"
+    }
+   ]
+  }
+ }
+]
