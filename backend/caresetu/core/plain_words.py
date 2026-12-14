@@ -37,6 +37,18 @@ GLOSSARY: dict[str, tuple[str, str]] = {
     "HYPOGLYCEMIA": ("low blood sugar", "शुगर कम होना"),
     "PYREXIA": ("fever", "बुखार"),
     "DYSURIA": ("pain or burning while passing urine", "पेशाब में दर्द या जलन"),
+    # Added 2026-12-14: the words that kept full-run lines above Class 8.
+    "ABDOMINAL": ("stomach", "पेट"),
+    "PERSISTENT": ("that keeps going", "लगातार"),  # no "not": negation check
+    "RECURRENT": ("again and again", "बार-बार"),
+    "SUBLINGUAL": ("under the tongue", "जीभ के नीचे"),
+    "DISCOLORATION": ("colour change", "रंग बदलना"),
+    "DISCOLOURATION": ("colour change", "रंग बदलना"),
+    "ORAL FLUIDS": ("drinks", "पीने की चीज़ें"),
+    "DISTENSION": ("bloating", "पेट फूलना"),
+    "DISTENTION": ("bloating", "पेट फूलना"),
+    "DEFECATION": ("passing stools", "शौच"),
+    "DEFAECATION": ("passing stools", "शौच"),
 }
 
 
@@ -48,5 +60,5 @@ def whole_term(text: str) -> tuple[str, str] | None:
 
 def terms_in(text: str) -> list[str]:
     """The glossary terms written in text, in glossary order."""
-    words = set(re.findall("[A-Z]+", text.upper()))
-    return [term for term in GLOSSARY if term in words]
+    words = " ".join(re.findall("[A-Z]+", text.upper()))
+    return [term for term in GLOSSARY if re.search(rf"\b{term}\b", words)]

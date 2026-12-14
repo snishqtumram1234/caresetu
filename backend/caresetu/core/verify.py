@@ -400,7 +400,8 @@ def _stem(word: str) -> str:
 PLAIN = {_stem(k): {_stem(v) for v in vs.split()} for k, vs in _PLAIN.items()}
 for _term, (_en, _) in GLOSSARY.items():  # the team's plain words for a term
     for _word in re.findall("[A-Z]+", _en.upper()):
-        PLAIN.setdefault(_stem(_word), set()).add(_stem(_term))
+        for _part in _term.split():  # ORAL FLUIDS: either word in the source
+            PLAIN.setdefault(_stem(_word), set()).add(_stem(_part))
 
 
 def _hindi(text: str) -> str:

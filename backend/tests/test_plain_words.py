@@ -45,3 +45,27 @@ def test_a_line_that_is_one_term_needs_no_llm() -> None:
         "Giddiness.": ("Dizziness", "चक्कर आना"),
     }
     assert simplify_checked(["SYNCOPE"], None).simple["SYNCOPE"][0] == "Fainting"
+
+
+@pytest.mark.parametrize(
+    "source, en",
+    [
+        ("SEVERE ABDOMINAL PAIN OR DISTENSION", "Severe stomach pain or bloating"),
+        ("PERSISTENT VOMITING", "Vomiting that keeps going"),
+        ("RECURRENT CHEST PAIN OR BREATHLESSNESS", "Chest pain again and again, or breathlessness"),
+        ("CHEST PAIN NOT RELIEVED AFTER 1 SUBLINGUAL SORBITRATE", "Chest pain not relieved after 1 SORBITRATE under the tongue"),
+        ("YELLOWISH DISCOLORATION OF EYES OR URINE", "Yellowish colour change of eyes or urine"),
+        ("INABILITY TO TOLERATE ORAL FLUIDS", "Inability to tolerate drinks"),
+        ("AVOID STRAINING DURING DEFECATION", "Avoid straining during passing stools"),
+    ],
+)  # fmt: skip
+def test_new_plain_words_pass_the_check(source: str, en: str) -> None:
+    assert not [
+        i for i in free_text_issues("C1", source, en, None) if i.kind == INVENTED
+    ]
+
+
+def test_a_two_word_term_is_found() -> None:
+    prompt = build_prompt(["INABILITY TO TOLERATE ORAL FLUIDS"])
+    assert "ORAL FLUIDS = drinks = पीने की चीज़ें" in prompt
+    assert "ORAL FLUIDS" not in build_prompt(["TAKE ORAL MEDICINES"])
