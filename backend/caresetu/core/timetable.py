@@ -12,7 +12,7 @@ needed, or have no frequency code, get their "when" line and no boxes.
 ASSUMPTION: Day 1 is the first day at home. The discharge date is not in the
 plan, so follow-ups are listed as written and no day is highlighted.
 
-The Hindi words in LABELS are new: they need a team member's check.
+The Hindi words in LABELS were checked by a team member on 2026-12-14.
 """
 
 from typing import Any, cast
