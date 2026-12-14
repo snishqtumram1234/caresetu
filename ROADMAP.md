@@ -354,6 +354,11 @@ no Docker) and its text read like a text file. Every medicine from a scan, a
 line with a word OCR is unsure of, a gap in a medicine list's numbers and the
 scanned document itself are named for a doctor to check against the scan.
 
+### [x] Chunk 34 — One model chain, so a quota limit never stops a summary
+**Goal:** Groq main -> Groq backups -> Gemini -> Ollama (local, no quota), each
+through the disk cache; out of quota, down or a rejected reply moves to the
+next; when every model fails the code-only plan is kept, marked for review.
+
 ---
 
 **If short on time:** protect Chunks 0–10. Cut Phase D first, then simplify Page 3.
