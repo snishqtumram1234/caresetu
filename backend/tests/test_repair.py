@@ -16,6 +16,7 @@ from caresetu.core.readability import en_grade, hi_words_per_sentence
 from caresetu.core.repair import MAX_RETRIES, finish, simplify_checked
 from caresetu.core.schema import CarePlan, Category, DietActivity, Polarity
 from caresetu.core.simplify import free_texts
+from caresetu.demo import stopped_in_text
 
 FIXTURES = Path(__file__).parent / "fixtures"
 SAMPLES = Path(__file__).resolve().parents[2] / "data" / "Discharge Summary Sample"
@@ -70,6 +71,7 @@ def fake01() -> tuple[Document, CarePlan]:
         )
         for text in (DO_NOT_STOP, SWEETS)
     ]
+    plan.medicines += stopped_in_text(doc)  # as the model adds them
     return doc, plan
 
 

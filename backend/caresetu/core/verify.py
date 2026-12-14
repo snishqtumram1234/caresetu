@@ -29,6 +29,7 @@ from caresetu.core.plain_words import GLOSSARY
 from caresetu.core.rules import (
     follow_ups,
     parse_frequency,
+    sentence_stops,
     table_medicines,
     warning_signs,
 )
@@ -146,6 +147,19 @@ def _omission(
                     MISSING,
                     w.clause_id,
                     f"warning sign missing or changed: {w.raw_quote}",
+                )
+            )
+    held = (MedAction.STOP, MedAction.HOLD, MedAction.IN_HOSPITAL_ONLY)
+    for clause_id, action, name in sentence_stops(doc):
+        key = name.split()[0]  # TRANEXAMIC for TRANEXAMIC ACID
+        same = [m for m in plan.medicines if key in m.drug_name_source.upper()]
+        if not any(m.med_action in held for m in same):
+            where = "says to take it" if same else "does not have it"
+            out.append(
+                Issue(
+                    MISSING,
+                    clause_id,
+                    f"{name}: a sentence says {action}, but the plan {where}",
                 )
             )
     for f in follow_ups(doc):

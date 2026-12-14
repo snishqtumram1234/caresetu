@@ -255,12 +255,26 @@ def dev_docs() -> list[tuple[str, Document]]:
 
 
 def test_no_false_alarms_on_dev_rules_only() -> None:
+    """Rules-only plans raise one issue only: a STOP/HOLD written in a sentence
+    that the plan lacks, and the answer key must agree the medicine is stopped
+    or held (a real omission, not a false alarm)."""
+    keys = {}
+    for path in sorted((ROOT / "synthetic").glob("batch_*.json")):
+        for item in json.loads(path.read_text(encoding="utf-8")):
+            keys[item["id"]] = item["answer_key"]
     docs = dev_docs()
     assert len(docs) == 35
     for doc_id, doc in docs:
         plan, _ = hybrid(doc, None)
-        issues = check(*_args(build(doc, plan, {})))
-        assert issues == [], doc_id
+        held = [
+            m["name_as_written"]
+            for m in keys[doc_id]["discharge_medicines"]
+            if m["action"] in ("STOP", "HOLD")
+        ]
+        for issue in check(*_args(build(doc, plan, {}))):
+            name = issue.detail.split(":")[0]
+            assert "a sentence says" in issue.detail, (doc_id, issue)
+            assert any(name.split()[0] in h for h in held), (doc_id, issue)
 
 
 def _args(

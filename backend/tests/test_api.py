@@ -224,7 +224,7 @@ def test_note_naming_a_clause_flags_that_line(
     run["layer_results_json"]["review"] = [note]
     again = api.get(f"/api/care-plans/{plan['id']}").json()
     flagged = [ln["line_id"] for ln in again["lines"] if note in ln["flags"]]
-    assert flagged == [medicine["line_id"]] and again["general_flags"] == []
+    assert flagged == [medicine["line_id"]] and note not in again["general_flags"]
 
 
 # --- edit a line --------------------------------------------------------------

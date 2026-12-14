@@ -247,3 +247,49 @@ def follow_ups(doc: Document) -> list[FollowUp]:
             )
         )
     return out
+
+
+# STOP or HOLD for a medicine written in a sentence, found without the model,
+# so the checker can name one that is missing from the plan.
+_FORM = r"(?:TAB|CAP|INJ|SYP|SYRUP)\.?"
+_NAME = r"([A-Z][A-Z\-]*(?: [A-Z][A-Z\-]*)*?)"  # words only: ends at the dose
+_ACTION = {
+    "STOP": "STOP",
+    "STOPPED": "STOP",
+    "DISCONTINUE": "STOP",
+    "DISCONTINUED": "STOP",
+    "HOLD": "HOLD",
+    "HELD": "HOLD",
+    "WITHHOLD": "HOLD",
+    "WITHHELD": "HOLD",
+}
+# "STOP TAB. X 500 MG ..."; never after NOT ("DO NOT STOP TAB. X").
+_STOP_FIRST = re.compile(
+    rf"(?<!NOT )(?<!NEVER )(?<!DON'T )\b(STOP|DISCONTINUE|HOLD|WITHHOLD) {_FORM} {_NAME}"
+    r"(?= ?[0-9(,.;]| (?:WHICH|AS|DUE|FOR|TILL|UNTIL|PRIOR|AND|IN|ON|POST|AFTER)\b|$)"
+)
+# "TAB. X WAS STOPPED", "TAB. X 2.5MG - HOLD", "TAB. X WITHHELD".
+_NAME_FIRST = re.compile(
+    rf"\b{_FORM} {_NAME}(?: [0-9.]+ ?(?:MG|MCG|G|IU|ML|U)\b)?"
+    r"(?: -| WAS| IS| HAS BEEN)? (STOPPED|DISCONTINUED|WITHHELD|HELD|HOLD|STOP)\b"
+)
+
+
+_RESTARTED = re.compile(r"(?<!NOT )\bRESTARTED\b")
+
+
+def sentence_stops(doc: Document) -> list[tuple[str, str, str]]:
+    """(clause id, STOP or HOLD, medicine name) for each medicine a sentence
+    stops or holds. Table rows are skipped: their action is read elsewhere."""
+    out = []
+    for block in doc.blocks:
+        if block.row_cells:
+            continue
+        text = " ".join(block.raw_text.upper().split())
+        if _RESTARTED.search(text):
+            continue  # held in hospital, restarted: the table has the dose
+        found = [(m.start(), m[1], m[2]) for m in _STOP_FIRST.finditer(text)]
+        found += [(m.start(), m[2], m[1]) for m in _NAME_FIRST.finditer(text)]
+        for _, verb, name in sorted(found):
+            out.append((block.clause_id, _ACTION[verb], name))
+    return out
