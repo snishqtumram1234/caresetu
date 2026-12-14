@@ -12,6 +12,7 @@ dependencies = [
     "python-dotenv>=1.0",
     "python-multipart>=0.0.20",
     "uvicorn>=0.30",
+    "piper-tts>=1.9",
     "weasyprint>=66",
 ]
 
