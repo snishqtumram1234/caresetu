@@ -65,6 +65,7 @@ describe("Sheet", () => {
     expect(player.src).toMatch(/\/api\/care-plans\/plan-1\/audio\?lang=en$/);
     await userEvent.click(screen.getByRole("button", { name: "हिन्दी" }));
     expect(player.src).toMatch(/\/audio\?lang=hi$/);
+    expect(screen.getByText(/Voice: ElevenLabs \(elevenlabs\.io\)/)).toBeTruthy();
   });
 
   it("makes a share link with a PIN for a published plan", async () => {

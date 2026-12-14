@@ -12,6 +12,8 @@ import {
   type Plan,
   type Share,
   type SheetKind,
+  VOICE_CREDIT,
+  WAKING,
 } from "./api";
 import styles from "./review.module.css";
 
@@ -35,7 +37,7 @@ export default function Sheet({ planId }: { planId: string }) {
   }, [planId]);
 
   if (error) return <p className={styles.error}>{error}</p>;
-  if (!plan) return <p>Loading…</p>;
+  if (!plan) return <p>{WAKING}</p>;
   const url = sheetUrl(plan.id, lang, kind);
   return (
     <>
@@ -79,6 +81,8 @@ export default function Sheet({ planId }: { planId: string }) {
         <p>
           {/* Read aloud only once a doctor has approved the plan. */}
           <audio aria-label="Listen" controls preload="none" src={audioUrl(plan.id, lang)} />
+          <br />
+          <small>{VOICE_CREDIT}</small>
         </p>
       ) : (
         <p>Audio is made only after a doctor publishes the plan.</p>

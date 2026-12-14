@@ -2,7 +2,16 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 
-import { audioUrl, shareGate, sheetUrl, unlockShare, type Lang, type Unlocked } from "./api";
+import {
+  audioUrl,
+  shareGate,
+  sheetUrl,
+  unlockShare,
+  VOICE_CREDIT,
+  WAKING,
+  type Lang,
+  type Unlocked,
+} from "./api";
 import styles from "./review.module.css";
 
 // The patient's page behind the QR code. Nothing about the patient is shown
@@ -51,6 +60,8 @@ export default function ShareUnlock({ token }: { token: string }) {
         </div>
         <p>
           <audio aria-label="Listen" controls preload="none" src={audioUrl(open.plan_id, lang)} />
+          <br />
+          <small>{VOICE_CREDIT}</small>
         </p>
         <iframe
           title="Your sheet"
@@ -83,7 +94,7 @@ export default function ShareUnlock({ token }: { token: string }) {
         </button>
       )}
       {error && <p className={styles.error}>{error}</p>}
-      {!gate && !error && <p>Loading…</p>}
+      {!gate && !error && <p>{WAKING}</p>}
     </form>
   );
 }
