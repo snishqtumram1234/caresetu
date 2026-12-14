@@ -166,7 +166,7 @@ def test_unknown_words_are_copied_and_sent_for_review() -> None:
         med(
             timing="DILUTED IN WATER, Morning",
             frequency_code=None,
-            frequency_text="ALTERNATE DAY",
+            frequency_text="Q72H",
             duration_days=None,
             duration_text="TILL NEXT REVIEW",
             conditional_note="IF PAIN",
@@ -174,7 +174,7 @@ def test_unknown_words_are_copied_and_sent_for_review() -> None:
         {},
         review,
     )
-    assert lines["when"] == "ALTERNATE DAY, DILUTED IN WATER (सुबह)"
+    assert lines["when"] == "Q72H, DILUTED IN WATER (सुबह)"
     assert lines["how_long"] == "TILL NEXT REVIEW"
     assert lines["note"] == "IF PAIN"
     assert len(review) == 4

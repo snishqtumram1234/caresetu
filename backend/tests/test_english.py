@@ -167,8 +167,8 @@ def test_unstated_fields_say_not_specified() -> None:
 
 
 def test_unknown_frequency_text_is_copied_not_guessed() -> None:
-    lines = medicine_lines(med(frequency_code=None, frequency_text="ALTERNATE DAY"))
-    assert lines["when"] == "ALTERNATE DAY"
+    lines = medicine_lines(med(frequency_code=None, frequency_text="Q72H"))
+    assert lines["when"] == "Q72H"
 
 
 def test_days_written_as_zero_is_not_hidden_or_guessed() -> None:

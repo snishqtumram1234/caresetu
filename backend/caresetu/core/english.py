@@ -11,6 +11,7 @@ strength): the line says the count is not written.
 
 import re
 
+from caresetu.core.rules import NOT_DAILY, parse_frequency
 from caresetu.core.schema import (
     CarePlan,
     FollowUp,
@@ -30,6 +31,13 @@ FREQUENCY = {
     Frequency.HS: "at bedtime",
     Frequency.SOS: "only when needed",
 }
+NOT_DAILY_WORDS = {"WEEKLY": "once a week", "ALTERNATE": "every other day"}
+ROUTE_WORDS = {"S/C": "inject under the skin", "S/L": "put under the tongue"}
+KEEP_TAKING = "keep taking (no end date written)"
+# Insulin written per time of day: "18U-0-12U" is morning-noon-night.
+PER_TIME = re.compile(r"([0-9]+) ?U-([0-9]+) ?U?-([0-9]+) ?U?")
+TIMES = ("in the morning", "at noon", "at night")
+LENGTH = re.compile(r"([0-9]+) (WEEK|MONTH)S?")
 ACTION = {
     MedAction.START: "Start taking",
     MedAction.CONTINUE: "Keep taking",
@@ -105,11 +113,20 @@ def dose_words(dose: str) -> str:
     return THEN.sub(", then", DOSE_UNIT.sub(plain, dose))
 
 
+def _frequency(m: Medicine) -> str | None:
+    if m.frequency_code:
+        return FREQUENCY[m.frequency_code]
+    upper = " ".join((m.frequency_text or "").upper().split())
+    if upper in NOT_DAILY:
+        return NOT_DAILY_WORDS[NOT_DAILY[upper]]
+    if parse_frequency(m.frequency_text).timing:  # the cell only gave a timing
+        return None
+    return m.frequency_text
+
+
 def _when(m: Medicine) -> str:
-    freq = FREQUENCY[m.frequency_code] if m.frequency_code else m.frequency_text
+    freq = _frequency(m)
     parts = [p.strip() for p in (m.timing or "").split(",") if p.strip()]
-    if not m.frequency_code and freq in parts:  # the cell only gave a timing
-        freq = None
     words = ", ".join(p.lower() for p in parts if p not in SLOTS)
     slots = ", ".join(p.lower() for p in parts if p in SLOTS)
     timing = " ".join(filter(None, [words, f"({slots})" if slots else ""]))
@@ -124,11 +141,19 @@ def _how_long(m: Medicine) -> str:
         return f"for {m.duration_days} days"
     if m.duration_text == "0":
         return "Not clear in discharge summary (written as 0)"
+    written = " ".join((m.duration_text or "").upper().split())
+    if written == "TO CONTINUE":
+        return KEEP_TAKING
+    if found := LENGTH.fullmatch(written):
+        unit = found[2].lower() + ("" if found[1] == "1" else "s")
+        return f"for {found[1]} {unit}"
     return m.duration_text or NOT_SPECIFIED
 
 
 def _note(m: Medicine) -> str:
     parts = [m.conditional_note] if m.conditional_note else []
+    if m.route in ROUTE_WORDS:
+        parts.append(ROUTE_WORDS[m.route])
     for t in m.taper_phases:
         freq = FREQUENCY[t.frequency_code] if t.frequency_code else ""
         dose = dose_words(t.dose)
@@ -142,6 +167,12 @@ def medicine_lines(m: Medicine) -> dict[str, str]:
         how_much = NOT_SPECIFIED
     else:
         dose = dose_words(m.dose_quantity)
+        if found := PER_TIME.fullmatch(m.dose_quantity.upper()):
+            dose = " and ".join(
+                f"{n} {'unit' if n == '1' else 'units'} {time}"
+                for n, time in zip(found.groups(), TIMES, strict=True)
+                if n != "0"
+            )
         how_much = f"{verb} {dose}" if verb else dose
         if mg_only(m):
             how_much += " " + MG_ONLY[m.dose_form or ""]
