@@ -88,15 +88,15 @@ def get_store() -> Store:
 
 @lru_cache
 def get_llm() -> LLM | None:
-    """Groq with the disk cache, or None (rules only, plan flagged) without a key
-    or with CARESETU_NO_LLM=1 (the browser test uses that: no tokens)."""
-    from caresetu.core.llm import groq_cached_from_env
+    """The model chain with the disk cache, or None (rules only, plan flagged)
+    with no model in .env or with CARESETU_NO_LLM=1 (the browser test: no tokens)."""
+    from caresetu.core.llm import llm_from_env
 
     if os.environ.get("CARESETU_NO_LLM") == "1":
         return None
 
     try:
-        return groq_cached_from_env(CACHE)
+        return llm_from_env(CACHE)
     except RuntimeError:
         return None
 

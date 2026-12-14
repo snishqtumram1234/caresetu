@@ -224,9 +224,9 @@ def main(argv: Sequence[str] | None = None, llm: LLM | None = None) -> int:
     if args.no_llm:
         llm = None
     elif llm is None:
-        from caresetu.core.llm import groq_cached_from_env
+        from caresetu.core.llm import llm_from_env
 
-        llm = groq_cached_from_env(CACHE)
+        llm = llm_from_env(CACHE)
     return run(args.input, args.out, args.ids, llm, args.pdf)
 
 
