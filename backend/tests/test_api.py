@@ -456,6 +456,18 @@ def test_round_trip_on_the_real_project() -> None:
             f"/api/care-plans/{plan['id']}/fridge-sheet.pdf", params={"lang": "en"}
         )
         assert "Take 2 tablets" in pdf_text(sheet.content)
+        # Audio is stored in the private bucket and read back, not made twice.
+        from caresetu.api import get_speaker
+
+        fake = FakeSpeaker()
+        app.dependency_overrides[get_speaker] = lambda: fake
+        url = f"/api/care-plans/{plan['id']}/audio"
+        for _ in range(2):
+            r = api.get(url, params={"lang": "en"})
+            assert r.status_code == 200 and r.content == b"ID3-fake-mp3"
+            assert r.headers["content-type"] == "audio/mpeg"
+        assert len(fake.calls) == 1
+        assert real.download("audio", f"{plan['id']}/missing") is None
     finally:
         app.dependency_overrides.clear()
 
@@ -495,3 +507,102 @@ def test_timetable_pdf_is_served_and_downloads(api: TestClient) -> None:
         f'attachment; filename="caresetu-{plan["id"]}-timetable-hi.pdf"'
     )
     assert api.get("/api/care-plans/nope/timetable.pdf?lang=en").status_code == 404
+
+
+# --- audio (Chunk 17) ----------------------------------------------------------
+
+
+class FakeSpeaker:
+    """Records what it is asked to say; no engine runs."""
+
+    def __init__(self, fail: bool = False) -> None:
+        self.calls: list[tuple[list[tuple[str, str]], str]] = []
+        self.fail = fail
+
+    def __call__(self, segments: list[tuple[str, str]], lang: str) -> tuple[bytes, str]:
+        from caresetu.core.audio import AudioUnavailable
+
+        self.calls.append((segments, lang))
+        if self.fail:
+            raise AudioUnavailable("no engine")
+        return b"ID3-fake-mp3", "audio/mpeg"
+
+
+@pytest.fixture
+def speaker() -> Iterator[FakeSpeaker]:
+    from caresetu.api import get_speaker
+
+    fake = FakeSpeaker()
+    app.dependency_overrides[get_speaker] = lambda: fake
+    yield fake
+
+
+def publish_plan(api: TestClient, plan: dict[str, Any]) -> None:
+    r = api.post(
+        f"/api/care-plans/{plan['id']}/publish",
+        json={"reviewer_name": "Dr Test", "acknowledge_flags": True},
+    )
+    assert r.status_code == 200, r.text
+
+
+def test_no_audio_until_published(api: TestClient, speaker: FakeSpeaker) -> None:
+    plan = processed(api)
+    r = api.get(f"/api/care-plans/{plan['id']}/audio", params={"lang": "hi"})
+    assert r.status_code == 409
+    assert speaker.calls == []
+
+
+def test_audio_is_made_once_and_stored(
+    api: TestClient, store: MemoryStore, speaker: FakeSpeaker
+) -> None:
+    plan = processed(api)
+    publish_plan(api, plan)
+    url = f"/api/care-plans/{plan['id']}/audio"
+    for _ in range(2):
+        r = api.get(url, params={"lang": "hi"})
+        assert r.status_code == 200
+        assert r.headers["content-type"] == "audio/mpeg"
+        assert r.content == b"ID3-fake-mp3"
+    assert len(speaker.calls) == 1 and speaker.calls[0][1] == "hi"
+    assert [b for b, p in store.files if p.startswith(plan["id"])] == ["audio"]
+
+
+def test_audio_says_the_edited_line(api: TestClient, speaker: FakeSpeaker) -> None:
+    plan = processed(api)
+    line = first(plan, "medicine")
+    api.patch(
+        f"/api/care-plans/{plan['id']}/clause/{line['line_id']}",
+        json={"lang": "en", "field": "how_much", "text": "Take 2 tablets", **EDIT},
+    )
+    publish_plan(api, plan)
+    api.get(f"/api/care-plans/{plan['id']}/audio", params={"lang": "en"})
+    said = " ".join(t for _, t in speaker.calls[0][0])
+    assert "Take 2 tablets." in said
+
+
+def test_changed_plan_gets_new_audio(
+    api: TestClient, store: MemoryStore, speaker: FakeSpeaker
+) -> None:
+    plan = processed(api)
+    publish_plan(api, plan)
+    url = f"/api/care-plans/{plan['id']}/audio"
+    api.get(url, params={"lang": "en"})
+    row = store.select("care_plans", id=plan["id"])[0]
+    en = row["en_output_json"]
+    en["medicines"][0]["how_much"] = "Take 3 tablets"
+    store.update("care_plans", {"en_output_json": en}, id=plan["id"])
+    api.get(url, params={"lang": "en"})
+    assert len(speaker.calls) == 2
+    assert "Take 3 tablets." in " ".join(t for _, t in speaker.calls[1][0])
+    paths = [p for b, p in store.files if b == "audio"]
+    assert len(set(paths)) == 2
+
+
+def test_audio_unavailable_is_503(api: TestClient) -> None:
+    from caresetu.api import get_speaker
+
+    app.dependency_overrides[get_speaker] = lambda: FakeSpeaker(fail=True)
+    plan = processed(api)
+    publish_plan(api, plan)
+    r = api.get(f"/api/care-plans/{plan['id']}/audio", params={"lang": "en"})
+    assert r.status_code == 503

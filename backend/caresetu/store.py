@@ -24,12 +24,14 @@ class Store(Protocol):
     def upload(
         self, bucket: str, path: str, data: bytes, content_type: str
     ) -> None: ...
+    def download(self, bucket: str, path: str) -> tuple[bytes, str] | None: ...
 
 
 class MemoryStore:
     def __init__(self) -> None:
         self.tables: dict[str, list[Row]] = {}
         self.files: list[tuple[str, str]] = []
+        self.blobs: dict[tuple[str, str], tuple[bytes, str]] = {}
 
     def insert(self, table: str, row: Row) -> Row:
         now = datetime.now(UTC).isoformat()
@@ -51,6 +53,10 @@ class MemoryStore:
 
     def upload(self, bucket: str, path: str, data: bytes, content_type: str) -> None:
         self.files.append((bucket, path))
+        self.blobs[(bucket, path)] = (data, content_type)
+
+    def download(self, bucket: str, path: str) -> tuple[bytes, str] | None:
+        return self.blobs.get((bucket, path))
 
 
 class SupabaseStore:
@@ -103,3 +109,12 @@ class SupabaseStore:
             headers={"Content-Type": content_type, "x-upsert": "true"},
         )
         self._ok(r)
+
+    def download(self, bucket: str, path: str) -> tuple[bytes, str] | None:
+        """The file and its content type, or None if it is not there."""
+        r = self.http.get(f"/storage/v1/object/{bucket}/{path}")
+        if r.status_code in (400, 404):  # Storage answers 400 for a missing object
+            return None
+        if r.is_error:
+            self._ok(r)  # raises with Storage's message
+        return r.content, r.headers.get("content-type", "application/octet-stream")
