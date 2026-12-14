@@ -182,6 +182,11 @@ Stretch: audio, 7-day tick-box timetable, QR share link.
   would cut a summary). Out of quota / down / rejected reply -> next model; a
   wrong key is raised. No LiteLLM: its PyPI package was hijacked twice in 2026.
   Groq replies are cached under the bare model id.
+  Ollama is installed but NOT in the chain (team decision 2026-12-14):
+  qwen2.5:7b took 403 s for one call on this laptop (only 39% fits in the
+  GPU's memory), paired one medicine's reason with another and broke the JSON
+  schema. With no cloud quota left, the code-only plan (marked for review) is
+  used instead. Leave OLLAMA_MODEL empty unless that changes.
 - OCR (Chunk 33): Tesseract 5.4 (English) installed at
   `C:\Program Files\Tesseract-OCR`, not on PATH; `ingest.tesseract()` finds it.
   Without it a scanned page stays unread ("no medicine table found"). `--psm 6`
