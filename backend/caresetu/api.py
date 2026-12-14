@@ -10,9 +10,11 @@ Logins are out of scope; only the local website may call it (CORS).
 import hashlib
 import json
 import logging
+import math
 import os
 import re
 import tempfile
+import threading
 import uuid
 from collections import Counter
 from collections.abc import Callable
@@ -21,6 +23,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Annotated, Any, Literal, cast
 
+from dotenv import load_dotenv
 from fastapi import BackgroundTasks, Depends, FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response
@@ -33,6 +36,15 @@ from caresetu.core.ingest import Document, ingest_pdf, ingest_text
 from caresetu.core.repair import Result, finish
 from caresetu.core.schema import CarePlan, MedAction
 from caresetu.core.simplify import as_read, free_texts
+from caresetu.share import (
+    LOCK_EVERY,
+    LOCK_FOR,
+    MAX_FAILED,
+    check_pin,
+    hash_pin,
+    new_pin,
+    new_token,
+)
 from caresetu.store import Row, Store, SupabaseStore
 
 log = logging.getLogger(__name__)
@@ -466,7 +478,10 @@ def fridge_sheet(
     """The A4 fridge sheet."""
     from caresetu.core.fridge import sheet_pdf  # needs WeasyPrint's libraries
 
-    pdf = sheet_pdf(_result(store, plan_id), lang)
+    row = _one(store, "care_plans", "id", plan_id)
+    shared = row["status"] == "published" and row.get("share_token")
+    url = f"{public_url()}/s/{row['share_token']}" if shared else None
+    pdf = sheet_pdf(_result(store, plan_id), lang, share_url=url)
     return _pdf(pdf, f"caresetu-{plan_id}-{lang}.pdf", download)
 
 
@@ -517,3 +532,130 @@ def timetable(
 
     pdf = timetable_pdf(_result(store, plan_id), lang)
     return _pdf(pdf, f"caresetu-{plan_id}-timetable-{lang}.pdf", download)
+
+
+# --- QR share link (Chunk 18) -------------------------------------------------
+
+
+def get_now() -> datetime:
+    return datetime.now(UTC)
+
+
+NowDep = Annotated[datetime, Depends(get_now)]
+# Share answers are never cached, indexed or sent on as a referrer.
+PRIVATE = {
+    "X-Robots-Tag": "noindex, nofollow, noarchive",
+    "Cache-Control": "no-store",
+    "Referrer-Policy": "no-referrer",
+}
+# One unlock at a time, so parallel guesses cannot all read the same count of
+# wrong PINs (the API runs as one process).
+_UNLOCK = threading.Lock()
+
+
+def public_url() -> str:
+    """Where the patient page lives (the QR points there)."""
+    load_dotenv()
+    return os.environ.get("PUBLIC_URL", "http://localhost:3000").rstrip("/")
+
+
+class ShareOptions(BaseModel):
+    pin: bool = True
+
+
+@app.post("/api/care-plans/{plan_id}/share")
+def make_share(plan_id: str, body: ShareOptions, store: StoreDep) -> dict[str, Any]:
+    """A new link (the old one stops working) and its PIN, shown only now."""
+    row = _one(store, "care_plans", "id", plan_id)
+    if row["status"] != "published":
+        raise HTTPException(409, "Only a published plan can be shared.")
+    token, pin = new_token(), new_pin() if body.pin else None
+    store.update(
+        "care_plans",
+        {
+            "share_token": token,
+            "share_pin_hash": hash_pin(pin) if pin else None,
+            "share_failed": 0,
+            "share_locked_until": None,
+        },
+        id=plan_id,
+    )
+    return {"token": token, "url": f"{public_url()}/s/{token}", "pin": pin}
+
+
+def _shared(store: Store, token: str) -> Row:
+    rows = store.select("care_plans", share_token=token)
+    if not rows or rows[0]["status"] != "published":
+        raise HTTPException(404, "This link is not valid.", headers=PRIVATE)
+    return rows[0]
+
+
+@app.get("/api/share/{token}")
+def share_gate(token: str, store: StoreDep, response: Response) -> dict[str, bool]:
+    """The unlock screen only: no patient data at all."""
+    row = _shared(store, token)
+    response.headers.update(PRIVATE)
+    return {"pin_required": row["share_pin_hash"] is not None}
+
+
+class Unlock(BaseModel):
+    pin: Annotated[str, StringConstraints(max_length=10)] | None = None
+
+
+@app.post("/api/share/{token}/unlock")
+def share_unlock(
+    token: str, body: Unlock, store: StoreDep, now: NowDep, response: Response
+) -> dict[str, Any]:
+    with _UNLOCK:
+        row = _shared(store, token)
+        failed = row["share_failed"]
+        if failed >= MAX_FAILED:
+            raise HTTPException(
+                429, "This link is locked. Ask the hospital for a new one.", PRIVATE
+            )
+        until = row["share_locked_until"]
+        until = datetime.fromisoformat(until) if isinstance(until, str) else until
+        if until is not None and now < until:
+            raise _locked(until, now)
+        stored = row["share_pin_hash"]
+        if stored is not None and not check_pin(body.pin or "", stored):
+            failed += 1
+            lock = now + LOCK_FOR if failed % LOCK_EVERY == 0 else None
+            store.update(
+                "care_plans",
+                {
+                    "share_failed": failed,
+                    "share_locked_until": lock.isoformat() if lock else None,
+                },
+                id=row["id"],
+            )
+            if failed >= MAX_FAILED:
+                raise HTTPException(
+                    429, "This link is locked. Ask the hospital for a new one.", PRIVATE
+                )
+            if lock is not None:
+                raise _locked(lock, now)
+            raise HTTPException(401, "Wrong PIN.", PRIVATE)
+        if failed or until is not None:
+            store.update(
+                "care_plans",
+                {"share_failed": 0, "share_locked_until": None},
+                id=row["id"],
+            )
+    from caresetu.core.fridge import sheet_html
+
+    result = _result(store, row["id"])
+    response.headers.update(PRIVATE)
+    return {
+        "plan_id": row["id"],
+        "sheets": {lang: sheet_html(result, lang) for lang in ("en", "hi")},
+    }
+
+
+def _locked(until: datetime, now: datetime) -> HTTPException:
+    wait = max(1, math.ceil((until - now).total_seconds()))
+    return HTTPException(
+        429,
+        "Too many wrong PINs. Try again later.",
+        {**PRIVATE, "Retry-After": str(wait)},
+    )

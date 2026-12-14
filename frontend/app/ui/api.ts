@@ -132,3 +132,23 @@ export function mutate(name: string): Promise<MutationResult> {
 export function audioUrl(planId: string, lang: Lang): string {
   return `${API}/api/care-plans/${planId}/audio?lang=${lang}`;
 }
+
+// --- QR share link (Chunk 18) ---
+
+export type Share = { token: string; url: string; pin: string | null };
+
+// A new link for a published plan; the old one stops working. The PIN is shown only now.
+export function makeShare(planId: string, pin: boolean): Promise<Share> {
+  return call(`/api/care-plans/${planId}/share`, json("POST", { pin }));
+}
+
+// The unlock screen: no patient data, only whether a PIN is needed.
+export function shareGate(token: string): Promise<{ pin_required: boolean }> {
+  return call(`/api/share/${encodeURIComponent(token)}`);
+}
+
+export type Unlocked = { plan_id: string; sheets: Record<Lang, string> };
+
+export function unlockShare(token: string, pin: string | null): Promise<Unlocked> {
+  return call(`/api/share/${encodeURIComponent(token)}/unlock`, json("POST", { pin }));
+}

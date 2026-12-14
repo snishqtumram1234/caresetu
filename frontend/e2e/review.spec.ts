@@ -71,4 +71,23 @@ test("upload, review, edit and publish a discharge summary", async ({ page, requ
   expect(audio.status()).toBe(200);
   expect(audio.headers()["content-type"]).toBe("audio/wav");
   expect((await audio.body()).length).toBeGreaterThan(100_000);
+
+  // The QR share link: a PIN, shown once; the patient page shows nothing until it.
+  await page.getByRole("button", { name: "Create share link" }).click();
+  const info = (await page.getByText(/Link \(QR on the fridge sheet\)/).textContent())!;
+  const [, link, pin] = info.match(/(http:\/\/localhost:3000\/s\/[\w-]{40,}).*PIN: (\d{4})/)!;
+
+  const bare = await request.get(link); // what a link-preview crawler gets
+  const html = await bare.text();
+  expect(html).not.toMatch(/CLOPIDOGREL|ECOSPRIN/i);
+  expect(html).toMatch(/<meta name="robots" content="[^"]*noindex/);
+
+  await page.goto(link);
+  await page.getByLabel("PIN").fill(pin === "0000" ? "1111" : "0000");
+  await page.getByRole("button", { name: "Open", exact: true }).click();
+  await expect(page.getByText("Wrong PIN.")).toBeVisible();
+  await expect(page.getByTitle("Your sheet")).toHaveCount(0);
+  await page.getByLabel("PIN").fill(pin);
+  await page.getByRole("button", { name: "Open", exact: true }).click();
+  await expect(page.getByTitle("Your sheet")).toHaveAttribute("srcdoc", /CLOPIDOGREL/i);
 });

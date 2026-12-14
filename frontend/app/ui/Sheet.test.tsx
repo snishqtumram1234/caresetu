@@ -67,6 +67,30 @@ describe("Sheet", () => {
     expect(player.src).toMatch(/\/audio\?lang=hi$/);
   });
 
+  it("makes a share link with a PIN for a published plan", async () => {
+    mockPlan("published");
+    const fetchMock = vi.mocked(fetch);
+    render(<Sheet planId="plan-1" />);
+    await screen.findByText(/FAKE01\.txt/);
+    fetchMock.mockImplementationOnce(async () =>
+      Response.json({ token: "tok", url: "http://localhost:3000/s/tok", pin: "4321" }),
+    );
+    expect((screen.getByLabelText("Ask for a PIN") as HTMLInputElement).checked).toBe(true);
+    await userEvent.click(screen.getByRole("button", { name: "Create share link" }));
+    expect(await screen.findByText("http://localhost:3000/s/tok")).toBeTruthy();
+    expect(screen.getByText("4321")).toBeTruthy();
+    const [url, init] = fetchMock.mock.calls.at(-1)!;
+    expect(String(url)).toMatch(/\/api\/care-plans\/plan-1\/share$/);
+    expect(JSON.parse(String(init?.body))).toEqual({ pin: true });
+  });
+
+  it("offers no share link for a draft", async () => {
+    mockPlan("needs_review");
+    render(<Sheet planId="plan-1" />);
+    await screen.findByText(/Draft: not published yet/);
+    expect(screen.queryByRole("button", { name: "Create share link" })).toBeNull();
+  });
+
   it("says when there is no such plan", async () => {
     mockPlan(null);
     render(<Sheet planId="nope" />);

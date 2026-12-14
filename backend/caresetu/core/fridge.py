@@ -53,6 +53,7 @@ LABELS = {
         "none": "None written in the discharge summary.",
         "page": "Page",
         "of": "of",
+        "scan": "Scan to open this sheet on a phone",
     },
     "hi": {
         "title": "मेरी दवाई का पर्चा",
@@ -76,6 +77,7 @@ LABELS = {
         "none": "डिस्चार्ज पर्चे में नहीं लिखा है।",
         "page": "पेज",
         "of": "/",
+        "scan": "फ़ोन पर यह पर्चा खोलने के लिए स्कैन करें",
     },
 }
 # The form word shown under the name, in place of the "TAB." prefix.
@@ -167,7 +169,15 @@ def _row(m: Medicine, line: dict[str, str], lang: str, i: int) -> dict[str, obje
     }
 
 
-def sheet_html(result: Result, lang: str) -> str:
+def qr(url: str) -> str:
+    """The share link as a QR code (an SVG data URI: no file, no extra library
+    for WeasyPrint). The link holds no patient data: only a random token."""
+    import segno
+
+    return str(segno.make(url, error="m").svg_data_uri(scale=4, border=2))
+
+
+def sheet_html(result: Result, lang: str, share_url: str | None = None) -> str:
     def free(text: str) -> str:
         en, hi = result.simple.get(text, (text, None))
         return en if lang == "en" else hi or text  # not simplified: as written
@@ -210,10 +220,12 @@ def sheet_html(result: Result, lang: str) -> str:
         do=[free(as_read(d)) for d in advice if d.polarity == Polarity.DO],
         dont=[free(as_read(d)) for d in advice if d.polarity == Polarity.AVOID],
         follow_ups=follow_ups,
+        qr=qr(share_url) if share_url else None,
     )
 
 
-def sheet_pdf(result: Result, lang: str) -> bytes:
-    pdf: bytes | None = HTML(string=sheet_html(result, lang)).write_pdf()
+def sheet_pdf(result: Result, lang: str, share_url: str | None = None) -> bytes:
+    html = sheet_html(result, lang, share_url)
+    pdf: bytes | None = HTML(string=html).write_pdf()
     assert pdf is not None
     return pdf
