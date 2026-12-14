@@ -87,3 +87,35 @@ review). The prompt needs fixing before the next run.
   so that plan is marked for review.
 - To do when the quota is back: rerun the 35 and re-review the Chunk 8 live
   findings list (the prompts changed in chunk-08b).
+
+## Chunk 19: blind holdout (2026-12-14)
+
+- Code: `main` at `ea6f711` (before the follow-up, sheet-layout and
+  plain-words branches; none of them changes how medicines are read).
+- First and only run on the 15 holdout summaries (`synthetic/split.json`).
+  Our own scorer, not `evaluate.py` (not released): an assumption, not the
+  official score.
+
+| | Rules only | With Groq |
+|---|---|---|
+| Key medicines fully correct | **69/71 (97.2%)** | **69/71 (97.2%)** |
+| missing_medicine | 2 | 0 |
+| wrong_dose | 0 | 2 |
+| missing_advice | 63 | 44 |
+| Plans marked for review | 15/15 | 14/15 |
+
+- Rules only: the 2 misses are medicines stopped or held in a sentence
+  (FAKE0008 `STOP TAB. VOGLIBOSE 0.3 MG`, FAKE0010 `HOLD TAB.
+  HYDROCHLOROTHIAZIDE 12.5 MG`), which only the model reads.
+- With Groq: the model found both, but wrote the strength ("0.3 MG", "12.5
+  MG") as the dose, where the key has no dose for a stopped medicine. Not a
+  changed instruction, but it counts as wrong_dose. To decide: should a STOP or
+  HOLD line keep the strength in the dose field?
+- Groq's limit cut off 4 of 15 (FAKE0026, 0030, 0041, 0042: RateLimitError);
+  they fell back to the rules, marked for review.
+- Repair: 25 first try, 13 repaired, 39 flagged for a human, 7 too-hard
+  rewrites rolled back. Readability: 31/38 simplified lines at Class 8 or below.
+- Most review flags are condition words copied into Hindi ("IF PAIN",
+  "15 MINS BEFORE FOOD"), not errors.
+- Dev (rules only) for comparison: 151/163 (92.6%). The holdout is not worse,
+  so the rules were not fitted to the dev set.
