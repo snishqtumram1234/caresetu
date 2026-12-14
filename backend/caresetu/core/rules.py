@@ -10,7 +10,14 @@ batches; the official glossary is not released.
 import re
 from dataclasses import dataclass
 
-from caresetu.core.ingest import LAYOUT_UNCERTAIN, Block, Document, SectionTag
+from caresetu.core.ingest import (
+    LAYOUT_UNCERTAIN,
+    UNKNOWN_HEADING,
+    Block,
+    Document,
+    SectionTag,
+    match_heading,
+)
 from caresetu.core.schema import (
     FollowUp,
     Frequency,
@@ -198,11 +205,11 @@ def _section_lines(doc: Document, tag: SectionTag) -> list[tuple[Block, str]]:
     """The section's text lines without heading, intro, bullets or empty markers."""
     out = []
     for block in doc.blocks:
-        if block.section_tag != tag:
+        if block.section_tag != tag or UNKNOWN_HEADING in block.flags:
             continue
         text = block.raw_text
-        if block.heading and text.upper().startswith(block.heading):
-            text = text[len(block.heading) :].lstrip(" :")
+        if found := match_heading(text):
+            text = found[1]
         text = re.sub(
             r"^PLEASE LOOK FOR FOLLOWING SIGNS\s*(&|AND)\s*SYMPTOMS(\s+LIKE)?[\s,:]*",
             "",

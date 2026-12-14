@@ -12,7 +12,7 @@ import re
 from pydantic import BaseModel, ConfigDict
 
 from caresetu.core.extract import LLM
-from caresetu.core.ingest import Document
+from caresetu.core.ingest import UNKNOWN_HEADING, Document
 from caresetu.core.rules import follow_ups, table_medicines, warning_signs
 from caresetu.core.schema import (
     CarePlan,
@@ -160,6 +160,12 @@ NO_TABLE = "no medicine table found"
 
 def hybrid(doc: Document, llm: LLM | None) -> tuple[CarePlan, list[str]]:
     medicines, review = table_medicines(doc)
+    review += [
+        f"{b.clause_id} heading not recognised, its lines are read as the "
+        f"section above: {b.raw_text}"
+        for b in doc.blocks
+        if UNKNOWN_HEADING in b.flags
+    ]
     if not medicines:
         review.append(
             f"{NO_TABLE}: the medicines were not read; this plan may be missing "
