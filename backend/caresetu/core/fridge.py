@@ -10,7 +10,7 @@ is below 11pt; a long plan spills onto page 2 instead of shrinking. A plan that
 still needs a human gets a "draft" banner.
 
 The Hindi words in LABELS and FORM were checked by a team member on
-2026-12-13, like the phrase bank.
+2026-12-13, like the phrase bank; the QR caption ("scan") on 2026-12-14.
 """
 
 import re
