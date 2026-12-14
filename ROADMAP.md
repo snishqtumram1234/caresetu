@@ -172,7 +172,7 @@ bank must be checked by a native speaker on the team.
 3. Run on all gold-dev → verify: zero false alarms.
 **Done when:** 6/6 caught, 0 false alarms on gold-dev, all checks pass.
 
-### [ ] Chunk 9 — Feature 3b: auto-repair + readability
+### [x] Chunk 9 — Feature 3b: auto-repair + readability
 **Goal:** fix bad lines automatically; never ship a broken one.
 **Before coding:** none.
 **Not in this chunk:** UI, database.

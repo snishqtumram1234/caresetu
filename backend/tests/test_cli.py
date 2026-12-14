@@ -128,3 +128,20 @@ def test_run_pdf_writes_both_fridge_sheets(tmp_path: Path) -> None:
     assert main([*args, "--no-llm", "--pdf"]) == 0
     for lang in ("en", "hi"):
         assert (out / f"one.{lang}.pdf").read_bytes().startswith(b"%PDF")
+
+
+def test_progress_with_hindi_survives_a_windows_console(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A review note can quote Hindi. Printed to a cp1252 console (Windows,
+    output sent to a file), it crashed the dev run at summary 30 of 35."""
+    import io
+    import sys
+
+    console = io.TextIOWrapper(io.BytesIO(), encoding="cp1252")
+    monkeypatch.setattr(sys, "stdout", console)
+    (tmp_path / "one.txt").write_text(SUMMARY + "\nIF PAIN: दर्द\n", encoding="utf-8")
+    out = tmp_path / "out"
+    args = ["run", "--input", str(tmp_path / "one.txt"), "--out", str(out), "--no-llm"]
+    assert main(args) == 0
+    print("डॉक्टर")  # the same stream, after main() set it up
