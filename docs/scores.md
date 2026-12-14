@@ -295,3 +295,31 @@ doses in one line. Same run as before (rules only, dev 35, our scorer):
   table found".
 - The outside sample's Hindi copies "at bedtime", "Ongoing", "As needed" and
   two notes as written (not in the phrase bank), each flagged.
+
+## Chunk 23: read report + safety gate (2026-12-14)
+
+Each run now writes `<id>.report.json`: the sections found, where each
+medicine was read from (pipe table, space table, list, PDF table, or text read
+by the model) and the medicine-section lines the code did not read. Each such
+line is flagged `NOT_READ` and named in a review note on its own clause
+("CLxxx medicine section line not read by code, check it: ..."), so the plan
+needs a doctor's review before it can be published. Lines counted as read: the
+heading (alone or with column labels), rules, label lines, "|---|" lines, rows
+and wrapped lines joined to a row. A "|" line without a name label is now a
+note, not new labels. Same run as before (rules only, dev 35, our scorer):
+
+| Layout | Key medicines correct | Read from | Lines not read | Named for the doctor | Silent |
+|---|---|---|---|---|---|
+| template (ours) | 151/163 | pipe table | 0 | 0 | 0 |
+| dashed headings + space table | 151/163 | space table | 0 | 0 | 0 |
+| numbered list | 151/163 | list | 0 | 0 | 0 |
+| markdown | 151/163 | pipe table | 0 | 0 | 0 |
+| prose (no table) | 0/163 | none | 35 | 35 | 0 |
+| sentence case + timing words | 151/163 | list | 0 | 0 | 0 |
+| outside sample (1 summary) | 6/6 | space table | 0 | 0 | 0 |
+
+- Template, the 10 sample PDFs and the 3 fixtures: no line flagged, and their
+  medicines, cells and review notes are the same as before.
+- Prose: each summary's medicine sentence is now named on its own line, as
+  well as the "no medicine table found" note.
+- Medicine scores and warning/follow-up counts are unchanged from Chunk 22.

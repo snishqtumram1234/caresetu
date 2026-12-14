@@ -65,6 +65,7 @@ def test_run_without_llm_needs_no_key(tmp_path: Path) -> None:
     assert sorted(p.name for p in out.iterdir()) == [
         "one.json",
         "one.out.json",
+        "one.report.json",
         "one.review.json",
     ]
 
@@ -76,7 +77,11 @@ def test_run_on_a_folder_of_text_files(tmp_path: Path) -> None:
     (folder / "notes.md").write_text("ignored", encoding="utf-8")
     out = tmp_path / "out"
     assert main(["run", "--input", str(folder), "--out", str(out)], llm=fake_llm) == 0
-    assert sorted(p.name for p in out.iterdir()) == ["one.json", "one.out.json"]
+    assert sorted(p.name for p in out.iterdir()) == [
+        "one.json",
+        "one.out.json",
+        "one.report.json",
+    ]
 
 
 def test_run_keeps_only_the_chosen_split(tmp_path: Path) -> None:
@@ -93,7 +98,11 @@ def test_run_keeps_only_the_chosen_split(tmp_path: Path) -> None:
         ["run", "--input", str(source), "--out", str(out), "--ids", "dev"], llm=fake_llm
     )
     kept = split["dev"][0]
-    assert sorted(p.name for p in out.iterdir()) == [f"{kept}.json", f"{kept}.out.json"]
+    assert sorted(p.name for p in out.iterdir()) == [
+        f"{kept}.json",
+        f"{kept}.out.json",
+        f"{kept}.report.json",
+    ]
 
 
 def test_score_counts_absent_plans_as_failed(

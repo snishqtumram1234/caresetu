@@ -37,6 +37,9 @@ LAYOUT_UNCERTAIN = "LAYOUT_UNCERTAIN"
 # Shaped like a heading, but its name is not in HEADINGS or SYNONYMS. It does
 # not change the section (it may be a sub-heading such as "Antibiotics:").
 UNKNOWN_HEADING = "UNKNOWN_HEADING"
+# A line in the medicine section the code did not read: not a heading, rule,
+# label line or row, and not joined to a row (Chunk 23). A doctor must read it.
+NOT_READ = "NOT_READ"
 
 MEDS_HEADING = "ADVICE ON DISCHARGE MEDICINE"
 
@@ -421,11 +424,12 @@ def _build(text: str, lines: list[_Line], parse_tables: bool) -> Document:
         start = line.start + len(line.text) - len(line.text.lstrip())
         cells = line.cells
         flags = line.flags
+        read = False  # a medicine-section line used without cells of its own
         if PAGE_FURNITURE.fullmatch(content):
             block_tag, block_heading = SectionTag.UNCLASSIFIED, None
         else:
             known = match_heading(content)
-            found = known[0] if known else None
+            found, rest = known if known else (None, "")
             # Before the first known heading is the patient header (fields).
             if found is None and heading is not None and _unknown_heading(texts, i):
                 flags = [*flags, UNKNOWN_HEADING]
@@ -437,17 +441,22 @@ def _build(text: str, lines: list[_Line], parse_tables: bool) -> Document:
                     else None
                 )
                 pipe_keys, last_row, rows_seen, centred = None, None, 0, False
+                if tag == SectionTag.DISCHARGE_MEDS and not _labels_only(rest):
+                    flags = [*flags, NOT_READ]  # medicines on the heading's line
             elif parse_tables and tag == SectionTag.DISCHARGE_MEDS:
                 values = _pipe_split(content) if "|" in content else []
                 indent = len(line.text) - len(line.text.lstrip())
                 name_x = dict(columns or []).get("name")
                 header = None if values else _header_columns(line.text)
                 if values and all(_PIPE_RULE.fullmatch(v) for v in values):
-                    pass  # markdown's "|---|---|" under the labels
+                    read = True  # markdown's "|---|---|" under the labels
                 elif values and not values[0].isdigit():
-                    pipe_keys = [_column_key(v) for v in values]
+                    keys = [_column_key(v) for v in values]
+                    if "name" in keys:  # else a note, not the labels
+                        pipe_keys, read = keys, True
                 elif header is not None:
                     columns, last_row, rows_seen, centred = header, None, 0, False
+                    read = True
                 elif (content[0].isdigit() or (values and values[0].isdigit())) and (
                     name_x is None or indent < name_x - COLUMN_TOLERANCE
                 ):
@@ -473,8 +482,18 @@ def _build(text: str, lines: list[_Line], parse_tables: bool) -> Document:
                         centred = True
                     elif last_row is not None and not centred:
                         _continue_row(blocks[last_row], line.text, columns)
+                        read = True
                 elif pipe_keys is None and not columns:
                     cells = _list_cells(content)
+            if (
+                found is None
+                and tag == SectionTag.DISCHARGE_MEDS
+                and cells is None
+                and not read
+                and not _is_rule(content)
+                and UNKNOWN_HEADING not in flags  # named as a heading already
+            ):
+                flags = [*flags, NOT_READ]
             block_tag, block_heading = tag, heading
         blocks.append(
             Block(
@@ -498,6 +517,14 @@ def _label_key(label: str) -> str:
 
 
 _LABELS = {_label_key(k): v for k, v in COLUMNS.items()}
+_LABEL_WORDS = {w for k in _LABELS for w in k.split()}
+
+
+def _labels_only(text: str) -> bool:
+    """Column labels after the meds heading ("Dose  Frequency  Days"), or nothing."""
+    return set(_label_key(text).split()) <= _LABEL_WORDS
+
+
 _PIPE_RULE = re.compile(r":?-+:?")
 
 
