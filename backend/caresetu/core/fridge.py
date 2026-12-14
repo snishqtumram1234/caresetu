@@ -75,7 +75,7 @@ LABELS = {
         "diet": "खाना और रोज़ का काम",
         "do": "करें",
         "dont": "न करें",
-        "follow_up": "अगली जाँच",  # 2026-12-14, NOT YET CHECKED
+        "follow_up": "अगली जाँच",  # 2026-12-14, checked by the team
         "none": "डिस्चार्ज पर्चे में नहीं लिखा है।",
         "page": "पेज",
         "of": "/",
