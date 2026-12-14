@@ -2,6 +2,7 @@
 
 import pytest
 
+from caresetu.core.hybrid import hybrid
 from caresetu.core.ingest import ingest_text
 from caresetu.core.rules import table_medicines
 from caresetu.core.schema import MedAction, Medicine
@@ -67,10 +68,14 @@ def test_under_a_discontinued_heading() -> None:
 def test_a_stop_word_never_leaves_a_medicine_to_take(line: str) -> None:
     """Not read as a clean stop or hold: not shown as a medicine to take, and
     named for the doctor."""
-    found, review = meds(line + "\n")
+    doc = ingest_text(HEAD + line + "\n")
+    found, _ = table_medicines(doc)
+    _, review = hybrid(doc, None)
     takes = [m for m in found if m.med_action not in (MedAction.STOP, MedAction.HOLD)]
     assert [m.drug_name_source for m in takes] == ["Tab. Pan 40"]
-    assert any("Ecosprin" in n and "stop or hold" in n for n in review)
+    # Named either as a stop line not read, or (no form or dose) as a line
+    # the code did not read.
+    assert any("Ecosprin" in n for n in review)
 
 
 def test_a_stop_condition_in_brackets_keeps_the_medicine() -> None:

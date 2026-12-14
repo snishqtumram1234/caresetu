@@ -318,7 +318,7 @@ against its keys (recall, hard penalties, silent misses).
 medications:" lines read as STOP/HOLD with the name alone, or flagged.
 **Done when:** 0 stopped or held medicines shown as take, on dev and holdout.
 
-### [ ] Chunk 27 — Heading names and section ends
+### [x] Chunk 27 — Heading names and section ends
 **Goal:** the set's heading wordings ("Take-home medicines", "Discharge Rx",
 "Rx:", "[Section]", "Danger signs", "Revisit", "Lifestyle advice" ...), so
 the medicine section ends where the next section starts.

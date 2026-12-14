@@ -353,3 +353,23 @@ for the doctor. Template, PDFs and fixtures unchanged.
 |---|---|---|---|---|---|
 | dev | 25/611 | 5/611 | 634 | 0 (was 4) | 0 |
 | holdout | 43/589 | 12/589 | 610 | 0 (was 8) | 0 |
+
+### Chunk 27: heading names and section ends (2026-12-14)
+
+Test set 2's heading wordings (about 50, e.g. "Take-home medicines", "Rx:",
+"[Discharge Rx]", "RED FLAGS", "Revisit", "Lifestyle advice") are known, and
+"[Section]" is a heading shape. Under "Stop the following" / "Discontinued
+medications" every medicine is STOP; under "Baby's medicines" / "Newborn
+advice" every one is the baby's. A one-word heading alone on its line must be
+in capitals and never in brackets ("review)" wrapped from a cell is text). A
+list line with no form (Tab., Inj. ...) and no dose in a medicine unit is not
+read as a medicine ("Sitz bath twice daily"), it is flagged. A taper ending
+"then stop" is not a stop. Template, PDFs and fixtures unchanged.
+
+| Half | Found | Fully correct | Hard | Invented | Stop/hold shown as take | Silent |
+|---|---|---|---|---|---|---|
+| dev | 153/611 (was 25) | 65/611 | 484 | 1 | 0 | 0 |
+| holdout | 152/589 (was 43) | 63/589 | 479 | 1 | 0 | 0 |
+
+Plain, caps and short ("loose") text layouts now find 48–55 of each layout's
+medicines; dose, frequency and duration errors on them are Chunk 28.

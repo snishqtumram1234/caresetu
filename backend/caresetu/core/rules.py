@@ -11,8 +11,10 @@ import re
 from dataclasses import dataclass
 
 from caresetu.core.ingest import (
+    BABY_MEDS_HEADING,
     LAYOUT_UNCERTAIN,
     STATUS,
+    STOPPED_HEADING,
     UNKNOWN_HEADING,
     Block,
     Document,
@@ -216,7 +218,10 @@ def table_medicines(doc: Document) -> tuple[list[Medicine], list[str]]:
             review.append(
                 f"{block.clause_id} {name}: could not read {unread!r}, check the line"
             )
+        if action is None and block.heading == STOPPED_HEADING:
+            action = MedAction.STOP  # "Stop the following:" says it
         outside = re.sub(r"\([^)]*\)", " ", block.raw_text.upper())
+        outside = re.sub(r",?\s*THEN STOP\b", " ", outside)  # a taper's end
         if action not in (MedAction.STOP, MedAction.HOLD) and STOP_WORDS.search(
             outside
         ):
@@ -272,7 +277,7 @@ def table_medicines(doc: Document) -> tuple[list[Medicine], list[str]]:
                 else action or MedAction.START,
                 conditional_note=freq.condition or status_note,
                 patient_subject=Subject.BABY
-                if "BABY" in name.upper()
+                if "BABY" in name.upper() or block.heading == BABY_MEDS_HEADING
                 else Subject.PATIENT,
             )
         )

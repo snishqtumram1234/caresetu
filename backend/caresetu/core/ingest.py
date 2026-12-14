@@ -42,6 +42,10 @@ UNKNOWN_HEADING = "UNKNOWN_HEADING"
 NOT_READ = "NOT_READ"
 
 MEDS_HEADING = "ADVICE ON DISCHARGE MEDICINE"
+# Medicine lists whose heading says what they are (Chunk 27): every medicine
+# under the first is stopped, every one under the second is the baby's.
+STOPPED_HEADING = "STOPPED MEDICINES"
+BABY_MEDS_HEADING = "BABY'S MEDICINES"
 
 # The one place that maps headings to tags. Headings outside the spec's tags are
 # listed so their text is kept in Block.heading; they tag as UNCLASSIFIED.
@@ -60,6 +64,8 @@ HEADINGS: dict[str, SectionTag] = {
     "WHEN AND HOW TO OBTAIN EMERGENCY CARE": SectionTag.WARNING_SIGNS,
     "INVESTIGATION": SectionTag.UNCLASSIFIED,
     MEDS_HEADING: SectionTag.DISCHARGE_MEDS,
+    STOPPED_HEADING: SectionTag.DISCHARGE_MEDS,
+    BABY_MEDS_HEADING: SectionTag.DISCHARGE_MEDS,
     # Not in our template; they end the section before them.
     "PATIENT INFORMATION": SectionTag.UNCLASSIFIED,
     "DISCHARGE SUMMARY": SectionTag.UNCLASSIFIED,
@@ -74,7 +80,15 @@ HEADINGS: dict[str, SectionTag] = {
 # ASSUMPTION: common English heading names, not taken from the official data.
 SYNONYMS: dict[str, str] = {
     **dict.fromkeys(
-        ["DIAGNOSIS", "DIAGNOSES", "DISCHARGE DIAGNOSIS", "DISCHARGE DIAGNOSES"],
+        [
+            "DIAGNOSIS",
+            "DIAGNOSES",
+            "DISCHARGE DIAGNOSIS",
+            "DISCHARGE DIAGNOSES",
+            "DIAGNOSIS AT DISCHARGE",
+            "PROVISIONAL FINAL DIAGNOSIS",
+            "DX",
+        ],
         "FINAL DIAGNOSIS",
     ),
     **dict.fromkeys(
@@ -117,6 +131,9 @@ SYNONYMS: dict[str, str] = {
             "COURSE IN THE HOSPITAL",
             "TREATMENT GIVEN",
             "HOSPITAL COURSE AND TREATMENT",
+            "SUMMARY OF STAY",
+            "BRIEF CLINICAL SUMMARY",
+            "CLINICAL SUMMARY",
         ],
         "HOSPITAL COURSE & TREATMENT GIVEN",
     ),
@@ -137,6 +154,10 @@ SYNONYMS: dict[str, str] = {
             "DIET",
             "ACTIVITY",
             "DIET AND ACTIVITY",
+            "DIET ACTIVITY",
+            "LIFESTYLE ADVICE",
+            "GENERAL ADVICE",
+            "DO S AND DON TS",
         ],
         "ADVISE ON DISCHARGE",
     ),
@@ -149,6 +170,10 @@ SYNONYMS: dict[str, str] = {
             "FOLLOW UP PLAN",
             "FOLLOW UP APPOINTMENTS",
             "NEXT REVIEW",
+            "REVIEW",
+            "NEXT VISIT",
+            "REVISIT",
+            "FOLLOW UP APPOINTMENT",
         ],
         "FOLLOW UP DETAIL",
     ),
@@ -160,6 +185,10 @@ SYNONYMS: dict[str, str] = {
             "RED FLAG SIGNS",
             "WHEN TO SEEK EMERGENCY CARE",
             "SEEK MEDICAL ATTENTION IF",
+            "RED FLAGS",
+            "RETURN IMMEDIATELY IF",
+            "DANGER SIGNS REPORT TO EMERGENCY",
+            "WHEN TO COME BACK URGENTLY",
         ],
         "WHEN AND HOW TO OBTAIN EMERGENCY CARE",
     ),
@@ -183,8 +212,52 @@ SYNONYMS: dict[str, str] = {
             "MEDICINES ON DISCHARGE",
             "MEDICATIONS AT DISCHARGE",
             "DISCHARGE PRESCRIPTION",
+            # Test set 2 (Chunk 27).
+            "TAKE HOME MEDICINES",
+            "DISCHARGE RX",
+            "RX AT DISCHARGE",
+            "RX",
+            "TT",
+            "TREATMENT ADVISED",
+            "ADVICE ON DISCHARGE MEDICINES",
+            "CHANGES TO OLD MEDICINES",
+            # "Adv:" heads the medicines in test set 2's short layout. A line
+            # under it with no form or dose is not read as one (_list_cells).
+            "ADV",
         ],
         MEDS_HEADING,
+    ),
+    **dict.fromkeys(
+        [
+            "DISCONTINUED MEDICATIONS",
+            "DISCONTINUED MEDICINES",
+            "STOP THE FOLLOWING",
+            "MEDICINES STOPPED",
+            "MEDICATIONS STOPPED",
+        ],
+        STOPPED_HEADING,
+    ),
+    **dict.fromkeys(
+        [
+            "BABY",
+            "BABY MEDICINES",
+            "NEWBORN MEDICINES",
+            "NEWBORN ADVICE",
+            "ADVICE FOR BABY",
+        ],
+        BABY_MEDS_HEADING,
+    ),
+    **dict.fromkeys(
+        [
+            "DEMOGRAPHICS",
+            "PATIENT DETAILS",
+            "PT DETAILS",
+            "IDENTIFICATION",
+        ],
+        "PATIENT INFORMATION",
+    ),
+    **dict.fromkeys(
+        ["DISCHARGE CARD", "DISCHARGE SUMMARY DISCHARGE CARD"], "DISCHARGE SUMMARY"
     ),
     **dict.fromkeys(["SIGNATURE", "SIGNED BY"], "PREPARED BY"),
 }
@@ -349,6 +422,8 @@ def _parse_heading(text: str) -> _Heading | None:
     if _BULLET.match(line):
         return None
     strong = False
+    if bracketed := re.fullmatch(r"\[([^\]]+)\]", line):  # "[Discharge Rx]"
+        line, strong = bracketed[1], True
     if m := _MARKDOWN.match(line):
         line, strong = line[m.end() :], True
     if line.startswith(("**", "__")):
@@ -358,6 +433,13 @@ def _parse_heading(text: str) -> _Heading | None:
         line = line[numbered.end() :]
     name, colon, rest = line.partition(":")
     known = _NAMES.get(_name_key(name))
+    bare = not (strong or colon or numbered)
+    if (
+        known is not None
+        and bare
+        and ("(" in name or ")" in name or (" " not in name and name != name.upper()))
+    ):
+        known = None  # "review)" or "Baby" wrapped from a cell, not a heading
     if known is not None:
         return _Heading(known, rest.strip(), strong or bool(colon))
     if (strong or colon) and not rest.strip() and not numbered:
@@ -746,7 +828,10 @@ def _peel(
 
 # A stopped or held medicine written as a sentence (Chunk 26). The name must
 # start with its form ("Tab.", "INJ"), so "Stop smoking" is never a medicine.
-_FORM = r"(?:TAB|CAP|INJ|INH|SYP|SYR|NEB|OINT|DROPS?|SUSP|GEL|CREAM)\b\.?\s+\S.*?"
+_FORM = (
+    r"(?:TAB|CAP|INJ|INH|SYP|SYR|NEB|OINT|DROPS?|SUSP|GEL|CREAM|LOTION|SACHET|"
+    r"PATCH|SUPP|(?:NASAL |EYE |EAR )?SPRAY|EYE DROPS|EAR DROPS)\b\.?\s+\S.*?"
+)
 _STOP_LINES = [
     re.compile(
         rf"(?:DO NOT|DON'T) TAKE\s+(?P<name>{_FORM})(?:\s+ANY ?MORE)?", re.IGNORECASE
@@ -758,6 +843,15 @@ _STOP_LINES = [
 ]
 _HOLD_LINE = re.compile(
     rf"(?:HOLD|WITHHOLD)\s+(?P<name>{_FORM})(?:\s+(?P<note>(?:UNTIL|TILL)\s.+))?",
+    re.IGNORECASE,
+)
+
+
+# A list line is a medicine only with a form ("Tab.") or a dose in a medicine
+# unit (Chunk 27): "Sitz bath twice daily" under "Adv:" is advice, not a drug.
+_MEDICINE_HINT = re.compile(
+    rf"^{_FORM}|\b\d+(?:\.\d+)?\s*(?:MG|MCG|G|ML|IU|UNITS?|U|TABS?|TABLETS?|CAPS?|"
+    r"CAPSULES?|PUFFS?|DROPS?|RESPULES?|SPRAYS?|SACHETS?|PATCH(?:ES)?)\b",
     re.IGNORECASE,
 )
 
@@ -788,6 +882,8 @@ def _list_cells(content: str) -> Cells | None:
         return None
     if stop := _stop_cells(item[3]):
         return {"sr_no": item[1] or item[2], **stop}
+    if not _MEDICINE_HINT.search(item[3]):
+        return None
     fields = _split_top(item[3], (" - ", " \u2013 ", " \u2014 ", "; "))
     if len(fields) == 1:
         fields = _split_top(item[3], (", ",))

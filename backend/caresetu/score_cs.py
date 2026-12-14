@@ -127,7 +127,11 @@ def score_doc(
             if _days(ours) != _days(w["duration"]):
                 bad.append(f"DURATION {ours} != {w['duration']}")
                 c["duration_wrong"] += 1
-            if g.patient_subject != w["patient_subject"]:
+            # The keys say NEWBORN where our schema says BABY.
+            subject = {"NEWBORN": "BABY"}.get(
+                w["patient_subject"], w["patient_subject"]
+            )
+            if g.patient_subject != subject:
                 bad.append(f"SUBJECT {g.patient_subject} != {w['patient_subject']}")
                 c["subject_wrong"] += 1
         c["correct"] += not bad
