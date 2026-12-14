@@ -240,7 +240,7 @@ bank must be checked by a native speaker on the team.
 
 ## Phase D — Stretch + ship
 
-### [ ] Chunk 16 — 7-day timetable
+### [x] Chunk 16 — 7-day timetable
 **Done when:** tests pass for BD → 2 boxes/day, 5-day course greyed from day 6,
 taper shown per day, no invented clock times.
 
