@@ -7,6 +7,7 @@ usable reply the rules' plan is returned and the gaps are listed for review.
 """
 
 import json
+import re
 
 from pydantic import BaseModel, ConfigDict
 
@@ -19,6 +20,7 @@ from caresetu.core.schema import (
     FollowUp,
     MedAction,
     Medicine,
+    Polarity,
     Subject,
     TaperPhase,
     WarningSign,
@@ -84,6 +86,23 @@ are already copied by code. Report only what is left, as JSON with all five keys
 Every entry has the clause_id of its block and raw_quote copied from it.
 Reply with JSON only, matching this JSON schema:
 """
+
+
+_STOP_VERB = re.compile(r"\b(?:STOP\w*|HOLD|HELD|WITHH\w*|DISCONTINU\w*)\b")
+
+
+def _said_as_advice(other: OtherMedicine, advice: list[DietActivity]) -> bool:
+    """A general "DO NOT TAKE ASPIRIN" that the model also gave as an AVOID
+    advice line (FAKE0033): the advice line carries it, so it is not listed
+    again as a stopped medicine. Never when the line says STOP or HOLD."""
+    name = other.name.upper().split()[0]
+    return any(
+        a.clause_id == other.clause_id
+        and a.polarity == Polarity.AVOID
+        and re.search(rf"\b{re.escape(name)}\b", a.raw_quote.upper())
+        and not _STOP_VERB.search(a.raw_quote.upper())
+        for a in advice
+    )
 
 
 def build_leftover_prompt(doc: Document) -> str:
@@ -188,6 +207,7 @@ def _merge(plan: CarePlan, found: Leftovers, review: list[str]) -> None:
         if (
             other.med_action == MedAction.IN_HOSPITAL_ONLY
             or other.name.upper() in names
+            or _said_as_advice(other, found.diet_activity)
         ):
             continue
         plan.medicines.append(

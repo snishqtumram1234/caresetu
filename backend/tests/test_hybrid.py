@@ -241,3 +241,71 @@ def test_an_unknown_clause_id_is_still_refused() -> None:
     }
     plan, review = hybrid(ingest_text(SUMMARY), lambda _: reply(other_medicines=[med]))
     assert len(plan.medicines) == 2 and review
+
+
+ADVICE = """ADVISE ON DISCHARGE :
+- DO NOT TAKE ASPIRIN OR BRUFEN PAINKILLERS
+- STOP TAB. ECOSPRIN AND AVOID OILY FOOD
+"""
+
+
+def _stop(clause: str, quote: str, name: str) -> dict[str, str]:
+    return {
+        "clause_id": clause,
+        "raw_quote": quote,
+        "name": name,
+        "med_action": "STOP",
+        "patient_subject": "PATIENT",
+    }
+
+
+def _avoid(clause: str, quote: str) -> dict[str, str]:
+    return {
+        "clause_id": clause,
+        "raw_quote": quote,
+        "category": "OTHER",
+        "polarity": "AVOID",
+        "instruction": quote,
+    }
+
+
+def test_do_not_take_advice_stays_advice_not_a_stopped_medicine() -> None:
+    """FAKE0033: the model gave "DO NOT TAKE ASPIRIN OR BRUFEN PAINKILLERS" as
+    an AVOID advice line AND as two STOP medicines. The advice line carries the
+    instruction; the duplicate medicines are dropped."""
+    cl = block_id(ADVICE, "ASPIRIN")
+    quote = "DO NOT TAKE ASPIRIN OR BRUFEN PAINKILLERS"
+    text = reply(
+        other_medicines=[
+            _stop(cl, quote, "ASPIRIN"),
+            _stop(cl, quote, "BRUFEN PAINKILLERS"),
+        ],
+        diet_activity=[_avoid(cl, quote)],
+    )
+    plan, _ = hybrid(ingest_text(ADVICE), lambda _: text)
+    assert plan.medicines == []
+    assert [d.raw_quote for d in plan.diet_activity] == [quote]
+
+
+def test_a_real_stop_next_to_advice_is_kept() -> None:
+    cl = block_id(ADVICE, "ECOSPRIN")
+    text = reply(
+        other_medicines=[
+            _stop(cl, "STOP TAB. ECOSPRIN", "TAB. ECOSPRIN"),
+        ],
+        diet_activity=[_avoid(cl, "STOP TAB. ECOSPRIN AND AVOID OILY FOOD")],
+    )
+    plan, _ = hybrid(ingest_text(ADVICE), lambda _: text)
+    assert [(m.drug_name_source, m.med_action) for m in plan.medicines] == [
+        ("TAB. ECOSPRIN", MedAction.STOP)
+    ]
+
+
+def test_do_not_take_without_an_advice_line_is_kept_as_a_stop() -> None:
+    """Without the advice line the medicine entry is the only place the
+    instruction lives: never drop it."""
+    cl = block_id(ADVICE, "ASPIRIN")
+    quote = "DO NOT TAKE ASPIRIN OR BRUFEN PAINKILLERS"
+    text = reply(other_medicines=[_stop(cl, quote, "ASPIRIN")])
+    plan, _ = hybrid(ingest_text(ADVICE), lambda _: text)
+    assert [m.drug_name_source for m in plan.medicines] == ["ASPIRIN"]
