@@ -57,6 +57,7 @@ FREQUENCIES = {
     "FOUR TIMES DAILY": Frequency.QID,
     "AT BEDTIME": Frequency.HS,
     "AT BED TIME": Frequency.HS,
+    "QD": Frequency.OD,  # "q.d." (Chunk 28)
 }
 PRN = re.compile(
     r"\b(SOS|PRN|AS NEEDED|WHEN NEEDED|WHEN REQUIRED|IF NEEDED|IF REQUIRED?"
@@ -65,7 +66,7 @@ PRN = re.compile(
 # A timing phrase written after (or instead of) the frequency.
 TIMING = re.compile(
     r"(BEFORE|AFTER) (BREAKFAST|LUNCH|DINNER|MEALS?|FOOD)|WITH (FOOD|MEALS?)"
-    r"|AT BED ?TIME|AT NIGHT|IN THE (MORNING|EVENING)"
+    r"|AT BED ?TIME|AT NIGHT|IN THE (MORNING|EVENING)|(ON )?(AN )?EMPTY STOMACH"
 )
 # A status column or list field (Chunk 22).
 STATUS_ACTIONS = {
@@ -135,7 +136,13 @@ def parse_frequency(text: str | None) -> ParsedFrequency:
     if not text:
         return ParsedFrequency()
     upper = " ".join(text.upper().split())
-    notes = re.findall(r"\((.*?)\)", upper)
+    # "b.i.d." -> "BID", "q.d." -> "QD", "p.r.n." -> "PRN" (Chunk 28).
+    upper = re.sub(
+        r"\b([A-Z])\.([A-Z])\.(?:([A-Z])\.)?",
+        lambda m: "".join(g for g in m.groups() if g),
+        upper,
+    )
+    notes = re.findall(r"\((.*?)\)", " ".join(text.split()))  # as written
     base = " ".join(re.sub(r"\(.*?\)", " ", upper).split())
     routed = ROUTE.search(base)
     route = routed.group() if routed else None
@@ -173,7 +180,7 @@ def parse_frequency(text: str | None) -> ParsedFrequency:
     found = TIMING.search(base)
     if found and base.endswith(found.group()):
         base = base[: found.start()].strip()
-        timing = ", ".join([found.group(), *notes])
+        timing = ", ".join([re.sub(r"^ON (AN )?", "", found.group()), *notes])
         if not base:
             return ParsedFrequency(timing=timing, route=route)
     code = FREQUENCIES.get(base)
@@ -214,6 +221,7 @@ def table_medicines(doc: Document) -> tuple[list[Medicine], list[str]]:
         dose = _value(block, "dose")
         days = _value(block, "days")
         action, status_note = _status(block, name, review)
+        remarks = _value(block, "remarks")
         if unread := block.row_cells.get("unread"):
             review.append(
                 f"{block.clause_id} {name}: could not read {unread!r}, check the line"
@@ -275,7 +283,15 @@ def table_medicines(doc: Document) -> tuple[list[Medicine], list[str]]:
                 else MedAction.PRN_SOS
                 if freq.prn
                 else action or MedAction.START,
-                conditional_note=freq.condition or status_note,
+                # A bare "PRN" is no condition: then the line's remark is.
+                conditional_note=(
+                    freq.condition
+                    if freq.condition and not PRN.fullmatch(freq.condition.upper())
+                    else None
+                )
+                or status_note
+                or remarks
+                or freq.condition,
                 patient_subject=Subject.BABY
                 if "BABY" in name.upper() or block.heading == BABY_MEDS_HEADING
                 else Subject.PATIENT,

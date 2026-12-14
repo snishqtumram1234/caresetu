@@ -753,20 +753,26 @@ def _aligned_cells(line: str, columns: list[tuple[str, float]]) -> tuple[Cells, 
 
 # --- one medicine per line ----------------------------------------------------
 
-_LIST_ITEM = re.compile(r"(?:(\d{1,2})[.)]|([-\u2022*\u2013]))\s+(\S.*)")
+_LIST_ITEM = re.compile(
+    r"(?:(\d{1,2})[.)]|([-\u2022*\u2013])|RX\s*(\d{1,2})\s*:)\s+(\S.*)", re.IGNORECASE
+)
 # Words that start a frequency or timing ("1 tablet three times a day").
 _FREQ_START = re.compile(
-    r"\b(?:OD|BD|BID|TDS|TID|QID|HS|SOS|PRN|ONCE|TWICE|THRICE|THREE TIMES"
+    r"(?<![\w.])(?:Q\.D\.|B\.I\.D\.|T\.I\.D\.|Q\.I\.D\.|H\.S\.|P\.R\.N\.)"
+    r"|\b(?:OD|QD|BD|BID|TDS|TID|QID|HS|SOS|PRN|ONCE|TWICE|THRICE|THREE TIMES"
     r"|FOUR TIMES|EVERY|Q\d{1,2}H|AT BED ?TIME|AT NIGHT|IN THE MORNING|AS NEEDED"
     r"|IF NEEDED|IF REQUIRED|WHEN NEEDED|WHEN REQUIRED|BEFORE|AFTER|WITH|DAILY"
     r"|WEEKLY|ALTERNATE|[01]-[01]-[01](?:-[01])?)\b",
     re.IGNORECASE,
 )
-_DAYS_AT_END = re.compile(
-    r"(?:^|\s)((?:FOR\s+|X\s*)?\d+\s*(?:DAYS?|WEEKS?|MONTHS?))$", re.IGNORECASE
+_DAYS = (
+    r"(?:FOR\s+|X\s*)?\d+\s*(?:DAYS?|D|WEEKS?|MONTHS?|YEARS?)\b"
+    r"|ONGOING|TO CONTINUE|CONTINUE|LONG TERM|TILL FURTHER ADVICE|LIFE ?LONG"
 )
-_DAYS_FIELD = re.compile(
-    r"(?:FOR\s+|X\s*)?\d+\s*(?:DAYS?|WEEKS?|MONTHS?)|ONGOING|TO CONTINUE|LONG TERM",
+_DAYS_AT_END = re.compile(rf"(?:^|\s)({_DAYS})$", re.IGNORECASE)
+_DAYS_FIELD = re.compile(_DAYS, re.IGNORECASE)
+_ROUTE_AT_END = re.compile(
+    r"\s(ORAL|PO|SUBLINGUAL|S/?L|S/?C|SUBCUT(?:ANEOUS)?|INHALED|TOPICAL)$",
     re.IGNORECASE,
 )
 _ROUTE_FIELD = re.compile(
@@ -774,11 +780,12 @@ _ROUTE_FIELD = re.compile(
     re.IGNORECASE,
 )
 # Only a count is read as the dose at the end of a name: "5 mg" stays in it.
-_COUNT_AT_END = re.compile(
-    r"(?:^|\s)((?:\d+(?:\.\d+)?|\d+/\d+)\s*(?:TABS?|TABLETS?|CAPS?|CAPSULES?|ML"
-    r"|UNITS?|IU|PUFFS?|DROPS?|SPRAYS?|SACHETS?|TSP)\.?)$",
-    re.IGNORECASE,
+_COUNT = (
+    r"(?:\d+(?:\.\d+)?|\d+/\d+|[\u00bd\u00bc\u00be])\s*(?:TABS?|TABLETS?|CAPS?|"
+    r"CAPSULES?|ML|UNITS?|U|IU|PUFFS?|DROPS?|SPRAYS?|SACHETS?|RESPULES?|TSP)\b\.?"
 )
+_COUNT_AT_END = re.compile(rf"(?:^|\s)({_COUNT})$", re.IGNORECASE)
+_COUNT_ANY = re.compile(rf"(?<![\w/]){_COUNT}", re.IGNORECASE)
 
 
 def _split_top(text: str, seps: tuple[str, ...]) -> list[str]:
@@ -799,31 +806,46 @@ def _split_top(text: str, seps: tuple[str, ...]) -> list[str]:
     return [p.strip() for p in parts if p.strip()]
 
 
-def _peel(
-    text: str, name_first: bool
-) -> tuple[str, str | None, str | None, str | None]:
-    """(rest, dose, frequency, days) of one field.
+def _mask(text: str) -> str:
+    return re.sub(r"\(.*?\)", lambda m: " " * len(m[0]), text)
+
+
+def _peel(text: str, name_first: bool) -> tuple[str, list[tuple[str, str | None]]]:
+    """(rest, [(cell key, value)]) of one field.
 
     The frequency starts at its first timing word (outside brackets) and the
-    days end it. With name_first the rest is the name and only a count at its
-    end is the dose; otherwise a rest starting with a number is the dose.
-    A taper ("30 MG X 3 DAYS, THEN 20 MG") keeps its days in the dose.
+    days end it; a bracket after the days is a remark. With name_first the
+    rest is the name, a route word at its end is the route and only a count
+    at its end is the dose; otherwise a rest starting with a number is the
+    dose. A taper ("30 MG X 3 DAYS, THEN 20 MG") keeps its days in the dose.
+    A second count in the frequency ("16 units before breakfast and 8 units
+    before dinner") means no one dose: none is read and the line is flagged.
     """
     rest = text.strip().rstrip(".,")
-    masked = re.sub(r"\(.*?\)", lambda m: " " * len(m[0]), rest)
-    dose = freq = days = None
-    if found := _FREQ_START.search(masked):
+    dose = freq = days = route = note = None
+    read: list[tuple[str, str | None]] = []
+    if found := _FREQ_START.search(_mask(rest)):
         freq, rest = rest[found.start() :].strip(), rest[: found.start()].rstrip(" ,")
+        tail = re.search(r"\s*\(([^()]*)\)$", freq)
+        if tail and _DAYS_AT_END.search(freq[: tail.start()]):
+            note, freq = tail[1], freq[: tail.start()]  # "TDS x 5D (via nebuliser)"
         if (end := _DAYS_AT_END.search(freq)) and "THEN" not in freq.upper():
             days, freq = end[1], freq[: end.start(1)].rstrip(" ,") or None
     elif (end := _DAYS_AT_END.search(rest)) and "THEN" not in rest.upper():
         days, rest = end[1], rest[: end.start(1)].rstrip(" ,")
+    split = bool(freq and "THEN" not in freq.upper() and _COUNT_ANY.search(_mask(freq)))
     if name_first:
+        if (at_end := _ROUTE_AT_END.search(rest)) and freq:
+            route, rest = at_end[1], rest[: at_end.start()].rstrip(" ,")
         if count := _COUNT_AT_END.search(rest):
             dose, rest = count[1], rest[: count.start(1)].rstrip(" ,")
     elif rest[:1].isdigit():
         dose, rest = rest, ""
-    return rest.strip(), dose, freq, days
+    if split:
+        read.append(("unread", f"{dose} {freq}" if dose else freq))
+        dose = None
+    read += [("dose", dose), ("frequency", freq), ("days", days), ("route", route)]
+    return rest.strip(), [*read, ("remarks", note)]
 
 
 # A stopped or held medicine written as a sentence (Chunk 26). The name must
@@ -880,40 +902,44 @@ def _list_cells(content: str) -> Cells | None:
     item = _LIST_ITEM.fullmatch(content)
     if item is None:
         return None
-    if stop := _stop_cells(item[3]):
-        return {"sr_no": item[1] or item[2], **stop}
-    if not _MEDICINE_HINT.search(item[3]):
+    number, text = item[1] or item[2] or item[3], item[4]
+    if stop := _stop_cells(text):
+        return {"sr_no": number, **stop}
+    if not _MEDICINE_HINT.search(text):
         return None
-    fields = _split_top(item[3], (" - ", " \u2013 ", " \u2014 ", "; "))
+    fields = _split_top(text, (" - ", " \u2013 ", " \u2014 ", "; "))
     if len(fields) == 1:
-        fields = _split_top(item[3], (", ",))
+        fields = _split_top(text, (", ",))
     found: dict[str, list[str]] = {}
-    if len(fields) == 1:
-        name, dose, freq, days = _peel(fields[0], name_first=True)
-        read = [("dose", dose), ("frequency", freq), ("days", days)]
+    whole = len(fields) == 1 or bool(_FREQ_START.search(_mask(fields[0])))
+    if whole:  # name, dose and frequency in the first field; the rest remarks
+        name, read = _peel(fields[0], name_first=True)
     else:
         name, read = fields[0], []
-        for part in fields[1:]:
-            upper = " ".join(part.upper().rstrip(".").split())
-            if STATUS.fullmatch(upper):
-                read.append(("status", part))
-            elif _DAYS_FIELD.fullmatch(upper):
-                read.append(("days", part))
-            elif _ROUTE_FIELD.fullmatch(upper):
-                read.append(("route", part))
-            else:
-                rest, dose, freq, days = _peel(part, name_first=False)
-                read += [("dose", dose), ("frequency", freq), ("days", days)]
-                read.append(("unread", rest))
+    for part in fields[1:]:
+        upper = " ".join(part.upper().rstrip(".").split())
+        if STATUS.fullmatch(upper):
+            read.append(("status", part))
+        elif _DAYS_FIELD.fullmatch(upper):
+            read.append(("days", part))
+        elif _ROUTE_FIELD.fullmatch(upper):
+            read.append(("route", part))
+        elif whole:
+            read.append(("remarks", part))
+        else:
+            rest, more = _peel(part, name_first=False)
+            read += [*more, ("unread", rest)]
     for key, value in read:
         if value:
             found.setdefault(key, []).append(value)
     if not name:
         return None
-    cells: Cells = {"sr_no": item[1] or item[2], "name": name}
+    cells: Cells = {"sr_no": number, "name": name}
     unread = found.pop("unread", [])
     for key, values in found.items():
-        if key == "frequency" or len(values) == 1:
+        if key == "remarks":
+            cells[key] = "; ".join(values)
+        elif key == "frequency" or len(values) == 1:
             cells[key] = " ".join(values)
         else:
             unread += values

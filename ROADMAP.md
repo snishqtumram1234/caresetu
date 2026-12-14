@@ -324,7 +324,7 @@ medications:" lines read as STOP/HOLD with the name alone, or flagged.
 the medicine section ends where the next section starts.
 **Done when:** dev: no warning, advice or follow-up line read as a medicine.
 
-### [ ] Chunk 28 — List lines and frequency extras
+### [x] Chunk 28 — List lines and frequency extras
 **Goal:** "Rx 1: ...", "1 tab BID after food x 7D", "q.d./b.i.d.", "1-0-1",
 "½ tab", "till further advice"; anything else flagged.
 

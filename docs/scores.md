@@ -373,3 +373,22 @@ read as a medicine ("Sitz bath twice daily"), it is flagged. A taper ending
 
 Plain, caps and short ("loose") text layouts now find 48–55 of each layout's
 medicines; dose, frequency and duration errors on them are Chunk 28.
+
+### Chunk 28: list lines and frequency extras (2026-12-14)
+
+One-line medicines: "Rx 1:" items, dotted codes (q.d., b.i.d., p.r.n.),
+"10 U", "½ tab", "2 puffs", "1 respule", "x 7D", "x 1 year", "till further
+advice", "long term", "(on) empty stomach", a route word before the
+frequency ("sublingual"), and a remark after " - " or in brackets after the
+days kept as the note. Two doses on one line ("16 units before breakfast and
+8 units before dinner") give no dose and are flagged. Template, PDFs and
+fixtures unchanged.
+
+| Half | Found | Fully correct | Hard | Dose wrong | Stop/hold shown as take | Silent |
+|---|---|---|---|---|---|---|
+| dev | 199/611 | 177/611 (was 65) | 414 | 1 | 0 | 0 |
+| holdout | 193/589 | 166/589 (was 63) | 398 | 1 | 0 | 0 |
+
+Text list layouts (plain, caps, loose, keyvalue): 178/187 dev and 174/185
+holdout found. Still 0: markdown, ASCII and PDF tables (Chunk 29), JSON
+(Chunk 30), narrative and scanned (not planned).
