@@ -347,6 +347,63 @@ HI_CONCEPTS = {
     "TWICE": "दो बार",
     "THRICE": "तीन बार",
 }
+# Words that limit an instruction ("take only if pain" is not "take it").
+# A rewrite that drops one changes the instruction; one that adds one (other
+# than IF: a warning sign is naturally said as "if ...") invents a limit.
+CONDITIONS_EN = {
+    "IF": r"\bIF\b|\bIN ?CASE\b|\bWHEN(?:EVER)?\b",
+    "UNLESS": r"\bUNLESS\b",
+    "ONLY": r"\bONLY\b",
+    "IMMEDIATELY": r"\bIMMEDIATE(?:LY)?\b|\bURGENT(?:LY)?\b",
+    "WITHIN": r"\bWITHIN\b",
+    "UNTIL": r"\bTILL\b|\bUNTIL\b",
+}
+_HI_WORD = "(?<![\u0900-\u097f]){}(?![\u0900-\u097f])"
+# Hindi, or the English word the model sometimes leaves in the Hindi line.
+# Checked for drops only: तक is also in every "30 दिन तक".
+CONDITIONS_HI = {
+    "IF": "अगर|यदि|होने पर|हो तो|हों तो|" + _HI_WORD.format("तो"),
+    "UNLESS": "जब तक|सिवाय",
+    "ONLY": "केवल|सिर्फ़?|" + _HI_WORD.format("ही"),
+    "IMMEDIATELY": "तुरंत|तुरन्त|फ़?ौरन|फौरन|इमरजेंसी|आपात",
+    "WITHIN": "भीतर|अंदर|अन्दर",
+    "UNTIL": "जब तक|" + _HI_WORD.format("तक"),
+}
+
+
+def _conditions(
+    out: list[Issue], cid: str, source: str, en: str, hi: str | None
+) -> None:
+    src = _concepts(source, CONDITIONS_EN)
+    got = _concepts(en, CONDITIONS_EN)
+    if src - got:
+        out.append(
+            Issue(
+                MISSING,
+                cid,
+                f"English drops the condition {', '.join(sorted(src - got))}",
+            )
+        )
+    if got - src - {"IF"}:
+        out.append(
+            Issue(
+                INVENTED,
+                cid,
+                f"English adds the condition {', '.join(sorted(got - src - {'IF'}))}",
+            )
+        )
+    if hi is not None:
+        kept = _concepts(hi, CONDITIONS_HI) | _concepts(hi.upper(), CONDITIONS_EN)
+        if src - kept:
+            out.append(
+                Issue(
+                    MISSING,
+                    cid,
+                    f"Hindi drops the condition {', '.join(sorted(src - kept))}",
+                )
+            )
+
+
 # Negation, plus words that stop or limit; counted in the English text.
 NEGATION_EN_WORDS = re.compile(
     r"\b(?:NOT|NO|NEVER|AVOID\w*|DON'?T|CANNOT|CAN'?T|STOP\w*|QUIT\w*|CESSATION"
@@ -373,6 +430,7 @@ _PLAIN = {
     "LIMIT": "RESTRICT RESTRICTION",
     "WAIT": "GAP",
     "MINUTE": "MIN MINS",
+    "UNTIL": "TILL",
     "HOUR": "HR HRS",
     "HARD": "STRENUOUS HEAVY",
     "PUT": "APPLY",
@@ -486,6 +544,7 @@ def free_text_issues(
     src_negatives = len(NEGATION_EN_WORDS.findall(src))
     en_negatives = len(NEGATION_EN_WORDS.findall(en_up))
     _negation(out, clause_id, NEGATION_EN, en_negatives, src_negatives)
+    _conditions(out, clause_id, src, en_up, None if hi is None else _hindi(hi))
     if hi is not None:
         hi = _hindi(hi)
         _concept_diff(out, clause_id, "Hindi", _concepts(hi, HI_CONCEPTS), src_concepts)
