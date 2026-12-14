@@ -340,3 +340,16 @@ Only the "plain" and "caps_classic" text layouts are read at all; every other
 layout is blocked as having no medicine table. Lines from the warning, advice
 and follow-up sections are read as medicines (invented: 48 dev, 49 holdout)
 because those headings are not known.
+
+### Chunk 26: stop and hold lines (2026-12-14)
+
+"Do not take Tab. X anymore", "STOP Tab. X", "Tab. X - discontinued",
+"Tab. X: stopped" and "Hold Tab. X until ..." are read as STOP/HOLD with the
+name alone (the hold's condition kept as its note). Any other medicine line
+with a stop word outside brackets is not shown as one to take, and is named
+for the doctor. Template, PDFs and fixtures unchanged.
+
+| Half | Found | Fully correct | Hard | Stop/hold shown as take | Silent |
+|---|---|---|---|---|---|
+| dev | 25/611 | 5/611 | 634 | 0 (was 4) | 0 |
+| holdout | 43/589 | 12/589 | 610 | 0 (was 8) | 0 |

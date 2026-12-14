@@ -189,6 +189,13 @@ def _agreed(block: Block, key: str) -> str | None:
     return value if block.row_cells_shifted.get(key) == value else None
 
 
+# Outside brackets, these words mean the line stops or holds a medicine.
+STOP_WORDS = re.compile(
+    r"\b(?:STOP|STOPPED|DISCONTINUE|DISCONTINUED|DO NOT TAKE|DON'T TAKE|HOLD|"
+    r"WITHHOLD|HELD)\b"
+)
+
+
 def table_medicines(doc: Document) -> tuple[list[Medicine], list[str]]:
     medicines: list[Medicine] = []
     review: list[str] = []
@@ -209,6 +216,16 @@ def table_medicines(doc: Document) -> tuple[list[Medicine], list[str]]:
             review.append(
                 f"{block.clause_id} {name}: could not read {unread!r}, check the line"
             )
+        outside = re.sub(r"\([^)]*\)", " ", block.raw_text.upper())
+        if action not in (MedAction.STOP, MedAction.HOLD) and STOP_WORDS.search(
+            outside
+        ):
+            # Never a stopped medicine on the plan as one to take (Chunk 26).
+            review.append(
+                f"{block.clause_id} {name}: the line says stop or hold but was not "
+                "read as one, so it is not shown; check the line"
+            )
+            continue
         slots = [s.title() for s in SLOTS if (_agreed(block, s) or "").upper() == "YES"]
         upper = " ".join((written or "").upper().split())
         if DASHES.fullmatch(upper) and slots and freq.timing != ", ".join(slots):

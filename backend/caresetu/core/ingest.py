@@ -490,6 +490,15 @@ def _build(text: str, lines: list[_Line], parse_tables: bool) -> Document:
                 and tag == SectionTag.DISCHARGE_MEDS
                 and cells is None
                 and not read
+                and UNKNOWN_HEADING not in flags
+                and (stop := _stop_cells(content))
+            ):
+                cells = {"sr_no": "-", **stop}  # unnumbered, like a "-" bullet
+            if (
+                found is None
+                and tag == SectionTag.DISCHARGE_MEDS
+                and cells is None
+                and not read
                 and not _is_rule(content)
                 and UNKNOWN_HEADING not in flags  # named as a heading already
             ):
@@ -735,6 +744,38 @@ def _peel(
     return rest.strip(), dose, freq, days
 
 
+# A stopped or held medicine written as a sentence (Chunk 26). The name must
+# start with its form ("Tab.", "INJ"), so "Stop smoking" is never a medicine.
+_FORM = r"(?:TAB|CAP|INJ|INH|SYP|SYR|NEB|OINT|DROPS?|SUSP|GEL|CREAM)\b\.?\s+\S.*?"
+_STOP_LINES = [
+    re.compile(
+        rf"(?:DO NOT|DON'T) TAKE\s+(?P<name>{_FORM})(?:\s+ANY ?MORE)?", re.IGNORECASE
+    ),
+    re.compile(rf"(?:STOP|DISCONTINUE)\s+(?P<name>{_FORM})", re.IGNORECASE),
+    re.compile(
+        rf"(?P<name>{_FORM})\s*[-:\u2013]\s*(?:STOPPED|DISCONTINUED)", re.IGNORECASE
+    ),
+]
+_HOLD_LINE = re.compile(
+    rf"(?:HOLD|WITHHOLD)\s+(?P<name>{_FORM})(?:\s+(?P<note>(?:UNTIL|TILL)\s.+))?",
+    re.IGNORECASE,
+)
+
+
+def _stop_cells(text: str) -> Cells | None:
+    """ "Do not take Tab. X anymore", "Hold Tab. X until review" -> name + status."""
+    text = text.strip().rstrip(".").strip()
+    for pattern in _STOP_LINES:
+        if m := pattern.fullmatch(text):
+            return {"name": m["name"], "status": "STOPPED"}
+    if m := _HOLD_LINE.fullmatch(text):
+        return {
+            "name": m["name"],
+            "status": f"ON HOLD ({m['note']})" if m["note"] else "ON HOLD",
+        }
+    return None
+
+
 def _list_cells(content: str) -> Cells | None:
     """One medicine per line: "1. NAME - DOSE - FREQUENCY - DAYS" (or with ";"
     or ","), or "- Tab X 5 mg 1 tab OD x 5 days" read from the right.
@@ -745,6 +786,8 @@ def _list_cells(content: str) -> Cells | None:
     item = _LIST_ITEM.fullmatch(content)
     if item is None:
         return None
+    if stop := _stop_cells(item[3]):
+        return {"sr_no": item[1] or item[2], **stop}
     fields = _split_top(item[3], (" - ", " \u2013 ", " \u2014 ", "; "))
     if len(fields) == 1:
         fields = _split_top(item[3], (", ",))

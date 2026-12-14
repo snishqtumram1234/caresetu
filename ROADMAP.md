@@ -313,7 +313,7 @@ dev/holdout split by layout, `cli run` accepts .md, `cli score-cs` scores
 against its keys (recall, hard penalties, silent misses).
 **Done when:** baseline recorded in `docs/scores.md`.
 
-### [ ] Chunk 26 — Stop and hold lines are never shown as take
+### [x] Chunk 26 — Stop and hold lines are never shown as take
 **Goal:** "Do not take X", "Stop X", "Hold X until ...", "Discontinued
 medications:" lines read as STOP/HOLD with the name alone, or flagged.
 **Done when:** 0 stopped or held medicines shown as take, on dev and holdout.
