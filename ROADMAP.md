@@ -248,7 +248,7 @@ taper shown per day, no invented clock times.
 **Done when:** tests prove audio is built only from approved `tts_text` and is
 regenerated after any edit.
 
-### [ ] Chunk 18 — QR share
+### [x] Chunk 18 — QR share
 **Done when:** tests prove a bare GET shows no patient data and too many wrong
 PINs is blocked (429).
 
