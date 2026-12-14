@@ -25,6 +25,7 @@ from dataclasses import dataclass
 from caresetu.core.english import follow_up_line, medicine_lines
 from caresetu.core.hindi import follow_up_line_hi, medicine_lines_hi, tts
 from caresetu.core.ingest import Document
+from caresetu.core.plain_words import GLOSSARY
 from caresetu.core.rules import (
     follow_ups,
     parse_frequency,
@@ -380,6 +381,8 @@ _PLAIN = {
     "FOLLOW": "DIET",
     "SHOE": "FOOTWEAR",
     "WEAR": "FOOTWEAR",
+    "WORSE": "WORSENING WORSEN",
+    "GET": "WORSENING",
 }
 
 
@@ -395,6 +398,9 @@ def _stem(word: str) -> str:
 
 
 PLAIN = {_stem(k): {_stem(v) for v in vs.split()} for k, vs in _PLAIN.items()}
+for _term, (_en, _) in GLOSSARY.items():  # the team's plain words for a term
+    for _word in re.findall("[A-Z]+", _en.upper()):
+        PLAIN.setdefault(_stem(_word), set()).add(_stem(_term))
 
 
 def _hindi(text: str) -> str:
