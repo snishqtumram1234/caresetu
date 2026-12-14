@@ -198,6 +198,20 @@ COLUMNS: dict[str, str] = {
     "EVENING": "evening",
     "NIGHT": "night",
     "DAYS": "days",
+    # Other hospitals' labels (Chunk 22).
+    "#": "sr_no",
+    "SR.NO": "sr_no",
+    "NO": "sr_no",
+    "MEDICATION": "name",
+    "MEDICATIONS": "name",
+    "MEDICINE NAME": "name",
+    "DRUG": "name",
+    "DRUG NAME": "name",
+    "NAME": "name",
+    "DOSAGE": "dose",
+    "ROUTE": "route",
+    "DURATION": "days",
+    "STATUS": "status",
 }
 CELL_KEYS = [
     "sr_no",
@@ -216,6 +230,13 @@ PAGE_FURNITURE = re.compile(r"(Discharge Summary|Reff Summary|Page \d+ of \d+)")
 
 # A cell may start this far left of its column label (points or characters).
 COLUMN_TOLERANCE = 2.0
+
+# A list line's status word: "ON HOLD (do not take until review)".
+STATUS = re.compile(
+    r"(NEW|CONTINUED?|STOPPED|STOP|DISCONTINUED|ON HOLD|HOLD|HELD|WITHHELD)\b"
+    r"\s*(?:\((.*)\))?\.?",
+    re.IGNORECASE,
+)
 
 Cells = dict[str, str | None]
 
@@ -388,10 +409,14 @@ def _build(text: str, lines: list[_Line], parse_tables: bool) -> Document:
     tag, heading = SectionTag.UNCLASSIFIED, None
     columns: list[tuple[str, float]] | None = None  # space-aligned table
     pipe_keys: list[str] | None = None  # pipe table
+    # Space table with a labelled name column: the row a wrapped line joins.
+    last_row: int | None = None
+    rows_seen, centred = 0, False
     texts = [line.text for line in lines]
     for i, line in enumerate(lines):
         content = line.text.strip()
         if not content:
+            last_row = None  # a wrapped line follows its row directly
             continue
         start = line.start + len(line.text) - len(line.text.lstrip())
         cells = line.cells
@@ -411,15 +436,45 @@ def _build(text: str, lines: list[_Line], parse_tables: bool) -> Document:
                     if MEDS_HEADING in line.text.upper()
                     else None
                 )
-                pipe_keys = None
+                pipe_keys, last_row, rows_seen, centred = None, None, 0, False
             elif parse_tables and tag == SectionTag.DISCHARGE_MEDS:
-                if "|" in content and not content[0].isdigit():
-                    pipe_keys = [_column_key(c) for c in content.split("|")]
-                elif content[0].isdigit():
+                values = _pipe_split(content) if "|" in content else []
+                indent = len(line.text) - len(line.text.lstrip())
+                name_x = dict(columns or []).get("name")
+                header = None if values else _header_columns(line.text)
+                if values and all(_PIPE_RULE.fullmatch(v) for v in values):
+                    pass  # markdown's "|---|---|" under the labels
+                elif values and not values[0].isdigit():
+                    pipe_keys = [_column_key(v) for v in values]
+                elif header is not None:
+                    columns, last_row, rows_seen, centred = header, None, 0, False
+                elif (content[0].isdigit() or (values and values[0].isdigit())) and (
+                    name_x is None or indent < name_x - COLUMN_TOLERANCE
+                ):
                     if pipe_keys is not None:
                         cells = _pipe_cells(content, pipe_keys)
                     elif columns:
-                        cells = _aligned_cells(line.text, columns)
+                        cells, crossed = _aligned_cells(line.text, columns)
+                        last_row, rows_seen = len(blocks), rows_seen + 1
+                        if centred or crossed:
+                            flags = [*flags, LAYOUT_UNCERTAIN]
+                    else:
+                        cells = _list_cells(content)
+                elif (
+                    columns
+                    and name_x is not None
+                    and indent >= name_x - COLUMN_TOLERANCE
+                    and not _is_rule(content)
+                ):
+                    if rows_seen == 0:
+                        # Wrapped text above the first row: the table centres
+                        # a row's number, so a wrapped line may belong to the
+                        # row above or below it. Every row is flagged.
+                        centred = True
+                    elif last_row is not None and not centred:
+                        _continue_row(blocks[last_row], line.text, columns)
+                elif pipe_keys is None and not columns:
+                    cells = _list_cells(content)
             block_tag, block_heading = tag, heading
         blocks.append(
             Block(
@@ -438,13 +493,46 @@ def _build(text: str, lines: list[_Line], parse_tables: bool) -> Document:
     return Document(text=text, blocks=blocks)
 
 
+def _label_key(label: str) -> str:
+    return " ".join(re.sub(r"[.:]", " ", label.upper()).split())
+
+
+_LABELS = {_label_key(k): v for k, v in COLUMNS.items()}
+_PIPE_RULE = re.compile(r":?-+:?")
+
+
 def _column_key(label: str) -> str:
     label = label.strip()
-    return COLUMNS.get(label.upper(), label.lower())
+    return _LABELS.get(_label_key(label), label.lower())
+
+
+def _pipe_split(content: str) -> list[str]:
+    """Cells of a "|" line. Markdown's outer "|" are not cells; without a
+    leading "|" a trailing one ends an empty last cell ("... | NO |")."""
+    inner = content.strip()
+    if inner.startswith("|"):
+        inner = inner[1:-1] if inner.endswith("|") else inner[1:]
+    return [v.strip() for v in inner.split("|")]
+
+
+def _header_columns(text: str) -> list[tuple[str, float]] | None:
+    """A table's own label line ("#  Medication  Dose  Frequency"): every piece
+    is a column label and the name column is labelled."""
+    pieces = [(m.start(), m.group()) for m in re.finditer(r"\S+(?: \S+)*", text)]
+    keys = [_LABELS.get(_label_key(p)) for _, p in pieces]
+    if len(pieces) < 3 or "name" not in keys:
+        return None
+    columns = []
+    for (x, _), key in zip(pieces, keys, strict=True):
+        if key is None:
+            return None
+        if key != "sr_no":  # the row number is found by its place (_split_columns)
+            columns.append((key, float(x)))
+    return columns
 
 
 def _pipe_cells(content: str, keys: list[str]) -> Cells | None:
-    values = [v.strip() for v in content.split("|")]
+    values = _pipe_split(content)
     if len(values) != len(keys):
         return None
     return {k: v or None for k, v in zip(keys, values, strict=True)}
@@ -486,14 +574,184 @@ def _split_columns(
     return parts
 
 
-def _aligned_cells(line: str, columns: list[tuple[str, float]]) -> Cells:
+def _column_at(x: float, columns: list[tuple[str, float]]) -> str:
+    key = "name"
+    for col_key, col_x in columns:
+        if col_x <= x + COLUMN_TOLERANCE:
+            key = col_key
+    return key
+
+
+def _cut_overflow(
+    line: str, spans: list[tuple[int, int]], columns: list[tuple[str, float]]
+) -> tuple[list[tuple[int, int]], bool]:
+    """A cell that runs one space into the next column ("Once daily at bedtime
+    Ongoing"): the word that starts under the next label is that column's,
+    unless that column has text of its own (then it is the overflow's).
+
+    Also says whether a cell still runs across a column that has no text of
+    its own: then the cells after it may sit under the wrong labels, and the
+    row is unclear.
+    """
+    taken = {_column_at(s, columns) for s, _ in spans}
+    out, crossed = [], False
+    for s, e in spans:
+        piece = [(s, e)]
+        for key, x in columns:
+            if not s < x < e or key in taken:
+                continue
+            starts = [s + m.start() for m in re.finditer(r"(?<= )\S", line[s:e])]
+            cut = next((p for p in starts if x <= p <= x + COLUMN_TOLERANCE), None)
+            if cut is not None:
+                piece = [(s, cut - 1), (cut, e)]
+            else:
+                crossed = True
+            break
+        out += piece
+    return out, crossed
+
+
+def _continue_row(row: Block, text: str, columns: list[tuple[str, float]]) -> None:
+    """A wrapped cell's next line: each piece is added to its column's cell."""
+    cells = row.row_cells if row.row_cells is not None else {}
+    for m in re.finditer(r"\S+(?: \S+)*", text):
+        key = _column_at(float(m.start()), columns)
+        cells[key] = " ".join(filter(None, [cells.get(key), m.group()]))
+    row.row_cells = cells
+
+
+def _aligned_cells(line: str, columns: list[tuple[str, float]]) -> tuple[Cells, bool]:
+    """The row's cells, and whether a cell runs across a column (unclear)."""
     # A piece is a run of text without two spaces in a row. A cell made of more
     # than one piece is cut from the source so its inner spacing is kept.
     spans = [m.span() for m in re.finditer(r"\S+(?: \S+)*", line)]
+    spans, crossed = _cut_overflow(line, spans, columns)
     parts = _split_columns([(float(s), line[s:e]) for s, e in spans], columns)
     cells: Cells = dict.fromkeys(CELL_KEYS)
     for key, idx in parts.items():
         cells[key] = line[spans[idx[0]][0] : spans[idx[-1]][1]]
+    return cells, crossed
+
+
+# --- one medicine per line ----------------------------------------------------
+
+_LIST_ITEM = re.compile(r"(?:(\d{1,2})[.)]|([-\u2022*\u2013]))\s+(\S.*)")
+# Words that start a frequency or timing ("1 tablet three times a day").
+_FREQ_START = re.compile(
+    r"\b(?:OD|BD|BID|TDS|TID|QID|HS|SOS|PRN|ONCE|TWICE|THRICE|THREE TIMES"
+    r"|FOUR TIMES|EVERY|Q\d{1,2}H|AT BED ?TIME|AT NIGHT|IN THE MORNING|AS NEEDED"
+    r"|IF NEEDED|IF REQUIRED|WHEN NEEDED|WHEN REQUIRED|BEFORE|AFTER|WITH|DAILY"
+    r"|WEEKLY|ALTERNATE|[01]-[01]-[01](?:-[01])?)\b",
+    re.IGNORECASE,
+)
+_DAYS_AT_END = re.compile(
+    r"(?:^|\s)((?:FOR\s+|X\s*)?\d+\s*(?:DAYS?|WEEKS?|MONTHS?))$", re.IGNORECASE
+)
+_DAYS_FIELD = re.compile(
+    r"(?:FOR\s+|X\s*)?\d+\s*(?:DAYS?|WEEKS?|MONTHS?)|ONGOING|TO CONTINUE|LONG TERM",
+    re.IGNORECASE,
+)
+_ROUTE_FIELD = re.compile(
+    r"ORAL|PO|BY MOUTH|S/?C|SUBCUT(?:ANEOUS)?|IV|IM|S/?L|SUBLINGUAL|INHALED|TOPICAL",
+    re.IGNORECASE,
+)
+# Only a count is read as the dose at the end of a name: "5 mg" stays in it.
+_COUNT_AT_END = re.compile(
+    r"(?:^|\s)((?:\d+(?:\.\d+)?|\d+/\d+)\s*(?:TABS?|TABLETS?|CAPS?|CAPSULES?|ML"
+    r"|UNITS?|IU|PUFFS?|DROPS?|SPRAYS?|SACHETS?|TSP)\.?)$",
+    re.IGNORECASE,
+)
+
+
+def _split_top(text: str, seps: tuple[str, ...]) -> list[str]:
+    """Split at separators outside brackets."""
+    parts, depth, start, i = [], 0, 0, 0
+    while i < len(text):
+        sep = next((s for s in seps if text.startswith(s, i)), None)
+        if text[i] in "([":
+            depth += 1
+        elif text[i] in ")]":
+            depth = max(0, depth - 1)
+        elif depth == 0 and sep is not None:
+            parts.append(text[start:i])
+            i = start = i + len(sep)
+            continue
+        i += 1
+    parts.append(text[start:])
+    return [p.strip() for p in parts if p.strip()]
+
+
+def _peel(
+    text: str, name_first: bool
+) -> tuple[str, str | None, str | None, str | None]:
+    """(rest, dose, frequency, days) of one field.
+
+    The frequency starts at its first timing word (outside brackets) and the
+    days end it. With name_first the rest is the name and only a count at its
+    end is the dose; otherwise a rest starting with a number is the dose.
+    A taper ("30 MG X 3 DAYS, THEN 20 MG") keeps its days in the dose.
+    """
+    rest = text.strip().rstrip(".,")
+    masked = re.sub(r"\(.*?\)", lambda m: " " * len(m[0]), rest)
+    dose = freq = days = None
+    if found := _FREQ_START.search(masked):
+        freq, rest = rest[found.start() :].strip(), rest[: found.start()].rstrip(" ,")
+        if (end := _DAYS_AT_END.search(freq)) and "THEN" not in freq.upper():
+            days, freq = end[1], freq[: end.start(1)].rstrip(" ,") or None
+    elif (end := _DAYS_AT_END.search(rest)) and "THEN" not in rest.upper():
+        days, rest = end[1], rest[: end.start(1)].rstrip(" ,")
+    if name_first:
+        if count := _COUNT_AT_END.search(rest):
+            dose, rest = count[1], rest[: count.start(1)].rstrip(" ,")
+    elif rest[:1].isdigit():
+        dose, rest = rest, ""
+    return rest.strip(), dose, freq, days
+
+
+def _list_cells(content: str) -> Cells | None:
+    """One medicine per line: "1. NAME - DOSE - FREQUENCY - DAYS" (or with ";"
+    or ","), or "- Tab X 5 mg 1 tab OD x 5 days" read from the right.
+
+    Fields are known by their words, not their order. A field that is not
+    understood, or a second dose or duration, is kept in "unread".
+    """
+    item = _LIST_ITEM.fullmatch(content)
+    if item is None:
+        return None
+    fields = _split_top(item[3], (" - ", " \u2013 ", " \u2014 ", "; "))
+    if len(fields) == 1:
+        fields = _split_top(item[3], (", ",))
+    found: dict[str, list[str]] = {}
+    if len(fields) == 1:
+        name, dose, freq, days = _peel(fields[0], name_first=True)
+        read = [("dose", dose), ("frequency", freq), ("days", days)]
+    else:
+        name, read = fields[0], []
+        for part in fields[1:]:
+            upper = " ".join(part.upper().rstrip(".").split())
+            if STATUS.fullmatch(upper):
+                read.append(("status", part))
+            elif _DAYS_FIELD.fullmatch(upper):
+                read.append(("days", part))
+            elif _ROUTE_FIELD.fullmatch(upper):
+                read.append(("route", part))
+            else:
+                rest, dose, freq, days = _peel(part, name_first=False)
+                read += [("dose", dose), ("frequency", freq), ("days", days)]
+                read.append(("unread", rest))
+    for key, value in read:
+        if value:
+            found.setdefault(key, []).append(value)
+    if not name:
+        return None
+    cells: Cells = {"sr_no": item[1] or item[2], "name": name}
+    unread = found.pop("unread", [])
+    for key, values in found.items():
+        if key == "frequency" or len(values) == 1:
+            cells[key] = " ".join(values)
+        else:
+            unread += values
+    cells["unread"] = "; ".join(unread) or None
     return cells
 
 

@@ -92,8 +92,15 @@ def _grounding(doc: Document, plan: CarePlan) -> list[Issue]:
                 )
             )
     text = _norm(doc.text)
+    # A note the code copied from a table row is grounded by its cells (a
+    # wrapped cell is not one piece of the text).
+    copied = {m.clause_id: m.conditional_note for m in table_medicines(doc)[0]}
     for m in plan.medicines:
-        if m.conditional_note and _norm(m.conditional_note) not in text:
+        if (
+            m.conditional_note
+            and m.conditional_note != copied.get(m.clause_id)
+            and _norm(m.conditional_note) not in text
+        ):
             out.append(
                 Issue(
                     NOT_GROUNDED,

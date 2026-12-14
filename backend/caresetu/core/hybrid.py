@@ -208,11 +208,19 @@ def _merge(plan: CarePlan, found: Leftovers, review: list[str]) -> None:
         med.patient_subject = note.patient_subject
         med.taper_phases = note.taper_phases
         med.conditional_note = med.conditional_note or note.conditional_note
-        if note.med_action in (MedAction.STOP, MedAction.HOLD):
+        if note.med_action == med.med_action:
+            pass
+        elif note.med_action in (MedAction.STOP, MedAction.HOLD):
             med.med_action = note.med_action
             review.append(
                 f"{med.clause_id} {med.drug_name_source}: in the table but the text says "
                 f"{note.med_action}, check"
+            )
+        elif med.med_action in (MedAction.STOP, MedAction.HOLD):
+            # The table's own status column: never undone by the model.
+            review.append(
+                f"{med.clause_id} {med.drug_name_source}: the table says "
+                f"{med.med_action} but the text says {note.med_action}, check"
             )
         elif med.med_action != MedAction.PRN_SOS:  # the table's SOS stays
             med.med_action = note.med_action

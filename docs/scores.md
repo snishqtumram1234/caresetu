@@ -261,3 +261,37 @@ only, dev 35, our scorer):
 - Medicines are still 0 outside the template: the sections are found, but
   only our table shapes are read (Chunk 22). Every such plan is still blocked
   by "no medicine table found", so 0 silent.
+
+## Chunk 22: medicines by code (2026-12-14)
+
+The code now reads medicines in markdown tables, space tables with their own
+label line (wrapped cells joined to their row; a cell running one space into
+an empty next column is cut there), and one-per-line lists ("1. NAME - DOSE -
+FREQUENCY - DAYS", or one field read from the right). Written-out timing
+("once daily", "three times a day", BID, TID, "at bedtime", "as needed") and
+status words (NEW, CONTINUED, STOPPED, ON HOLD) are understood. "Every 8
+hours", q8h and "daily" get no code: shown as written and flagged. Anything
+unclear is flagged, never guessed: a row whose cell runs across an empty
+column, wrapped lines above the first row, a list field not understood, two
+doses in one line. Same run as before (rules only, dev 35, our scorer):
+
+| Layout | Key medicines correct | Warning signs | Follow-ups | Silent |
+|---|---|---|---|---|
+| template (ours) | 151/163 | 113/113 | 35/35 | 0 |
+| dashed headings + space table | 151/163 | 113/113 | 35/35 | 0 |
+| numbered list | 151/163 | 113/113 | 35/35 | 0 |
+| markdown | 151/163 | 113/113 | 35/35 | 0 |
+| prose (no table) | 0/163 | 113/113 | 35/35 | 0 |
+| sentence case + timing words | 151/163 | 113/113 | 35/35 | 0 |
+| outside sample (1 summary) | 6/6 | 5/5 | 4/4 | 0 |
+
+- The template, the 10 sample PDFs and the 3 fixtures give the same blocks,
+  cells, medicines, review notes and frequency readings as before.
+- The 12 not fully correct are the same in every layout: 11 medicines stopped
+  or held in a sentence (named by the STOP/HOLD scan) and FAKE0002's dose in
+  words. All 50 summaries (dev and holdout) read the same in every layout or
+  name the difference for the doctor (test).
+- Prose is not read (out of scope): those plans stay blocked by "no medicine
+  table found".
+- The outside sample's Hindi copies "at bedtime", "Ongoing", "As needed" and
+  two notes as written (not in the phrase bank), each flagged.

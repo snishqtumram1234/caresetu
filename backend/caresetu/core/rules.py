@@ -12,6 +12,7 @@ from dataclasses import dataclass
 
 from caresetu.core.ingest import (
     LAYOUT_UNCERTAIN,
+    STATUS,
     UNKNOWN_HEADING,
     Block,
     Document,
@@ -41,12 +42,54 @@ FREQUENCIES = {
     "QID": Frequency.QID,
     "HS": Frequency.HS,
     "AT NIGHT": Frequency.HS,
+    # Written out (Chunk 22). An interval ("every 8 hours") or "daily" alone is
+    # not given a code: it is shown as written and flagged.
+    "ONCE DAILY": Frequency.OD,
+    "TWICE DAILY": Frequency.BD,
+    "BID": Frequency.BD,
+    "THREE TIMES A DAY": Frequency.TDS,
+    "THREE TIMES DAILY": Frequency.TDS,
+    "THRICE DAILY": Frequency.TDS,
+    "TID": Frequency.TDS,
+    "FOUR TIMES A DAY": Frequency.QID,
+    "FOUR TIMES DAILY": Frequency.QID,
+    "AT BEDTIME": Frequency.HS,
+    "AT BED TIME": Frequency.HS,
 }
-PRN = re.compile(r"\b(SOS|IF NEEDED|IF REQUIRED?|AS PER NEED|IF CONSTIPATION)\b")
+PRN = re.compile(
+    r"\b(SOS|PRN|AS NEEDED|WHEN NEEDED|WHEN REQUIRED|IF NEEDED|IF REQUIRED?"
+    r"|AS PER NEED|IF CONSTIPATION)\b"
+)
 # A timing phrase written after (or instead of) the frequency.
 TIMING = re.compile(
     r"(BEFORE|AFTER) (BREAKFAST|LUNCH|DINNER|MEALS?|FOOD)|WITH (FOOD|MEALS?)"
+    r"|AT BED ?TIME|AT NIGHT|IN THE (MORNING|EVENING)"
 )
+# A status column or list field (Chunk 22).
+STATUS_ACTIONS = {
+    "NEW": MedAction.START,
+    "CONTINUE": MedAction.CONTINUE,
+    "CONTINUED": MedAction.CONTINUE,
+    "STOP": MedAction.STOP,
+    "STOPPED": MedAction.STOP,
+    "DISCONTINUED": MedAction.STOP,
+    "ON HOLD": MedAction.HOLD,
+    "HOLD": MedAction.HOLD,
+    "HELD": MedAction.HOLD,
+    "WITHHELD": MedAction.HOLD,
+}
+ROUTES = {
+    "SC": "S/C",
+    "S/C": "S/C",
+    "SUBCUT": "S/C",
+    "SUBCUTANEOUS": "S/C",
+    "SL": "S/L",
+    "S/L": "S/L",
+    "SUBLINGUAL": "S/L",
+}
+BY_MOUTH = {"ORAL", "PO", "BY MOUTH"}  # the default: not written on the plan
+EMPTY_CELL = {"-", "\u2013", "\u2014"}
+DAY_COUNT = re.compile(r"(?:FOR |X ?)?([0-9]+) ?DAYS?")
 FORMS = {
     "TAB": "tablet",
     "CAP": "capsule",
@@ -97,10 +140,13 @@ def parse_frequency(text: str | None) -> ParsedFrequency:
     base = " ".join(ROUTE.sub(" ", base).split())
     if PRN.search(base):
         written = " ".join(ROUTE.sub(" ", text.upper()).split())
+        # "SOS (IF PAIN)": the note is the condition. Anything more ("every
+        # 6 hours as needed for fever") is kept whole.
+        only_prn = notes and PRN.fullmatch(base)
         return ParsedFrequency(
             code=Frequency.SOS,
             prn=True,
-            condition=notes[0] if notes else written if route else text.strip(),
+            condition=notes[0] if only_prn else written if route else text.strip(),
             route=route,
         )
     if dashes := DASHES.fullmatch(base):
@@ -113,6 +159,9 @@ def parse_frequency(text: str | None) -> ParsedFrequency:
         return ParsedFrequency(code=codes[len(times) - 1], timing=", ".join(times))
     if taper := TAPER.fullmatch(base):
         return ParsedFrequency(code=Frequency(taper[1]), route=route)
+    if base in FREQUENCIES:  # before a timing is cut off: "AT BEDTIME" is HS
+        timing = ", ".join(notes) or None
+        return ParsedFrequency(code=FREQUENCIES[base], timing=timing, route=route)
     first, _, last = base.rpartition(" ")
     if first and last in MEALS:
         code = FREQUENCIES.get(first)
@@ -141,7 +190,8 @@ def _agreed(block: Block, key: str) -> str | None:
 
 
 def table_medicines(doc: Document) -> tuple[list[Medicine], list[str]]:
-    medicines, review = [], []
+    medicines: list[Medicine] = []
+    review: list[str] = []
     for block in doc.blocks:
         if not (
             block.row_cells
@@ -150,10 +200,15 @@ def table_medicines(doc: Document) -> tuple[list[Medicine], list[str]]:
         ):
             continue
         name = str(block.row_cells["name"])
-        written = _agreed(block, "frequency")
+        written = _value(block, "frequency")
         freq = parse_frequency(written)
-        dose = _agreed(block, "dose")
-        days = _agreed(block, "days")
+        dose = _value(block, "dose")
+        days = _value(block, "days")
+        action, status_note = _status(block, name, review)
+        if unread := block.row_cells.get("unread"):
+            review.append(
+                f"{block.clause_id} {name}: could not read {unread!r}, check the line"
+            )
         slots = [s.title() for s in SLOTS if (_agreed(block, s) or "").upper() == "YES"]
         upper = " ".join((written or "").upper().split())
         if DASHES.fullmatch(upper) and slots and freq.timing != ", ".join(slots):
@@ -162,7 +217,8 @@ def table_medicines(doc: Document) -> tuple[list[Medicine], list[str]]:
             dose = f"{dose} X {taper[2]} DAYS THEN {taper[3]}"
         times = [t for t in [freq.timing, *slots] if t]
         timing = ", ".join(dict.fromkeys(", ".join(times).split(", "))) or None
-        length = SEVENTHS.fullmatch(" ".join((days or "").upper().split()))
+        written_days = " ".join((days or "").upper().split())
+        length = SEVENTHS.fullmatch(written_days) or DAY_COUNT.fullmatch(written_days)
         count = length[1] if length else days
         if LAYOUT_UNCERTAIN in block.flags:
             review.append(
@@ -190,15 +246,47 @@ def table_medicines(doc: Document) -> tuple[list[Medicine], list[str]]:
                 if count and count.isdigit() and int(count)
                 else None,
                 duration_text=days,
-                route=freq.route,
-                med_action=MedAction.PRN_SOS if freq.prn else MedAction.START,
-                conditional_note=freq.condition,
+                route=freq.route or _route(_value(block, "route")),
+                # A table's STOP or HOLD wins; then "only if needed".
+                med_action=action
+                if action in (MedAction.STOP, MedAction.HOLD)
+                else MedAction.PRN_SOS
+                if freq.prn
+                else action or MedAction.START,
+                conditional_note=freq.condition or status_note,
                 patient_subject=Subject.BABY
                 if "BABY" in name.upper()
                 else Subject.PATIENT,
             )
         )
     return medicines, review
+
+
+def _value(block: Block, key: str) -> str | None:
+    """The agreed cell, with "-" read as empty."""
+    value = _agreed(block, key)
+    return None if value is None or value.strip() in EMPTY_CELL else value
+
+
+def _status(
+    block: Block, name: str, review: list[str]
+) -> tuple[MedAction | None, str | None]:
+    """A status cell: "ON HOLD (do not take until review)" -> (HOLD, its note)."""
+    written = " ".join((_value(block, "status") or "").split())
+    if not written:
+        return None, None
+    said = STATUS.fullmatch(written)
+    if said is None:
+        review.append(f"{block.clause_id} {name}: unknown status {written!r}")
+        return None, None
+    return STATUS_ACTIONS[said[1].upper()], said[2]
+
+
+def _route(written: str | None) -> str | None:
+    upper = " ".join((written or "").upper().split())
+    if not upper or upper in BY_MOUTH:
+        return None
+    return ROUTES.get(upper, written)
 
 
 def _section_lines(doc: Document, tag: SectionTag) -> list[tuple[Block, str]]:
