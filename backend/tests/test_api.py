@@ -22,6 +22,8 @@ SECRETS = {
     "GROQ_API_KEY": "gsk_TEST_SENTINEL_5678",
 }
 EDIT = {"reviewer_name": "Dr Test", "reason": "checked with the ward"}
+# Rules only in these tests, so the paragraphs are never read by the model.
+PUBLISH = {"reviewer_name": "Dr Test", "acknowledge_flags": True, "read_text": True}
 
 
 @pytest.fixture
@@ -317,29 +319,35 @@ def test_edit_of_unknown_line_or_plan_is_404(api: TestClient) -> None:
 # --- publish ------------------------------------------------------------------
 
 
+def test_unread_paragraphs_are_shown_and_need_their_own_tick(api: TestClient) -> None:
+    """With no model reply, stop/hold lines in sentences are not on the plan:
+    the reviewer must confirm reading the paragraphs, not just the flags."""
+    plan = processed(api)
+    assert plan["unread_text"] is True
+    url = f"/api/care-plans/{plan['id']}/publish"
+    r = api.post(url, json=PUBLISH | {"read_text": False})
+    assert r.status_code == 422 and "paragraphs" in r.json()["detail"]
+    assert api.post(url, json=PUBLISH).status_code == 200
+
+
 def test_flagged_plan_needs_flags_acknowledged(
     api: TestClient, store: MemoryStore
 ) -> None:
     plan = processed(api)
     url = f"/api/care-plans/{plan['id']}/publish"
     assert api.post(url, json={"reviewer_name": "Dr Test"}).status_code == 422
-    r = api.post(url, json={"reviewer_name": "Dr Test", "acknowledge_flags": True})
+    r = api.post(url, json=PUBLISH)
     assert r.status_code == 200 and r.json()["status"] == "published"
     [log] = store.select("review_audit_logs", care_plan_id=plan["id"])
     assert log["action"] == "publish"
-    assert (
-        api.post(
-            url, json={"reviewer_name": "Dr Test", "acknowledge_flags": True}
-        ).status_code
-        == 409
-    )
+    assert api.post(url, json=PUBLISH).status_code == 409
 
 
 def test_published_plan_cannot_be_edited(api: TestClient) -> None:
     plan = processed(api)
     api.post(
         f"/api/care-plans/{plan['id']}/publish",
-        json={"reviewer_name": "Dr Test", "acknowledge_flags": True},
+        json=PUBLISH,
     )
     line = first(plan, "medicine")
     r = api.patch(
@@ -352,12 +360,7 @@ def test_published_plan_cannot_be_edited(api: TestClient) -> None:
 def test_publish_needs_a_reviewer_name(api: TestClient) -> None:
     plan = processed(api)
     url = f"/api/care-plans/{plan['id']}/publish"
-    assert (
-        api.post(
-            url, json={"reviewer_name": " ", "acknowledge_flags": True}
-        ).status_code
-        == 422
-    )
+    assert api.post(url, json=PUBLISH | {"reviewer_name": " "}).status_code == 422
 
 
 # --- fridge sheet -------------------------------------------------------------
@@ -382,7 +385,7 @@ def test_fridge_sheet_shows_edits_and_draft_until_published(api: TestClient) -> 
     assert "Take 2 tablets" in text and "a doctor must check" in text
     api.post(
         f"/api/care-plans/{plan['id']}/publish",
-        json={"reviewer_name": "Dr Test", "acknowledge_flags": True},
+        json=PUBLISH,
     )
     published = pdf_text(api.get(url, params={"lang": "en"}).content)
     assert "a doctor must check" not in published
@@ -449,7 +452,7 @@ def test_round_trip_on_the_real_project() -> None:
         ] == ["edit"]
         r = api.post(
             f"/api/care-plans/{plan['id']}/publish",
-            json={"reviewer_name": "Dr Test", "acknowledge_flags": True},
+            json=PUBLISH,
         )
         assert r.status_code == 200, r.text
         sheet = api.get(
@@ -540,7 +543,7 @@ def speaker() -> Iterator[FakeSpeaker]:
 def publish_plan(api: TestClient, plan: dict[str, Any]) -> None:
     r = api.post(
         f"/api/care-plans/{plan['id']}/publish",
-        json={"reviewer_name": "Dr Test", "acknowledge_flags": True},
+        json=PUBLISH,
     )
     assert r.status_code == 200, r.text
 

@@ -107,6 +107,19 @@ describe("PlanView", () => {
     expect(screen.getByText(/as written/)).toBeTruthy();
   });
 
+  it("warns at the top when the model did not read the paragraphs", () => {
+    render(<PlanView initial={testPlan()} />);
+    const alert = screen.getByRole("alert");
+    expect(alert.textContent).toMatch(/stop or hold/i);
+    expect(alert.textContent).toMatch(/upload again/i);
+  });
+
+  it("shows no such warning when the model read them", () => {
+    render(<PlanView initial={{ ...testPlan(), unread_text: false }} />);
+    expect(screen.queryByRole("alert")).toBeNull();
+    expect(screen.queryByLabelText(/I read the paragraphs myself/)).toBeNull();
+  });
+
   it("publishes only with a name and, for flagged plans, the tick", async () => {
     render(<PlanView initial={testPlan()} />);
     const button = () => screen.getByRole("button", { name: "Publish" }) as HTMLButtonElement;
@@ -114,11 +127,17 @@ describe("PlanView", () => {
     await userEvent.type(screen.getByLabelText("Reviewer name"), "Dr Rao");
     expect(button().disabled).toBe(true);
     await userEvent.click(screen.getByLabelText("I checked every flag"));
+    expect(button().disabled).toBe(true); // the paragraphs were not read
+    await userEvent.click(screen.getByLabelText(/I read the paragraphs myself/));
     expect(button().disabled).toBe(false);
     await userEvent.click(button());
     await waitFor(() => expect(screen.getByText("Published")).toBeTruthy());
     const post = calls.find((c) => c.method === "POST")!;
-    expect(post.body).toEqual({ reviewer_name: "Dr Rao", acknowledge_flags: true });
+    expect(post.body).toEqual({
+      reviewer_name: "Dr Rao",
+      acknowledge_flags: true,
+      read_text: true,
+    });
     const sheet = screen.getByRole("link", { name: /English sheet/ }) as HTMLAnchorElement;
     expect(sheet.href).toMatch(/\/api\/care-plans\/plan-1\/fridge-sheet\.pdf\?lang=en$/);
     expect(screen.queryByRole("button", { name: /^Edit / })).toBeNull();

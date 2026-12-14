@@ -24,6 +24,7 @@ export type Plan = {
   status: "draft" | "needs_review" | "published";
   needs_human_review: boolean;
   review: string[];
+  unread_text: boolean; // the model did not read the paragraphs
   general_flags: string[];
   lines: Line[];
   document: { filename: string; text: string };
@@ -96,10 +97,15 @@ export function publish(
   planId: string,
   reviewerName: string,
   acknowledgeFlags: boolean,
+  readText: boolean,
 ): Promise<{ id: string; status: string }> {
   return call(
     `/api/care-plans/${planId}/publish`,
-    json("POST", { reviewer_name: reviewerName, acknowledge_flags: acknowledgeFlags }),
+    json("POST", {
+      reviewer_name: reviewerName,
+      acknowledge_flags: acknowledgeFlags,
+      read_text: readText,
+    }),
   );
 }
 

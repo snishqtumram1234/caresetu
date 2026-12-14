@@ -35,6 +35,9 @@ test("upload, review, edit and publish a discharge summary", async ({ page, requ
   await expect(card.getByText(edit)).toBeVisible();
 
   await page.getByLabel("I checked every flag").check();
+  // CARESETU_NO_LLM=1: the paragraphs are never read by the model.
+  await expect(page.getByText(/could not read this summary/)).toBeVisible();
+  await page.getByLabel(/I read the paragraphs myself/).check();
   await page.getByRole("button", { name: "Publish" }).click();
   await expect(page.getByText("Published")).toBeVisible();
 

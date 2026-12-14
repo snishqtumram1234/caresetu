@@ -127,6 +127,7 @@ export default function PlanView({ initial }: { initial: Plan }) {
   const [selected, setSelected] = useState<string | null>(null);
   const [reviewer, setReviewer] = useState("");
   const [ticked, setTicked] = useState(false);
+  const [readText, setReadText] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const mark = useRef<HTMLElement>(null);
 
@@ -135,7 +136,10 @@ export default function PlanView({ initial }: { initial: Plan }) {
   const checked = plan.lines.filter((l) => l.flags.length === 0);
   const source = plan.lines.find((l) => l.line_id === selected)?.source ?? null;
   const canPublish =
-    !published && reviewer.trim() !== "" && (!plan.needs_human_review || ticked);
+    !published &&
+    reviewer.trim() !== "" &&
+    (!plan.needs_human_review || ticked) &&
+    (!plan.unread_text || readText);
 
   useEffect(() => {
     mark.current?.scrollIntoView?.({ block: "center" });
@@ -151,7 +155,7 @@ export default function PlanView({ initial }: { initial: Plan }) {
   async function onPublish() {
     setError(null);
     try {
-      await publish(plan.id, reviewer.trim(), ticked);
+      await publish(plan.id, reviewer.trim(), ticked, readText);
       setPlan(await getPlan(plan.id));
     } catch (e) {
       setError(e instanceof Error ? e.message : "Could not publish.");
@@ -189,6 +193,15 @@ export default function PlanView({ initial }: { initial: Plan }) {
           </button>
         </span>
       </div>
+
+      {plan.unread_text && !published && (
+        <div role="alert" className={styles.unread}>
+          <strong>The model could not read this summary&apos;s paragraphs.</strong> Medicines
+          to stop or hold that are written in sentences (not in the table), tapers, diet and
+          activity advice may be missing from this plan. Upload again in a minute (the model&apos;s
+          limit resets), or read the paragraphs on the right yourself before publishing.
+        </div>
+      )}
 
       <div className={styles.columns}>
         <div className={styles.lines}>
@@ -246,6 +259,16 @@ export default function PlanView({ initial }: { initial: Plan }) {
                   onChange={(e) => setTicked(e.target.checked)}
                 />
                 I checked every flag
+              </label>
+            )}
+            {plan.unread_text && (
+              <label>
+                <input
+                  type="checkbox"
+                  checked={readText}
+                  onChange={(e) => setReadText(e.target.checked)}
+                />
+                I read the paragraphs myself: no stop/hold medicine or advice is missing
               </label>
             )}
             <button type="button" disabled={!canPublish} onClick={onPublish}>
