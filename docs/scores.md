@@ -119,3 +119,30 @@ review). The prompt needs fixing before the next run.
   "15 MINS BEFORE FOOD"), not errors.
 - Dev (rules only) for comparison: 151/163 (92.6%). The holdout is not worse,
   so the rules were not fitted to the dev set.
+
+## Chunk 9: dev run with Groq, second try (2026-12-14)
+
+- Code: `main` at `ee46a53`, dev 35, our scorer (not `evaluate.py`).
+- **Groq's limits again: the model read only 9 of 35** (its extraction reply is
+  cached for FAKE0001–0007, 0011, 0012). The other 26 fell back to the rules,
+  marked for review. The daily budget (200,000 tokens) was nearly used before
+  the run, and 35 summaries need about 230,000, so a full run takes two days;
+  the cache keeps what is done.
+- Whole run: 153/163 key medicines (93.9%); rules only: 151/163.
+- On the 9 the model read:
+
+| | Rules only | With Groq |
+|---|---|---|
+| Key medicines fully correct | 37/41 | 39/41 |
+| Advice items found | 0/34 | 25/34 |
+
+- Bug found and fixed (branch `chunk-09-dev-run`): on FAKE0001 the model wrote
+  clause ids as "017" instead of "CL017", so the whole reply was refused and the
+  STOP medicine (GLIBENCLAMIDE) and all advice were lost. An id that matches
+  exactly one real id once "CL" is added is now accepted; anything else is still
+  refused. With the fix, FAKE0001 gets the STOP line and 5 advice items from the
+  cached reply (not counted in the table above).
+- Repair (whole run): 46 first try, 16 repaired, 96 flagged for a human,
+  14 rolled back. Readability: 48/62 simplified lines at Class 8 or below.
+- Still to do: rerun the dev 35 when the budget is back (the 9 above come from
+  the cache at no cost), then record the full "after" score.
