@@ -37,12 +37,23 @@ export type Job = {
   care_plan_id: string | null;
 };
 
+export const OFFLINE = "Cannot reach the CareSetu server. Check the connection and try again.";
+export const SERVER_ERROR = "The server had a problem. Try again in a minute.";
+// The free backend sleeps when idle; the first request wakes it.
+export const WAKING = "Loading… The first visit can take up to a minute while the server wakes up.";
+
 async function call<T>(path: string, init?: RequestInit): Promise<T> {
-  const r = await fetch(`${API}${path}`, init);
+  let r: Response;
+  try {
+    r = await fetch(`${API}${path}`, init);
+  } catch {
+    throw new Error(OFFLINE); // no answer at all (offline, server down, blocked)
+  }
   if (!r.ok) {
     const body = await r.json().catch(() => null);
     const detail = body?.detail;
-    throw new Error(typeof detail === "string" ? detail : `Request failed (${r.status})`);
+    if (typeof detail === "string") throw new Error(detail);
+    throw new Error(r.status >= 500 ? SERVER_ERROR : `Request failed (${r.status})`);
   }
   return (await r.json()) as T;
 }
@@ -127,6 +138,9 @@ export function getScores(): Promise<Scores> {
 export function mutate(name: string): Promise<MutationResult> {
   return call(`/api/demo/mutate/${name}`, { method: "POST" });
 }
+
+// The free ElevenLabs plan asks for this credit; Piper speaks if ElevenLabs fails.
+export const VOICE_CREDIT = "Voice: ElevenLabs (elevenlabs.io), or Piper when it is not available.";
 
 // The plan read aloud: only for a published plan (the API answers 409 otherwise).
 export function audioUrl(planId: string, lang: Lang): string {

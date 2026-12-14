@@ -49,6 +49,7 @@ describe("ShareUnlock", () => {
     expect(sheet.getAttribute("sandbox")).toBe("");
     const player = screen.getByLabelText("Listen") as HTMLAudioElement;
     expect(player.src).toMatch(/\/api\/care-plans\/plan-1\/audio\?lang=en$/);
+    expect(screen.getByText(/Voice: ElevenLabs \(elevenlabs\.io\)/)).toBeTruthy();
 
     await userEvent.click(screen.getByRole("button", { name: "हिन्दी" }));
     expect(sheet.getAttribute("srcdoc")).toContain("गोली");

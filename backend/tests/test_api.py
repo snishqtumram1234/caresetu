@@ -606,3 +606,13 @@ def test_audio_unavailable_is_503(api: TestClient) -> None:
     publish_plan(api, plan)
     r = api.get(f"/api/care-plans/{plan['id']}/audio", params={"lang": "en"})
     assert r.status_code == 503
+
+
+def test_cors_allows_only_the_website_address(monkeypatch: pytest.MonkeyPatch) -> None:
+    from caresetu.api import public_url
+
+    monkeypatch.setenv("PUBLIC_URL", "https://caresetu.example.app/")
+    assert public_url() == "https://caresetu.example.app"
+    monkeypatch.delenv("PUBLIC_URL")
+    monkeypatch.setattr("caresetu.api.load_dotenv", lambda: None)
+    assert public_url() == "http://localhost:3000"
