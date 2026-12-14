@@ -175,3 +175,31 @@ review). The prompt needs fixing before the next run.
   4 made simpler. Readability: 185/223 simplified lines (83%) at Class 8 or
   below. Many above are 2-5 word warning signs, where Flesch-Kincaid is not
   meaningful (e.g. "PERSISTENT VOMITING" = grade 20.6).
+
+## Full dev run after the safety and readability fixes (2026-12-14)
+
+Code: `main` at `8c84520` (stop/hold scan, condition words, short lines +
+8 glossary words, FAKE0033 advice fix). Dev 35, our scorer (not
+`evaluate.py`). Model reading was cached; simplifying ran fresh (prompt changed).
+
+| | Previous full run | This run |
+|---|---|---|
+| Key medicines fully correct | 157/163 | **157/163** |
+| invented_medicine | 2 | **0** (FAKE0033 fixed) |
+| Missed STOP/HOLD medicines named for the doctor | 0/5 | **5/5** |
+| Lines flagged for a human (excl. rate limit) | 47 | **34** |
+| "Make it simpler" calls (made simpler + rolled back) | 42 | **18** |
+| Graded lines at Class 8 or below | 185/223 (all lines) | **108/123** (88%), 78 short lines not graded |
+
+- Both Groq models hit the daily token limit near the end: 5 summaries
+  (FAKE0043, 0046-0049) kept their 34 free-text lines as written, flagged for
+  a human. That is the designed fallback, but these 5 were not simplified, so
+  the readability and flag numbers cover 30 summaries' free text.
+- Flags by cause, previous -> this run: invented words 36 -> 26, Hindi
+  mismatch 16 -> 10, negation 13 -> 9.
+- The 5 missed medicines are unchanged (STOP/HOLD written in a sentence that
+  the model missed), but every one is now named in the review by the
+  code-only scan, e.g. "TRANEXAMIC ACID: a sentence says STOP, but the plan
+  does not have it".
+- Most remaining "invented word" flags are harmless plain words the checker
+  does not know yet ("drink" for LIQUIDS, "blood pressure" for BP).
