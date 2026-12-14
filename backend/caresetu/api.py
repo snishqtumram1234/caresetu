@@ -17,7 +17,8 @@ import tempfile
 import threading
 import uuid
 from collections import Counter
-from collections.abc import Callable
+from collections.abc import AsyncIterator, Callable
+from contextlib import asynccontextmanager
 from datetime import UTC, datetime
 from functools import lru_cache
 from pathlib import Path
@@ -36,6 +37,7 @@ from caresetu.core.ingest import Document, ingest_pdf, ingest_text
 from caresetu.core.repair import Result, finish
 from caresetu.core.schema import CarePlan, MedAction
 from caresetu.core.simplify import as_read, free_texts
+from caresetu.monitoring import init_sentry
 from caresetu.share import (
     LOCK_EVERY,
     LOCK_FOR,
@@ -54,10 +56,26 @@ TYPES = {".pdf": "application/pdf", ".txt": "text/plain"}
 FAILED = "Processing failed. Try again or check the file."
 Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
 
-app = FastAPI(title="CareSetu")
+
+@asynccontextmanager
+async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+    """Server start: error reports (Sentry, no patient text) if SENTRY_DSN is
+    set. Tests do not run this, so they never send reports."""
+    init_sentry()
+    yield
+
+
+def public_url() -> str:
+    """The website's address: the QR points there, and it is the only origin
+    allowed to call this API from a browser (CORS)."""
+    load_dotenv()
+    return os.environ.get("PUBLIC_URL", "http://localhost:3000").rstrip("/")
+
+
+app = FastAPI(title="CareSetu", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],
+    allow_origins=[public_url()],
     allow_methods=["GET", "POST", "PATCH"],
     allow_headers=["Content-Type"],
 )
@@ -551,12 +569,6 @@ PRIVATE = {
 # One unlock at a time, so parallel guesses cannot all read the same count of
 # wrong PINs (the API runs as one process).
 _UNLOCK = threading.Lock()
-
-
-def public_url() -> str:
-    """Where the patient page lives (the QR points there)."""
-    load_dotenv()
-    return os.environ.get("PUBLIC_URL", "http://localhost:3000").rstrip("/")
 
 
 class ShareOptions(BaseModel):
