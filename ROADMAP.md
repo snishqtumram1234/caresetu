@@ -342,8 +342,13 @@ diagnosis and in-hospital lines) but missing from the final plan is named in a
 review note, whatever the layout. Uses the drug table (the test set's until the
 official one is released: assumption). Adds nothing to the plan.
 
-Not planned unless the team decides: scanned PDFs (OCR) and medicines written
-only in sentences (the model reads those; rules-only they are flagged).
+### [x] Chunk 32 — Medicines written as sentences
+**Goal:** a medicine-section line written as sentences ("Take Tab. X 1 tab OD.
+Tab. Y ...") is split into one line per sentence, as printed, and each is read
+like a list line. A sentence needs a form ("Tab.", "Drops") in its first words;
+anything else stays NOT_READ. A taper's first dose is never shown as the dose.
+
+Not planned unless the team decides: scanned PDFs (OCR).
 
 ---
 

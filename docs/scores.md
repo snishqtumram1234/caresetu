@@ -464,3 +464,25 @@ Scores are unchanged (the check only adds review notes). What it adds:
 
 The rest are scanned PDFs (no text to search). Template, sample PDFs and
 fixtures: unchanged, no new notes.
+
+### Chunk 32: medicines written as sentences (2026-12-14)
+
+A medicine-section line that starts like a medicine sentence ("Take Tab. ...",
+"Advised D-Vion Drops ...", "Tab. ...", "STOP Tab. ...") is split at each
+full stop before a capital (not after "Tab.", "Dr." ...) into one line per
+sentence, offsets as printed, and each is read like a list line. A sentence
+needs a form in its first words, so "Take Levofloxacin 750 mg ... and keep
+Lisinopril 10 mg" (two drugs) stays NOT_READ. Also, for list lines and
+sentences: a taper with a second dose ("4 tablets OD x 5 days, then 3
+tablets ...") no longer shows its first dose as the dose; none is shown and
+the line is flagged. Template, sample PDFs, fixtures and the Chunk 20
+layouts: unchanged.
+
+| Half | Found | Fully correct | Hard | Dose wrong | Stop/hold shown as take | Silent |
+|---|---|---|---|---|---|---|
+| dev | 561/611 (was 516) | 524/611 (was 485) | 51 | 1 | 0 | 0 |
+| holdout | 543/589 (was 496) | 495/589 (was 456) | 51 | 4 | 0 | 0 |
+
+Narrative: 45/45 dev, 48/48 holdout found. Frequency left empty (flagged,
+not guessed) rose by 6 on dev, all in narrative medicines now read
+("1-0-1 after food", tapers). What is still missing: scanned PDFs only.
