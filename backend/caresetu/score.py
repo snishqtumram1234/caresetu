@@ -14,14 +14,17 @@ from collections import Counter
 from dataclasses import dataclass, field
 from typing import Any
 
+from caresetu.core.hybrid import NO_TABLE
 from caresetu.core.schema import CarePlan, MedAction, Medicine
 
 # The one place that maps a written frequency to a code.
 FREQUENCY_CODES = {
     "OD": "OD",
     "ONCE A DAY": "OD",
+    "ONCE DAILY": "OD",
     "BD": "BD",
     "TWICE A DAY": "BD",
+    "TWICE DAILY": "BD",
     "TDS": "TDS",
     "THRICE A DAY": "TDS",
     "QID": "QID",
@@ -40,6 +43,8 @@ class DocScore:
     correct_medicines: int = 0
     errors: Counter[str] = field(default_factory=Counter)
     details: list[str] = field(default_factory=list)
+    # Missing key medicines no review note names (None: review not given).
+    silent: int | None = None
 
     def add(self, kind: str, detail: str) -> None:
         self.errors[kind] += 1
@@ -68,7 +73,30 @@ def _quoted(wanted: str, quotes: list[str]) -> bool:
     return any(w in q or (q and q in w) for q in map(norm, quotes))
 
 
-def score_doc(doc_id: str, key: dict[str, Any], plan: CarePlan | None) -> DocScore:
+def _key_word(name: str) -> str:
+    """The word a review note would name: TAB. ECOSPRIN 75 MG -> ECOSPRIN."""
+    rest = re.sub(r"^(TAB|CAP|INJ|SYP|SYRUP|INH|NEB|DROPS?)\.?\s+", "", norm(name))
+    return rest.split()[0] if rest else ""
+
+
+def _silent(missing: list[str], review: list[str]) -> int:
+    """Missing medicines the doctor is not told about: no note names them and
+    the plan is not blocked as having no medicine table."""
+    if any(note.startswith(NO_TABLE) for note in review):
+        return 0
+    notes = [note.upper() for note in review]
+    return sum(
+        not any(re.search(rf"\b{re.escape(_key_word(n))}\b", note) for note in notes)
+        for n in missing
+    )
+
+
+def score_doc(
+    doc_id: str,
+    key: dict[str, Any],
+    plan: CarePlan | None,
+    review: list[str] | None = None,
+) -> DocScore:
     result = DocScore(doc_id)
     home = (
         []
@@ -76,6 +104,7 @@ def score_doc(doc_id: str, key: dict[str, Any], plan: CarePlan | None) -> DocSco
         else [m for m in plan.medicines if m.med_action != MedAction.IN_HOSPITAL_ONLY]
     )
     unmatched = list(home)
+    missing: list[str] = []
     for want in key["discharge_medicines"]:
         result.key_medicines += 1
         name = want["name_as_written"]
@@ -87,12 +116,15 @@ def score_doc(doc_id: str, key: dict[str, Any], plan: CarePlan | None) -> DocSco
         )
         if got is None:
             result.add("missing_medicine", name)
+            missing.append(name)
             continue
         unmatched.remove(got)
         if _check_medicine(result, want, got):
             result.correct_medicines += 1
     for m in unmatched:
         result.add("invented_medicine", m.drug_name_source)
+    if review is not None and plan is not None:
+        result.silent = _silent(missing, review)
 
     quotes = {
         "warning": [] if plan is None else [w.raw_quote for w in plan.warning_signs],
@@ -150,4 +182,7 @@ def summarize(scores: list[DocScore]) -> str:
         f"{len(scores)} documents, {correct}/{total} key medicines fully correct ({share:.1f}%)"
     ]
     lines += [f"  {kind}: {count}" for kind, count in sorted(errors.items())]
+    checked = [s.silent for s in scores if s.silent is not None]
+    if checked:
+        lines.append(f"  silent (missing, not named for the doctor): {sum(checked)}")
     return "\n".join(lines)
