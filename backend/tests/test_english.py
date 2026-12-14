@@ -216,17 +216,46 @@ def test_follow_up_line() -> None:
         calendar_date="12/01/27",
         department_or_test="MEDICINE OPD",
     )
-    assert follow_up_line(fu) == "See the doctor: AFTER 7 DAYS (12/01/27), MEDICINE OPD"
+    assert follow_up_line(fu) == "Next check-up: MEDICINE OPD – AFTER 7 DAYS (12/01/27)"
 
 
 def test_follow_up_with_nothing_stated() -> None:
     fu = FollowUp(clause_id="CL025", raw_quote="REVIEW")
-    assert follow_up_line(fu) == f"See the doctor: {NOT_SPECIFIED}"
+    assert follow_up_line(fu) == f"Next check-up: {NOT_SPECIFIED}"
 
 
 def test_follow_up_with_only_a_date() -> None:
     fu = FollowUp(clause_id="CL025", raw_quote="R", calendar_date="12/01/27")
-    assert follow_up_line(fu) == "See the doctor: 12/01/27"
+    assert follow_up_line(fu) == "Next check-up: 12/01/27"
+
+
+@pytest.mark.parametrize(
+    "when, date, what, line",
+    [
+        # the reviewer's sample: a test is not "see the doctor", and the
+        # order is always what/where first, then when
+        (None, "11-Dec-2026", "Blood tests (creatinine, electrolytes)",
+         "Next check-up: Blood tests (creatinine, electrolytes) – 11-Dec-2026"),
+        (None, "19-Jan-2027", "Repeat chest X-ray",
+         "Next check-up: Repeat chest X-ray – 19-Jan-2027"),
+        ("AFTER 14 DAYS", None, "ASTHMA CLINIC",
+         "Next check-up: ASTHMA CLINIC – AFTER 14 DAYS"),
+        # a missing time is said, not left out
+        (None, None, "CARDIOLOGY OPD",
+         f"Next check-up: CARDIOLOGY OPD – {NOT_SPECIFIED}"),
+    ],
+)  # fmt: skip
+def test_follow_up_line_has_one_order(
+    when: str | None, date: str | None, what: str, line: str
+) -> None:
+    fu = FollowUp(
+        clause_id="C",
+        raw_quote="R",
+        when_text=when,
+        calendar_date=date,
+        department_or_test=what,
+    )
+    assert follow_up_line(fu) == line
 
 
 def test_frequency_cell_that_only_repeats_the_timing_is_not_repeated() -> None:

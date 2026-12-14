@@ -9,7 +9,7 @@ from caresetu.core.schema import Frequency, MedAction, Subject
 
 NOT_SPECIFIED_HI = "डिस्चार्ज पर्चे में नहीं लिखा है"
 ZERO_DAYS_HI = "डिस्चार्ज पर्चे में साफ़ नहीं है (0 लिखा है)"
-FOLLOW_UP_HI = "डॉक्टर को दिखाएं: "
+FOLLOW_UP_HI = "अगली जाँच: "  # 2026-12-14, NOT YET CHECKED by a team member
 
 FREQUENCY = {
     Frequency.OD: "दिन में एक बार",

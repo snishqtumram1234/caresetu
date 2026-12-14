@@ -219,18 +219,31 @@ def test_follow_up_after_n(when_text: str, words: str) -> None:
     fu = FollowUp(
         clause_id="C", raw_quote="R", when_text=when_text, calendar_date="1/2/27"
     )
-    assert follow_up_line_hi(fu, review) == f"डॉक्टर को दिखाएं: {words} (1/2/27)"
+    assert follow_up_line_hi(fu, review) == f"अगली जाँच: {words} (1/2/27)"
     assert review == []
 
 
 def test_follow_up_other_text_is_copied_for_review() -> None:
     review: list[str] = []
     fu = FollowUp(clause_id="C", raw_quote="R", when_text="ON MONDAY")
-    assert follow_up_line_hi(fu, review) == "डॉक्टर को दिखाएं: ON MONDAY"
+    assert follow_up_line_hi(fu, review) == "अगली जाँच: ON MONDAY"
     assert len(review) == 1
     assert follow_up_line_hi(FollowUp(clause_id="C", raw_quote="R"), review) == (
-        f"डॉक्टर को दिखाएं: {NOT_SPECIFIED_HI}"
+        f"अगली जाँच: {NOT_SPECIFIED_HI}"
     )
+
+
+def test_follow_up_line_hi_has_the_english_order() -> None:
+    fu = FollowUp(
+        clause_id="C",
+        raw_quote="R",
+        when_text="AFTER 7 DAYS",
+        calendar_date="12/01/27",
+        department_or_test="MEDICINE OPD",
+    )
+    assert follow_up_line_hi(fu, []) == "अगली जाँच: MEDICINE OPD – 7 दिन बाद (12/01/27)"
+    no_time = FollowUp(clause_id="C", raw_quote="R", department_or_test="X-RAY")
+    assert follow_up_line_hi(no_time, []) == f"अगली जाँच: X-RAY – {NOT_SPECIFIED_HI}"
 
 
 def test_tts_speaks_units_and_keeps_numbers() -> None:

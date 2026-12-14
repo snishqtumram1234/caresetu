@@ -190,8 +190,18 @@ def follow_up_line(f: FollowUp) -> str:
     when = f.when_text
     if f.calendar_date:
         when = f"{when} ({f.calendar_date})" if when else f.calendar_date
-    parts = [p for p in (when, f.department_or_test) if p]
-    return "See the doctor: " + (", ".join(parts) or NOT_SPECIFIED)
+    return FOLLOW_UP + _what_then_when(f.department_or_test, when, NOT_SPECIFIED)
+
+
+# A test or scan is not "see the doctor": one label for every follow-up.
+FOLLOW_UP = "Next check-up: "
+
+
+def _what_then_when(what: str | None, when: str | None, missing: str) -> str:
+    """Always what/where first, then when; a missing time is said."""
+    if not what:
+        return when or missing
+    return f"{what} – {when or missing}"
 
 
 def english_plan(plan: CarePlan) -> dict[str, list[dict[str, str]] | list[str]]:
