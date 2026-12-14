@@ -16,6 +16,7 @@ from caresetu.core.english import english_plan
 from caresetu.core.extract import LLM
 from caresetu.core.hindi import hindi_plan
 from caresetu.core.ingest import Document
+from caresetu.core.plain_words import whole_term
 from caresetu.core.readability import EN_TARGET, en_grade, hi_words_per_sentence
 from caresetu.core.schema import CarePlan
 from caresetu.core.simplify import free_texts, simplify
@@ -68,6 +69,11 @@ def _one(text: str, llm: LLM, why: str) -> tuple[tuple[str, str] | None, list[st
 
 def simplify_checked(texts: list[str], llm: LLM | None) -> Simplified:
     out = Simplified()
+    for text in texts:  # one medical word: the team's glossary, no LLM
+        if pair := whole_term(text):
+            out.simple[text] = pair
+            out.stats["glossary"] += 1
+    texts = [t for t in texts if t not in out.simple]
     if llm is None:
         if texts:
             out.notes.append(

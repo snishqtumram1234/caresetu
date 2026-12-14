@@ -11,6 +11,7 @@ import re
 from pydantic import BaseModel, ConfigDict, ValidationError
 
 from caresetu.core.extract import LLM
+from caresetu.core.plain_words import GLOSSARY, terms_in
 from caresetu.core.schema import CarePlan, DietActivity, Polarity
 
 PROMPT_RULES = """You simplify hospital discharge instructions for a patient who reads at Class 8 level.
@@ -75,7 +76,16 @@ def free_texts(plan: CarePlan) -> list[str]:
 
 
 def build_prompt(texts: list[str]) -> str:
-    return PROMPT_RULES + "\n".join(f"T{i}: {t}" for i, t in enumerate(texts, 1))
+    terms = terms_in(" ".join(texts))
+    plain = ""
+    if terms:
+        plain = (
+            "Use exactly these plain words for these medical terms (term = English = Hindi):\n"
+            + "\n".join(f"{t} = {GLOSSARY[t][0]} = {GLOSSARY[t][1]}" for t in terms)
+            + "\n\n"
+        )
+    items = "\n".join(f"T{i}: {t}" for i, t in enumerate(texts, 1))
+    return PROMPT_RULES.replace("ITEMS:\n", plain + "ITEMS:\n") + items
 
 
 def _facts(text: str) -> tuple[list[str], int, int]:
