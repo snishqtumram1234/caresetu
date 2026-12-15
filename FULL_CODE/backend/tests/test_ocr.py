@@ -66,7 +66,8 @@ def test_a_scanned_pdf_is_read_and_every_medicine_is_named_for_checking() -> Non
 
 @needs_tesseract
 def test_a_pdf_with_text_is_never_ocrd() -> None:
-    sample = next((SET.parent.parent.parent / "data").rglob("*.pdf"), None)
+    # the top-level data/ folder (gitignored), next to FULL_CODE/
+    sample = next((SET.parents[3] / "data").rglob("*.pdf"), None)
     if sample is None:
         pytest.skip("no sample PDF")
     doc = ingest_pdf(sample)

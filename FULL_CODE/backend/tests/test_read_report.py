@@ -15,7 +15,9 @@ from caresetu.layouts import LAYOUTS, load_items, render
 from .test_med_shapes import HEADER, SPACE_TABLE, at
 
 ROOT = Path(__file__).resolve().parents[2]
-SAMPLES = sorted((ROOT / "data" / "Discharge Summary Sample").glob("*.pdf"))
+# The sample PDFs live in the top-level data/ folder (gitignored): skipped without it.
+SAMPLES = sorted((ROOT.parent / "data" / "Discharge Summary Sample").glob("*.pdf"))
+needs_samples = pytest.mark.skipif(not SAMPLES, reason="data/ not present")
 FIXTURES = sorted((ROOT / "backend" / "tests" / "fixtures").glob("*.txt"))
 
 
@@ -104,6 +106,7 @@ def test_lines_the_code_read_are_not_flagged(text: str) -> None:
     assert not_read(text) == []
 
 
+@needs_samples
 def test_template_samples_and_fixtures_have_no_unread_lines() -> None:
     docs = [ingest_text(i["summary_text"]) for i in load_items()]
     docs += [ingest_pdf(p) for p in SAMPLES]
@@ -165,6 +168,7 @@ def test_report_says_where_medicines_came_from(text: str, shape: str) -> None:
     assert {m["read_from"] for m in read_report(doc, plan)["medicines"]} == {shape}
 
 
+@needs_samples
 def test_report_for_a_pdf() -> None:
     doc = ingest_pdf(SAMPLES[0])
     plan, _ = hybrid(doc, None)
