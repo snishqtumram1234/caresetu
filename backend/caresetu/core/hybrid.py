@@ -11,6 +11,7 @@ import re
 
 from pydantic import BaseModel, ConfigDict
 
+from caresetu.core.catch import catch_missed
 from caresetu.core.drug_names import table_names, unplanned_drugs
 from caresetu.core.extract import LLM
 from caresetu.core.finder import Finder
@@ -211,15 +212,18 @@ def hybrid(
     )
     unread = f"{UNREAD}: STOP/HOLD medicines in text, tapers, diet and activity advice"
     if llm is None:
-        return plan, [*review, *_unplanned(doc, plan), unread]
+        missed = catch_missed(doc, plan, finder, None)
+        return plan, [*review, *missed, *_unplanned(doc, plan), unread]
     try:
         found = _ask(doc, llm)
     except Exception as err:  # noqa: BLE001 - quota or bad reply: keep the rules' plan
         # Error type only: a provider's message can quote the request or key.
         unread = f"{unread} [{type(err).__name__}]"
-        return plan, [*review, *_unplanned(doc, plan), unread]
+        missed = catch_missed(doc, plan, finder, None)  # no quota left for a look
+        return plan, [*review, *missed, *_unplanned(doc, plan), unread]
     _merge(plan, found, review)
-    return plan, [*review, *_unplanned(doc, plan)]
+    missed = catch_missed(doc, plan, finder, llm)
+    return plan, [*review, *missed, *_unplanned(doc, plan)]
 
 
 def _number_gaps(doc: Document) -> list[str]:

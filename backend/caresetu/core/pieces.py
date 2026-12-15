@@ -43,6 +43,7 @@ from caresetu.core.ingest import (
     _stop_cells,
     match_heading,
 )
+from caresetu.core.net import hospital_reason
 from caresetu.core.rules import table_medicines
 from caresetu.core.schema import MedAction, Medicine
 
@@ -60,7 +61,9 @@ _HAS_FORM = re.compile(
 )
 # A person ("Mrs. Shabnam"), a bare dose ("10 mg") or no letters at all.
 _NOT_A_MEDICINE = re.compile(
-    r"(?:MRS?|MS|DR|SMT|SHRI|BABY OF)\b.*|[\d.,/\s]+(?:MG|MCG|G|ML|IU|UNITS?)?|\W*",
+    r"(?:MRS?|MS|DR|SMT|SHRI|BABY OF)\b.*|[\d.,/\s]+(?:MG|MCG|G|ML|IU|UNITS?)?|\W*"
+    r"|(?:INH|TAB|CAP|INJ|SYP|NEB|PO|IV|IM|SC|ORAL)\.?"  # a route or form alone
+    r"|[A-Z]{1,3}-?\d{1,5}|ORD\W*\d*",  # an order number: "H-02", "ORD 2045"
     re.IGNORECASE,
 )
 # Given in hospital, not to take home ("received Inj. X IV"), or an allergy.
@@ -69,12 +72,17 @@ _IN_HOSPITAL = re.compile(
     r"|ALLERG\w*)\b",
     re.IGNORECASE,
 )
+# A condition on the line that makes a medicine "only if needed" (Chunk 38).
+_CONDITION = re.compile(
+    r"\b(?:IF|WHEN|WHENEVER|UNLESS|IN CASE|ONLY|AS (?:NEEDED|REQUIRED|DIRECTED)|SOS"
+    r"|PRN|ON (?:DAYS|NIGHTS))\b|P\.R\.N\.",
+    re.IGNORECASE,
+)
 # A label for the patient on the mark's line: "Name: X", "| Name | X |".
 # A PDF table's label cell has no colon: "Name Umesh Kumar".
 _PERSON_LABEL = re.compile(
     r"\b(?:NAME|PATIENT|PT)\b\.?\s*[:|]|^\s*(?:PATIENT\s+)?NAME\s*$", re.IGNORECASE
 )
-_NO_MEDICINES = {SectionTag.HOSPITAL_COURSE, SectionTag.DIAGNOSIS}
 # What ends a piece's fields after its name.
 _SENTENCE_END = re.compile(
     r"(?<!\b[A-Za-z])\.(?:\s|$)|;|,\s*(?:and|but)\b"
@@ -239,7 +247,7 @@ def finder_medicines(
             continue
         seen.add(key)
         source = _block_at(doc, mark.start)
-        if source is None or source.section_tag in _NO_MEDICINES:
+        if source is None or hospital_reason(doc, source):  # Chunk 38: by sentence
             continue
         line_start = text.rfind("\n", 0, mark.start) + 1
         if _PERSON_LABEL.search(text[line_start : mark.start]):
@@ -317,11 +325,15 @@ def finder_medicines(
             MedAction.START,
             MedAction.CONTINUE,
         ):
-            med.med_action = MedAction.PRN_SOS
-            review.append(
-                f"{med.clause_id} {med.drug_name_source}: shown as only if needed, "
-                "as the finder reads it, but the line does not say so; check"
-            )
+            # The line decides (Chunk 38): "1 tab three times a day" stays daily.
+            if _CONDITION.search(row.raw_text):
+                med.med_action = MedAction.PRN_SOS
+                note = "shown as only if needed, as the finder reads it and the line"
+                note += " gives a condition; check"
+            else:
+                note = "the finder reads it as only if needed, but the line gives no"
+                note += " condition; shown as written, check"
+            review.append(f"{med.clause_id} {med.drug_name_source}: {note}")
         elif mark.label not in (IF_NEEDED, STOPPED, HELD) and said_if_needed:
             review.append(
                 f"{med.clause_id} {med.drug_name_source}: the line says only if "

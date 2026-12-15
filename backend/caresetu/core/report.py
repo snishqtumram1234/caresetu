@@ -11,6 +11,7 @@ from caresetu.core.ingest import (
     Block,
     Document,
 )
+from caresetu.core.net import excluded_lines
 from caresetu.core.schema import CarePlan
 
 
@@ -33,6 +34,8 @@ def read_report(doc: Document, plan: CarePlan) -> dict[str, Any]:
             last = b.heading
     return {
         "sections": sections,
+        # Medicine-shaped lines left out as given in hospital (Chunk 38).
+        "excluded": excluded_lines(doc),
         "unknown_headings": [
             {"clause_id": b.clause_id, "text": b.raw_text}
             for b in doc.blocks
