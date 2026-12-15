@@ -4,11 +4,10 @@ Hackathon: Zenith 2K26, Healthcare track, problem HC-02. Team: TEAM BHEEM.
 
 - Full spec: `docs/spec.pdf`
 - Build plan + progress: `ROADMAP.md` — always check which chunk is next before starting.
-- Hackathon files (evaluate.py, summaries, glossary, drug table, gold examples): `data/`
-  **Official data is not released until hackathon day** (`data/` holds only 10
-  sample PDFs). We build on synthetic data with our own scorer: follow "Building
-  before the official data" in ROADMAP.md. Mark every assumption about the
-  official format or `evaluate.py` as an assumption; never present it as fact.
+- Hackathon pack (evaluate.py, summaries, glossary, drug table, gold examples):
+  `data/H2/` in the project top folder, next to `FULL_CODE/` (gitignored, never
+  edited). Facts about it: `docs/phase0.md` (top section). Paths in this file are
+  relative to `FULL_CODE/`.
 
 ---
 
@@ -162,8 +161,8 @@ Stretch: audio, 7-day tick-box timetable, QR share link.
 - LLM (Chunk 5): Groq `openai/gpt-oss-120b`, free tier 8,000 tokens a minute
   (one summary uses about 6,500, so a large retry fails with HTTP 413). Also 200,000 tokens a day (about 30 summaries). Gemini's
   free tier allows only 20 requests a day per model. Scores: `docs/scores.md`.
-- Exact output format / string matching evaluate.py expects: pending: evaluate.py not released.
-- Is readability scored inside evaluate.py? pending: evaluate.py not released.
+- Exact output format and scoring: `docs/phase0.md` (top). Readability is
+  reported, not scored.
 - Supabase (Chunk 11): no Docker, ever: no local stack. Migrations go straight to
   the hosted project with `npx supabase db push --remote` (the folder is linked;
   without `--remote` the CLI targets the local stack). New tables get NO rights for
@@ -200,4 +199,12 @@ Stretch: audio, 7-day tick-box timetable, QR share link.
   are in `report.json` "excluded", not in review notes, so the scorer still
   counts a wrongly excluded medicine as silent. IV/IM count only in capitals
   ("iv)" is a list number). Without GLiNER, letter-style lines stay silent.
-- Gold split: pending: gold examples not released; `data/gold_split.json` not created.
+- Dev split (Chunk 40): `testdata/h2/dev_split.json`, 150 tune + 50 held out;
+  tune on the 150 only. The submission runs rules only (no AI: the free tiers
+  cannot do 300 summaries).
+- H2 reader (Chunk 40): `core/h2.py` reads the 5 templates with the official
+  `drug_reference.csv` (hospital-only drugs never on the sheet: review note);
+  `core/h2_text.py` + `core/h2_phrases.json` write English and Hindi from
+  tables. A phrase not in a table is kept as written and goes to `needs_review`.
+  Run from the top folder: `python -m caresetu.cli h2 --split test`.
+  evaluate.py needs system Python (pandas, numpy are not in `.venv`).

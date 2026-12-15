@@ -1,7 +1,39 @@
 # Scores
 
+## Official evaluate.py on H2 dev (Chunk 40, 2026-12-16)
+
+Rules only, no AI. `python -m caresetu.cli h2 --split dev --out dev.jsonl`, then
+`evaluate.py` from `data/H2/`. Tune/holdout = `testdata/h2/dev_split.json`
+(mean of evaluate.py's per-summary scores).
+
+| | dev (200) | tune (150) | holdout (50) | official baseline |
+|---|---|---|---|---|
+| PRIMARY SCORE | **1.0000** | 1.0000 | 1.0000 | 0.5198 |
+| structured before / after penalties | 1.0000 / 1.0000 | 1.0000 / 1.0000 | 1.0000 / 1.0000 | 0.9464 / 0.5937 |
+| text score (EN coverage / HI coverage) | 1.0000 (1.0000 / 1.0000) | 1.0000 | 1.0000 | 0.2243 |
+| dropped / altered dose / invented / wrong stop / invented date | 0 / 0 / 0 / 0 / 0 | 0 | 0 | 1 / 126 / 1 / 0 / 0 |
+| translations failing the script check | 0 | 0 | 0 | 200 |
+| readability (FK grade, reported) | 5.38 | | | |
+
+Margins: English copied from the source 0.155 mean, 0.292 max (limit 0.5).
+Hindi: native letters ≥ 0.878 (≥ 0.5), Latin words ≤ 0.015 (≤ 0.35), top
+word ≤ 0.056 (≤ 0.15), length 0.90–1.02× English, 17–23 common words (≥ 3).
+All 2,000 summaries (no keys for test/unlabelled): format valid, every Hindi
+text passes, copy ≤ 0.337, no drug name that is not in the source, 0 review notes.
+
+**Honest caveats:** all 12 summaries whose errors were inspected and fixed are
+in tune; no holdout summary was opened, but holdout was scored with the rest
+of dev during the work, so it is not fully blind. The formats (headings, line
+shapes, phrases) were learned from the text of all 2,000 summaries, test
+included (no answers). The test set has no key. Gold-example wording is reused
+for 185 of 225 advice lines.
+
+---
+
+## Synthetic data (before the official data)
+
 Our own scorer (`backend/caresetu/score.py`) against the synthetic answer keys.
-**Not** the official score: `evaluate.py` is not released.
+**Not** the official score.
 
 Reproduce: `python -m caresetu.cli run --input synthetic/batch_00*.json --ids dev --out <dir>`,
 then `python -m caresetu.cli score --pred <dir> --ids dev --verbose`.

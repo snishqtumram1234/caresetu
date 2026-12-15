@@ -382,6 +382,24 @@ says IV/IM/received/in ward, even from an earlier line) are listed as excluded
 with the reason in the read report, never flagged and never dropped unseen.
 **Done when:** test set 2 no worse; letters + CS files 0 silent with GLiNER.
 
+## Phase G — The official H2 data (2026-12-15)
+
+### [x] Chunk 39 — Official layout
+**Goal:** top folder = `README.md`, `submission/`, `FULL_CODE/`, `.gitignore`;
+the pack unchanged in `data/H2/` (gitignored). **Done when:** all checks pass
+in a fresh clone.
+
+### [x] Chunk 40 — H2 reader and evaluate.py writer
+**Goal:** a rules-only reader for the 5 H2 templates (`core/h2.py`, official
+`drug_reference.csv` only) and template English + Hindi (`core/h2_text.py`,
+phrase bank `core/h2_phrases.json`); `cli h2 --split dev|test|tune|holdout|all`
+writes evaluate.py lines. Lines it cannot read or explain go to `needs_review`.
+**Done when:** dev ≥ 0.97 with 0 hard penalties on tune and holdout; the 300
+test lines pass format validation. Result: 1.0000 (`docs/scores.md`).
+**Not done:** the website still uses the old pipeline (Chunk 41: H2 summaries
+through upload, review, fridge sheet, timetable, audio). Hindi written by us
+(not from the gold examples) needs a native speaker's check.
+
 ---
 
 **If short on time:** protect Chunks 0–10. Cut Phase D first, then simplify Page 3.

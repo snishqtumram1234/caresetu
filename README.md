@@ -76,14 +76,20 @@ python -m uvicorn caresetu.api:app --port 8000          # API
 cd frontend && npm run dev                              # website on :3000
 ```
 
-Score predictions with the official scorer (from `data/H2/`):
+Make the submission and score it (from the top folder; rules only, no AI or
+key needed, about 1 minute for all 300):
 
 ```bash
-python evaluate.py --submission <predictions.jsonl> --truth data/dev_fact_key.jsonl
+python -m caresetu.cli h2 --split test               # -> submission/H2_predictions.jsonl
+python -m caresetu.cli h2 --split dev --out dev.jsonl
+cd data/H2
+python evaluate.py --submission ../../dev.jsonl --truth data/dev_fact_key.jsonl
 ```
 
-**Status:** the writer that produces `submission/H2_predictions.jsonl` in the
-official format is being built; until then that file is empty.
+`evaluate.py` needs pandas and numpy. **Dev score: 1.0000** with 0 hard
+penalties (`FULL_CODE/docs/scores.md`). Each line also has `needs_review`: what
+the code could not read or explain, for a person to check (empty on all 2,000
+official summaries).
 
 ## Extras
 
