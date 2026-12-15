@@ -207,4 +207,9 @@ Stretch: audio, 7-day tick-box timetable, QR share link.
   `core/h2_text.py` + `core/h2_phrases.json` write English and Hindi from
   tables. A phrase not in a table is kept as written and goes to `needs_review`.
   Run from the top folder: `python -m caresetu.cli h2 --split test`.
-  evaluate.py needs system Python (pandas, numpy are not in `.venv`).
+  evaluate.py needs system Python (pandas, numpy are not in `.venv`). Pass
+  `--out` (outside `data/`): without it, it writes score.json into the pack.
+- Website on H2 (Chunk 41, `core/h2_plan.py`): `api._read` sends a summary with
+  the pack's hospital name and an H2 medicine heading to the H2 reader; it needs
+  `drug_reference.csv` (`H2_DRUG_REFERENCE` in `.env`, else the pack). Without
+  it, the hybrid reader runs. Deploys need the file set there.

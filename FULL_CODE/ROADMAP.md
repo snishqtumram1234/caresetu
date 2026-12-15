@@ -400,6 +400,17 @@ test lines pass format validation. Result: 1.0000 (`docs/scores.md`).
 through upload, review, fridge sheet, timetable, audio). Hindi written by us
 (not from the gold examples) needs a native speaker's check.
 
+### [x] Chunk 41 — The website on H2
+**Goal:** an uploaded H2 summary (the pack's hospital + an H2 medicine heading)
+is read by `core/h2.py` with the official drug list and written by
+`core/h2_text.py`; `core/h2_plan.py` turns it into the CarePlan and lines the
+review page, fridge sheet, timetable and audio already use. Stops go to the
+stop box; every line keeps its source block. Other summaries keep the hybrid
+reader. **Done when:** 5 dev summaries (cardiac, diabetes, respiratory,
+post-op, maternity) pass upload -> review -> both PDFs -> publish -> audio in
+`tests/test_h2_api.py`; evaluate.py on dev still 1.0000; the submission file
+is unchanged. **Not done:** a long plan's fridge sheet is 2-3 pages, not 1.
+
 ---
 
 **If short on time:** protect Chunks 0–10. Cut Phase D first, then simplify Page 3.
