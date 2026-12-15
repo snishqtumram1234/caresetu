@@ -858,3 +858,86 @@ def official(summary_id: str, plan: H2Plan) -> dict[str, Any]:
         },
         "needs_review": sheet.review,
     }
+
+
+ACTION = {
+    "take": ("Take this medicine", "यह दवाई लें"),
+    "sos": ("Take only when needed", "ज़रूरत होने पर ही लें"),
+    "stop": ("Stop taking this medicine", "यह दवाई बंद कर दें"),
+}
+
+
+def medicine_fields(
+    med: Med, review: list[str]
+) -> tuple[dict[str, str], dict[str, str]]:
+    """The website's line for one medicine (action / what / how_much / when /
+    how_long / note), English and Hindi, from the same tables as medicine_lines."""
+    verb_en, verb_hi = _verb(med)
+    parts = _parts(" ; ".join([med.timing] + med.extras), review, med.name)
+    when_en = ", ".join(e for k, e, _ in parts if k == "when")
+    when_hi = ", ".join(h for k, _, h in parts if k == "when")
+    notes = [(e, h) for k, e, h in parts if k == "note"]
+    if med.generic in PURPOSE:
+        p_en, p_hi = PURPOSE[med.generic]
+        notes.append(
+            (f"What it is for: {p_en.rstrip('.')}", f"यह किसलिए है: {p_hi.rstrip('।')}")
+        )
+    how_long_en = how_long_hi = ""
+    if med.taper:
+        steps_en, steps_hi = [], []
+        for dose, code, dur in med.taper:
+            f_en, f_hi = FREQ.get(code, ("", ""))
+            steps_en.append(f"{dose} {f_en} for {dur}".replace("  ", " "))
+            day_hi = dur.replace("days", "दिन").replace("day", "दिन")
+            steps_hi.append(f"{day_hi} तक {dose} {f_hi}".replace("  ", " "))
+        much_en = f"{verb_en} " + ", then ".join(steps_en) + ", then stop"
+        much_hi = ", फिर ".join(steps_hi) + f" {verb_hi}, फिर बंद कर दें"
+        freq_en, freq_hi = when_en, when_hi
+        action = "take"
+    else:
+        much_en = f"{verb_en} {_dose_en(med.dose)}".strip()
+        much_hi = f"{_dose_hi(med.dose)} {verb_hi}".strip()
+        if med.freq_code == "SOS":
+            sos = next(
+                ((e, h) for rx, e, h in SOS_FOR if re.fullmatch(rx, med.sos_for)), None
+            )
+            freq_en, freq_hi = sos or ("only when needed", "सिर्फ़ ज़रूरत पड़ने पर")
+            action = "sos"
+        else:
+            freq_en, freq_hi = FREQ.get(med.freq_code or "", ("", ""))
+            action = "take"
+        s_en, s_hi = _slots(med.slots) if med.slots else ("", "")
+        freq_en = f"{freq_en} {s_en}".strip()
+        freq_hi = f"{freq_hi} {s_hi}".strip()
+        if when_en:
+            freq_en, freq_hi = f"{freq_en}, {when_en}", f"{freq_hi}, {when_hi}"
+        how_long_en, how_long_hi = _duration(med.duration)
+    # The time words also go in the note: the fridge sheet shows ticks, not "when".
+    note_en = "; ".join(([when_en] if when_en else []) + [n[0] for n in notes])
+    note_hi = "; ".join(([when_hi] if when_hi else []) + [n[1] for n in notes])
+    en = {
+        "action": ACTION[action][0],
+        "what": med.name,
+        "how_much": much_en,
+        "when": freq_en.strip(", "),
+        "how_long": how_long_en,
+        "note": note_en,
+    }
+    hi = {
+        "action": ACTION[action][1],
+        "what": med.name,
+        "how_much": much_hi,
+        "when": freq_hi.strip(", "),
+        "how_long": how_long_hi,
+        "note": note_hi,
+    }
+    return en, hi
+
+
+def stop_fields(name: str, why: str) -> tuple[dict[str, str], dict[str, str]]:
+    r = STOP_REASONS.get(why) or (why, why)
+    blank = {"how_much": "", "when": "", "how_long": ""}
+    return (
+        {"action": ACTION["stop"][0], "what": name, **blank, "note": r[0]},
+        {"action": ACTION["stop"][1], "what": name, **blank, "note": r[1]},
+    )

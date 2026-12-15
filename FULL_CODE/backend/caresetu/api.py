@@ -162,16 +162,38 @@ def _outputs(result: Result) -> tuple[Row, Row]:
     return en_out, hi_out
 
 
+def h2_drugs() -> Path | None:
+    """The official H2 drug reference (H2_DRUG_REFERENCE in .env, else the
+    hackathon pack next to FULL_CODE/). None when it is not there."""
+    default = Path(__file__).resolve().parents[3] / "data/H2/data/drug_reference.csv"
+    path = Path(os.environ.get("H2_DRUG_REFERENCE") or default)
+    return path if path.is_file() else None
+
+
+def _read(doc: Document, llm: LLM | None) -> Result:
+    """An official H2 summary is read by rules with the official drug list (no
+    LLM, no GLiNER); any other summary goes through the hybrid reader."""
+    from caresetu.core.h2_plan import h2_result, is_h2
+
+    if is_h2(doc.text):
+        drugs = h2_drugs()
+        if drugs is not None:
+            return h2_result(doc, drugs)
+        log.warning("H2 summary, but no drug reference: using the hybrid reader")
+    from caresetu.core.finder import finder_from_env
+
+    plan, plan_review = hybrid(doc, llm, finder_from_env())
+    return finish(doc, plan, plan_review, llm)
+
+
 def run_job(
     store: Store, llm: LLM | None, job_id: str, document_id: str, doc: Document
 ) -> None:
     try:
         _job(store, job_id, stage="extracting", progress_pct=30)
-        from caresetu.core.finder import finder_from_env
-
-        plan, plan_review = hybrid(doc, llm, finder_from_env())
+        result = _read(doc, llm)
+        plan = result.plan
         _job(store, job_id, stage="verifying", progress_pct=70)
-        result = finish(doc, plan, plan_review, llm)
         en_out, hi_out = _outputs(result)
         version = 1 + len(store.select("care_plans", document_id=document_id))
         row = store.insert(

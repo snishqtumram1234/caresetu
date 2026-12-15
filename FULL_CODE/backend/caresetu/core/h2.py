@@ -84,6 +84,9 @@ class Med:
         default_factory=list
     )  # (dose, freq code, duration)
     flags: list[str] = field(default_factory=list)
+    freq_written: str = (
+        ""  # the frequency words as written ("OD", "1-0-1", "twice daily")
+    )
 
 
 @dataclass
@@ -387,10 +390,12 @@ def _fill(med: Med, rest: str, drug: Drug | None) -> None:
         fm, s2 = _take(rx, s)
         if fm:
             med.freq_code = med.freq_code or code
+            med.freq_written = fm.group(0)
             s = s2
             break
     sm, s = _take(rf"(?<![\w/]){_SLOTS}(?![\w/])(?:\s*\(HS\))?", s)
     if sm:
+        med.freq_written = med.freq_written or sm.group(0)
         med.slots = med.slots or re.match(_SLOTS, sm.group(0)).group(0)  # type: ignore[union-attr]
     for drx, fixed in _DURATIONS:
         dm, s2 = _take(drx, s)
@@ -538,6 +543,7 @@ def parse_table(rows: list[str], drugs: list[Drug]) -> list[Med]:
 
 
 def _fill_freq(med: Med, cell: str) -> None:
+    med.freq_written = cell
     for rx, code in FREQ_WORDS:
         if re.search(rx, cell):
             med.freq_code = code
