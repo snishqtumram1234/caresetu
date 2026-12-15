@@ -1,3 +1,43 @@
+# Phase 0 — the official H2 pack (2026-12-16)
+
+Facts read from the pack and `evaluate.py` itself (not assumptions). The pack
+sits unchanged at `data/H2/` in the project top folder (gitignored).
+
+- **Input:** 2,000 plain-text summaries (`data/H2/data/summaries.jsonl`), one
+  fictional hospital, 5 fixed templates. Medicine headings: `DISCHARGE
+  MEDICATIONS:` (box table), `Rx on discharge:` (terse, `1) T. Pan 40 OD`),
+  `Medications at Discharge:` (slots `1-0-1`), `ADV ON DISCHARGE -` (bullets),
+  `TREATMENT ADVISED ON DISCHARGE:` (narrative). Clean data, no corruption.
+  The zip also held 16 duplicate `… (2).txt` files: go by `splits.csv`.
+- **Splits:** test 300 (keys hidden), dev 200 (`dev_fact_key.jsonl`),
+  unlabelled 1,500. Ours: `testdata/h2/dev_split.json` = 150 tune + 50
+  held out (stratified, seed 2026, the 50 gold examples all in tune).
+- **Submission:** `submission/H2_predictions.jsonl`, one JSON line per test id:
+  `care_plan` (`medicines[*]`: name, dose, frequency, timing, duration,
+  how_to_take_plain; `stop_medicines`, `warning_signs`, `diet`, `activity`,
+  `follow_ups[*]`: date YYYY-MM-DD, with_whom, purpose), `plain_text_en`,
+  `translation` {language_code, text}, `readability` {metric, score}.
+  Short fields max 300 characters.
+- **Score per summary:** 0.8 × max(0, structured − penalties) + 0.2 × text.
+  Structured: recall 0.30, dose 0.20, frequency 0.15, duration 0.10,
+  follow-up dates 0.15, stops 0.10. Each dropped / changed-dose / invented
+  medicine, wrong stop or invented follow-up date is −1: one zeroes the 80%.
+- **Dose:** numbers + unit as in the source, nothing else of that unit; `1 g` =
+  `1000 mg`; "2 tablets" for a 500 mg prescription is a doubled dose; half
+  tablets need the strength + "½"/"half"; tapers every step; split insulin
+  every slot. Names match generic, brand, alias (drug_reference.csv) or a
+  difflib ratio ≥ 0.88; a name that also names a non-source drug is invented.
+- **Text:** each medicine name with its dose numbers within 200 characters, and
+  each follow-up date. More than 50% copied from the source in 4-word runs → 0.
+  Translation: ≥ 50% native letters, ≤ 35% Latin words (drug names, units and
+  codes excepted), top word ≤ 15%, length 0.4–3× English, ≥ 3 common words.
+  Drug names, doses, numbers and dates stay Latin with Western digits.
+  −0.25 per drug name that is nowhere in the source.
+- **Readability:** reported, not scored. **Official baseline on dev: 0.5198.**
+- Gold examples: 50 (all dev), English and Hindi files line up line by line.
+
+---
+
 # Phase 0 audit — CareSetu (HC-02)
 
 Status: PARTIAL. Based only on the 10 organiser samples in
