@@ -20,6 +20,13 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+# The medicine finder (Chunk 37): pip install torch --index-url
+# https://download.pytorch.org/whl/cpu first, for the CPU-only build.
+gliner = [
+    "gliner==0.2.30",
+    "sentencepiece>=0.2",
+    "protobuf>=5",
+]
 dev = [
     "httpx2>=2.18",
     "mypy>=1.11",

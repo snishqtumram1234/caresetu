@@ -66,6 +66,17 @@ def reply(**parts: object) -> str:
         ("IF REQUIRE", Frequency.SOS, None, True),
         ("IF CONSTIPATION", Frequency.SOS, None, True),
         ("AT NIGHT {SOS}", Frequency.SOS, None, True),
+        # Chunk 37: letter and Hinglish wordings
+        ("4 TIMES A DAY", Frequency.QID, None, False),
+        ("3 TIMES A DAY", Frequency.TDS, None, False),
+        ("2 TIMES A DAY", Frequency.BD, None, False),
+        ("MORNING AND NIGHT", Frequency.BD, "Morning, Night", False),
+        ("RAAT KO", Frequency.HS, None, False),
+        ("SUBAH", Frequency.OD, "Morning", False),
+        ("EVERY 2 HOURS", None, None, False),  # an interval: shown as written
+        ("EVERY MORNING", Frequency.OD, "Morning", False),
+        ("MORNING AND NIGHT AFTER FOOD", Frequency.BD, "Morning, Night, AFTER FOOD", False),
+        ("1-0-1 BEFORE FOOD", Frequency.BD, "Morning, Night, BEFORE FOOD", False),
         # cut off or unknown: never guessed
         ("TWICE A DAY WITH MEA", None, None, False),
         ("MEA", None, None, False),

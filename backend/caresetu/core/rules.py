@@ -60,6 +60,20 @@ FREQUENCIES = {
     "AT BEDTIME": Frequency.HS,
     "AT BED TIME": Frequency.HS,
     "QD": Frequency.OD,  # "q.d." (Chunk 28)
+    # Letters and Hinglish notes (Chunk 37).
+    "2 TIMES A DAY": Frequency.BD,
+    "2 TIMES DAILY": Frequency.BD,
+    "3 TIMES A DAY": Frequency.TDS,
+    "3 TIMES DAILY": Frequency.TDS,
+    "4 TIMES A DAY": Frequency.QID,
+    "4 TIMES DAILY": Frequency.QID,
+    "RAAT KO": Frequency.HS,
+}
+# A frequency that names its times of day (Chunk 37).
+TIMED = {
+    "MORNING AND NIGHT": (Frequency.BD, "Morning, Night"),
+    "SUBAH": (Frequency.OD, "Morning"),
+    "EVERY MORNING": (Frequency.OD, "Morning"),
 }
 PRN = re.compile(
     r"\b(SOS|PRN|AS NEEDED|WHEN NEEDED|WHEN REQUIRED|IF NEEDED|IF REQUIRED?"
@@ -170,6 +184,9 @@ def parse_frequency(text: str | None) -> ParsedFrequency:
         return ParsedFrequency(code=codes[len(times) - 1], timing=", ".join(times))
     if taper := TAPER.fullmatch(base):
         return ParsedFrequency(code=Frequency(taper[1]), route=route)
+    if base in TIMED:
+        timed, slots = TIMED[base]
+        return ParsedFrequency(code=timed, timing=slots, route=route)
     if base in FREQUENCIES:  # before a timing is cut off: "AT BEDTIME" is HS
         timing = ", ".join(notes) or None
         return ParsedFrequency(code=FREQUENCIES[base], timing=timing, route=route)
@@ -185,6 +202,11 @@ def parse_frequency(text: str | None) -> ParsedFrequency:
         timing = ", ".join([re.sub(r"^ON (AN )?", "", found.group()), *notes])
         if not base:
             return ParsedFrequency(timing=timing, route=route)
+        # "1-0-1 BEFORE FOOD", "MORNING AND NIGHT AFTER FOOD" (Chunk 37)
+        if base in TIMED or DASHES.fullmatch(base):
+            named = parse_frequency(base)
+            both = ", ".join(t for t in (named.timing, timing) if t)
+            return ParsedFrequency(code=named.code, timing=both or None, route=route)
     code = FREQUENCIES.get(base)
     return ParsedFrequency(code=code, timing=timing if code else None, route=route)
 
