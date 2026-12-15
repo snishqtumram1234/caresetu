@@ -509,3 +509,39 @@ shown with that name and flagged, so the scorer counts it as dropped plus
 invented), a wrapped taper line unread (flagged). Holdout: 2 medicines missed
 with no drug-by-drug note (the document's scan note still applies); holdout
 details were not read, so they are not tuned for.
+
+### Chunk 36: GLiNER trained as a medicine reader (2026-12-15)
+
+`training/gliner/`: GLiNER medium v2.1 fine-tuned on 20,000 generated examples,
+the dev summaries and 13 hand-written letters (`letters.md`), on the RTX 3050
+(4 GB: examples cut to 128 words). Labels: take, only if needed, stopped,
+held, hospital only, avoid. Scorer: `score.py` (a medicine counts as found
+when the first word of its name matches). The rules engine is the extractor
+from caresetu_rules_engine.zip (not in the repo), run with no LLM.
+
+Holdout (97 summaries, 589 medicines):
+
+| Reader | Found | Status right | Hospital as take-home | False |
+|---|---|---|---|---|
+| Med7 (en_core_med7_lg) | 172 | 125 | 181 | 293 |
+| GLiNER run 1 (2,500 steps) | 553 | 521 | 16 | 111 |
+| GLiNER run 2 (+5,000 steps) | 550 | 531 | 11 | 171 |
+| Rules engine (zip)* | 587 | 587 | 0 | 2 |
+
+\* built on these same summaries, so not a fair test.
+
+Fair test: 12 new letters (`test_letters.md`, written after all three were
+built; never train on them), 58 medicines, 29 names never in GLiNER's
+training text:
+
+| Reader | Found | Status right | Hospital as take-home | False | New names found |
+|---|---|---|---|---|---|
+| GLiNER run 1 | 58 | 53 | 0 | 1 | 29/29 |
+| GLiNER run 2 | 57 | 54 | 0 | 2 | 29/29 |
+| Rules engine (zip) | 16 | 12 | 1 | 0 | 8/29 |
+| Our pipeline, no AI (Chunk 33) | 0 | 0 | 0 | 0 | 0/29 |
+
+Run 2's extra false marks on holdout are mostly the generic in brackets
+marked again ("Sorbitrate 5 (Isosorbide dinitrate)") and OCR junk words on
+scanned pages. The test letters share one author with `letters.md`, so the
+writing style is not fully new.
