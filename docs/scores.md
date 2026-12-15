@@ -545,3 +545,28 @@ Run 2's extra false marks on holdout are mostly the generic in brackets
 marked again ("Sorbitrate 5 (Isosorbide dinitrate)") and OCR junk words on
 scanned pages. The test letters share one author with `letters.md`, so the
 writing style is not fully new.
+
+### Chunk 37: GLiNER finds, our rules read (2026-12-15)
+
+Code: branch `chunk-37-gliner-reader`, `run --no-llm` on all 200 of test set
+2, scored with `score-cs`; finder = GLiNER run 1 (`GLINER_MODEL`).
+
+| Set | Reader | Found | Fully correct | Hard | Invented | Stop/hold as take | Silent |
+|---|---|---|---|---|---|---|---|
+| holdout | Chunk 33 rules | 587/589 | 533 | 12 | 3 | 0 | 2 |
+| holdout | Chunk 37 rules only | 587/589 | 555 | 12 | 3 | 0 | 2 |
+| holdout | Chunk 37 + finder, first try | 587/589 | 555 | 72 | 63 | 0 | 2 |
+| holdout | Chunk 37 + finder, final | 587/589 | 555 | 14 | 5 | 0 | 2 |
+| dev | Chunk 37 rules only | 608/611 | 579 | 8 | 1 | 0 | 0 |
+| dev | Chunk 37 + finder, first try | 610/611 | 579 | 52 | 46 | 0 | 0 |
+| dev | Chunk 37 + finder, final | 610/611 | 579 | 7 | 1 | 0 | 0 |
+
+Fully correct rose without the finder because of the new frequency wordings
+("3 times a day", "morning and night", "1-0-1 after food"). The first finder
+run marked patient names, ward injections and OCR junk; fixed on dev only.
+Holdout still has 2 more invented than rules only (not looked at).
+
+Letters (12, 58 medicines; used for debugging in this chunk, so no longer a
+clean test): 56 found, 53 right status, 0 false (rules only: 0). CS-X001:
+13/13 found, 11 right status, 1 false. CS-0201: 5/5, the taper flagged.
+CS-X002 (EMR order set, wrapped rows): read badly, see ROADMAP Chunk 37.

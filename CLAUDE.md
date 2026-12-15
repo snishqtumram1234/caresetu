@@ -186,4 +186,11 @@ Stretch: audio, 7-day tick-box timetable, QR share link.
   `C:\Program Files\Tesseract-OCR`, not on PATH; `ingest.tesseract()` finds it.
   Without it a scanned page stays unread ("no medicine table found"). `--psm 6`
   (one block): `--psm 4` silently skipped a line on a tilted scan.
+- GLiNER finder (Chunk 37, `core/finder.py`, `core/pieces.py`): off unless
+  `GLINER_MODEL` points at a trained model (`.cache/gliner/run1/final`,
+  gitignored). Install CPU torch from https://download.pytorch.org/whl/cpu
+  first, then `pip install -e .[gliner]`. About 20 s to load on CPU.
+  `cli run --ids` filters by the OLD synthetic split, not test set 2: run test
+  set 2 without `--ids`, then `score-cs --ids dev|holdout`. The 12 letters in
+  `training/gliner/test_letters.md` were used for debugging: not clean any more.
 - Gold split: pending: gold examples not released; `data/gold_split.json` not created.

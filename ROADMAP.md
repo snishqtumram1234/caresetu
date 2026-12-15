@@ -359,6 +359,18 @@ scanned document itself are named for a doctor to check against the scan.
 through the disk cache; out of quota, down or a rejected reply moves to the
 next; when every model fails the code-only plan is kept, marked for review.
 
+### [x] Chunk 37 — GLiNER finds medicines outside tables, our rules read them
+**Goal:** with `GLINER_MODEL` set, a trained GLiNER model (Chunk 36) marks
+medicines the table rules did not plan (letters, sentences); our own rules read
+each one's fields and status. A mark is never shown when it sits in the
+hospital course or diagnosis, on an IV/IM/received/allergy line, on a name
+label, or is unread OCR junk; a person or dose mark, a later repeat, a missing
+dose and an if-needed/take disagreement are named for a person.
+**Done when:** on test set 2 nothing found goes down and invented stays near
+rules-only; on the letters medicines are found that were lost before.
+**Not done:** CS-X002 (wrapped EMR order table): completed / do-not-give
+orders, order numbers, "X + Y" combos, route before dose, "till X is stopped".
+
 ---
 
 **If short on time:** protect Chunks 0–10. Cut Phase D first, then simplify Page 3.
