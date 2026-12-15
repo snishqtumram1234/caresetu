@@ -1,0 +1,1191 @@
+{
+ "_about": "H2 phrase bank. advice: source line with numbers as # -> [plain English, Hindi]; {0} {1} = the source numbers in order. Most entries are the official gold examples' own wording; the rest were written for CareSetu and need a native Hindi speaker's check. purpose: generic -> [English from drug_reference.csv, Hindi].",
+ "advice": {
+  "Abdominal distension, not passing stools / flatus": [
+   "Swollen belly, or not able to pass stool or gas",
+   "पेट फूलना, या मल या गैस न निकलना"
+  ],
+  "Adequate oral fluids - # to # litres per day": [
+   "Drink {0} to {1} litres of fluids a day",
+   "दिन में {0} से {1} लीटर पानी/पेय पिएँ"
+  ],
+  "Adequate rest - only light household work x # weeks": [
+   "Take enough rest; do only light housework for {0} weeks",
+   "पूरा आराम करें; {0} हफ़्ते तक सिर्फ़ हल्का घरेलू काम करें"
+  ],
+  "Adequate rest; light household work only for # weeks": [
+   "Take enough rest; do only light housework for {0} weeks",
+   "पूरा आराम करें; {0} हफ़्ते तक सिर्फ़ हल्का घरेलू काम करें"
+  ],
+  "Always carry sugar or glucose with you": [
+   "Always carry sugar or glucose with you",
+   "हमेशा अपने पास चीनी या ग्लूकोज़ रखें"
+  ],
+  "Antiplatelets / anticoagulant not to be stopped without cardiologist's advice (incl. dental / minor procedures)": [
+   "Never stop your blood-thinning medicines on your own, even for a dental or small procedure, without asking the heart doctor",
+   "दाँत के इलाज या छोटे ऑपरेशन के लिए भी, दिल के डॉक्टर से पूछे बिना खून पतला करने वाली दवाएँ खुद से बंद न करें"
+  ],
+  "Any bleeding - gums, urine, black or red stools, vomiting blood": [
+   "Any bleeding: from the gums, in the urine, black or red stools, or vomiting blood",
+   "कहीं से भी खून आना: मसूड़ों से, पेशाब में, काला या लाल मल (पाखाना), या खून की उल्टी"
+  ],
+  "Avoid OTC painkillers (NSAIDs) without medical advice": [
+   "Do not buy and take painkillers from a chemist without asking a doctor",
+   "डॉक्टर से पूछे बिना केमिस्ट से दर्द की दवा लेकर न खाएँ"
+  ],
+  "Avoid alcohol completely": [
+   "Do not drink alcohol at all",
+   "शराब बिल्कुल न पिएँ"
+  ],
+  "Avoid driving x # week": [
+   "Do not drive for {0} week",
+   "{0} हफ़्ते तक गाड़ी न चलाएँ"
+  ],
+  "Avoid dust, smoke and cold air (asthma triggers)": [
+   "Stay away from dust, smoke and cold air (they can bring on an attack)",
+   "धूल, धुएँ और ठंडी हवा से बचें (इनसे दमे का दौरा पड़ सकता है)"
+  ],
+  "Avoid exposure to chulha (wood/cow-dung) smoke and dust": [
+   "Stay away from chulha smoke (wood or cow-dung fire) and dust",
+   "चूल्हे के धुएँ (लकड़ी या उपले की आग) और धूल से दूर रहें"
+  ],
+  "Avoid lifting weight > # kg x # weeks": [
+   "Do not lift anything heavier than {0} kg for {1} weeks",
+   "{1} हफ़्ते तक {0} kg से ज़्यादा वज़न न उठाएँ"
+  ],
+  "Avoid squatting and sitting cross-legged; use western toilet": [
+   "Do not squat or sit cross-legged; use a western (sitting) toilet",
+   "उकड़ूँ न बैठें और पालथी मारकर न बैठें; वेस्टर्न (बैठने वाला) टॉयलेट इस्तेमाल करें"
+  ],
+  "Avoid sugar and sweets; keep a healthy weight": [
+   "Do not eat sugar and sweets; keep your weight healthy",
+   "चीनी और मिठाई न खाएँ; अपना वज़न ठीक रखें"
+  ],
+  "Avoid triggers - dust / smoke / cold air": [
+   "Stay away from dust, smoke and cold air (they can bring on an attack)",
+   "धूल, धुएँ और ठंडी हवा से बचें (इनसे दमे का दौरा पड़ सकता है)"
+  ],
+  "BP #/# mmHg or higher on home check": [
+   "Blood pressure {0}/{1} or higher when checked at home",
+   "घर पर जाँच में ब्लड प्रेशर {0}/{1} या उससे ज़्यादा आना"
+  ],
+  "Baby not feeding well, very sleepy, has fever, or yellow skin": [
+   "Baby not feeding well, very sleepy, has fever, or skin turning yellow",
+   "बच्चा ठीक से दूध न पिए, बहुत सुस्त रहे, बुखार हो, या त्वचा पीली पड़े"
+  ],
+  "Baby's immunisation as per the card given": [
+   "Get the baby's vaccines on the dates written on the vaccination card",
+   "बच्चे के टीके टीकाकरण कार्ड पर लिखी तारीख़ों पर लगवाएँ"
+  ],
+  "Baby: poor feeding / lethargy / fever / yellowish skin": [
+   "Baby not feeding well, very sleepy, has fever, or skin turning yellow",
+   "बच्चा ठीक से दूध न पिए, बहुत सुस्त रहे, बुखार हो, या त्वचा पीली पड़े"
+  ],
+  "Bath allowed after # h - pat wound dry with clean cloth": [
+   "You may bathe after {0} hours; gently pat the wound dry with a clean cloth",
+   "{0} घंटे बाद नहाना ठीक है; घाव को साफ़ कपड़े से हल्के-हल्के थपथपाकर सुखाएँ"
+  ],
+  "Bleeding from any site (gums / urine / black or red stools / blood vomiting)": [
+   "Any bleeding: from the gums, in the urine, black or red stools, or vomiting blood",
+   "कहीं से भी खून आना: मसूड़ों से, पेशाब में, काला या लाल मल (पाखाना), या खून की उल्टी"
+  ],
+  "Bleeding from the wound or soakage of dressing": [
+   "Bleeding from the wound, or the dressing getting soaked",
+   "घाव से खून आना, या पट्टी खून से भीग जाना"
+  ],
+  "Bleeding from wound / dressing soakage": [
+   "Bleeding from the wound, or the dressing getting soaked",
+   "घाव से खून आना, या पट्टी (ड्रेसिंग) भीग जाना"
+  ],
+  "Blood sugar above # mg/dl on two readings": [
+   "Blood sugar above {0} mg/dl on two checks",
+   "2 बार जाँच में शुगर {0} mg/dl से ज़्यादा आना"
+  ],
+  "Bluish lips / fingertips, drowsiness or confusion": [
+   "Lips or fingertips turning blue, or feeling drowsy or confused",
+   "होंठ या उंगलियों के सिरे नीले पड़ना, या सुस्ती या सोचने-समझने में गड़बड़ी होना"
+  ],
+  "Bluish lips or fingertips, drowsiness or confusion": [
+   "Lips or fingertips turning blue, or feeling drowsy or confused",
+   "होंठ या उंगलियों के सिरे नीले पड़ना, या सुस्ती या सोचने-समझने में गड़बड़ी होना"
+  ],
+  "Blurred vision / difficulty in distinguishing colours": [
+   "Blurred vision or trouble telling colours apart",
+   "धुंधला दिखना या रंगों को पहचानने में दिक्कत"
+  ],
+  "Blurring of vision or difficulty in telling colours apart": [
+   "Blurred vision, or difficulty telling colours apart",
+   "धुंधला दिखना, या रंगों में फ़र्क करने में मुश्किल होना"
+  ],
+  "Breast - painful red hard swelling with fever": [
+   "Painful, red, hard swelling in the breast, with fever",
+   "स्तन में दर्द वाली, लाल और सख़्त सूजन, साथ में बुखार"
+  ],
+  "Breathlessness / difficulty in breathing": [
+   "Breathlessness or trouble breathing",
+   "सांस फूलना या सांस लेने में तकलीफ़"
+  ],
+  "Breathlessness at rest / on lying down flat": [
+   "Breathless while resting or when lying flat",
+   "आराम करते समय या सीधा लेटने पर सांस फूलना"
+  ],
+  "Breathlessness at rest or on lying flat": [
+   "Breathless while resting or when lying flat",
+   "आराम करते समय या सीधा लेटने पर सांस फूलना"
+  ],
+  "Breathlessness or difficulty in breathing": [
+   "Breathlessness or trouble breathing",
+   "सांस फूलना या सांस लेने में तकलीफ़"
+  ],
+  "Burning micturition / pain while passing urine": [
+   "Burning or pain while passing urine",
+   "पेशाब करते समय जलन या दर्द"
+  ],
+  "Burning or pain while passing urine": [
+   "Burning or pain while passing urine",
+   "पेशाब करते समय जलन या दर्द"
+  ],
+  "Calf pain / leg swelling - ? DVT (clot in leg vein)": [
+   "Pain in the calf (back of the lower leg), or swelling of the leg (could be a blood clot in a leg vein)",
+   "पिंडली में दर्द, या टांग में सूजन (पैर की नस में खून का थक्का हो सकता है)"
+  ],
+  "Can resume office work after # weeks": [
+   "You may go back to office (desk) work after {0} weeks",
+   "दफ़्तर का (बैठकर करने वाला) काम {0} हफ़्ते बाद फिर शुरू करना ठीक है"
+  ],
+  "Carry glucose / sugar at all times": [
+   "Always carry sugar or glucose with you",
+   "हमेशा अपने पास चीनी या ग्लूकोज़ रखें"
+  ],
+  "Check BP at home twice daily and maintain a chart": [
+   "Check your blood pressure at home twice a day and write it in a chart",
+   "घर पर दिन में 2 बार ब्लड प्रेशर जाँचें और चार्ट में लिखें"
+  ],
+  "Check blood sugar # times a day (before meals and at bedtime) and maintain a chart": [
+   "Check your blood sugar {0} times a day (before each meal and at bedtime) and write it in a chart",
+   "दिन में {0} बार शुगर जाँचें (हर खाने से पहले और सोते समय) और चार्ट में लिखें"
+  ],
+  "Check fasting and post-meal blood sugar at home twice a week and keep a record": [
+   "Check your fasting and after-meal blood sugar at home twice a week and write the readings down",
+   "घर पर हफ़्ते में 2 बार खाली पेट और खाने के बाद की शुगर जाँचें और रीडिंग लिखकर रखें"
+  ],
+  "Check weight every morning and keep a record": [
+   "Weigh yourself every morning and write it down",
+   "रोज़ सुबह अपना वज़न तौलें और लिखकर रखें"
+  ],
+  "Chest pain - sit, # tab SL; repeat q#min up to # tabs": [
+   "If you get chest pain: sit down and put {0} tablet under your tongue; you may repeat every {1} minutes, up to {2} tablets",
+   "सीने में दर्द हो तो: बैठ जाएँ और {0} गोली जीभ के नीचे रखें; दर्द न जाए तो हर {1} मिनट में दोबारा {0} गोली रखें, ज़्यादा से ज़्यादा {2} गोलियाँ"
+  ],
+  "Chest pain / heaviness / sweating": [
+   "Chest pain, heaviness in the chest, or sweating",
+   "सीने में दर्द, सीने में भारीपन, या पसीना आना"
+  ],
+  "Chest pain not relieved after # SL tablets taken # min apart": [
+   "Chest pain that does not go away even after {0} under-the-tongue tablets taken {1} minutes apart",
+   "{1}-{1} मिनट के अंतर पर जीभ के नीचे {0} गोलियाँ रखने के बाद भी सीने का दर्द ठीक न होना"
+  ],
+  "Chest pain persisting after # doses of SL tablet (# min apart)": [
+   "Chest pain that does not go away even after {0} under-the-tongue tablets taken {1} minutes apart",
+   "{1}-{1} मिनट के अंतर पर जीभ के नीचे {0} गोलियाँ रखने के बाद भी सीने का दर्द ठीक न होना"
+  ],
+  "Chest pain, heaviness or sweating": [
+   "Chest pain, heaviness in the chest, or sweating",
+   "सीने में दर्द, सीने में भारीपन, या पसीना आना"
+  ],
+  "Contraception to be discussed at postnatal visit; spacing of at least # years advised": [
+   "Talk about family planning at your after-delivery check-up; keep a gap of at least {0} years before the next baby",
+   "प्रसव के बाद की जाँच में परिवार नियोजन पर बात करें; अगले बच्चे से पहले कम से कम {0} साल का अंतर रखें"
+  ],
+  "Convulsions / seizures": [
+   "Fits (seizures)",
+   "दौरे (झटके) पड़ना"
+  ],
+  "Cough hygiene - cover mouth, sputum in covered container, ventilated room": [
+   "Cover your mouth when you cough; spit phlegm into a covered container; keep the room airy",
+   "खाँसते समय मुँह ढकें; बलगम ढक्कन वाले बर्तन में थूकें; कमरे में हवा आने-जाने दें"
+  ],
+  "Coughing up blood": [
+   "Coughing up blood",
+   "खांसी में खून आना"
+  ],
+  "Cover mouth while coughing; spit sputum into a covered container; keep room well ventilated": [
+   "Cover your mouth when you cough; spit phlegm into a covered container; keep the room airy",
+   "खांसते समय मुँह ढकें; बलगम ढक्कन वाले डिब्बे में थूकें; कमरे में हवा आने-जाने दें"
+  ],
+  "Cryotherapy (ice) #-# min TDS-QID over knee": [
+   "Put an ice pack on the knee for {0} to {1} minutes, 3 to 4 times a day",
+   "घुटने पर दिन में 3 से 4 बार, {0} से {1} मिनट के लिए बर्फ़ की सिकाई करें"
+  ],
+  "DM diet: no sugar / sweets / jaggery / honey / fruit juice": [
+   "Diabetic food: do not eat sugar, sweets, jaggery (gur) or honey, and do not drink fruit juice",
+   "डायबिटीज़ वाला खाना: चीनी, मिठाई, गुड़ या शहद न खाएँ, और फलों का जूस न पिएँ"
+  ],
+  "Daily ATT without missing doses - full course to be completed": [
+   "Take the TB medicine every day without missing a dose, and finish the full course",
+   "टीबी की दवा रोज़ लें, एक भी खुराक न छोड़ें, और पूरा कोर्स पूरा करें"
+  ],
+  "Daily foot care - inspect feet, always wear footwear, no barefoot walking": [
+   "Look at your feet every day; always wear footwear; never walk barefoot",
+   "रोज़ अपने पैरों को देखें; हमेशा चप्पल/जूते पहनें; कभी नंगे पैर न चलें"
+  ],
+  "Daily morning weight - maintain record": [
+   "Check your weight every morning and write it down",
+   "हर सुबह अपना वज़न लें और उसे लिखकर रखें"
+  ],
+  "Deep breathing exercises # times every hour while awake": [
+   "Do deep-breathing exercises {0} times every hour while you are awake",
+   "जागते समय हर घंटे {0} बार गहरी सांस लेने की कसरत करें"
+  ],
+  "Deep breathing exercises - # breaths every hour when awake": [
+   "Do deep-breathing exercises {0} times every hour while you are awake",
+   "जागते समय हर घंटे {0} बार गहरी सांस लेने की कसरत करें"
+  ],
+  "Diabetic diet - avoid sugar, sweets, jaggery, honey and fruit juices": [
+   "Diabetic food: do not eat sugar, sweets, jaggery (gur) or honey, and do not drink fruit juice",
+   "डायबिटीज़ वाला खाना: चीनी, मिठाई, गुड़ या शहद न खाएँ, और फलों का जूस न पिएँ"
+  ],
+  "Distension of abdomen with no passage of stool or gas": [
+   "Belly swelling up and not passing stool or gas",
+   "पेट फूलना और मल (पाखाना) या गैस न निकलना"
+  ],
+  "Do not apply oil, turmeric or powder on the wound": [
+   "Do not put oil, turmeric (haldi) or powder on the wound",
+   "घाव पर तेल, हल्दी या पाउडर न लगाएँ"
+  ],
+  "Do not change blood-thinner dose on your own; inform doctor before starting any new medicine": [
+   "Do not change your blood-thinner dose on your own; tell your doctor before starting any new medicine",
+   "खून पतला करने वाली दवा की खुराक खुद से न बदलें; कोई भी नई दवा शुरू करने से पहले डॉक्टर को बताएँ"
+  ],
+  "Do not remove the dressing; it will be changed at review": [
+   "Do not open the dressing; it will be changed at your check-up",
+   "पट्टी न खोलें; इसे जाँच के समय बदला जाएगा"
+  ],
+  "Do not stop blood thinners on your own, even for dental or minor procedures, without asking cardiologist": [
+   "Never stop your blood-thinning medicines on your own, even for a dental or small procedure, without asking the heart doctor",
+   "दाँत के इलाज या छोटे ऑपरेशन के लिए भी, दिल के डॉक्टर से पूछे बिना खून पतला करने वाली दवाएँ खुद से बंद न करें"
+  ],
+  "Do not stop insulin on sick days; check sugar every # hours and contact hospital": [
+   "Do not stop insulin even when you are sick; check sugar every {0} hours and contact the hospital",
+   "बीमार होने पर भी इंसुलिन बंद न करें; हर {0} घंटे में शुगर जाँचें और अस्पताल से संपर्क करें"
+  ],
+  "Do not take painkillers from the chemist without doctor's advice": [
+   "Do not buy and take painkillers from a chemist without asking a doctor",
+   "डॉक्टर से पूछे बिना केमिस्ट से दर्द की दवा लेकर न खाएँ"
+  ],
+  "Dressing not to be opened - will be changed at review": [
+   "Do not open the dressing; it will be changed at your check-up",
+   "पट्टी (ड्रेसिंग) न खोलें; जाँच के समय इसे बदला जाएगा"
+  ],
+  "Early ambulation - walk in the house several times a day": [
+   "Walk around the house several times a day",
+   "दिन में कई बार घर के अंदर चलें-फिरें"
+  ],
+  "Excessive PV bleeding (> # pad soaked per hour) / passing clots": [
+   "Heavy bleeding from the vagina (soaking more than {0} pad in an hour) or passing clots",
+   "योनि से बहुत ज़्यादा खून आना (1 घंटे में {0} से ज़्यादा पैड भीग जाना) या थक्के निकलना"
+  ],
+  "Exclusive breast feeding x # months": [
+   "Feed the baby only breast milk, nothing else, for {0} months",
+   "{0} महीने तक बच्चे को सिर्फ़ माँ का दूध दें, और कुछ नहीं"
+  ],
+  "Exclusive breastfeeding for # months": [
+   "Feed the baby only breast milk, nothing else, for {0} months",
+   "{0} महीने तक बच्चे को सिर्फ़ माँ का दूध दें, और कुछ नहीं"
+  ],
+  "Fall precautions: night lamp, no loose mats, walk with support": [
+   "Take care not to fall: keep a night lamp on, remove loose mats, and walk with support",
+   "गिरने से बचें: रात में हल्की रोशनी जलाकर रखें, ढीली चटाइयाँ हटा दें, और सहारे से चलें"
+  ],
+  "Fall prevention - night light, remove loose rugs, use support while walking": [
+   "Prevent falls: keep a night light on, remove loose mats, and use support while walking",
+   "गिरने से बचें: रात में हल्की रोशनी रखें, ढीली दरियाँ हटा दें, और चलते समय सहारा लें"
+  ],
+  "Family members to be screened for TB at the nearest health centre": [
+   "Family members living with you should get checked for TB at the nearest health centre",
+   "साथ रहने वाले परिवार के लोग नज़दीकी स्वास्थ्य केंद्र पर टीबी की जाँच करवाएँ"
+  ],
+  "Family planning counselling at PNC visit - spacing >= # years": [
+   "Talk about family planning at your after-delivery check-up; keep a gap of at least {0} years before the next baby",
+   "प्रसव के बाद की जाँच में परिवार नियोजन पर बात करें; अगले बच्चे से पहले कम से कम {0} साल का अंतर रखें"
+  ],
+  "Feeling low or hopeless most of the time, unable to sleep, or thoughts of harming self or baby": [
+   "Feeling sad or hopeless most of the time, not able to sleep, or thoughts of harming yourself or the baby",
+   "ज़्यादातर समय उदासी या निराशा रहना, नींद न आना, या खुद को या बच्चे को नुकसान पहुँचाने के विचार आना"
+  ],
+  "Fever > # F (# C)": [
+   "Fever above {0} F ({1} C)",
+   "{0} F ({1} C) से ज़्यादा बुखार"
+  ],
+  "Fever above # F (# C)": [
+   "Fever above {0} F ({1} C)",
+   "{0} F ({1} C) से ज़्यादा बुखार"
+  ],
+  "Fever recurring, or persisting for more than # days after discharge": [
+   "Fever that comes back, or lasts more than {0} days after you go home",
+   "बुखार दोबारा आना, या घर जाने के बाद {0} दिन से ज़्यादा रहना"
+  ],
+  "Fits (convulsions)": [
+   "Fits (seizures)",
+   "दौरे (झटके) पड़ना"
+  ],
+  "Flu + pneumococcal vaccine advised": [
+   "Get the flu vaccine and the pneumonia (pneumococcal) vaccine",
+   "फ़्लू का टीका और निमोनिया (pneumococcal) का टीका लगवाएँ"
+  ],
+  "Fluid restriction - not more than # L/day including water, tea, milk, dal": [
+   "Drink no more than {0} litres of fluid a day in total (count water, tea, milk and dal)",
+   "दिन भर में कुल {0} लीटर से ज़्यादा पानी/पेय न पिएँ (पानी, चाय, दूध और दाल सब गिनें)"
+  ],
+  "Foot care: daily inspection, footwear always, avoid walking barefoot": [
+   "Look at your feet every day; always wear footwear; never walk barefoot",
+   "रोज़ अपने पैरों को देखें; हमेशा चप्पल/जूते पहनें; कभी नंगे पैर न चलें"
+  ],
+  "For chest pain: sit down, put # SL tablet under tongue; may repeat every # min, max # tablets": [
+   "If you get chest pain: sit down and put {0} tablet under your tongue; you may repeat every {1} minutes, up to {2} tablets",
+   "सीने में दर्द हो तो: बैठ जाएँ और {0} गोली जीभ के नीचे रखें; दर्द न जाए तो हर {1} मिनट में दोबारा {0} गोली रखें, ज़्यादा से ज़्यादा {2} गोलियाँ"
+  ],
+  "Foul smelling lochia / vaginal discharge": [
+   "Bad-smelling discharge from the vagina",
+   "योनि से बदबूदार स्राव (पानी) आना"
+  ],
+  "Foul-smelling vaginal discharge": [
+   "Bad-smelling discharge from the vagina",
+   "योनि से बदबूदार स्राव आना"
+  ],
+  "Generalised skin rash / itching": [
+   "Skin rash or itching all over the body",
+   "त्वचा पर दाने या पूरे शरीर में खुजली"
+  ],
+  "Giddiness / fainting / LOC": [
+   "Dizziness, fainting or passing out",
+   "चक्कर आना, बेहोश होना या होश खो देना"
+  ],
+  "Giddiness, fainting or loss of consciousness": [
+   "Dizziness, fainting or passing out",
+   "चक्कर आना, बेहोश होना या होश खो देना"
+  ],
+  "Gradual increase in walking as tolerated": [
+   "Slowly increase your walking day by day, as much as you comfortably can",
+   "धीरे-धीरे रोज़ थोड़ा ज़्यादा चलें, जितना आराम से चल सकें"
+  ],
+  "Gradually increase walking as tolerated": [
+   "Slowly increase your walking day by day, as much as you comfortably can",
+   "धीरे-धीरे रोज़ थोड़ा ज़्यादा चलें, जितना आराम से चल सकें"
+  ],
+  "Haemoptysis (coughing out blood)": [
+   "Coughing up blood",
+   "खांसी में खून आना"
+  ],
+  "Heart healthy diet: vegetables, fruits, whole grains; no fried food / excess oil": [
+   "Heart-healthy food: more vegetables, fruits and whole grains; avoid fried food and too much oil",
+   "दिल के लिए अच्छा खाना: ज़्यादा सब्ज़ियाँ, फल और साबुत अनाज; तला खाना और ज़्यादा तेल न खाएँ"
+  ],
+  "Heart-healthy diet - more vegetables, fruits and whole grains; avoid fried food and excess oil": [
+   "Heart-healthy food: more vegetables, fruits and whole grains; avoid fried food and too much oil",
+   "दिल के लिए अच्छा खाना: ज़्यादा सब्ज़ियाँ, फल और साबुत अनाज; तला खाना और ज़्यादा तेल न खाएँ"
+  ],
+  "Heavy bleeding per vaginum (soaking more than # pad in an hour) or passing clots": [
+   "Heavy bleeding from the vagina (soaking more than {0} pad in an hour) or passing clots",
+   "योनि से बहुत ज़्यादा खून आना (1 घंटे में {0} से ज़्यादा पैड भीग जाना) या थक्के निकलना"
+  ],
+  "High fever with chills": [
+   "High fever with shivering",
+   "कंपकंपी के साथ तेज़ बुखार"
+  ],
+  "High fibre diet + plenty of fluids (avoid constipation)": [
+   "Eat high-fibre food and drink plenty of fluids so that you do not get constipated",
+   "रेशे (fibre) वाला खाना खाएँ और खूब पानी/तरल पिएँ, ताकि कब्ज़ न हो"
+  ],
+  "High grade fever with chills": [
+   "High fever with shivering",
+   "कंपकंपी के साथ तेज़ बुखार"
+  ],
+  "High protein diet - dal / eggs / milk / paneer - for healing": [
+   "Eat protein-rich food (dal, eggs, milk, paneer) to help healing",
+   "जल्दी ठीक होने के लिए प्रोटीन वाला खाना (दाल, अंडे, दूध, पनीर) खाएँ"
+  ],
+  "High protein diet - dal / eggs / milk / soya": [
+   "Eat nutritious, protein-rich food (dal, eggs, milk, soya)",
+   "पौष्टिक, प्रोटीन वाला खाना खाएँ (दाल, अंडे, दूध, सोया)"
+  ],
+  "High-fibre diet with plenty of oral fluids to avoid constipation": [
+   "Eat food with plenty of fibre and drink plenty of fluids, so that you do not get constipated",
+   "रेशे (फ़ाइबर) वाला खाना खाएँ और खूब पानी व तरल चीज़ें पिएँ, ताकि कब्ज़ न हो"
+  ],
+  "High-protein diet (dal, eggs, milk, paneer) for healing": [
+   "Eat protein-rich food (dal, eggs, milk, paneer) to help healing",
+   "जल्दी ठीक होने के लिए प्रोटीन वाला खाना (दाल, अंडे, दूध, पनीर) खाएँ"
+  ],
+  "High-protein nutritious diet (dal, eggs, milk, soya)": [
+   "Healthy food with plenty of protein: dal, eggs, milk, soya",
+   "प्रोटीन से भरपूर पौष्टिक खाना खाएँ: दाल, अंडे, दूध, सोया"
+  ],
+  "Home BP >= #/# mmHg": [
+   "Blood pressure {0}/{1} or higher when checked at home",
+   "घर पर जाँच में ब्लड प्रेशर {0}/{1} या उससे ज़्यादा आना"
+  ],
+  "Home BP monitoring BD - keep chart": [
+   "Check your blood pressure at home twice a day and write it in a chart",
+   "घर पर दिन में 2 बार ब्लड प्रेशर जाँचें और चार्ट में लिखें"
+  ],
+  "Household contacts - TB screening at nearest PHC": [
+   "Family members living with you should get checked for TB at the nearest health centre",
+   "साथ रहने वाले परिवार के लोग नज़दीकी स्वास्थ्य केंद्र पर टीबी की जाँच करवाएँ"
+  ],
+  "Hypoglycaemia - sweating / tremors / confusion: # tsp glucose or sugar in water immediately and report; if drowsy, nothing orally - bring to hospital": [
+   "Signs of low sugar: sweating, shaking, confusion. Take {0} teaspoons of sugar or glucose in water at once, then come to hospital. If the person is drowsy, do not give anything by mouth; bring them to hospital",
+   "शुगर कम होने के लक्षण: पसीना, कंपकंपी, सोचने-समझने में गड़बड़ी। तुरंत {0} छोटे (चाय वाले) चम्मच चीनी या ग्लूकोज़ पानी में घोलकर पिएँ, फिर अस्पताल आएँ। अगर मरीज़ बहुत सुस्त/बेहोश-सा हो, तो मुँह से कुछ न दें; सीधे अस्पताल लाएँ"
+  ],
+  "Ice pack over the knee for #-# min, #-# times a day": [
+   "Put an ice pack on the knee for {0} to {1} minutes, {2} to {3} times a day",
+   "घुटने पर दिन में {2} से {3} बार, {0} से {1} मिनट के लिए बर्फ़ की सिकाई करें"
+  ],
+  "Immunisation of baby as per schedule card": [
+   "Get the baby's vaccines on the dates written on the vaccination card",
+   "बच्चे के टीके टीकाकरण कार्ड पर लिखी तारीख़ों पर लगवाएँ"
+  ],
+  "Inability to pass urine": [
+   "Not able to pass urine",
+   "पेशाब न कर पाना"
+  ],
+  "Increase in sputum quantity or change to yellow/green colour": [
+   "More phlegm than usual, or phlegm turning yellow or green",
+   "बलगम ज़्यादा आना, या बलगम का पीला या हरा होना"
+  ],
+  "Increased sputum / sputum turning yellow or green": [
+   "More phlegm than usual, or phlegm turning yellow or green",
+   "बलगम ज़्यादा आना, या बलगम पीला या हरा होना"
+  ],
+  "Increasing pedal oedema (swelling of feet / legs)": [
+   "Swelling of the feet or legs getting worse",
+   "पैरों या टांगों की सूजन बढ़ना"
+  ],
+  "Increasing swelling of feet or legs": [
+   "Swelling of the feet or legs getting worse",
+   "पैरों या टांगों की सूजन बढ़ना"
+  ],
+  "Influenza and pneumococcal vaccination advised": [
+   "Get the flu vaccine and the pneumonia (pneumococcal) vaccine",
+   "फ़्लू का टीका और निमोनिया (pneumococcal) का टीका लगवाएँ"
+  ],
+  "Inhaler technique demonstrated - use with spacer": [
+   "Use your inhaler with a spacer, the way you were shown",
+   "इनहेलर को स्पेसर के साथ उसी तरह इस्तेमाल करें जैसे आपको सिखाया गया"
+  ],
+  "Inhaler technique taught; to use with spacer": [
+   "Use your inhaler with a spacer, the way you were shown",
+   "इनहेलर को स्पेसर के साथ उसी तरह इस्तेमाल करें जैसे आपको सिखाया गया"
+  ],
+  "Injection technique explained: rotate sites (abdomen / thigh); keep insulin in fridge (not freezer)": [
+   "Change the injection spot each time (belly or thigh); keep insulin in the fridge, not in the freezer",
+   "हर बार इंजेक्शन की जगह बदलें (पेट या जांघ); इंसुलिन को फ़्रिज में रखें, फ़्रीज़र में नहीं"
+  ],
+  "Insulin technique taught - rotate injection sites (abdomen/thigh); store insulin in fridge, not freezer": [
+   "Change the injection spot each time (belly or thigh); keep insulin in the fridge, not in the freezer",
+   "हर बार इंजेक्शन की जगह बदलें (पेट या जांघ); इंसुलिन को फ़्रिज में रखें, फ़्रीज़र में नहीं"
+  ],
+  "Jaundice / repeated vomiting / loss of appetite: stop ATT and report immediately": [
+   "Yellow eyes or urine, repeated vomiting, or loss of appetite: stop the TB tablets and come to hospital at once",
+   "आँखें या पेशाब पीला होना, बार-बार उल्टी, या भूख न लगना: टीबी की गोलियाँ रोक दें और तुरंत अस्पताल आएँ"
+  ],
+  "Keep hand elevated above heart level; move fingers frequently": [
+   "Keep the hand raised above the level of your heart, and move your fingers often",
+   "हाथ को दिल से ऊँचा उठाकर रखें, और उंगलियाँ बार-बार हिलाते रहें"
+  ],
+  "Keep the leg elevated on pillows while resting; move toes frequently": [
+   "When resting, keep the leg raised on pillows; move your toes often",
+   "आराम करते समय पैर को तकियों पर ऊँचा रखें; पैर की उंगलियाँ बार-बार हिलाएँ"
+  ],
+  "Keep the plaster slab dry; do not insert anything under it": [
+   "Keep the plaster dry; do not push anything under it",
+   "प्लास्टर को सूखा रखें; उसके नीचे कुछ भी न डालें"
+  ],
+  "Keep the wound clean and dry": [
+   "Keep the wound clean and dry",
+   "घाव को साफ़ और सूखा रखें"
+  ],
+  "Keep wound site clean and dry": [
+   "Keep the wound clean and dry",
+   "घाव को साफ़ और सूखा रखें"
+  ],
+  "Kegel's exercises daily": [
+   "Do pelvic-floor (Kegel) exercises every day",
+   "रोज़ पेशाब रोकने वाली मांसपेशियों की (Kegel) कसरत करें"
+  ],
+  "Knee ROM + quadriceps exercises as taught by physio, #-# times/day": [
+   "Do the knee bending-and-straightening and thigh-muscle exercises the physiotherapist taught you, {0} to {1} times a day",
+   "फ़िज़ियोथेरेपिस्ट ने घुटना मोड़ने-सीधा करने और जांघ की मांसपेशियों की जो कसरत सिखाई है, वह दिन में {0} से {1} बार करें"
+  ],
+  "Knee bending and quadriceps exercises as taught by physiotherapist, #-# times a day": [
+   "Do the knee bending-and-straightening and thigh-muscle exercises the physiotherapist taught you, {0} to {1} times a day",
+   "फ़िज़ियोथेरेपिस्ट ने घुटना मोड़ने-सीधा करने और जांघ की मांसपेशियों की जो कसरत सिखाई है, वह दिन में {0} से {1} बार करें"
+  ],
+  "Leg elevation on pillows at rest + active toe movements": [
+   "When resting, keep the leg raised on pillows and keep moving your toes",
+   "आराम करते समय पैर को तकियों पर ऊँचा रखें और पैर की उंगलियाँ हिलाते रहें"
+  ],
+  "Level-ground walking #-# min BD x first # weeks; avoid repeated stair climbing": [
+   "For the first {2} weeks, walk on flat ground for {0} to {1} minutes twice a day; avoid climbing many stairs",
+   "पहले {2} हफ़्ते, समतल जगह पर दिन में 2 बार {0} से {1} मिनट चलें; ज़्यादा सीढ़ियाँ न चढ़ें"
+  ],
+  "Limb elevation (hand above heart level) + active finger movements": [
+   "Keep the hand raised above the level of your heart, and keep moving your fingers",
+   "हाथ को दिल की ऊँचाई से ऊपर उठाकर रखें, और उंगलियाँ हिलाते रहें"
+  ],
+  "Low fat diet; avoid fried and oily food, ghee, red meat": [
+   "Low-fat food: avoid fried and oily food, ghee and red meat",
+   "कम चिकनाई वाला खाना: तला-भुना और तेल वाला खाना, घी और रेड मीट (लाल मांस) न खाएँ"
+  ],
+  "Low salt diet - less than # g salt per day; avoid pickles, papad, namkeen": [
+   "Low-salt food: less than {0} g of salt a day; avoid pickles, papad and namkeen",
+   "कम नमक वाला खाना: दिन में {0} g से कम नमक; अचार, पापड़ और नमकीन न खाएँ"
+  ],
+  "Low sugar symptoms (sweating, shakiness, confusion): take # tsp sugar or glucose in water at once and report; if drowsy, give nothing by mouth - bring to hospital": [
+   "Signs of low sugar: sweating, shaking, confusion. Take {0} teaspoons of sugar or glucose in water at once, then come to hospital. If the person is drowsy, do not give anything by mouth; bring them to hospital",
+   "शुगर कम होने के लक्षण: पसीना, कंपकंपी, सोचने-समझने में गड़बड़ी। तुरंत {0} छोटे (चाय वाले) चम्मच चीनी या ग्लूकोज़ पानी में घोलकर पिएँ, फिर अस्पताल आएँ। अगर मरीज़ बहुत सुस्त/बेहोश-सा हो, तो मुँह से कुछ न दें; सीधे अस्पताल लाएँ"
+  ],
+  "Low-fat diet - no fried / oily food, ghee, red meat": [
+   "Low-fat food: avoid fried and oily food, ghee and red meat",
+   "कम चिकनाई वाला खाना: तला-भुना और तेल वाला खाना, घी और रेड मीट (लाल मांस) न खाएँ"
+  ],
+  "Marked decrease in urine output": [
+   "Passing much less urine than usual",
+   "पेशाब सामान्य से बहुत कम आना"
+  ],
+  "May bathe after # hours; pat the wound dry with a clean cloth": [
+   "You may bathe after {0} hours; gently pat the wound dry with a clean cloth",
+   "{0} घंटे बाद नहाना ठीक है; घाव को साफ़ कपड़े से हल्के-हल्के थपथपाकर सुखाएँ"
+  ],
+  "May resume desk work after # weeks": [
+   "You may go back to desk work (sitting work) after {0} weeks",
+   "{0} हफ़्ते बाद आप बैठकर किया जाने वाला काम फिर से शुरू कर सकते हैं"
+  ],
+  "Mobilise with walker - FWB as tolerated": [
+   "Walk with a walker; you may put as much weight on the leg as is comfortable",
+   "वॉकर के सहारे चलें; पैर पर उतना वज़न डालना ठीक है जितना आराम से सहा जा सके"
+  ],
+  "Monitor blood sugar daily while on prednisolone course": [
+   "Check your blood sugar every day while you are taking prednisolone",
+   "जब तक prednisolone ले रहे हैं, रोज़ अपनी ब्लड शुगर जाँचें"
+  ],
+  "NWB operated limb (walker / crutches)": [
+   "Do not put any weight on the operated arm or leg; use a walker or crutches",
+   "ऑपरेशन वाले हाथ या पैर पर बिल्कुल वज़न न डालें; वॉकर या बैसाखी का इस्तेमाल करें"
+  ],
+  "No driving for # week": [
+   "Do not drive for {0} week",
+   "{0} हफ़्ते तक गाड़ी न चलाएँ"
+  ],
+  "No exposure to biomass (chulha) smoke / dust": [
+   "Stay away from chulha (wood or dung fire) smoke and dust",
+   "चूल्हे के धुएँ और धूल से दूर रहें"
+  ],
+  "No heavy lifting (more than # kg) for # weeks": [
+   "Do not lift anything heavier than {0} kg for {1} weeks",
+   "{1} हफ़्ते तक {0} kg से ज़्यादा वज़न न उठाएँ"
+  ],
+  "No self-adjustment of anticoagulant dose; consult before any new drug": [
+   "Do not change your blood-thinner dose on your own; ask your doctor before taking any new medicine",
+   "खून पतला करने वाली दवा की खुराक खुद से न बदलें; कोई भी नई दवा लेने से पहले डॉक्टर से पूछें"
+  ],
+  "No smoking / no tobacco in any form": [
+   "Do not smoke, and do not use tobacco in any form",
+   "बीड़ी-सिगरेट न पिएँ, और किसी भी रूप में तंबाकू न लें"
+  ],
+  "No squatting / cross-legged sitting; western toilet only": [
+   "Do not squat or sit cross-legged; use a western (sitting) toilet",
+   "उकड़ूँ न बैठें और पालथी मारकर न बैठें; वेस्टर्न (बैठने वाला) टॉयलेट इस्तेमाल करें"
+  ],
+  "No sugar / sweets; maintain healthy body weight": [
+   "No sugar or sweets; keep your body weight healthy",
+   "चीनी या मिठाई न खाएँ; अपना वज़न सही बनाए रखें"
+  ],
+  "Normal diet as tolerated": [
+   "Normal home food, as much as you can manage",
+   "सामान्य घर का खाना खाएँ, जितना आराम से खा सकें"
+  ],
+  "Nothing (oil / haldi / powder) to be applied on wound": [
+   "Do not put oil, turmeric (haldi) or powder on the wound",
+   "घाव पर तेल, हल्दी या पाउडर न लगाएँ"
+  ],
+  "Numbness, tingling, bluish colour or severe swelling of the operated hand": [
+   "The operated hand or fingers become numb, tingly, bluish, or very swollen",
+   "ऑपरेशन वाले हाथ या उंगलियों में सुन्नपन, झनझनाहट, नीलापन या बहुत ज़्यादा सूजन"
+  ],
+  "Numbness, tingling, bluish colour or severe swelling of the operated leg": [
+   "Numbness, tingling, blue colour, or bad swelling in the operated leg",
+   "ऑपरेशन वाले पैर में सुन्नपन, झुनझुनी, नीलापन, या बहुत ज़्यादा सूजन"
+  ],
+  "Nutritious diet + extra meal daily; GLV, milk, dal; plenty of oral fluids": [
+   "Healthy food with 1 extra meal a day: green leafy vegetables, milk and dal; drink plenty of fluids",
+   "पौष्टिक खाना खाएँ और रोज़ 1 बार ज़्यादा (अलग से) खाना लें: हरी पत्तेदार सब्ज़ियाँ, दूध और दाल; खूब पानी/तरल पिएँ"
+  ],
+  "Nutritious diet with # extra meal a day - green leafy vegetables, milk, dal; plenty of fluids": [
+   "Healthy food with {0} extra meal a day: green leafy vegetables, milk and dal; drink plenty of fluids",
+   "पौष्टिक खाना खाएँ और रोज़ {0} बार ज़्यादा (अलग से) खाना लें: हरी पत्तेदार सब्ज़ियाँ, दूध और दाल; खूब पानी/तरल पिएँ"
+  ],
+  "OCPs unreliable with rifampicin - use barrier method / IUCD": [
+   "The TB medicine makes birth-control pills not work well; use condoms or an IUCD (such as a copper-T) to avoid pregnancy",
+   "टीबी की दवा से गर्भनिरोधक गोलियाँ ठीक से काम नहीं करतीं; गर्भ से बचने के लिए कंडोम या IUCD (जैसे कॉपर-टी) का इस्तेमाल करें"
+  ],
+  "Operated hand - numbness / tingling / bluish discolouration / severe swelling": [
+   "Numbness, tingling, blue colour, or bad swelling in the operated hand",
+   "ऑपरेशन वाले हाथ में सुन्नपन, झुनझुनी, नीलापन, या बहुत ज़्यादा सूजन"
+  ],
+  "Operated leg - numbness / tingling / bluish discolouration / severe swelling": [
+   "The operated leg or foot becomes numb, tingly, bluish, or very swollen",
+   "ऑपरेशन वाले पैर में सुन्नपन, झनझनाहट, नीलापन या बहुत ज़्यादा सूजन"
+  ],
+  "Oral fluids #-# L/day": [
+   "Drink {0} to {1} litres of fluids a day",
+   "दिन में {0} से {1} लीटर पानी/पेय पिएँ"
+  ],
+  "Orange-red urine expected with rifampicin (harmless)": [
+   "Rifampicin can turn your urine orange-red; this is harmless",
+   "Rifampicin की वजह से पेशाब नारंगी-लाल हो सकता है; इससे कोई नुकसान नहीं है"
+  ],
+  "Pain in the calf or swelling of the leg (possible DVT - clot in leg vein)": [
+   "Pain in the calf (back of the lower leg), or swelling of the leg (could be a blood clot in a leg vein)",
+   "पिंडली में दर्द, या टांग में सूजन (पैर की नस में खून का थक्का हो सकता है)"
+  ],
+  "Painful, red, hard swelling of the breast with fever": [
+   "Painful, red, hard swelling in the breast with fever",
+   "बुखार के साथ स्तन में दर्द, लाली और सख़्त सूजन"
+  ],
+  "Palpitations (fast or irregular heartbeat)": [
+   "Heart racing or beating unevenly",
+   "दिल की धड़कन बहुत तेज़ या अनियमित (कभी तेज़, कभी रुक-रुक कर) होना"
+  ],
+  "Palpitations - fast / irregular heart beat": [
+   "Heart racing or beating unevenly",
+   "दिल की धड़कन बहुत तेज़ या अनियमित (कभी तेज़, कभी रुक-रुक कर) होना"
+  ],
+  "Pelvic floor (Kegel) exercises daily": [
+   "Do pelvic-floor (Kegel) exercises every day",
+   "रोज़ पेशाब रोकने वाली मांसपेशियों की (Kegel) कसरत करें"
+  ],
+  "Perineal care: wash with clean water after toilet, change pad #-# hourly": [
+   "Wash the private area with clean water after using the toilet; change pads every {0} to {1} hours",
+   "पेशाब या शौच (टॉयलेट) के बाद गुप्तांग को साफ़ पानी से धोएँ; हर {0} से {1} घंटे में पैड बदलें"
+  ],
+  "Perineal hygiene - wash with clean water after toilet; change pads every #-# hours": [
+   "Wash the private area with clean water after using the toilet; change pads every {0} to {1} hours",
+   "पेशाब या शौच (टॉयलेट) के बाद गुप्तांग को साफ़ पानी से धोएँ; हर {0} से {1} घंटे में पैड बदलें"
+  ],
+  "Persistent low mood / hopelessness / insomnia / thoughts of harming self or baby": [
+   "Feeling sad or hopeless most of the time, not able to sleep, or thoughts of harming yourself or the baby",
+   "ज़्यादातर समय उदासी या निराशा रहना, नींद न आना, या खुद को या बच्चे को नुकसान पहुँचाने के विचार आना"
+  ],
+  "Persistent vomiting / not able to take orally": [
+   "Vomiting again and again, or not able to eat or drink",
+   "बार-बार उल्टी होना, या कुछ खा-पी न पाना"
+  ],
+  "Persistent vomiting or unable to take food and fluids orally": [
+   "Vomiting again and again, or not able to eat or drink",
+   "बार-बार उल्टी होना, या कुछ खा-पी न पाना"
+  ],
+  "Pursed lip breathing + daily walk as tolerated": [
+   "Breathe out slowly through pursed lips (like whistling), and walk daily as much as you can",
+   "होंठ सिकोड़कर (सीटी की तरह) धीरे-धीरे सांस छोड़ें, और रोज़ जितना हो सके उतना चलें"
+  ],
+  "Pursed-lip breathing and daily walking as tolerated": [
+   "Practise breathing out slowly through nearly closed lips, and walk every day as much as you comfortably can",
+   "लगभग बंद होंठों से धीरे-धीरे सांस छोड़ने का अभ्यास करें, और रोज़ उतना चलें जितना आराम से चल सकें"
+  ],
+  "Recurrence of fever / fever > # days after discharge": [
+   "Fever that comes back, or lasts more than {0} days after going home",
+   "घर जाने के बाद बुखार फिर से आना, या {0} दिन से ज़्यादा बना रहना"
+  ],
+  "Redness, swelling, pus or discharge from the wound": [
+   "Wound becomes red or swollen, or pus or fluid comes out of it",
+   "घाव में लाली या सूजन, या घाव से मवाद/पानी निकलना"
+  ],
+  "Rifampicin reduces the effect of contraceptive pills - use condom / IUCD for contraception": [
+   "Rifampicin makes birth-control pills work less well; use a condom or IUCD (Copper-T) to prevent pregnancy",
+   "Rifampicin से गर्भनिरोधक गोलियों का असर कम हो जाता है; गर्भ रोकने के लिए कंडोम या IUCD (कॉपर-टी) इस्तेमाल करें"
+  ],
+  "SMBG - FBS & PPBS twice weekly, maintain diary": [
+   "Check your fasting and after-meal blood sugar at home twice a week and write the readings down",
+   "घर पर हफ़्ते में 2 बार खाली पेट और खाने के बाद की शुगर जाँचें और रीडिंग लिखकर रखें"
+  ],
+  "SMBG QID (pre-meals + bedtime) - maintain sugar chart": [
+   "Check your blood sugar 4 times a day (before each meal and at bedtime) and write it in a chart",
+   "दिन में 4 बार शुगर जाँचें (हर खाने से पहले और सोते समय) और चार्ट में लिखें"
+  ],
+  "Salt < # g/day - no pickle / papad / namkeen": [
+   "Low-salt food: less than {0} g of salt a day; avoid pickles, papad and namkeen",
+   "कम नमक वाला खाना: दिन में {0} g से कम नमक; अचार, पापड़ और नमकीन न खाएँ"
+  ],
+  "Scrotal swelling / severe scrotal pain": [
+   "Swelling or severe pain in the scrotum (the bag below the penis)",
+   "अंडकोष की थैली में सूजन या तेज़ दर्द"
+  ],
+  "Severe / increasing abdominal pain": [
+   "Belly pain that is severe or getting worse",
+   "पेट में तेज़ या बढ़ता हुआ दर्द"
+  ],
+  "Severe headache / blurred vision / epigastric pain": [
+   "Severe headache, blurred vision, or pain in the upper belly",
+   "तेज़ सिरदर्द, धुंधला दिखना, या पेट के ऊपरी हिस्से में दर्द"
+  ],
+  "Severe headache, blurring of vision or pain in upper abdomen": [
+   "Severe headache, blurred vision, or pain in the upper belly",
+   "तेज़ सिरदर्द, धुंधला दिखना, या पेट के ऊपरी हिस्से में दर्द"
+  ],
+  "Severe or increasing pain in abdomen": [
+   "Severe belly pain, or belly pain that keeps getting worse",
+   "पेट में तेज़ दर्द, या ऐसा पेट दर्द जो बढ़ता जाए"
+  ],
+  "Sick-day rule: never stop insulin, check sugar #-hourly, contact hospital": [
+   "Do not stop insulin even when you are sick; check sugar every {0} hours and contact the hospital",
+   "बीमार होने पर भी इंसुलिन बंद न करें; हर {0} घंटे में शुगर जाँचें और अस्पताल से संपर्क करें"
+  ],
+  "Sitz bath (warm water) twice daily for # week": [
+   "Sit in a tub of warm water (sitz bath) twice a day for {0} week(s)",
+   "{0} हफ़्ते तक दिन में 2 बार गुनगुने पानी के टब में बैठें (सिट्ज़ बाथ)"
+  ],
+  "Skin rash or itching all over the body": [
+   "Skin rash or itching all over the body",
+   "त्वचा पर दाने या पूरे शरीर में खुजली"
+  ],
+  "Slab to be kept dry - nothing to be inserted under slab": [
+   "Keep the plaster dry; do not push anything inside it",
+   "प्लास्टर को सूखा रखें; उसके अंदर कुछ भी न डालें"
+  ],
+  "Small frequent meals; do not skip meals": [
+   "Eat small meals often; do not skip any meal",
+   "थोड़ा-थोड़ा खाना बार-बार खाएँ; कोई भी खाना न छोड़ें"
+  ],
+  "Small, frequent meals - do not skip any meal": [
+   "Eat small meals often; do not skip any meal",
+   "थोड़ा-थोड़ा खाना बार-बार खाएँ; कोई भी खाना न छोड़ें"
+  ],
+  "Soft diet x # week, then normal diet": [
+   "Eat soft food for {0} week(s), then go back to normal food",
+   "{0} हफ़्ते तक नरम खाना खाएँ, फिर सामान्य खाना"
+  ],
+  "Soft, easily digestible diet for # week, then normal diet": [
+   "Soft, easy-to-digest food for {0} week, then normal food",
+   "{0} हफ़्ते तक नरम, आसानी से पचने वाला खाना, फिर सामान्य खाना"
+  ],
+  "Splint wound with pillow on coughing / sneezing; avoid straining": [
+   "Hold a pillow against the wound when you cough or sneeze; do not strain",
+   "खांसते या छींकते समय घाव पर तकिया दबाकर रखें; ज़ोर न लगाएँ"
+  ],
+  "Stop smoking and all forms of tobacco": [
+   "Do not smoke, and do not use tobacco in any form",
+   "बीड़ी-सिगरेट न पिएँ, और किसी भी रूप में तंबाकू न लें"
+  ],
+  "Strict non-weight bearing on operated leg; use walker or crutches": [
+   "Do not put any weight at all on the operated leg; use a walker or crutches",
+   "ऑपरेशन वाले पैर पर बिल्कुल भी वज़न न डालें; वॉकर या बैसाखी का इस्तेमाल करें"
+  ],
+  "Strictly no alcohol": [
+   "Do not drink alcohol at all",
+   "शराब बिल्कुल न पिएँ"
+  ],
+  "Sudden weakness of face / arm / leg or slurring of speech": [
+   "Sudden weakness of the face, arm or leg, or unclear speech (signs of stroke)",
+   "चेहरे, हाथ या पैर में अचानक कमज़ोरी, या ज़बान लड़खड़ाना या साफ़ न बोल पाना (लकवे के लक्षण)"
+  ],
+  "Sudden weakness of face, arm or leg, or slurred speech": [
+   "Sudden weakness of the face, arm or leg, or unclear speech (signs of stroke)",
+   "चेहरे, हाथ या पैर में अचानक कमज़ोरी, या ज़बान लड़खड़ाना या साफ़ न बोल पाना (लकवे के लक्षण)"
+  ],
+  "Sugar > # mg/dl on # readings": [
+   "Blood sugar above {0} mg/dl on {1} checks",
+   "{1} बार जाँच में शुगर {0} mg/dl से ज़्यादा आना"
+  ],
+  "Sugar may rise while on steroid - check blood sugar daily during the course": [
+   "Your sugar may go up while you take the steroid; check your blood sugar every day during the course",
+   "स्टेरॉयड लेते समय शुगर बढ़ सकती है; दवा का कोर्स चलने तक रोज़ ब्लड शुगर जाँचें"
+  ],
+  "Support the wound with a pillow while coughing or sneezing; avoid straining": [
+   "Hold a pillow against the wound when you cough or sneeze; do not strain",
+   "खांसते या छींकते समय घाव पर तकिया दबाकर रखें; ज़ोर न लगाएँ"
+  ],
+  "Swelling or severe pain in the scrotum": [
+   "Swelling or severe pain in the scrotum (the bag below the penis)",
+   "अंडकोष की थैली में सूजन या तेज़ दर्द"
+  ],
+  "Take TB medicines daily without missing a dose; complete the full course": [
+   "Take the TB medicine every day without missing a dose, and finish the full course",
+   "टीबी की दवा रोज़ लें, एक भी खुराक न छोड़ें, और पूरा कोर्स पूरा करें"
+  ],
+  "Too breathless to complete sentences": [
+   "So breathless that you cannot speak full sentences",
+   "सांस इतनी फूलना कि पूरा वाक्य न बोल पाएँ"
+  ],
+  "Total fluids max # litres/day (incl. water / tea / milk / dal)": [
+   "Drink no more than {0} litres of fluid a day in total (count water, tea, milk and dal)",
+   "दिन भर में कुल {0} लीटर से ज़्यादा पानी/पेय न पिएँ (पानी, चाय, दूध और दाल सब गिनें)"
+  ],
+  "Unable to pass urine": [
+   "Not able to pass urine",
+   "पेशाब न कर पाना"
+  ],
+  "Unable to speak full sentences due to breathlessness": [
+   "So breathless that you cannot speak full sentences",
+   "सांस इतनी फूलना कि पूरा वाक्य न बोल पाएँ"
+  ],
+  "Urine may turn orange-red due to TB medicine - harmless": [
+   "Your urine may turn orange-red because of the TB medicine; this is harmless",
+   "टीबी की दवा से पेशाब का रंग नारंगी-लाल हो सकता है; इससे कोई नुकसान नहीं है"
+  ],
+  "Urine output markedly reduced": [
+   "Passing much less urine than usual",
+   "पेशाब सामान्य से बहुत कम आना"
+  ],
+  "Vomiting / pain abdomen / rapid breathing / drowsiness": [
+   "Vomiting, belly pain, fast breathing, or feeling very drowsy",
+   "उल्टी, पेट दर्द, तेज़ सांस चलना, या बहुत सुस्ती/नींद आना"
+  ],
+  "Vomiting, pain in abdomen, fast breathing or drowsiness": [
+   "Vomiting, belly pain, fast breathing, or feeling very drowsy",
+   "उल्टी, पेट दर्द, तेज़ सांस चलना, या बहुत सुस्ती आना"
+  ],
+  "Walk #-# min twice daily on level ground for first # weeks; avoid climbing many stairs": [
+   "For the first {2} weeks, walk on flat ground for {0} to {1} minutes twice a day; avoid climbing many stairs",
+   "पहले {2} हफ़्ते, समतल जगह पर दिन में 2 बार {0} से {1} मिनट चलें; ज़्यादा सीढ़ियाँ न चढ़ें"
+  ],
+  "Walk around the house several times a day": [
+   "Walk around the house several times a day",
+   "दिन में कई बार घर के अंदर चलें-फिरें"
+  ],
+  "Walk with walker support; full weight bearing as tolerated": [
+   "Walk with a walker; you may put as much weight on the leg as is comfortable",
+   "वॉकर के सहारे चलें; पैर पर उतना वज़न डालना ठीक है जितना आराम से सहा जा सके"
+  ],
+  "Walk with walker; partial (toe-touch) weight bearing on operated leg": [
+   "Walk with a walker; only touch the operated leg lightly on the ground (partial weight)",
+   "वॉकर के सहारे चलें; ऑपरेशन वाले पैर को ज़मीन पर सिर्फ़ हल्का-सा टिकाएँ (थोड़ा ही वज़न डालें)"
+  ],
+  "Walker-assisted mobilisation - PWB (toe touch) on operated limb": [
+   "Walk with a walker; let only the toes of the operated leg touch the ground",
+   "वॉकर के सहारे चलें; ऑपरेशन वाले पैर की सिर्फ़ उंगलियाँ ज़मीन को छुएँ"
+  ],
+  "Warm sitz bath BD x # week": [
+   "Sit in a tub of warm water (sitz bath) twice a day for {0} week",
+   "{0} हफ़्ते तक दिन में 2 बार गुनगुने पानी के टब में बैठें (सिट्ज़ बाथ)"
+  ],
+  "Weight gain of more than # kg in # days": [
+   "Weight goes up by more than {0} kg in {1} days",
+   "{1} दिन में वज़न {0} kg से ज़्यादा बढ़ जाना"
+  ],
+  "Wheeze / breathlessness not settling with reliever inhaler": [
+   "Wheezing or breathlessness that does not get better with the reliever inhaler",
+   "सांस खोलने वाला (reliever) इनहेलर लेने पर भी घरघराहट (सीटी जैसी आवाज़) या सांस फूलना ठीक न होना"
+  ],
+  "Wheeze or breathlessness not relieved by the reliever inhaler": [
+   "Wheezing or breathlessness that does not get better with the reliever inhaler",
+   "सांस खोलने वाला (reliever) इनहेलर लेने पर भी घरघराहट (सीटी जैसी आवाज़) या सांस फूलना ठीक न होना"
+  ],
+  "Wound site redness / swelling / pus or discharge": [
+   "Wound becomes red or swollen, or pus or fluid comes out of it",
+   "घाव में लाली या सूजन, या घाव से मवाद/पानी निकलना"
+  ],
+  "Wt gain > # kg in # days": [
+   "Weight goes up by more than {0} kg in {1} days",
+   "{1} दिन में वज़न {0} kg से ज़्यादा बढ़ जाना"
+  ],
+  "Yellow discolouration of eyes or urine": [
+   "Eyes or urine turning yellow",
+   "आँखों या पेशाब का पीला होना"
+  ],
+  "Yellow eyes or urine, repeated vomiting or loss of appetite - stop TB tablets and report immediately": [
+   "Yellow eyes or urine, repeated vomiting, or loss of appetite: stop the TB tablets and come to hospital at once",
+   "आँखें या पेशाब पीला होना, बार-बार उल्टी, या भूख न लगना: टीबी की गोलियाँ रोक दें और तुरंत अस्पताल आएँ"
+  ],
+  "Yellowish eyes / urine (jaundice)": [
+   "Yellow eyes or yellow urine (jaundice)",
+   "आँखें या पेशाब पीला होना (पीलिया)"
+  ]
+ },
+ "purpose": {
+  "aceclofenac": [
+   "relieves pain and swelling",
+   "दर्द और सूजन कम करने के लिए।"
+  ],
+  "acenocoumarol": [
+   "thins the blood to prevent clots and stroke; needs regular INR blood tests",
+   "खून पतला करती है ताकि थक्के और लकवा (स्ट्रोक) न हो; इसके लिए नियमित INR खून जाँच ज़रूरी है"
+  ],
+  "amlodipine": [
+   "lowers blood pressure",
+   "ब्लड प्रेशर कम करने के लिए।"
+  ],
+  "amoxicillin + clavulanic acid": [
+   "antibiotic that kills the germs causing infection",
+   "संक्रमण (infection) फैलाने वाले कीटाणुओं को मारने वाली एंटीबायोटिक।"
+  ],
+  "apixaban": [
+   "thins the blood to prevent clots and stroke",
+   "खून पतला करती है ताकि थक्के और लकवा (स्ट्रोक) न हो"
+  ],
+  "aspirin": [
+   "thins the blood to prevent clots",
+   "खून को पतला रखकर थक्का (clot) बनने से रोकने के लिए।"
+  ],
+  "atorvastatin": [
+   "lowers cholesterol and protects the heart and blood vessels",
+   "कोलेस्ट्रॉल कम करने और दिल व नसों की रक्षा के लिए।"
+  ],
+  "azithromycin": [
+   "antibiotic that kills the germs causing infection",
+   "संक्रमण (infection) फैलाने वाले कीटाणुओं को मारने वाली एंटीबायोटिक।"
+  ],
+  "bisoprolol": [
+   "slows the heart rate and protects the heart",
+   "दिल की धड़कन धीमी रखने और दिल की रक्षा के लिए।"
+  ],
+  "budesonide + formoterol": [
+   "daily controller inhaler that keeps the airways open and calm",
+   "रोज़ लिया जाने वाला (controller) इनहेलर, जो सांस की नलियों को खुला और शांत रखता है।"
+  ],
+  "calcium carbonate + vitamin d3": [
+   "calcium for strong bones",
+   "हड्डियों को मज़बूत रखने के लिए कैल्शियम।"
+  ],
+  "carvedilol": [
+   "slows the heart rate and helps a weak heart",
+   "दिल की धड़कन धीमी रखने और कमज़ोर दिल की मदद के लिए।"
+  ],
+  "cefixime": [
+   "antibiotic that kills the germs causing infection",
+   "संक्रमण (infection) फैलाने वाले कीटाणुओं को मारने वाली एंटीबायोटिक।"
+  ],
+  "cefuroxime": [
+   "antibiotic that kills the germs causing infection",
+   "संक्रमण (infection) फैलाने वाले कीटाणुओं को मारने वाली एंटीबायोटिक।"
+  ],
+  "cholecalciferol": [
+   "vitamin D for strong bones",
+   "हड्डियों को मज़बूत रखने के लिए विटामिन D।"
+  ],
+  "clopidogrel": [
+   "thins the blood to prevent clots",
+   "खून को पतला रखकर थक्का (clot) बनने से रोकने के लिए।"
+  ],
+  "dabigatran": [
+   "thins the blood to prevent clots and stroke",
+   "खून पतला करती है ताकि थक्के और लकवा (स्ट्रोक) न हो"
+  ],
+  "dapagliflozin": [
+   "helps the heart and kidneys; in diabetes it also lowers blood sugar",
+   "दिल और गुर्दों (kidney) की मदद के लिए; डायबिटीज़ में यह शुगर भी कम करती है।"
+  ],
+  "diclofenac": [
+   "painkiller",
+   "दर्द कम करने की दवा।"
+  ],
+  "digoxin": [
+   "controls a fast, irregular heartbeat",
+   "तेज़ और अनियमित धड़कन को काबू में रखती है"
+  ],
+  "diltiazem": [
+   "slows a fast heartbeat",
+   "तेज़ धड़कन को धीमा करने के लिए।"
+  ],
+  "doxycycline": [
+   "antibiotic that kills the germs causing infection",
+   "संक्रमण (infection) फैलाने वाले कीटाणुओं को मारने वाली एंटीबायोटिक।"
+  ],
+  "empagliflozin": [
+   "helps the heart and kidneys; in diabetes it also lowers blood sugar",
+   "दिल और गुर्दों (kidney) की मदद के लिए; डायबिटीज़ में यह शुगर भी कम करती है।"
+  ],
+  "enalapril": [
+   "lowers blood pressure and protects the heart and kidneys",
+   "ब्लड प्रेशर कम करने और दिल व गुर्दों की रक्षा के लिए।"
+  ],
+  "enoxaparin": [
+   "injection that prevents blood clots in the legs",
+   "पैरों की नसों में खून का थक्का बनने से रोकने वाला इंजेक्शन।"
+  ],
+  "etoricoxib": [
+   "relieves pain and swelling",
+   "दर्द और सूजन कम करने के लिए।"
+  ],
+  "ferrous sulphate + folic acid": [
+   "iron tablet that builds up blood (haemoglobin)",
+   "खून (हीमोग्लोबिन) बढ़ाने वाली आयरन की गोली।"
+  ],
+  "furosemide": [
+   "removes extra water from the body by making you pass more urine",
+   "ज़्यादा पेशाब के ज़रिए शरीर से फ़ालतू पानी निकालने के लिए।"
+  ],
+  "glimepiride": [
+   "lowers blood sugar",
+   "खून में शुगर कम करने के लिए।"
+  ],
+  "ibuprofen": [
+   "relieves pain and swelling",
+   "दर्द और सूजन कम करने के लिए।"
+  ],
+  "insulin aspart": [
+   "quick-acting insulin that controls the sugar rise after meals",
+   "जल्दी असर करने वाली इंसुलिन, जो खाने के बाद शुगर बढ़ने से रोकती है"
+  ],
+  "insulin glargine": [
+   "long-acting insulin that controls blood sugar through the day and night",
+   "लंबे समय तक असर करने वाला इंसुलिन, जो दिन-रात शुगर को काबू में रखता है।"
+  ],
+  "insulin premix 30/70": [
+   "mixed insulin taken before breakfast and dinner to control blood sugar",
+   "नाश्ते और रात के खाने से पहले लिया जाने वाला मिला-जुला इंसुलिन, जो शुगर काबू में रखता है।"
+  ],
+  "insulin regular": [
+   "short-acting insulin that controls the sugar rise after meals",
+   "कम समय तक असर करने वाला इंसुलिन, जो खाने के बाद शुगर बढ़ने से रोकता है।"
+  ],
+  "isoniazid + rifampicin + pyrazinamide + ethambutol": [
+   "TB medicine (4 medicines in one tablet) that kills the TB germs; the full course must be completed",
+   "टीबी (TB) के कीटाणु मारने वाली दवा (एक गोली में 4 दवाएँ); पूरा कोर्स ज़रूर पूरा करें।"
+  ],
+  "isosorbide dinitrate": [
+   "quick relief of chest pain; put it under the tongue",
+   "सीने के दर्द में तुरंत आराम के लिए; जीभ के नीचे रखें।"
+  ],
+  "labetalol": [
+   "lowers blood pressure",
+   "ब्लड प्रेशर कम करने के लिए।"
+  ],
+  "lactulose": [
+   "softens stools and prevents constipation",
+   "मल (stool) को नरम करने और कब्ज़ रोकने के लिए।"
+  ],
+  "levofloxacin": [
+   "antibiotic that kills the germs causing infection",
+   "संक्रमण (infection) फैलाने वाले कीटाणुओं को मारने वाली एंटीबायोटिक।"
+  ],
+  "levothyroxine": [
+   "thyroid hormone for an underactive thyroid",
+   "थायरॉइड (thyroid) कम काम करने पर उसकी कमी पूरी करने वाला हार्मोन।"
+  ],
+  "linagliptin": [
+   "keeps your blood sugar under control",
+   "खून में शुगर को काबू में रखने के लिए।"
+  ],
+  "losartan": [
+   "lowers blood pressure",
+   "ब्लड प्रेशर कम करने के लिए।"
+  ],
+  "metformin": [
+   "keeps your blood sugar under control",
+   "खून में शुगर को काबू में रखने के लिए।"
+  ],
+  "metoprolol succinate": [
+   "slows the heart rate and protects the heart",
+   "दिल की धड़कन धीमी रखने और दिल की रक्षा के लिए।"
+  ],
+  "metronidazole": [
+   "antibiotic for infection in the belly",
+   "पेट के संक्रमण के लिए एंटीबायोटिक।"
+  ],
+  "montelukast": [
+   "helps prevent asthma attacks",
+   "दमे (asthma) के दौरे रोकने में मदद के लिए।"
+  ],
+  "mupirocin": [
+   "antibiotic ointment for the wound",
+   "घाव पर लगाने वाली एंटीबायोटिक मलहम"
+  ],
+  "nifedipine": [
+   "lowers blood pressure",
+   "ब्लड प्रेशर कम करने के लिए।"
+  ],
+  "ondansetron": [
+   "stops nausea and vomiting",
+   "जी मिचलाने और उल्टी को रोकने के लिए।"
+  ],
+  "pantoprazole": [
+   "reduces stomach acid and protects the stomach",
+   "पेट का एसिड कम करने और पेट की रक्षा के लिए।"
+  ],
+  "paracetamol": [
+   "relieves pain and fever",
+   "दर्द और बुखार कम करने के लिए।"
+  ],
+  "prasugrel": [
+   "thins the blood to prevent clots",
+   "खून को पतला रखकर थक्का (clot) बनने से रोकने के लिए।"
+  ],
+  "prednisolone": [
+   "steroid that reduces swelling in the airways",
+   "सांस की नलियों की सूजन कम करने वाली स्टेरॉयड (steroid) दवा।"
+  ],
+  "propranolol": [
+   "beta-blocker (can tighten the airways in asthma)",
+   "बीटा-ब्लॉकर दवा (दमे में सांस की नलियाँ सिकोड़ सकती है)"
+  ],
+  "pyridoxine": [
+   "vitamin B6 that prevents nerve side effects of TB medicine",
+   "विटामिन B6, जो टीबी की दवा से नसों पर होने वाले बुरे असर (side effect) को रोकता है।"
+  ],
+  "rabeprazole": [
+   "reduces stomach acid and protects the stomach",
+   "पेट का एसिड कम करने और पेट की रक्षा के लिए।"
+  ],
+  "ramipril": [
+   "lowers blood pressure and protects the heart and kidneys",
+   "ब्लड प्रेशर कम करने और दिल व गुर्दों की रक्षा के लिए।"
+  ],
+  "rivaroxaban": [
+   "thins the blood to prevent clots",
+   "खून को पतला रखकर थक्का (clot) बनने से रोकने के लिए।"
+  ],
+  "rosuvastatin": [
+   "lowers cholesterol and protects the heart and blood vessels",
+   "कोलेस्ट्रॉल कम करने और दिल व नसों की रक्षा के लिए।"
+  ],
+  "sacubitril + valsartan": [
+   "helps a weak heart pump better and lowers blood pressure",
+   "कमज़ोर दिल को बेहतर पंप करने में मदद करने और ब्लड प्रेशर कम करने के लिए।"
+  ],
+  "salbutamol": [
+   "reliever inhaler that opens the airways quickly when you are breathless",
+   "सांस फूलने पर सांस की नलियाँ जल्दी खोलने वाला (reliever) इनहेलर।"
+  ],
+  "sitagliptin": [
+   "keeps your blood sugar under control",
+   "खून में शुगर को काबू में रखने के लिए।"
+  ],
+  "spironolactone": [
+   "helps a weak heart and removes extra water",
+   "कमज़ोर दिल की मदद करने और शरीर से फ़ालतू पानी निकालने के लिए।"
+  ],
+  "tamsulosin": [
+   "helps urine flow in prostate enlargement",
+   "प्रोस्टेट बढ़ने पर पेशाब आसानी से आने के लिए।"
+  ],
+  "telmisartan": [
+   "lowers blood pressure",
+   "ब्लड प्रेशर कम करने के लिए।"
+  ],
+  "ticagrelor": [
+   "thins the blood to prevent clots",
+   "खून को पतला रखकर थक्का (clot) बनने से रोकने के लिए।"
+  ],
+  "timolol": [
+   "eye drop that lowers pressure inside the eye (glaucoma)",
+   "आँख के अंदर का दबाव (glaucoma) कम करने वाली आई ड्रॉप।"
+  ],
+  "tiotropium": [
+   "daily inhaler that keeps the airways open",
+   "रोज़ लिया जाने वाला इनहेलर, जो सांस की नलियों को खुला रखता है।"
+  ],
+  "torsemide": [
+   "removes extra water from the body by making you pass more urine",
+   "ज़्यादा पेशाब के ज़रिए शरीर से फ़ालतू पानी निकालने के लिए।"
+  ],
+  "tramadol": [
+   "strong painkiller, only if the pain is severe",
+   "तेज़ असर वाली दर्द की दवा; सिर्फ़ तेज़ दर्द होने पर।"
+  ],
+  "vildagliptin": [
+   "keeps your blood sugar under control",
+   "खून में शुगर को काबू में रखने के लिए।"
+  ]
+ }
+}

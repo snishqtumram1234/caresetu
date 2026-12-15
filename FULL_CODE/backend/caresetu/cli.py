@@ -3,6 +3,7 @@
     python -m caresetu.cli run --input <dir|file|batch.json> ... --out <dir> [--ids dev] [--no-llm] [--pdf]
     python -m caresetu.cli score --pred <dir> [--ids dev] [--keys file.json ...] [--verbose]
     python -m caresetu.cli score-cs --pred <dir> [--ids dev] [--verbose]
+    python -m caresetu.cli h2 --split dev|test|tune|holdout|all [--pack data/H2] [--out file.jsonl]
 
 run writes <id>.json (a CarePlan) per document, <id>.out.json (the checked
 English and Hindi lines, simplified free text, problems found, readability) and
@@ -13,7 +14,9 @@ lines the code did not read. A document that fails gets
 key, no limits; free text is shown as written). score compares <id>.json files
 with the synthetic answer keys (our scorer, not evaluate.py). --pdf also writes
 the A4 fridge sheets <id>.en.pdf and <id>.hi.pdf. score-cs scores against
-test set 2 (testdata/synthetic, its own answer keys and split).
+test set 2 (testdata/synthetic, its own answer keys and split). h2 reads the
+official H2 summaries (rules only) and writes one evaluate.py line per summary;
+for --split test the default --out is submission/H2_predictions.jsonl.
 """
 
 import argparse
@@ -40,6 +43,7 @@ from caresetu.score_cs import score as score_cs
 ROOT = Path(__file__).resolve().parents[2]
 SYNTHETIC = ROOT / "synthetic"
 CACHE = ROOT / ".cache" / "llm"
+H2_SPLIT = ROOT / "testdata" / "h2" / "dev_split.json"
 
 
 def load_inputs(path: Path) -> list[tuple[str, Document]]:
@@ -190,6 +194,41 @@ def score(
     return 0
 
 
+def h2(pack: Path, split: str, out: Path | None) -> int:
+    """Official H2 summaries -> evaluate.py JSON lines (rules only, no AI)."""
+    from caresetu.core.h2 import load_drugs, read_h2
+    from caresetu.core.h2_text import official
+
+    data = pack / "data"
+    texts = {}
+    with (data / "summaries.jsonl").open(encoding="utf-8") as f:
+        for line in f:
+            row = json.loads(line)
+            texts[row["summary_id"]] = row["text"]
+    if split in ("tune", "holdout"):
+        ids = json.loads(H2_SPLIT.read_text(encoding="utf-8"))[split]
+    elif split == "all":
+        ids = list(texts)
+    else:
+        ids = (data / f"{split}_ids.csv").read_text(encoding="utf-8").split()[1:]
+    if out is None:
+        out = (
+            Path("submission/H2_predictions.jsonl")
+            if split == "test"
+            else Path(f"h2_{split}.jsonl")
+        )
+    drugs = load_drugs(data / "drug_reference.csv")
+    review = 0
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with out.open("w", encoding="utf-8", newline="\n") as f:
+        for sid in ids:
+            rec = official(sid, read_h2(texts[sid], drugs))
+            review += len(rec["needs_review"])
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    print(f"{len(ids)} summaries -> {out}; review notes: {review}")
+    return 0
+
+
 def main(argv: Sequence[str] | None = None, llm: LLM | None = None) -> int:
     # Progress lines can quote Hindi; a Windows console defaults to cp1252.
     if isinstance(sys.stdout, io.TextIOWrapper):
@@ -215,7 +254,18 @@ def main(argv: Sequence[str] | None = None, llm: LLM | None = None) -> int:
     cs_cmd.add_argument("--pred", type=Path, required=True)
     cs_cmd.add_argument("--ids", choices=["dev", "holdout"])
     cs_cmd.add_argument("--verbose", action="store_true")
+    h2_cmd = commands.add_parser(
+        "h2", help="official H2 summaries -> evaluate.py lines"
+    )
+    h2_cmd.add_argument(
+        "--split", choices=["dev", "test", "tune", "holdout", "all"], required=True
+    )
+    h2_cmd.add_argument("--pack", type=Path, default=Path("data/H2"))
+    h2_cmd.add_argument("--out", type=Path)
     args = parser.parse_args(argv)
+
+    if args.command == "h2":
+        return h2(args.pack, args.split, args.out)
 
     if args.command == "score-cs":
         print(score_cs(args.pred, args.ids, args.verbose))
