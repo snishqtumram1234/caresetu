@@ -19,7 +19,10 @@ from caresetu.core.simplify import free_texts
 from caresetu.demo import stopped_in_text
 
 FIXTURES = Path(__file__).parent / "fixtures"
-SAMPLES = Path(__file__).resolve().parents[2] / "data" / "Discharge Summary Sample"
+# The 10 sample PDFs live in the top-level data/ folder, which is gitignored
+# (hackathon files stay out of the zip): these tests skip without it.
+SAMPLES = Path(__file__).resolve().parents[3] / "data" / "Discharge Summary Sample"
+needs_samples = pytest.mark.skipif(not SAMPLES.exists(), reason="data/ not present")
 
 DO_NOT_STOP = "DO NOT STOP TAB. CLOPIDOGREL AND ECOSPRIN AV WITHOUT ASKING CARDIOLOGIST"
 SWEETS = "AVOID SWEETS AND SUGAR"
@@ -216,6 +219,7 @@ def test_finish_keeps_the_plan_review() -> None:
     assert result.needs_human_review is True
 
 
+@needs_samples
 def test_layout_uncertain_rows_go_to_a_human_and_are_never_sent() -> None:
     doc = ingest_file(SAMPLES / "PA01.pdf")
     plan, review = hybrid(doc, None)

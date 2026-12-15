@@ -13,7 +13,8 @@ from caresetu.core.ingest import (
 )
 
 ROOT = Path(__file__).resolve().parents[2]
-SAMPLES = ROOT / "data" / "Discharge Summary Sample"
+# The sample PDFs live in the top-level data/ folder (gitignored): skipped without it.
+SAMPLES = ROOT.parent / "data" / "Discharge Summary Sample"
 FIXTURES = Path(__file__).parent / "fixtures"
 SYNTHETIC = sorted((ROOT / "synthetic").glob("batch_*.json"))
 
@@ -191,6 +192,8 @@ def test_pipe_table() -> None:
 
 
 def pdf(name: str) -> Document:
+    if not SAMPLES.exists():
+        pytest.skip("data/ not present")
     return ingest_file(SAMPLES / f"{name}.pdf")
 
 

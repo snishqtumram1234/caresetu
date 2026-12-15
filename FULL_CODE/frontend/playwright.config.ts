@@ -1,8 +1,9 @@
 import { defineConfig, devices } from "@playwright/test";
 
 // End-to-end: the real API (rules only, no Groq tokens) on :8000, saving to the
-// hosted Supabase project from ../.env (adds test rows), and the website on :3000.
-// cmd.exe (Windows) does not run "../.venv/..." paths: run from the repo root.
+// hosted Supabase project from FULL_CODE/.env (adds test rows), and the website on :3000.
+// cmd.exe (Windows) does not run "../.venv/..." paths: run from the project root,
+// where .venv sits next to FULL_CODE/.
 const PYTHON = process.platform === "win32" ? ".venv\\Scripts\\python" : ".venv/bin/python";
 
 export default defineConfig({
@@ -13,7 +14,7 @@ export default defineConfig({
   webServer: [
     {
       command: `${PYTHON} -m uvicorn caresetu.api:app --port 8000`,
-      cwd: "..",
+      cwd: "../..",
       url: "http://localhost:8000/health",
       // Rules only (no Groq tokens), and Piper audio (no ElevenLabs credits).
       env: { CARESETU_NO_LLM: "1", ELEVEN_LABS_API: "" },

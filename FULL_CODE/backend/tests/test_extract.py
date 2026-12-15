@@ -9,7 +9,9 @@ from caresetu.core.llm import cached
 from caresetu.core.schema import CarePlan
 
 ROOT = Path(__file__).resolve().parents[2]
-SAMPLES = ROOT / "data" / "Discharge Summary Sample"
+# The sample PDFs live in the top-level data/ folder (gitignored): skipped without it.
+SAMPLES = ROOT.parent / "data" / "Discharge Summary Sample"
+needs_samples = pytest.mark.skipif(not SAMPLES.exists(), reason="data/ not present")
 
 SUMMARY = """FINAL DIAGNOSIS :
 FEVER
@@ -114,6 +116,7 @@ def test_prompt_lists_blocks_with_ids_tags_and_cells() -> None:
     assert '"medicines"' in prompt  # the schema
 
 
+@needs_samples
 def test_prompt_shows_both_readings_of_uncertain_rows() -> None:
     doc = ingest_file(SAMPLES / "PA01.pdf")
     prompt = build_prompt(doc)
@@ -129,6 +132,7 @@ def test_prompt_shows_both_readings_of_uncertain_rows() -> None:
     assert "differ" in prompt and "null" in prompt
 
 
+@needs_samples
 def test_empty_cells_are_shown_as_empty() -> None:
     doc = ingest_file(SAMPLES / "PA02.pdf")
     prompt = build_prompt(doc)

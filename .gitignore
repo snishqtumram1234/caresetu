@@ -1,3 +1,10 @@
+# Hackathon pack and downloaded models (never in the zip; see README.md)
+data/
+models/
+
+# Claude Code: loads FULL_CODE/CLAUDE.md from the top folder (local only)
+CLAUDE.local.md
+
 # Secrets
 .env
 .env.*

@@ -8,7 +8,10 @@ from caresetu.core.ingest import ingest_file, ingest_text
 from caresetu.core.rules import parse_frequency, table_medicines
 from caresetu.core.schema import Frequency, MedAction, Subject
 
-SAMPLES = Path(__file__).resolve().parents[2] / "data" / "Discharge Summary Sample"
+# The 10 sample PDFs live in the top-level data/ folder, which is gitignored
+# (hackathon files stay out of the zip): these tests skip without it.
+SAMPLES = Path(__file__).resolve().parents[3] / "data" / "Discharge Summary Sample"
+needs_samples = pytest.mark.skipif(not SAMPLES.exists(), reason="data/ not present")
 
 SUMMARY = """HOSPITAL COURSE & TREATMENT GIVEN :
 TAB. GLIMEPIRIDE 1MG WAS STOPPED DUE TO LOW SUGAR.
@@ -105,6 +108,7 @@ def test_table_rows_are_copied_from_cells() -> None:
     assert review == []
 
 
+@needs_samples
 def test_empty_and_zero_cells_stay_null() -> None:
     meds, _ = table_medicines(ingest_file(SAMPLES / "PA02.pdf"))
     pcm = meds[0]
@@ -116,6 +120,7 @@ def test_empty_and_zero_cells_stay_null() -> None:
     assert meds[4].dose_quantity is None  # printed as "0"
 
 
+@needs_samples
 def test_shifted_rows_keep_only_what_both_readings_agree_on() -> None:
     meds, review = table_medicines(ingest_file(SAMPLES / "PA01.pdf"))
     assert [m.frequency_code for m in meds] == [Frequency.BD, None, None, None, None]
