@@ -167,7 +167,9 @@ def run_job(
 ) -> None:
     try:
         _job(store, job_id, stage="extracting", progress_pct=30)
-        plan, plan_review = hybrid(doc, llm)
+        from caresetu.core.finder import finder_from_env
+
+        plan, plan_review = hybrid(doc, llm, finder_from_env())
         _job(store, job_id, stage="verifying", progress_pct=70)
         result = finish(doc, plan, plan_review, llm)
         en_out, hi_out = _outputs(result)

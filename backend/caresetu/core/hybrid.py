@@ -11,8 +11,10 @@ import re
 
 from pydantic import BaseModel, ConfigDict
 
+from caresetu.core.catch import catch_missed
 from caresetu.core.drug_names import table_names, unplanned_drugs
 from caresetu.core.extract import LLM
+from caresetu.core.finder import Finder
 from caresetu.core.ingest import (
     NOT_READ,
     OCR,
@@ -21,6 +23,7 @@ from caresetu.core.ingest import (
     SectionTag,
     match_heading,
 )
+from caresetu.core.pieces import finder_medicines, name_key
 from caresetu.core.rules import follow_ups, table_medicines, warning_signs
 from caresetu.core.schema import (
     CarePlan,
@@ -171,8 +174,14 @@ SCANNED = "read from a scanned page"
 _ITEM_NUMBER = re.compile(r"(\d{1,2})[.)]\s")
 
 
-def hybrid(doc: Document, llm: LLM | None) -> tuple[CarePlan, list[str]]:
+def hybrid(
+    doc: Document, llm: LLM | None, finder: Finder | None = None
+) -> tuple[CarePlan, list[str]]:
     medicines, review = table_medicines(doc)
+    if finder is not None:  # medicines outside tables and lists (Chunk 37)
+        extra, notes = finder_medicines(doc, finder(doc.text), medicines)
+        medicines += extra
+        review += notes
     review += [
         f"{b.clause_id} heading not recognised, its lines are read as the "
         f"section above: {b.raw_text}"
@@ -203,15 +212,18 @@ def hybrid(doc: Document, llm: LLM | None) -> tuple[CarePlan, list[str]]:
     )
     unread = f"{UNREAD}: STOP/HOLD medicines in text, tapers, diet and activity advice"
     if llm is None:
-        return plan, [*review, *_unplanned(doc, plan), unread]
+        missed = catch_missed(doc, plan, finder, None)
+        return plan, [*review, *missed, *_unplanned(doc, plan), unread]
     try:
         found = _ask(doc, llm)
     except Exception as err:  # noqa: BLE001 - quota or bad reply: keep the rules' plan
         # Error type only: a provider's message can quote the request or key.
         unread = f"{unread} [{type(err).__name__}]"
-        return plan, [*review, *_unplanned(doc, plan), unread]
+        missed = catch_missed(doc, plan, finder, None)  # no quota left for a look
+        return plan, [*review, *missed, *_unplanned(doc, plan), unread]
     _merge(plan, found, review)
-    return plan, [*review, *_unplanned(doc, plan)]
+    missed = catch_missed(doc, plan, finder, llm)
+    return plan, [*review, *missed, *_unplanned(doc, plan)]
 
 
 def _number_gaps(doc: Document) -> list[str]:
@@ -280,11 +292,11 @@ def _merge(plan: CarePlan, found: Leftovers, review: list[str]) -> None:
             )
         elif med.med_action != MedAction.PRN_SOS:  # the table's SOS stays
             med.med_action = note.med_action
-    names = {m.drug_name_source.upper() for m in plan.medicines}
+    names = {name_key(m.drug_name_source) for m in plan.medicines}
     for other in found.other_medicines:
         if (
             other.med_action == MedAction.IN_HOSPITAL_ONLY
-            or other.name.upper() in names
+            or name_key(other.name) in names
             or _said_as_advice(other, found.diet_activity)
         ):
             continue

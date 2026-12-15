@@ -509,3 +509,97 @@ shown with that name and flagged, so the scorer counts it as dropped plus
 invented), a wrapped taper line unread (flagged). Holdout: 2 medicines missed
 with no drug-by-drug note (the document's scan note still applies); holdout
 details were not read, so they are not tuned for.
+
+### Chunk 36: GLiNER trained as a medicine reader (2026-12-15)
+
+`training/gliner/`: GLiNER medium v2.1 fine-tuned on 20,000 generated examples,
+the dev summaries and 13 hand-written letters (`letters.md`), on the RTX 3050
+(4 GB: examples cut to 128 words). Labels: take, only if needed, stopped,
+held, hospital only, avoid. Scorer: `score.py` (a medicine counts as found
+when the first word of its name matches). The rules engine is the extractor
+from caresetu_rules_engine.zip (not in the repo), run with no LLM.
+
+Holdout (97 summaries, 589 medicines):
+
+| Reader | Found | Status right | Hospital as take-home | False |
+|---|---|---|---|---|
+| Med7 (en_core_med7_lg) | 172 | 125 | 181 | 293 |
+| GLiNER run 1 (2,500 steps) | 553 | 521 | 16 | 111 |
+| GLiNER run 2 (+5,000 steps) | 550 | 531 | 11 | 171 |
+| Rules engine (zip)* | 587 | 587 | 0 | 2 |
+
+\* built on these same summaries, so not a fair test.
+
+Fair test: 12 new letters (`test_letters.md`, written after all three were
+built; never train on them), 58 medicines, 29 names never in GLiNER's
+training text:
+
+| Reader | Found | Status right | Hospital as take-home | False | New names found |
+|---|---|---|---|---|---|
+| GLiNER run 1 | 58 | 53 | 0 | 1 | 29/29 |
+| GLiNER run 2 | 57 | 54 | 0 | 2 | 29/29 |
+| Rules engine (zip) | 16 | 12 | 1 | 0 | 8/29 |
+| Our pipeline, no AI (Chunk 33) | 0 | 0 | 0 | 0 | 0/29 |
+
+Run 2's extra false marks on holdout are mostly the generic in brackets
+marked again ("Sorbitrate 5 (Isosorbide dinitrate)") and OCR junk words on
+scanned pages. The test letters share one author with `letters.md`, so the
+writing style is not fully new.
+
+### Chunk 37: GLiNER finds, our rules read (2026-12-15)
+
+Code: branch `chunk-37-gliner-reader`, `run --no-llm` on all 200 of test set
+2, scored with `score-cs`; finder = GLiNER run 1 (`GLINER_MODEL`).
+
+| Set | Reader | Found | Fully correct | Hard | Invented | Stop/hold as take | Silent |
+|---|---|---|---|---|---|---|---|
+| holdout | Chunk 33 rules | 587/589 | 533 | 12 | 3 | 0 | 2 |
+| holdout | Chunk 37 rules only | 587/589 | 555 | 12 | 3 | 0 | 2 |
+| holdout | Chunk 37 + finder, first try | 587/589 | 555 | 72 | 63 | 0 | 2 |
+| holdout | Chunk 37 + finder, final | 587/589 | 555 | 14 | 5 | 0 | 2 |
+| dev | Chunk 37 rules only | 608/611 | 579 | 8 | 1 | 0 | 0 |
+| dev | Chunk 37 + finder, first try | 610/611 | 579 | 52 | 46 | 0 | 0 |
+| dev | Chunk 37 + finder, final | 610/611 | 579 | 7 | 1 | 0 | 0 |
+
+Fully correct rose without the finder because of the new frequency wordings
+("3 times a day", "morning and night", "1-0-1 after food"). The first finder
+run marked patient names, ward injections and OCR junk; fixed on dev only.
+Holdout still has 2 more invented than rules only (not looked at).
+
+Letters (12, 58 medicines; used for debugging in this chunk, so no longer a
+clean test): 56 found, 53 right status, 0 false (rules only: 0). CS-X001:
+13/13 found, 11 right status, 1 false. CS-0201: 5/5, the taper flagged.
+CS-X002 (EMR order set, wrapped rows): read badly, see ROADMAP Chunk 37.
+
+### Chunk 38: no medicine silently dropped (2026-12-15)
+
+Code: branch `chunk-38-never-silent`, `run --no-llm` (so no AI look), all 200
+of test set 2, `score-cs`; finder = GLiNER run 1.
+
+| Set | Reader | Found | Fully correct | Hard | Invented | Stop/hold as take | Silent |
+|---|---|---|---|---|---|---|---|
+| holdout | rules only | 587/589 | 555 | 12 | 3 | 0 | 2 |
+| holdout | + finder | 587/589 | 555 | 14 | 5 | 0 | 2 |
+| dev | rules only | 608/611 | 579 | 8 | 1 | 0 | 0 |
+| dev | + finder | 610/611 | 579 | 7 | 1 | 0 | 0 |
+
+Identical to Chunk 37: nothing got worse. New "possible medicine not read"
+notes: 2 (rules only) and 1 (finder) in all 200 summaries, after four false
+alarms were fixed on dev ("½ tab" and "t.i.d." counted as a second medicine,
+"healthy at discharge", OCR junk). The 2 holdout silent are OCR misspellings
+("Taxim-0", "DVion"): the medicine is in the plan under a wrong name.
+
+Letters (12) + CS-X001 + CS-X002 + CS-0201, 88 medicines (letters used for
+debugging: not a clean test):
+
+| Reader | In the plan | Flagged only | Silent |
+|---|---|---|---|
+| Chunk 37 + finder | 79 | 4 | 5 |
+| Chunk 38 + finder | 83 | 5 | **0** |
+| Chunk 38 rules only | 5 | 68 | 15 |
+
+Without GLiNER, 15 letter-style medicines stay silent ("Sevcar 800 two with
+each main meal", "Homide — stop", Hinglish): no form word, no digit dose.
+Chunk 37's last fix skipped every line tagged diagnosis, so a letter whose
+medicine list sat under "Dx:" lost 4 medicines silently; fixed here (a list
+line is never excluded by its section).

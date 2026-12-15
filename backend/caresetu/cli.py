@@ -26,6 +26,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 from caresetu.core.extract import LLM
+from caresetu.core.finder import finder_from_env
 from caresetu.core.hybrid import hybrid
 from caresetu.core.ingest import Document, ingest_file, ingest_text
 from caresetu.core.readability import EN_TARGET
@@ -110,7 +111,7 @@ def run(
         ):
             (out / f"{doc_id}.{old}").unlink(missing_ok=True)
         try:
-            plan, plan_review = hybrid(doc, llm)
+            plan, plan_review = hybrid(doc, llm, finder_from_env())
             result = finish(doc, plan, plan_review, llm)
         except Exception as err:  # noqa: BLE001 - one bad document must not stop 2,000
             failed += 1

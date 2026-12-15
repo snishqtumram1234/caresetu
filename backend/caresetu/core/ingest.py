@@ -811,7 +811,8 @@ _FREQ_START = re.compile(
     r"|\b(?:OD|QD|BD|BID|TDS|TID|QID|HS|SOS|PRN|ONCE|TWICE|THRICE|THREE TIMES"
     r"|FOUR TIMES|EVERY|Q\d{1,2}H|AT BED ?TIME|AT NIGHT|IN THE MORNING|AS NEEDED"
     r"|IF NEEDED|IF REQUIRED|WHEN NEEDED|WHEN REQUIRED|BEFORE|AFTER|WITH|DAILY"
-    r"|WEEKLY|ALTERNATE|[01\u00bd]-[01\u00bd]-[01\u00bd](?:-[01\u00bd])?)\b",
+    r"|WEEKLY|ALTERNATE|[01\u00bd]-[01\u00bd]-[01\u00bd](?:-[01\u00bd])?"
+    r"|[234] TIMES|MORNING AND NIGHT|SUBAH|RAAT KO)\b",  # Chunk 37
     re.IGNORECASE,
 )
 _DAYS = (
@@ -831,7 +832,7 @@ _ROUTE_FIELD = re.compile(
 # Only a count is read as the dose at the end of a name: "5 mg" stays in it.
 _COUNT = (
     r"(?:\d+(?:\.\d+)?|\d+/\d+|[\u00bd\u00bc\u00be])\s*(?:TABS?|TABLETS?|CAPS?|"
-    r"CAPSULES?|ML|UNITS?|U|IU|PUFFS?|DROPS?|SPRAYS?|SACHETS?|RESPULES?|TSP)\b\.?"
+    r"CAPSULES?|ML|UNITS?|U|IU|PUFFS?|DROPS?|SPRAYS?|SACHETS?|RESPULES?|TSP|GOLI)\b\.?"
 )
 _COUNT_AT_END = re.compile(rf"(?:^|\s)({_COUNT})$", re.IGNORECASE)
 _COUNT_ANY = re.compile(rf"(?<![\w/]){_COUNT}", re.IGNORECASE)
