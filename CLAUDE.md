@@ -193,4 +193,11 @@ Stretch: audio, 7-day tick-box timetable, QR share link.
   `cli run --ids` filters by the OLD synthetic split, not test set 2: run test
   set 2 without `--ids`, then `score-cs --ids dev|holdout`. The 12 letters in
   `training/gliner/test_letters.md` were used for debugging: not clean any more.
+- No silent drops (Chunk 38, `core/net.py`, `core/catch.py`): the net runs
+  after everything else. GLiNER looks again at missed lines (line alone, then
+  with neighbours; never a lower threshold, it invents "30 MG", "INH"), then
+  one AI call names medicines only if written in the line. Excluded ward lines
+  are in `report.json` "excluded", not in review notes, so the scorer still
+  counts a wrongly excluded medicine as silent. IV/IM count only in capitals
+  ("iv)" is a list number). Without GLiNER, letter-style lines stay silent.
 - Gold split: pending: gold examples not released; `data/gold_split.json` not created.

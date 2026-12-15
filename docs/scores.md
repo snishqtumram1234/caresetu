@@ -570,3 +570,36 @@ Letters (12, 58 medicines; used for debugging in this chunk, so no longer a
 clean test): 56 found, 53 right status, 0 false (rules only: 0). CS-X001:
 13/13 found, 11 right status, 1 false. CS-0201: 5/5, the taper flagged.
 CS-X002 (EMR order set, wrapped rows): read badly, see ROADMAP Chunk 37.
+
+### Chunk 38: no medicine silently dropped (2026-12-15)
+
+Code: branch `chunk-38-never-silent`, `run --no-llm` (so no AI look), all 200
+of test set 2, `score-cs`; finder = GLiNER run 1.
+
+| Set | Reader | Found | Fully correct | Hard | Invented | Stop/hold as take | Silent |
+|---|---|---|---|---|---|---|---|
+| holdout | rules only | 587/589 | 555 | 12 | 3 | 0 | 2 |
+| holdout | + finder | 587/589 | 555 | 14 | 5 | 0 | 2 |
+| dev | rules only | 608/611 | 579 | 8 | 1 | 0 | 0 |
+| dev | + finder | 610/611 | 579 | 7 | 1 | 0 | 0 |
+
+Identical to Chunk 37: nothing got worse. New "possible medicine not read"
+notes: 2 (rules only) and 1 (finder) in all 200 summaries, after four false
+alarms were fixed on dev ("½ tab" and "t.i.d." counted as a second medicine,
+"healthy at discharge", OCR junk). The 2 holdout silent are OCR misspellings
+("Taxim-0", "DVion"): the medicine is in the plan under a wrong name.
+
+Letters (12) + CS-X001 + CS-X002 + CS-0201, 88 medicines (letters used for
+debugging: not a clean test):
+
+| Reader | In the plan | Flagged only | Silent |
+|---|---|---|---|
+| Chunk 37 + finder | 79 | 4 | 5 |
+| Chunk 38 + finder | 83 | 5 | **0** |
+| Chunk 38 rules only | 5 | 68 | 15 |
+
+Without GLiNER, 15 letter-style medicines stay silent ("Sevcar 800 two with
+each main meal", "Homide — stop", Hinglish): no form word, no digit dose.
+Chunk 37's last fix skipped every line tagged diagnosis, so a letter whose
+medicine list sat under "Dx:" lost 4 medicines silently; fixed here (a list
+line is never excluded by its section).

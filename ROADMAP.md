@@ -371,6 +371,17 @@ rules-only; on the letters medicines are found that were lost before.
 **Not done:** CS-X002 (wrapped EMR order table): completed / do-not-give
 orders, order numbers, "X + Y" combos, route before dose, "till X is stopped".
 
+### [x] Chunk 38 — No medicine silently dropped
+**Goal:** a line shaped like a medicine (form, counted dose, "1-0-1", strength
+with a schedule, status with a strength) with fewer medicines read than it
+holds is looked at again: GLiNER on the line alone, then with its neighbours
+(never a lower threshold), then one AI call for all lines still missed (a name
+is used only if it is written in the line). A line still not read is named for
+a person. Lines given in hospital (hospital-course text, or a sentence that
+says IV/IM/received/in ward, even from an earlier line) are listed as excluded
+with the reason in the read report, never flagged and never dropped unseen.
+**Done when:** test set 2 no worse; letters + CS files 0 silent with GLiNER.
+
 ---
 
 **If short on time:** protect Chunks 0–10. Cut Phase D first, then simplify Page 3.
