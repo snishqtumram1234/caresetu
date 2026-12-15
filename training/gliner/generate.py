@@ -41,7 +41,9 @@ ACTION = {
     "STOP": STOPPED,
     "HOLD": HELD,
 }
-FORM_WORD = re.compile(r"^(?:inj|tab|cap|syp|syr|susp|t|c)\.?\s+", re.IGNORECASE)
+FORM_WORD = re.compile(
+    r"^(?:inj|tab|cap|syp|syr|susp|inh|neb|oint|sol|t|c)\.?\s+", re.IGNORECASE
+)
 
 # GLiNER's own word splitter: labels must cover whole words of it.
 WORDS = re.compile(r"\w+(?:[-_]\w+)*|\S")
@@ -484,7 +486,9 @@ FORMS = {
     "cap": ["Cap.", "CAP", "Cap", "Capsule"],
     "syp": ["Syp.", "SYP", "Syrup", "Susp."],
     "inj": ["Inj.", "INJ", "Inj"],
-    "inh": ["Inhaler", "MDI", "Rotacap", "Respules"],
+    "inh": ["Inh.", "INH", "Inhaler", "MDI", "Rotacap", "Neb.", "Respules"],
+    "oint": ["Oint.", "OINT", "Ointment", "Cream", "Gel"],
+    "sol": ["Sol.", "SOL", "Solution", "Lotion"],
     "drop": ["Drops", "Eye drops", "Nasal drops"],
     "sachet": ["Sachet", "Powder"],
     "none": [""],
@@ -502,6 +506,8 @@ DOSES = {
     "inh": ["2 puffs", "1 puff", "ONE capsule", "1 respule", "2 PUFFS"],
     "drop": ["1 drop", "2 drops", "1 drop each eye"],
     "sachet": ["1 sachet", "one sachet", "1 scoop"],
+    "oint": ["apply a thin layer", "apply on the wound", "local application"],
+    "sol": ["10 ml in warm water", "apply locally", "add to sitz bath"],
     "none": ["1 tab", "one tablet", "10 ml", "1 cap"],
 }  # fmt: skip
 FREQUENCIES = ["OD", "BD", "TDS", "QID", "HS", "once daily", "twice a day",
@@ -526,6 +532,12 @@ CONDITIONS = ["SOS", "if fever > 100 F", "if pain", "when needed", "if needed",
               "if sugar below 70 mg/dl", "if vomiting", "for breathlessness",
               "if headache", "bukhar ho to", "as required", "PRN"]  # fmt: skip
 
+REASONS = ["(for constipation)", "(for acidity)", "for BP", "(for sugar)",
+           "FOR BABY", "(vitamin D)", "for the heart", "(antibiotic)",
+           "for the wound", "(for cough)"]  # fmt: skip
+LABS = ["NT-proBNP 2400 pg/ml", "eGFR 18", "TSH 6.2", "Troponin I negative",
+        "Urine R/M: pus cells 4-6", "INR 2.4", "10 mg", "SpO2 94% on room air",
+        "CRP 48 mg/L", "Sr. Na 132"]  # fmt: skip
 DOCTORS = ["Dr. Prakash Hegde", "Dr. A. K. Saxena", "Dr. Meera Iyer", "Dr. S. Rao",
            "Dr. Annapurna Desai", "Dr. R. N. Gupta", "Dr. Fatima Khan"]  # fmt: skip
 PATIENTS = ["Smt. Kamla Devi", "Mr. Suresh Tiwari", "Baby of Rekha", "Mrs. Lata Joshi",
@@ -541,13 +553,16 @@ DISTRACTORS = [
     "Ward phone (24 hrs): 0831-24XXXXX", "EF 35% on echo", "Weight 61.5 kg",
     "Discharged in stable condition", "Diagnosis: Type 2 DM with CKD stage 4",
     "Follow up with {doc} on 22-12-2026", "Signed: {doc}", "Patient: {pat}",
+    *LABS,
 ]  # fmt: skip
 
 
 def _name(rng: random.Random) -> tuple[str, str]:
     """A medicine name (with its strength) and its form kind."""
     kind = rng.choice(
-        ["tab"] * 6 + ["cap"] * 2 + ["syp", "inj", "inh", "drop", "sachet", "none"]
+        ["tab"] * 6
+        + ["cap"] * 2
+        + ["syp", "inj", "inh", "inh", "drop", "sachet", "oint", "sol", "none"]
     )
     if rng.random() < 0.5:
         brand = rng.choice(BRANDS)
@@ -573,11 +588,19 @@ def _med_parts(rng: random.Random, label: str, style: str) -> list[Part]:
     when = (rng.choice(TIMINGS), TIMING) if rng.random() < 0.6 else None
     days = (rng.choice(DURATIONS), DURATION) if rng.random() < 0.5 else None
     cond = (rng.choice(CONDITIONS), CONDITION) if label == IF_NEEDED else None
+    why = (rng.choice(REASONS), None) if label == TAKE and rng.random() < 0.3 else None
     if label in (STOPPED, HELD, HOSPITAL, AVOID):
         return _status_parts(rng, name, label, kind)
-    bits = [b for b in (dose, freq, when, days, cond) if b]
+    bits = [b for b in (dose, freq, when, days, cond, why) if b]
+    if style == "json":
+        keys = {DOSE: "dose", FREQUENCY: "frequency", TIMING: "timing",
+                DURATION: "duration", CONDITION: "notes", None: "notes"}  # fmt: skip
+        parts: list[Part] = [('{"name": "', None), (name, label), ('"', None)]
+        for text, lab in bits:
+            parts += [(f', "{keys[lab]}": "', None), (text, lab), ('"', None)]
+        return [*parts, ("},", None)]
     if style == "pipe":
-        parts: list[Part] = [(f"{rng.randint(1, 9)} | ", None), (name, label)]
+        parts = [(f"{rng.randint(1, 9)} | ", None), (name, label)]
         for b in bits:
             parts += [(" | ", None), b]
         return parts
@@ -646,6 +669,14 @@ def _status_parts(rng: random.Random, name: str, label: str, kind: str) -> list[
             ],
             [("Please stop ", None), n, (" from today.", None)],
             [n, (": band karein", None)],
+            [
+                ("Do not take ", None),
+                n,
+                (" anymore", None),
+                (rng.choice([".", ""]), None),
+            ],
+            [n, (" | - | - | - | - | STOPPED", None)],
+            [n, (" (given IV in the ward) - stopped at discharge.", None)],
         ]
     elif label == HELD:
         forms = [
@@ -690,7 +721,7 @@ HEADINGS = ["DISCHARGE MEDICATIONS:", "Medicines from today:", "Rx", "TREATMENT 
 def example(rng: random.Random) -> list[Part]:
     """One piece of a summary: a heading, some medicines, some distractors."""
     style = rng.choice(
-        ["pipe", "box", "list", "list", "compact", "sentence", "sentence"]
+        ["pipe", "box", "list", "list", "compact", "sentence", "sentence", "json"]
     )
     upper = rng.random() < 0.25
     lines: list[list[Part]] = []

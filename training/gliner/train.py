@@ -1,7 +1,7 @@
 """Chunk 36: fine-tune GLiNER on generated examples, dev summaries and the
 hand-written letters. Runs with the GLiNER trial environment's python:
 
-    python training/gliner/train.py GENERATED.jsonl DEV.jsonl OUT_DIR [STEPS] [BATCH]
+    python training/gliner/train.py GENERATED.jsonl DEV.jsonl OUT_DIR [STEPS] [BATCH] [START_MODEL]
 
 The hand-written letters are few, so each is repeated (LETTER_REPEAT) to be
 seen as often as the generated styles.
@@ -101,7 +101,8 @@ def main() -> None:
     train = [p for ex in generated + dev + hand * LETTER_REPEAT for p in cut(ex)]
     print(f"{len(train)} pieces of at most {MAX_WORDS} words")
     rng.shuffle(train)
-    model = GLiNER.from_pretrained(BASE)
+    # An optional 6th argument: a model to keep training (e.g. run 1's final).
+    model = GLiNER.from_pretrained(sys.argv[6] if len(sys.argv) > 6 else BASE)
     model.train_model(
         train_dataset=train,
         eval_dataset=eval_set,
