@@ -63,6 +63,18 @@ _NOT_A_MEDICINE = re.compile(
     r"(?:MRS?|MS|DR|SMT|SHRI|BABY OF)\b.*|[\d.,/\s]+(?:MG|MCG|G|ML|IU|UNITS?)?|\W*",
     re.IGNORECASE,
 )
+# Given in hospital, not to take home ("received Inj. X IV"), or an allergy.
+_IN_HOSPITAL = re.compile(
+    r"\b(?:IV|IM|STAT|INFUSION|RECEIVED|GIVEN (?:IN|DURING|AT)|IN THE WARD"
+    r"|ALLERG\w*)\b",
+    re.IGNORECASE,
+)
+# A label for the patient on the mark's line: "Name: X", "| Name | X |".
+# A PDF table's label cell has no colon: "Name Umesh Kumar".
+_PERSON_LABEL = re.compile(
+    r"\b(?:NAME|PATIENT|PT)\b\.?\s*[:|]|^\s*(?:PATIENT\s+)?NAME\s*$", re.IGNORECASE
+)
+_NO_MEDICINES = {SectionTag.HOSPITAL_COURSE, SectionTag.DIAGNOSIS}
 # What ends a piece's fields after its name.
 _SENTENCE_END = re.compile(
     r"(?<!\b[A-Za-z])\.(?:\s|$)|;|,\s*(?:and|but)\b"
@@ -227,7 +239,15 @@ def finder_medicines(
             continue
         seen.add(key)
         source = _block_at(doc, mark.start)
-        if source is None:
+        if source is None or source.section_tag in _NO_MEDICINES:
+            continue
+        line_start = text.rfind("\n", 0, mark.start) + 1
+        if _PERSON_LABEL.search(text[line_start : mark.start]):
+            continue
+        # A scan's misread form word ("IN) HUMAN ACTRAPID") on a planned name.
+        if OCR in source.flags and any(
+            re.search(rf"\b{re.escape(k)}\b", name.upper()) for k in planned_keys if k
+        ):
             continue
         limit = merged[i + 1].start if i + 1 < len(merged) else len(text)
         # Never into the line of the next medicine ("STOP TAB. X" below).
@@ -237,6 +257,8 @@ def finder_medicines(
         start = _start(text, mark, merged[i - 1].end if i else 0)
         end = _fields_end(text, mark.end, limit)
         piece = " ".join(text[start:end].split())
+        if _IN_HOSPITAL.search(piece):
+            continue
         cells = _cells(name, text[mark.end : end], mark)
         if stop_line := _stop_cells(piece):  # "STOP TAB. X": the line's own words
             cells["status"] = stop_line["status"]
@@ -261,14 +283,23 @@ def finder_medicines(
     for med in meds:
         row, mark, source = by_name[(med.clause_id, med.drug_name_source)]
         dose = med.dose_quantity or ""
-        if (
-            mark.label in (TAKE, IF_NEEDED)
-            and not _HAS_FORM.search(med.drug_name_source)
-            and med.frequency_text is None
+        nothing_read = (
+            not _HAS_FORM.search(med.drug_name_source)
             and not _COUNT_ANY.search(dose)
             and (
-                not re.search(r"\d", med.drug_name_source)
-                or _LAB_UNIT.search(row.raw_text)
+                med.frequency_text is None
+                # on a scan, words after the name that are no frequency
+                or (OCR in row.flags and med.frequency_code is None)
+            )
+        )
+        if nothing_read and (
+            OCR in row.flags  # a scan's misread words
+            or (
+                mark.label in (TAKE, IF_NEEDED)
+                and (
+                    not re.search(r"\d", med.drug_name_source)
+                    or _LAB_UNIT.search(row.raw_text)
+                )
             )
         ):
             review.append(

@@ -213,3 +213,64 @@ def test_a_lab_value_marked_as_a_medicine_is_not_shown() -> None:
     meds, review = read(text, [("NT-proBNP", TAKE)])
     assert meds == {}
     assert any("NT-proBNP" in note for note in review)
+
+
+def test_a_patients_name_is_never_a_medicine() -> None:
+    meds, _ = read(
+        "| Name | Jyoti Iyer |\nPatient: Ravi Gill\n",
+        [("Jyoti Iyer", STOPPED), ("Ravi Gill", TAKE)],
+    )
+    assert meds == {}
+
+
+def test_medicines_given_in_hospital_are_never_shown() -> None:
+    text = (
+        "Brief clinical summary:\nUneventful. Inj. Ondansetron 4 mg SOS for vomiting.\n"
+        "Advice:\nIn the ward he received Inj. Enoxaparin 40 mg SC OD.\n"
+    )
+    meds, _ = read(text, [("Inj. Ondansetron", TAKE), ("Inj. Enoxaparin", TAKE)])
+    assert meds == {}
+
+
+def test_a_course_that_has_been_given_to_take_home_is_kept() -> None:
+    text = "A short course of Tab. Wysolone 10 has been given: 4 tablets daily for 3 days.\n"
+    meds, _ = read(text, [("Tab. Wysolone 10", TAKE)])
+    assert "Tab. Wysolone 10" in meds
+
+
+def test_ocr_junk_marked_as_a_medicine_is_not_shown() -> None:
+    text = "Gasiae poet Reva\n"
+    doc = ingest_text(text)
+    doc.blocks[0].flags.append(OCR)
+    meds, review = finder_medicines(
+        doc, marks(text, [("Gasiae", STOPPED), ("Reva", TAKE)]), []
+    )
+    assert meds == []
+    assert any("Gasiae" in note for note in review)
+
+
+def test_a_name_row_without_a_colon_is_never_a_medicine() -> None:
+    meds, _ = read("Name Umesh Kumar\nAge/Sex 72/M\n", [("Umesh Kumar", STOPPED)])
+    assert meds == {}
+
+
+def test_ocr_junk_with_junk_after_it_is_not_shown() -> None:
+    text = "oo Gasiae sre Petes hs eae % Agee\n"
+    doc = ingest_text(text)
+    doc.blocks[0].flags.append(OCR)
+    meds, review = finder_medicines(doc, marks(text, [("Gasiae", TAKE)]), [])
+    assert meds == []
+    assert any("Gasiae" in note for note in review)
+
+
+def test_a_misread_form_word_on_a_scan_is_not_a_second_medicine() -> None:
+    text = "1) IN) HUMAN ACTRAPID 6 units TID before meals\n"
+    doc = ingest_text(text)
+    doc.blocks[0].flags.append(OCR)
+    planned, _ = table_medicines(
+        ingest_text("Rx:\n1. INJ. HUMAN ACTRAPID 6 units TID\n")
+    )
+    meds, _ = finder_medicines(
+        doc, marks(text, [("IN) HUMAN ACTRAPID", TAKE)]), planned
+    )
+    assert meds == []
